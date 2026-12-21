@@ -1,0 +1,15 @@
+# build output
+build/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+.vs/
+# Ghidra project (large, regenerable)
+re/ghidra/
+# local copies of game binaries (copyrighted, not ours)
+re/bin/
+re/ghidra_quick/
+re/decomp/
+__pycache__/

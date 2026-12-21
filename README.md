@@ -1,0 +1,72 @@
+# Rainbow Six Vegas 2 Fix
+
+A small `dinput8.dll` mod for the Steam version of Tom Clancy's Rainbow Six Vegas 2 that:
+
+1. **Scales mouse sensitivity below the game's minimum.** The game assumes a low-DPI mouse; on a
+   1000 DPI mouse even sensitivity 1 is too fast. `SensitivityScale` multiplies the in-game
+   MOUSE SENSITIVITY (e.g. sensitivity 1 with `SensitivityScale=0.7` = 70% of sensitivity 1).
+2. **Fixes walking up stairs too fast**, which gets worse the higher the frame rate.
+
+It patches the game in memory only. No game files are modified.
+
+## Install
+
+Copy `dinput8.dll` and `R6V2Fix.ini` into the game's `Binaries` folder, e.g.
+`...\steamapps\common\Rainbow Six Vegas 2\Binaries\`. Works alongside DXVK/ReShade (`d3d9.dll`).
+
+Uninstall by deleting those two files.
+
+## Settings (`R6V2Fix.ini`)
+
+| Setting | Default | |
+|---|---|---|
+| `[Mouse] SensitivityScale` | `0.5` | Multiplier on the in-game sensitivity, 0.01 - 10. Applies immediately when the file is saved, even in game. |
+| `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
+| `[Fixes] StairFix` | `1` | Stairs fix. Read at game start. |
+| `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
+| `[Debug] Log` | `0` | Write `R6V2Fix.log`. |
+| `[Debug] WalkStats` | `0` | Log the player's movement speed once a second. |
+| `[Debug] FpsCap` | `0` | Frame rate cap for testing. Applies immediately. |
+| `[Debug] DumpExe` | `0` | Write the decrypted game exe next to it (reverse engineering only). |
+
+## Online play / PunkBuster
+
+Single player only. **Remove `dinput8.dll` before playing online.** The game always loads its
+PunkBuster DLLs, even with PunkBuster switched off in the multiplayer options; they stay idle
+unless PunkBuster is enabled and you join a PunkBuster server. Modifying game code in memory is
+exactly what PunkBuster looks for, so don't play on PunkBuster servers with this installed.
+
+## Build
+
+Requires Visual Studio with the C++ x86 tools. Run `build.bat`; output is `build\dinput8.dll`.
+
+## How it works
+
+The Steam exe is wrapped by SteamStub, so its code is encrypted when Windows loads this DLL.
+Patches are installed on the game's first `DirectInput8Create` call, after the stub has decrypted
+the code. Every patch site is found by byte signature and checked before writing; if anything
+doesn't match, that feature disables itself and the game runs unmodified.
+
+**Mouse** (`src/mouse.cpp`). The game converts mouse input to view rotation as
+`(int)(S * (int)aMouseX)`, where `S` is the menu sensitivity / 5 (sensitivity 1 = 0.2) and each
+mouse count is 240 units of `aMouseX`, so sensitivity 1 turns 48 rotation units (~0.26 degrees)
+per count. The hook replaces that block with the same math times `SensitivityScale`, optionally
+carrying the sub-unit remainder over to the next frame.
+
+**Stairs** (`src/stairs.cpp`). R6V2's stairs are ramps. In `APawn::physWalking`, R6 added a
+branch for walking uphill on a slope that does the frame's move and then sets `Hit.Time = 0`,
+so the following `stepUp(Delta * (1 - Hit.Time))` repeats the entire move. Because the pawn
+floats ~2 units above the floor, the first move covers a fixed distance before touching the
+ramp, so the shorter the frame the more of the move is doubled. Measured horizontal speed going
+up stairs: 340 u/s walking speed on flat ground, ~1.15x on stairs at 60 fps and up to ~1.6x at
+230 fps. The fix is a 2-byte jump that skips the forced `Hit.Time = 0`, which is the stock UE3
+behavior; stair speed is then 340 u/s at any frame rate.
+
+## Repository layout
+
+- `src/` - the DLL
+- `tools/` - Python helpers used for the reverse engineering: `pe.py` / `disx.py` (PE reading and
+  disassembly, needs `capstone`), `upk.py` (reads the game's UE3 `.u` script packages),
+  `ghidra/DecompileAt.java` (headless decompile of chosen functions; Ghidra 11.4 can't load
+  scripts under JDK 25, use JDK 21)
+- `re/` - local analysis files; game binaries and Ghidra projects are not committed
