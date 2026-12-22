@@ -13,8 +13,9 @@ https://claude.ai/artifact/JrUCJYCiDXR598xmqYYoWr
 
 ## Branches
 - `dev` is the working branch: commit work there.
-- `master` only moves at release milestones, when I say so. Never commit to or update `master`
-  otherwise.
+- `master` only moves at release milestones, when I say so, with a merge commit from `dev`:
+  `git checkout master` then `git merge --no-ff dev`, never a fast-forward. Never commit to or
+  update `master` otherwise.
 
 ## Build
 Run `build.bat` from PowerShell (`& .\build.bat`); Git Bash can't run it directly. Output is
