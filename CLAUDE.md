@@ -11,6 +11,11 @@ https://claude.ai/artifact/JrUCJYCiDXR598xmqYYoWr
 - Ask me before changing design decisions or presets.
 - Don't keep a second copy of the design in this repo.
 
+## Branches
+- `dev` is the working branch: commit work there.
+- `master` only moves at release milestones, when I say so. Never commit to or update `master`
+  otherwise.
+
 ## Build
 Run `build.bat` from PowerShell (`& .\build.bat`); Git Bash can't run it directly. Output is
 `build\dinput8.dll` plus a copy of `HouseRules.ini`. A "'vswhere.exe' is not recognized" line
