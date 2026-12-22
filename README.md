@@ -30,7 +30,15 @@ get a fresh one.
 | `[Mouse] SensitivityScale` | `1` | Multiplier on the in-game sensitivity, 0.01 - 10. |
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
-| `[LaserSight] Thickness` | `1` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
+| `[LaserSight] Thickness` | `2` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
+| `[LaserSight] Brightness` | `2` | Glow of the beam, 0 - 10. 1 = original. Higher values widen the glow more than they brighten it. |
+| `[LaserSight] Core` | `0.5` | White-hot center line, 0 - 10. 0 = off (original). |
+| `[LaserSight] Shimmer` | `1` | Beam flicker, 0 - 4. 0 = steady, 1 = original, higher = stronger. |
+| `[LaserSight] LengthFade` | `1` | Fade towards the far end, 0 - 10. 0 = none, 1 = original, higher = fades sooner. |
+| `[LaserSight] Color` | `Red` | `Red` (original), `Green`, or `Custom` to use `Hue`. |
+| `[LaserSight] Hue` | `0` | Beam color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
+| `[LaserSight] Aim` | `Zeroed` | `Zeroed` = the beam is fixed to the gun, zeroed on the crosshair, and swings with the gun during reloads and commands. `Barrel` = always straight out of the laser (a few degrees off the crosshair). `Crosshair` (original) = bends towards the crosshair, but during reloads and commands follows the gun, pauses, then swings back. |
+| `[LaserSight] AlignTime` | `0.25` | Seconds the beam takes to swing to a new direction. 0 = original, nearly instant at high frame rates. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Limit` | `0` | Frame rate cap for testing, 0 = off. |
@@ -47,6 +55,7 @@ exactly what PunkBuster looks for, so don't play on PunkBuster servers with this
 ## Build
 
 Requires Visual Studio with the C++ x86 tools. Run `build.bat`; output is `build\dinput8.dll`.
+`install.bat` copies it into the game folder (found through Steam, or pass the `Binaries` path).
 
 ## How it works
 
@@ -75,6 +84,7 @@ behavior; stair speed is then 340 u/s at any frame rate.
 - `src/` - the DLL: `main.cpp` (proxy exports, install/remove), `Core/` (config, log, signature
   scan, patches, MinHook wrapper), `Vegas2/` (facts about the game: signatures, offsets, names),
   `Features/` (one header per feature)
+- `src/Shaders/` - the mod's HLSL shaders and their compiled headers (`tools/compile_shaders.py`)
 - `third_party/minhook` - MinHook v1.3.4, unmodified, for function hooks
 - `tools/frida` - Frida scripts for inspecting the running game (`ue3.js` browses UE3 objects)
 - `tools/` - Python helpers used for the reverse engineering: `pe.py` / `disx.py` (PE reading and

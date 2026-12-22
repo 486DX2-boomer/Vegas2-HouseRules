@@ -1,5 +1,6 @@
 // Weapons and gadgets (Steam build).
 #pragma once
+#include <stdint.h>
 
 namespace Vegas2::Weapons::Gadgets::LaserSight
 {
@@ -19,4 +20,81 @@ inline constexpr const char* ThicknessProperty = "m_fLaserThickness";  // FloatP
 }  // namespace VisualConfig
 
 inline constexpr float Thickness = 6.0f;  // VisualOptions value; the class default is 5
+
+// How the beam is drawn: one DrawIndexedPrimitive (a 15-vertex, 16-triangle cylinder), blended
+// additive (SRCALPHA, ONE) with this pixel shader:
+//
+//     ps_3_0
+//     add r0.xy, c0, v1         // c0 = UserVectorInputs: noise scroll offset; v1 = TEXCOORD1 uv
+//     texld r0, r0, s1          // s1 = scrolling noise
+//     texld r1, v1, s0          // s0 = beam texture
+//     mul_pp r0.xyz, r0, r1
+//     mul oC0.xyz, r0, v0.w     // v0.w = TEXCOORD6.w: 1 - fog
+//     mov_pp oC0.w, 1
+//
+// So the beam's color and brightness come entirely from its two textures; there is no color
+// constant. The shader is identified by its bytecode.
+namespace BeamPixelShader
+{
+inline constexpr unsigned Size = 372;
+inline constexpr uint64_t Hash = 0xf003600d25f2de24ull;  // FNV-1a 64 of the bytecode
+}  // namespace BeamPixelShader
+
+// s0: 512x16 DXT1, pure red (no green or blue). u runs along the beam: full strength up to about
+// u = 0.6, fading to nothing by about 0.85. v runs across it: the two center rows are brightest,
+// then 0.36 and 0.04 of that towards the edges.
+namespace BeamTexture
+{
+inline constexpr float Peak = 197.0f / 255.0f;  // red at the center, where the beam is at full strength
+inline constexpr float FullStrengthU = 0.25f;   // a u where the beam is at full strength
+}  // namespace BeamTexture
+
+// s1: 128x128 L8 noise, scrolled by c0.xy. Values 65..209, averaging 114.
+namespace NoiseTexture
+{
+inline constexpr float Average = 114.0f / 255.0f;
+}  // namespace NoiseTexture
+
+// Where the beam points. Every frame, the laser's update (a native AR6Laser function taking a
+// first-person flag) picks a target rotation for the beam component (relative to the laser's
+// socket): towards the point under the crosshair while the weapon allows aiming, otherwise
+// straight along the socket, i.e. wherever the animated gun points (reloads, squad commands).
+// Then, unless m_bForceLaserRot is set, it eases the component's rotation towards it:
+//
+//     delta = target - Rotation           // normalized FRotator (int Pitch, Yaw, Roll; 65536 = 360°)
+//     Rotation += delta / 2               // once per frame
+//
+// Halving per frame is a soft swing at console frame rates but close to a snap at high ones.
+// After a reload or command the weapon keeps the aim point unavailable for a moment, so the beam
+// pauses on the gun's direction before swinging back.
+namespace Alignment
+{
+// From `lea esi, [edi+25Ch]` (esi = &Rotation) through the three adds. At PatchOffset the delta
+// is at [esp+14h] (Pitch, Yaw, Roll) and the next 5 bytes are whole instructions
+// (mov eax, [esp+18h] / cdq). ResumeOffset is the `pop edi` after the adds.
+inline constexpr const char* EaseSig =
+    "8D B7 5C 02 00 00 56 8D 44 24 18 50 8D 4C 24 2C E8 ?? ?? ?? ?? 8B 44 24 18 99 2B C2 8B C8 "
+    "8B 44 24 14 99 2B C2 8B F8 8B 44 24 1C 99 2B C2 D1 F9 01 4E 04 D1 FF 01 3E D1 F8 01 46 08 5F";
+inline constexpr size_t PatchOffset = 0x15;
+inline constexpr size_t PatchLength = 5;
+inline constexpr size_t ResumeOffset = 0x3C;
+inline constexpr size_t DeltaOnStack = 0x14;
+
+// The choice between the two targets. Earlier in the same function: copying m_fLaserThickness
+// into the beam component, then `je` to the socket-direction path when there is no aim point
+// (flag at [esp+10h] clear). That path still traces along the beam to find its length.
+inline constexpr const char* AimBranchSig =
+    "39 5C 24 10 8B 15 ?? ?? ?? ?? F3 0F 10 05 ?? ?? ?? ?? D9 82 94 01 00 00 D9 9F 70 02 00 00 "
+    "A1 ?? ?? ?? ?? D9 80 94 01 00 00 0F 28 C8 F3 0F 5C 8C 24 A0 00 00 00 D9 9F 74 02 00 00 "
+    "F3 0F 11 4C 24 30 0F 28 C8 F3 0F 5C 8C 24 A4 00 00 00 F3 0F 5C 84 24 A8 00 00 00 "
+    "F3 0F 11 4C 24 34 F3 0F 11 44 24 38 0F 84";
+inline constexpr size_t AimBranch = 0x62;  // the `je rel32` (0F 84)
+
+// The target rotation on the socket-direction path: straight out of the socket. On the aim-point
+// path the target is the rotation that puts the beam on the point under the crosshair.
+inline constexpr int SocketTarget[3] = { 0, 0x8000, 0 };  // Pitch, Yaw, Roll
+
+// At idle the first-person gun points a few degrees off the crosshair (measured on one rifle at
+// 2560x1440: the straight beam landed ~66 px left of and ~43 px above it at ~10 m, ~3.5 degrees).
+}  // namespace Alignment
 }  // namespace Vegas2::Weapons::Gadgets::LaserSight

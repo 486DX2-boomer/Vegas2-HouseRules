@@ -16,6 +16,9 @@ Run `build.bat` from PowerShell (`& .\build.bat`); Git Bash can't run it directl
 `build\dinput8.dll` plus a copy of `HouseRules.ini`. A "'vswhere.exe' is not recognized" line
 during the build is harmless.
 
+`install.bat` copies `build\dinput8.dll` into the game's `Binaries` folder, found through Steam's library
+list (or pass the folder as an argument). It refuses while the game is running, since the DLL is locked.
+
 ## Code architecture and style
 
 ### Header-only
@@ -66,10 +69,17 @@ during the build is harmless.
 - Locate things at runtime, never by fixed address: code by byte signature, game data through
   UE3 reflection by object and property name. Don't use hardcoded pointer chains.
 
+## Shaders
+The mod's own shaders are HLSL in `src/Shaders/`. After editing one, run `python tools\compile_shaders.py`,
+which writes `<Name>.ps.h` (or `.vs.h`) with the bytecode embedded; commit both. The build and the game
+never compile shaders. `tools/disasm_shader.py` disassembles shader bytecode, e.g. a game shader saved
+with `tools/frida/d3d9.js`.
+
 ## Runtime inspection (Frida)
 `tools/frida/fr.py` runs one rpc export of a Frida script against the running game and detaches,
 e.g. `python tools\frida\fr.py tools\frida\ue3.js find laser`. `ue3.js` is a read-only UE3
-object browser; its header lists the engine layout. Single player only: never attach while on
+object browser; its header lists the engine layout. `d3d9.js` finds the Direct3D 9 device, captures
+a frame's draw calls with their shaders and blend state, and saves shader bytecode. Single player only: never attach while on
 a PunkBuster server.
 
 ## Ghidra

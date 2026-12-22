@@ -16,6 +16,9 @@ public:
     virtual void Bool(const char* key, bool& value, bool def, const char* comment) = 0;
     virtual void Int(const char* key, int& value, int def, int min, int max, const char* comment) = 0;
     virtual void Float(const char* key, float& value, float def, float min, float max, const char* comment) = 0;
+    // One of count named options, stored as its index; names are matched case-insensitively.
+    virtual void Choice(const char* key, int& value, int def, const char* const* names, int count,
+                        const char* comment) = 0;
 
 protected:
     ~SettingsVisitor() = default;
@@ -134,10 +137,30 @@ public:
         value = v;
     }
 
+    void Choice(const char* key, int& value, int def, const char* const* names, int count, const char*) override
+    {
+        char buf[64];
+        value = def;
+        if (!ReadRaw(m_section, key, buf, sizeof(buf)))
+            return;
+        for (int i = 0; i < count; i++)
+        {
+            if (!_stricmp(buf, names[i]))
+            {
+                value = i;
+                return;
+            }
+        }
+        std::string why = "isn't one of ";
+        for (int i = 0; i < count; i++)
+            why += (i ? (i == count - 1 ? " or " : ", ") : "") + std::string(names[i]);
+        Problem(key, buf, why.c_str(), names[def]);
+    }
+
 private:
     void Problem(const char* key, const char* text, const char* why, const char* def)
     {
-        char msg[256];
+        char msg[512];
         sprintf_s(msg, "HouseRules.ini [%s] %s=%s %s, using %s\n", m_section, key, text, why, def);
         g_problems += msg;
     }
@@ -178,6 +201,11 @@ public:
         char buf[32];
         sprintf_s(buf, "%g", def);
         Key(key, buf, comment);
+    }
+
+    void Choice(const char* key, int&, int def, const char* const* names, int, const char* comment) override
+    {
+        Key(key, names[def], comment);
     }
 
     const std::string& Text() const { return m_text; }
