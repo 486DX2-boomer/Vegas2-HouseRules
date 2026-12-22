@@ -7,11 +7,12 @@
 // PunkBuster: the game always loads pbcl.dll/pbsv.dll, even with PunkBuster switched off in its
 // settings, so their presence alone means nothing. With [Safety] PunkBusterGuard=1 the mod still
 // refuses to run (and reverts its patches) whenever they are loaded.
-#include "Core/Config.h"
+#include "Core/Feature.h"
 #include "Core/Hook.h"
 #include "Core/Log.h"
-#include "Core/Memory.h"
+#include "Core/Settings.h"
 #include "Features/ExeDump.h"
+#include "Features/FrameRateCap.h"
 #include "Features/MouseSensitivity.h"
 #include "Features/StairFix.h"
 #include "Features/WalkStats.h"
@@ -54,11 +55,39 @@ static bool LoadReal()
 // ---- features ----
 static MouseSensitivity g_mouse;
 static StairFix         g_stairFix;
+static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
+static ExeDump          g_exeDump;
 
-static CRITICAL_SECTION g_lock;
+static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_frameRateCap, &g_walkStats, &g_exeDump };
+static const size_t kFeatureCount = sizeof(g_features) / sizeof(g_features[0]);
+static bool g_featureInstalled[kFeatureCount];
+
+static CRITICAL_SECTION g_lock;  // guards install, Apply and Remove
 static bool g_installed;
 static bool g_disabledByPB;
+
+// Every setting, in HouseRules.ini order: player-facing features, then the mod's own settings,
+// then debug features.
+static void DescribeAllSettings(SettingsVisitor& v)
+{
+    g_mouse.DescribeSettings(v);
+    g_stairFix.DescribeSettings(v);
+    g_core.DescribeSettings(v);
+    g_frameRateCap.DescribeSettings(v);
+    g_walkStats.DescribeSettings(v);
+    g_exeDump.DescribeSettings(v);
+}
+
+// Loads HouseRules.ini (creating it if missing) and logs any settings that fell back to defaults.
+static void ReloadSettings()
+{
+    LoadSettings(DescribeAllSettings);
+    std::string problems = TakeSettingsProblems();
+    char* next = nullptr;
+    for (char* line = strtok_s(&problems[0], "\n", &next); line; line = strtok_s(nullptr, "\n", &next))
+        Warn("%s", line);
+}
 
 // Returns the first loaded PunkBuster module's path, or nullptr.
 static const char* PunkBusterLoaded()
@@ -78,10 +107,21 @@ static const char* PunkBusterLoaded()
 
 static void RemoveAll()
 {
-    g_mouse.Remove();
-    g_stairFix.Remove();
-    g_walkStats.Remove();
+    for (size_t i = 0; i < kFeatureCount; i++)
+    {
+        if (g_featureInstalled[i])
+            g_features[i]->Remove();
+        g_featureInstalled[i] = false;
+    }
     Hooks::Shutdown();
+}
+
+// Call with g_lock held.
+static void ApplyAll()
+{
+    for (size_t i = 0; i < kFeatureCount; i++)
+        if (g_featureInstalled[i])
+            g_features[i]->Apply();
 }
 
 static void InstallAll()
@@ -90,43 +130,43 @@ static void InstallAll()
     if (!g_installed && !g_disabledByPB)
     {
         g_installed = true;
-        if (const char* pb = g_cfg.pbGuard ? PunkBusterLoaded() : nullptr)
+        if (const char* pb = g_core.punkBusterGuard ? PunkBusterLoaded() : nullptr)
         {
             g_disabledByPB = true;
             Warn("PunkBuster module %s is loaded, mod disabled for this session. Set PunkBusterGuard=0 in HouseRules.ini to allow the mod while PunkBuster is loaded.", pb);
         }
         else
         {
-            if (g_cfg.dumpExe)
-                ExeDump::Write();
             ModuleText m;
             if (GetMainModuleText(m))
             {
                 Hooks::Initialize();  // on failure, hook installs fail and log; patches still work
-                g_mouse.Install(m);
-                if (g_cfg.stairFix)
-                    g_stairFix.Install(m);
-                if (g_cfg.walkStats)
-                    g_walkStats.Install(m);
+                for (size_t i = 0; i < kFeatureCount; i++)
+                    g_featureInstalled[i] = g_features[i]->Install(m);
+                ApplyAll();
             }
         }
     }
     LeaveCriticalSection(&g_lock);
 }
 
-// Reloads HouseRules.ini when it changes (so the scale can be tuned in game) and reverts
+// Reloads HouseRules.ini when it changes, so settings can be tuned in game, and reverts
 // everything if PunkBuster appears.
 static DWORD WINAPI WatchThread(LPVOID)
 {
     for (;;)
     {
         Sleep(250);
-        if (ConfigChanged())
+        if (SettingsChanged())
         {
-            LoadConfig();
-            Log("config reloaded: scale=%.3f carry=%d", g_cfg.mouseScale, g_cfg.carryRemainder);
+            EnterCriticalSection(&g_lock);
+            ReloadSettings();
+            Log("settings reloaded");
+            if (!g_disabledByPB)
+                ApplyAll();
+            LeaveCriticalSection(&g_lock);
         }
-        if (const char* pb = g_cfg.pbGuard ? PunkBusterLoaded() : nullptr)
+        if (const char* pb = g_core.punkBusterGuard ? PunkBusterLoaded() : nullptr)
         {
             EnterCriticalSection(&g_lock);
             if (!g_disabledByPB)
@@ -183,7 +223,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID)
         DisableThreadLibraryCalls(inst);
         InitializeCriticalSection(&g_lock);
         InitLog();
-        LoadConfig();
+        ReloadSettings();
         Log("Vegas 2 House Rules loaded");
         CloseHandle(CreateThread(nullptr, 0, WatchThread, nullptr, 0, nullptr));
     }

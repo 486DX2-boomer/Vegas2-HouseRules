@@ -17,5 +17,4 @@ rem The mod: main.cpp is the only C++ source file, everything else is header-onl
 cl /nologo /std:c++17 /O2 /MT /W4 /EHsc /GS- /DNDEBUG /Fobuild\ /Fdbuild\ /Ithird_party\minhook\include ^
    src\main.cpp build\minhook\*.obj ^
    /LD /Febuild\dinput8.dll /link /DEF:src\dinput8.def /SAFESEH:NO user32.lib || exit /b 1
-copy /y HouseRules.ini build\ >nul
 echo Built build\dinput8.dll

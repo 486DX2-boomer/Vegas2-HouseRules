@@ -1,13 +1,13 @@
-// Debug instrumentation for the stairs bug ([Debug] WalkStats=1).
+// Debug instrumentation for the stairs bug ([WalkStats]).
 //
 // Wraps APawn::physWalking and AActor::stepUp and, for the local player's pawn, logs once a
 // second how far it really moved: horizontal speed, vertical travel and how many step-ups
 // happened. Compare flat ground vs. stairs and capped vs. uncapped frame rate to see where the
-// speed comes from.
+// speed comes from. Needs [Debug] Log=1 to see anything. Switches on and off live.
 #pragma once
+#include "../Core/Feature.h"
 #include "../Core/Hook.h"
 #include "../Core/Log.h"
-#include "../Core/Memory.h"
 #include "../Vegas2/Vegas2.h"
 #include "MouseSensitivity.h"
 #include <math.h>
@@ -18,7 +18,9 @@ class WalkStats;
 class WalkStatsHooks
 {
 public:
-    bool Install(const ModuleText& m, WalkStats& owner);
+    bool Create(const ModuleText& m, WalkStats& owner);  // created disabled
+    void Enable(bool on);
+    bool Enabled() const;
     void Remove();
 
 private:
@@ -32,16 +34,27 @@ private:
     FunctionHook<Vegas2::Physics::Walking::StepUp_t> m_stepUp;
 };
 
-class WalkStats
+class WalkStats final : public Feature
 {
 public:
-    bool Install(const ModuleText& m)
+    void DescribeSettings(SettingsVisitor& v) override
     {
-        Flush();
-        return m_hooks.Install(m, *this);
+        v.Section("WalkStats", "Debug: log the player's walking speed once a second (needs [Debug] Log=1).");
+        v.Bool("Enabled", m_enabled, false, nullptr);
     }
 
-    void Remove() { m_hooks.Remove(); }
+    bool Install(const ModuleText& m) override { return m_hooks.Create(m, *this); }
+
+    void Apply() override
+    {
+        if (m_enabled == m_hooks.Enabled())
+            return;
+        if (m_enabled)
+            Flush();  // hooks are still off, so this can't race the game thread
+        m_hooks.Enable(m_enabled);
+    }
+
+    void Remove() override { m_hooks.Remove(); }
 
 private:
     friend class WalkStatsHooks;
@@ -143,6 +156,7 @@ private:
             m_s.stepUps++;
     }
 
+    bool     m_enabled = false;
     Stats    m_s = {};
     uint8_t* m_lastPawn = nullptr;
     size_t   m_pawnOfCtrl = Vegas2::Actors::PlayerController::PawnGuess;
@@ -150,7 +164,7 @@ private:
     WalkStatsHooks m_hooks;
 };
 
-inline bool WalkStatsHooks::Install(const ModuleText& m, WalkStats& owner)
+inline bool WalkStatsHooks::Create(const ModuleText& m, WalkStats& owner)
 {
     using namespace Vegas2::Physics::Walking;
     uint8_t* physWalking = FindUnique(m, PhysWalkingSig);
@@ -162,16 +176,35 @@ inline bool WalkStatsHooks::Install(const ModuleText& m, WalkStats& owner)
     }
     m_owner = &owner;
     s_active = this;
-    if (!m_physWalking.Install(physWalking, (void*)&PhysWalking, "physWalking"))
+    if (!m_physWalking.Create(physWalking, (void*)&PhysWalking, "physWalking"))
         return false;
-    if (!m_stepUp.Install(stepUp, (void*)&StepUp, "stepUp"))
+    if (!m_stepUp.Create(stepUp, (void*)&StepUp, "stepUp"))
     {
         m_physWalking.Remove();
         return false;
     }
-    Log("walkstats: hooked physWalking at rva %06X, stepUp at rva %06X", (unsigned)(physWalking - m.base),
+    Log("walkstats: found physWalking at rva %06X, stepUp at rva %06X", (unsigned)(physWalking - m.base),
         (unsigned)(stepUp - m.base));
     return true;
+}
+
+inline void WalkStatsHooks::Enable(bool on)
+{
+    if (on)
+    {
+        m_stepUp.Enable();
+        m_physWalking.Enable();
+    }
+    else
+    {
+        m_physWalking.Disable();
+        m_stepUp.Disable();
+    }
+}
+
+inline bool WalkStatsHooks::Enabled() const
+{
+    return m_physWalking.Enabled();
 }
 
 inline void WalkStatsHooks::Remove()

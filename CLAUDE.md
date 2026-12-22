@@ -40,6 +40,19 @@ during the build is harmless.
   anything doesn't match, the feature disables itself and logs why. The game keeps running
   unmodified.
 
+### Features and settings
+- Every feature derives from `Feature` (`Core/Feature.h`) and is listed in `main.cpp`:
+  `DescribeSettings`, `Install` (once, find sites and create hooks), `Apply` (after install and
+  after every settings reload), `Remove`.
+- Every user-configurable value is a setting in `HouseRules.ini`, in the feature's own section,
+  declared once in `DescribeSettings` with its default, valid range and comment. That one
+  declaration drives reading (missing or malformed values fall back to the default, with a
+  warning in the log) and generating a fresh ini when the file is missing. Don't keep a copy of
+  the ini in the repo.
+- Settings reload live when the file is saved. `Apply` should make a change take effect while
+  the game is running when that's possible; say in the setting's comment when it needs a
+  restart.
+
 ### The `Vegas2` namespace
 - `src/Vegas2/` is the single source of truth for facts about the game as shipped: vanilla
   values, code signatures, object and field offsets, and UE3 object and property names.

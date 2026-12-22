@@ -1,7 +1,7 @@
 // HouseRules.log next to the DLL.
 #pragma once
 #include "Platform.h"
-#include "Config.h"
+#include "Settings.h"
 #include <stdarg.h>
 
 namespace LogDetail
@@ -36,7 +36,7 @@ inline void InitLog()
 // Only written when [Debug] Log=1.
 inline void Log(const char* fmt, ...)
 {
-    if (!g_cfg.log)
+    if (!g_core.log)
         return;
     va_list ap;
     va_start(ap, fmt);

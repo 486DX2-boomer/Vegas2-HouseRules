@@ -1,12 +1,27 @@
-// Debug: writes the decrypted game exe next to it ([Debug] DumpExe=1), for reverse engineering.
+// Debug: writes the decrypted game exe next to it ([ExeDump]), for reverse engineering.
 // The in-memory image is written as a PE file Ghidra can load: raw layout == virtual layout.
+// A one-shot at game start, so changing the setting needs a restart.
 #pragma once
+#include "../Core/Feature.h"
 #include "../Core/Log.h"
-#include "../Core/Platform.h"
 
-class ExeDump
+class ExeDump final : public Feature
 {
 public:
+    void DescribeSettings(SettingsVisitor& v) override
+    {
+        v.Section("ExeDump", "Debug: for reverse engineering only. Read at game start.");
+        v.Bool("Enabled", m_enabled, false, "Write the decrypted game exe to R6Vegas2_Game.exe.dump.");
+    }
+
+    bool Install(const ModuleText&) override
+    {
+        if (m_enabled)
+            Write();
+        return true;
+    }
+
+private:
     static void Write()
     {
         uint8_t* base = (uint8_t*)GetModuleHandleA(nullptr);
@@ -44,4 +59,6 @@ public:
         }
         VirtualFree(copy, 0, MEM_RELEASE);
     }
+
+    bool m_enabled = false;
 };

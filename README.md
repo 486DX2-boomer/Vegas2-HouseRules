@@ -12,23 +12,29 @@ It patches the game in memory only. No game files are modified.
 
 ## Install
 
-Copy `dinput8.dll` and `HouseRules.ini` into the game's `Binaries` folder, e.g.
+Copy `dinput8.dll` into the game's `Binaries` folder, e.g.
 `...\steamapps\common\Rainbow Six Vegas 2\Binaries\`. Works alongside DXVK/ReShade (`d3d9.dll`).
+The first time the game starts, the mod creates `HouseRules.ini` next to it with every setting
+at its default.
 
-Uninstall by deleting those two files.
+Uninstall by deleting `dinput8.dll` and `HouseRules.ini`.
 
 ## Settings (`HouseRules.ini`)
 
+Changes apply while the game is running, as soon as the file is saved, except where noted. A
+missing or invalid value uses the default (and says so in `HouseRules.log`). Delete the file to
+get a fresh one.
+
 | Setting | Default | |
 |---|---|---|
-| `[Mouse] SensitivityScale` | `0.5` | Multiplier on the in-game sensitivity, 0.01 - 10. Applies immediately when the file is saved, even in game. |
+| `[Mouse] SensitivityScale` | `0.5` | Multiplier on the in-game sensitivity, 0.01 - 10. |
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
-| `[Fixes] StairFix` | `1` | Stairs fix. Read at game start. |
+| `[StairFix] Enabled` | `1` | Stairs fix. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
-| `[Debug] Log` | `0` | Write `HouseRules.log`. |
-| `[Debug] WalkStats` | `0` | Log the player's movement speed once a second. |
-| `[Debug] FpsCap` | `0` | Frame rate cap for testing. Applies immediately. |
-| `[Debug] DumpExe` | `0` | Write the decrypted game exe next to it (reverse engineering only). |
+| `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
+| `[FrameRateCap] Limit` | `0` | Frame rate cap for testing, 0 = off. |
+| `[WalkStats] Enabled` | `0` | Log the player's movement speed once a second (needs `Log=1`). |
+| `[ExeDump] Enabled` | `0` | Write the decrypted game exe next to it (reverse engineering only). Read at game start. |
 
 ## Online play / PunkBuster
 

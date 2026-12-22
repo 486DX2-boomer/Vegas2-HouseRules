@@ -1,20 +1,24 @@
-// Mouse sensitivity scale.
+// Mouse sensitivity scale ([Mouse]).
 //
 // Replaces the game's mouse-to-rotation block (see Vegas2::Input::Mouse) with the same math
-// times g_cfg.mouseScale. With CarryRemainder the fraction lost to the (int) conversion is kept
+// times SensitivityScale. With CarryRemainder the fraction lost to the (int) conversion is kept
 // and added to the next frame, so slow mouse movement isn't eaten at low sensitivity / high
-// frame rate.
+// frame rate. Both settings are read every frame, so they apply live.
 //
-// This is a patch inside a function, so it uses Patch rather than a MinHook hook.
+// This is a patch inside a function, so it uses Patch rather than a MinHook hook. It stays
+// installed: SensitivityScale=1 with CarryRemainder=0 is the vanilla math.
 #pragma once
-#include "../Core/Config.h"
+#include "../Core/Feature.h"
 #include "../Core/Log.h"
-#include "../Core/Memory.h"
 #include "../Core/Patch.h"
 #include "../Vegas2/Vegas2.h"
+#include "FrameRateCap.h"
 
 namespace MouseSensitivityDetail
 {
+inline float g_scale;
+inline bool  g_carryRemainder;
+
 inline uint8_t* volatile g_localController;  // last PlayerController seen, read by WalkStats
 inline void* g_return;
 inline float g_remYaw, g_remPitch;
@@ -23,43 +27,18 @@ inline float g_remYaw, g_remPitch;
 inline DWORD g_statTick;
 inline int   g_statCalls, g_statMoving;
 
-// Debug frame limiter. This code runs once per rendered frame while in game, which makes it a
-// convenient place to hold frames for comparing behavior at different frame rates.
-inline void LimitFrameRate(int fps)
-{
-    static LARGE_INTEGER freq, last;
-    if (!freq.QuadPart)
-        QueryPerformanceFrequency(&freq);
-    LONGLONG period = freq.QuadPart / fps;
-    LARGE_INTEGER now;
-    QueryPerformanceCounter(&now);
-    if (last.QuadPart && now.QuadPart - last.QuadPart < period)
-    {
-        LONGLONG target = last.QuadPart + period;
-        while (now.QuadPart < target)
-        {
-            if (target - now.QuadPart > freq.QuadPart / 500)  // more than 2 ms left: sleep a bit
-                Sleep(1);
-            QueryPerformanceCounter(&now);
-        }
-    }
-    last = now;
-}
-
 inline void __cdecl Compute(const uint8_t* options, const uint8_t* input, int32_t* out)
 {
     using namespace Vegas2::Input::Mouse;
 
-    int fpsCap = g_cfg.fpsCap;  // read once; the ini can be reloaded at any time
-    if (fpsCap > 0)
-        LimitFrameRate(fpsCap);
+    FrameRateCap::OnFrame();
 
-    float s  = *(const float*)(options + OptionsSensitivity) * g_cfg.mouseScale;
+    float s  = *(const float*)(options + OptionsSensitivity) * g_scale;
     float dx = *(const float*)(input + InputAxisX);
     float dy = *(const float*)(input + InputAxisY);
 
     int32_t yaw, pitch;
-    if (g_cfg.carryRemainder)
+    if (g_carryRemainder)
     {
         float vx = s * dx + g_remYaw;
         float vy = s * dy + g_remPitch;
@@ -76,7 +55,7 @@ inline void __cdecl Compute(const uint8_t* options, const uint8_t* input, int32_
     out[1] = yaw;
     out[0] = pitch;
 
-    if (g_cfg.log)
+    if (g_core.log)
     {
         g_statCalls++;
         if (dx != 0.0f || dy != 0.0f)
@@ -110,10 +89,22 @@ __declspec(naked) inline void Stub()
 }
 }  // namespace MouseSensitivityDetail
 
-class MouseSensitivity
+class MouseSensitivity final : public Feature
 {
 public:
-    bool Install(const ModuleText& m)
+    void DescribeSettings(SettingsVisitor& v) override
+    {
+        using namespace MouseSensitivityDetail;
+        v.Section("Mouse", nullptr);
+        v.Float("SensitivityScale", g_scale, 0.5f, 0.01f, 10.0f,
+                "Multiplier on top of the in-game MOUSE SENSITIVITY setting.\n"
+                "1.0 = unchanged, 0.7 = 70% of the in-game value, 0.5 = half. Range 0.01 - 10.");
+        v.Bool("CarryRemainder", g_carryRemainder, true,
+               "Keep the fraction of a rotation unit the game would otherwise throw away each frame.\n"
+               "Makes slow, precise mouse movement work properly at low sensitivity / high FPS.");
+    }
+
+    bool Install(const ModuleText& m) override
     {
         using namespace Vegas2::Input::Mouse;
         uint8_t* site = FindUnique(m, ConversionSig);
@@ -128,12 +119,16 @@ public:
             Log("mouse: failed to patch %p", site);
             return false;
         }
-        Log("mouse: hooked at %p (rva %06X), scale=%.3f carry=%d",
-            site, (unsigned)(site - m.base), g_cfg.mouseScale, g_cfg.carryRemainder);
+        Log("mouse: hooked at %p (rva %06X)", site, (unsigned)(site - m.base));
         return true;
     }
 
-    void Remove() { m_patch.Restore(); }
+    void Apply() override
+    {
+        Log("mouse: scale=%.3f carry=%d", MouseSensitivityDetail::g_scale, MouseSensitivityDetail::g_carryRemainder);
+    }
+
+    void Remove() override { m_patch.Restore(); }
 
     // The local player's PlayerController, once the mouse code has run at least once.
     static uint8_t* LocalController() { return MouseSensitivityDetail::g_localController; }
