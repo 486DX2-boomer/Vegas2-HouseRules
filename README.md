@@ -48,13 +48,13 @@ Patches are installed on the game's first `DirectInput8Create` call, after the s
 the code. Every patch site is found by byte signature and checked before writing; if anything
 doesn't match, that feature disables itself and the game runs unmodified.
 
-**Mouse** (`src/mouse.cpp`). The game converts mouse input to view rotation as
+**Mouse** (`src/Features/MouseSensitivity.h`). The game converts mouse input to view rotation as
 `(int)(S * (int)aMouseX)`, where `S` is the menu sensitivity / 5 (sensitivity 1 = 0.2) and each
 mouse count is 240 units of `aMouseX`, so sensitivity 1 turns 48 rotation units (~0.26 degrees)
 per count. The hook replaces that block with the same math times `SensitivityScale`, optionally
 carrying the sub-unit remainder over to the next frame.
 
-**Stairs** (`src/stairs.cpp`). R6V2's stairs are ramps. In `APawn::physWalking`, R6 added a
+**Stairs** (`src/Features/StairFix.h`). R6V2's stairs are ramps. In `APawn::physWalking`, R6 added a
 branch for walking uphill on a slope that does the frame's move and then sets `Hit.Time = 0`,
 so the following `stepUp(Delta * (1 - Hit.Time))` repeats the entire move. Because the pawn
 floats ~2 units above the floor, the first move covers a fixed distance before touching the
@@ -65,7 +65,11 @@ behavior; stair speed is then 340 u/s at any frame rate.
 
 ## Repository layout
 
-- `src/` - the DLL
+- `src/` - the DLL: `main.cpp` (proxy exports, install/remove), `Core/` (config, log, signature
+  scan, patches, MinHook wrapper), `Vegas2/` (facts about the game: signatures, offsets, names),
+  `Features/` (one header per feature)
+- `third_party/minhook` - MinHook v1.3.4, unmodified, for function hooks
+- `tools/frida` - Frida scripts for inspecting the running game (`ue3.js` browses UE3 objects)
 - `tools/` - Python helpers used for the reverse engineering: `pe.py` / `disx.py` (PE reading and
   disassembly, needs `capstone`), `upk.py` (reads the game's UE3 `.u` script packages),
   `ghidra/DecompileAt.java` (headless decompile of chosen functions; Ghidra 11.4 can't load
