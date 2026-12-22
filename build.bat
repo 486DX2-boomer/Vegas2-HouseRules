@@ -11,5 +11,5 @@ cd /d "%~dp0"
 if not exist build mkdir build
 cl /nologo /O2 /MT /W4 /EHsc /GS- /DNDEBUG /Fobuild\ /Fdbuild\ src\dllmain.cpp src\util.cpp src\mouse.cpp src\stairs.cpp src\walkstats.cpp ^
    /LD /Febuild\dinput8.dll /link /DEF:src\dinput8.def /SAFESEH:NO user32.lib || exit /b 1
-copy /y R6V2Fix.ini build\ >nul
+copy /y HouseRules.ini build\ >nul
 echo Built build\dinput8.dll

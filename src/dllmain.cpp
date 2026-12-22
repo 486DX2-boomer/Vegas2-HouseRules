@@ -1,4 +1,4 @@
-// R6V2Fix: dinput8.dll proxy that patches Rainbow Six Vegas 2 in memory.
+// Vegas 2 House Rules: dinput8.dll proxy that patches Rainbow Six Vegas 2 in memory.
 //
 // The Steam exe is wrapped by SteamStub, so its code is still encrypted when Windows loads
 // this DLL. We wait for the game's first DirectInput8Create call (by then the stub has
@@ -121,7 +121,7 @@ static void InstallAll()
         if (const char* pb = g_cfg.pbGuard ? PunkBusterLoaded() : nullptr)
         {
             g_disabledByPB = true;
-            Warn("PunkBuster module %s is loaded, mod disabled for this session. Set PunkBusterGuard=0 in R6V2Fix.ini to allow the mod while PunkBuster is loaded.", pb);
+            Warn("PunkBuster module %s is loaded, mod disabled for this session. Set PunkBusterGuard=0 in HouseRules.ini to allow the mod while PunkBuster is loaded.", pb);
         }
         else
         {
@@ -141,7 +141,7 @@ static void InstallAll()
     LeaveCriticalSection(&g_lock);
 }
 
-// Reloads R6V2Fix.ini when it changes (so the scale can be tuned in game) and reverts
+// Reloads HouseRules.ini when it changes (so the scale can be tuned in game) and reverts
 // everything if PunkBuster appears.
 static DWORD WINAPI WatchThread(LPVOID)
 {
@@ -160,7 +160,7 @@ static DWORD WINAPI WatchThread(LPVOID)
             {
                 g_disabledByPB = true;
                 RemoveAll();
-                Warn("PunkBuster module %s loaded, all patches reverted and mod disabled for this session. Set PunkBusterGuard=0 in R6V2Fix.ini to allow the mod while PunkBuster is loaded.", pb);
+                Warn("PunkBuster module %s loaded, all patches reverted and mod disabled for this session. Set PunkBusterGuard=0 in HouseRules.ini to allow the mod while PunkBuster is loaded.", pb);
             }
             LeaveCriticalSection(&g_lock);
             return 0;
@@ -211,7 +211,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID)
         InitializeCriticalSection(&g_lock);
         InitLog();
         LoadConfig();
-        Log("R6V2Fix loaded");
+        Log("Vegas 2 House Rules loaded");
         CloseHandle(CreateThread(nullptr, 0, WatchThread, nullptr, 0, nullptr));
     }
     return TRUE;

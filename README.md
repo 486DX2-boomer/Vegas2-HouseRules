@@ -1,6 +1,7 @@
-# Rainbow Six Vegas 2 Fix
+# Rainbow Six Vegas 2: House Rules
 
-A small `dinput8.dll` mod for the Steam version of Tom Clancy's Rainbow Six Vegas 2 that:
+**Vegas 2 House Rules** is a small `dinput8.dll` mod for the Steam version of Tom Clancy's
+Rainbow Six Vegas 2 that:
 
 1. **Scales mouse sensitivity below the game's minimum.** The game assumes a low-DPI mouse; on a
    1000 DPI mouse even sensitivity 1 is too fast. `SensitivityScale` multiplies the in-game
@@ -11,12 +12,12 @@ It patches the game in memory only. No game files are modified.
 
 ## Install
 
-Copy `dinput8.dll` and `R6V2Fix.ini` into the game's `Binaries` folder, e.g.
+Copy `dinput8.dll` and `HouseRules.ini` into the game's `Binaries` folder, e.g.
 `...\steamapps\common\Rainbow Six Vegas 2\Binaries\`. Works alongside DXVK/ReShade (`d3d9.dll`).
 
 Uninstall by deleting those two files.
 
-## Settings (`R6V2Fix.ini`)
+## Settings (`HouseRules.ini`)
 
 | Setting | Default | |
 |---|---|---|
@@ -24,7 +25,7 @@ Uninstall by deleting those two files.
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
 | `[Fixes] StairFix` | `1` | Stairs fix. Read at game start. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
-| `[Debug] Log` | `0` | Write `R6V2Fix.log`. |
+| `[Debug] Log` | `0` | Write `HouseRules.log`. |
 | `[Debug] WalkStats` | `0` | Log the player's movement speed once a second. |
 | `[Debug] FpsCap` | `0` | Frame rate cap for testing. Applies immediately. |
 | `[Debug] DumpExe` | `0` | Write the decrypted game exe next to it (reverse engineering only). |

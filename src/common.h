@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// ---- config (R6V2Fix.ini next to the DLL) ----
+// ---- config (HouseRules.ini next to the DLL) ----
 struct Config
 {
     float mouseScale;      // multiplier applied on top of the in-game sensitivity
@@ -17,7 +17,7 @@ struct Config
 };
 extern Config g_cfg;
 void LoadConfig();
-bool ConfigChanged();  // R6V2Fix.ini modified since the last LoadConfig()
+bool ConfigChanged();  // HouseRules.ini modified since the last LoadConfig()
 
 // ---- logging ----
 void InitLog();  // call once from DllMain before anything logs

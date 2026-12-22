@@ -31,7 +31,7 @@ static float ReadFloat(const char* ini, const char* sec, const char* key, float 
 static void IniPath(char* ini)
 {
     InitDir();
-    sprintf_s(ini, MAX_PATH, "%sR6V2Fix.ini", g_dir);
+    sprintf_s(ini, MAX_PATH, "%sHouseRules.ini", g_dir);
 }
 
 static FILETIME g_iniTime;
@@ -101,7 +101,7 @@ static void WriteLog(const char* fmt, va_list ap)
 {
 
     char path[MAX_PATH];
-    sprintf_s(path, "%sR6V2Fix.log", g_dir);
+    sprintf_s(path, "%sHouseRules.log", g_dir);
     EnterCriticalSection(&g_logLock);
     FILE* f = nullptr;
     if (fopen_s(&f, path, "a") == 0 && f)
