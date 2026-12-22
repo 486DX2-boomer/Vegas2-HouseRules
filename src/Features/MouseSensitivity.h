@@ -96,7 +96,7 @@ public:
     {
         using namespace MouseSensitivityDetail;
         v.Section("Mouse", nullptr);
-        v.Float("SensitivityScale", g_scale, 0.5f, 0.01f, 10.0f,
+        v.Float("SensitivityScale", g_scale, 1.0f, 0.01f, 10.0f,
                 "Multiplier on top of the in-game MOUSE SENSITIVITY setting.\n"
                 "1.0 = unchanged, 0.7 = 70% of the in-game value, 0.5 = half. Range 0.01 - 10.");
         v.Bool("CarryRemainder", g_carryRemainder, true,

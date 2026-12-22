@@ -27,7 +27,7 @@ get a fresh one.
 
 | Setting | Default | |
 |---|---|---|
-| `[Mouse] SensitivityScale` | `0.5` | Multiplier on the in-game sensitivity, 0.01 - 10. |
+| `[Mouse] SensitivityScale` | `1` | Multiplier on the in-game sensitivity, 0.01 - 10. |
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
