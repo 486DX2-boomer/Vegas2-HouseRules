@@ -6,8 +6,8 @@ https://claude.ai/artifact/JrUCJYCiDXR598xmqYYoWr
 
 - Access it with the Claude Docs connector, not WebFetch.
 - Read the relevant section before starting work on a feature.
-- When a feature's status changes or a finding settles an open question,
-  update the doc in place. Keep edits small.
+- Update a feature's status only once the feature is finalized, not while work is in progress.
+  When a finding settles an open question, update the doc in place. Keep edits small.
 - Ask me before changing design decisions or presets.
 - Don't keep a second copy of the design in this repo.
 
@@ -15,6 +15,48 @@ https://claude.ai/artifact/JrUCJYCiDXR598xmqYYoWr
 Run `build.bat` from PowerShell (`& .\build.bat`); Git Bash can't run it directly. Output is
 `build\dinput8.dll` plus a copy of `HouseRules.ini`. A "'vswhere.exe' is not recognized" line
 during the build is harmless.
+
+## Code architecture and style
+
+### Header-only
+- `src/main.cpp` is the only C++ source file. Everything else is implemented in headers, using
+  `inline` functions and C++17 `inline` variables.
+- Each feature lives in its own header under `src/Features/`, as a class named after the feature
+  (`LaserSight.h` → `class LaserSight`).
+- Shared infrastructure lives in `src/Core/` (config, logging, memory scanning, code patches,
+  hooks).
+- If something can't be header-only, tell me rather than adding a `.cpp` file. The known
+  exception is vendored C libraries (MinHook), which are compiled from `third_party/`.
+
+### Hooks and patches
+- Every function hook goes through MinHook (`third_party/minhook`), wrapped by `Core/Hook.h`.
+- MinHook only hooks function entry points. Patches in the middle of a function (replacing an
+  instruction block, rewriting a jump) use `Core/Patch.h`.
+- Each feature owns its hooks and patches: it installs them, and it removes them in its own
+  cleanup. When a feature has function hooks, they're grouped in a private class
+  `<Feature>Hooks` (e.g. `LaserSightHooks`) held as a member of the feature class. A
+  data-only feature doesn't need one.
+- Find every hook and patch site by byte signature at startup and check it before writing. If
+  anything doesn't match, the feature disables itself and logs why. The game keeps running
+  unmodified.
+
+### The `Vegas2` namespace
+- `src/Vegas2/` is the single source of truth for facts about the game as shipped: vanilla
+  values, code signatures, object and field offsets, and UE3 object and property names.
+  Features look these up there and never define their own copies.
+- It's organized by game system, e.g.
+  `Vegas2::Weapons::Ammunition::AssaultRifle::AmmunitionPool` or
+  `Vegas2::Weapons::Gadgets::LaserSight`.
+- It holds the game's values only. The mod's own values (presets, tuning, ini defaults) belong
+  to the feature and `HouseRules.ini`.
+- Locate things at runtime, never by fixed address: code by byte signature, game data through
+  UE3 reflection by object and property name. Don't use hardcoded pointer chains.
+
+## Runtime inspection (Frida)
+`tools/frida/fr.py` runs one rpc export of a Frida script against the running game and detaches,
+e.g. `python tools\frida\fr.py tools\frida\ue3.js find laser`. `ue3.js` is a read-only UE3
+object browser; its header lists the engine layout. Single player only: never attach while on
+a PunkBuster server.
 
 ## Ghidra
 - Ghidra 11.4.3 is at `G:\Ghidra\ghidra_11.4.3_PUBLIC`. It needs JDK 21 to compile scripts
