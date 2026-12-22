@@ -43,7 +43,8 @@ during the build is harmless.
 ### Features and settings
 - Every feature derives from `Feature` (`Core/Feature.h`) and is listed in `main.cpp`:
   `DescribeSettings`, `Install` (once, find sites and create hooks), `Apply` (after install and
-  after every settings reload), `Remove`.
+  after every settings reload), `Tick` (about every 250 ms, for game data that loads later or
+  that the game may reset), `Remove`.
 - Every user-configurable value is a setting in `HouseRules.ini`, in the feature's own section,
   declared once in `DescribeSettings` with its default, valid range and comment. That one
   declaration drives reading (missing or malformed values fall back to the default, with a

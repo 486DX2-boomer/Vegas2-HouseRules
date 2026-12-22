@@ -30,6 +30,7 @@ get a fresh one.
 | `[Mouse] SensitivityScale` | `1` | Multiplier on the in-game sensitivity, 0.01 - 10. |
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
+| `[LaserSight] Thickness` | `1` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Limit` | `0` | Frame rate cap for testing, 0 = off. |

@@ -13,6 +13,7 @@
 #include "Core/Settings.h"
 #include "Features/ExeDump.h"
 #include "Features/FrameRateCap.h"
+#include "Features/LaserSight.h"
 #include "Features/MouseSensitivity.h"
 #include "Features/StairFix.h"
 #include "Features/WalkStats.h"
@@ -55,11 +56,12 @@ static bool LoadReal()
 // ---- features ----
 static MouseSensitivity g_mouse;
 static StairFix         g_stairFix;
+static LaserSight       g_laserSight;
 static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
 
-static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_frameRateCap, &g_walkStats, &g_exeDump };
+static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_laserSight, &g_frameRateCap, &g_walkStats, &g_exeDump };
 static const size_t kFeatureCount = sizeof(g_features) / sizeof(g_features[0]);
 static bool g_featureInstalled[kFeatureCount];
 
@@ -73,6 +75,7 @@ static void DescribeAllSettings(SettingsVisitor& v)
 {
     g_mouse.DescribeSettings(v);
     g_stairFix.DescribeSettings(v);
+    g_laserSight.DescribeSettings(v);
     g_core.DescribeSettings(v);
     g_frameRateCap.DescribeSettings(v);
     g_walkStats.DescribeSettings(v);
@@ -124,6 +127,14 @@ static void ApplyAll()
             g_features[i]->Apply();
 }
 
+// Call with g_lock held.
+static void TickAll()
+{
+    for (size_t i = 0; i < kFeatureCount; i++)
+        if (g_featureInstalled[i])
+            g_features[i]->Tick();
+}
+
 static void InstallAll()
 {
     EnterCriticalSection(&g_lock);
@@ -150,22 +161,24 @@ static void InstallAll()
     LeaveCriticalSection(&g_lock);
 }
 
-// Reloads HouseRules.ini when it changes, so settings can be tuned in game, and reverts
-// everything if PunkBuster appears.
+// Reloads HouseRules.ini when it changes, so settings can be tuned in game, ticks the features
+// and reverts everything if PunkBuster appears.
 static DWORD WINAPI WatchThread(LPVOID)
 {
     for (;;)
     {
         Sleep(250);
+        EnterCriticalSection(&g_lock);
         if (SettingsChanged())
         {
-            EnterCriticalSection(&g_lock);
             ReloadSettings();
             Log("settings reloaded");
             if (!g_disabledByPB)
                 ApplyAll();
-            LeaveCriticalSection(&g_lock);
         }
+        if (!g_disabledByPB)
+            TickAll();
+        LeaveCriticalSection(&g_lock);
         if (const char* pb = g_core.punkBusterGuard ? PunkBusterLoaded() : nullptr)
         {
             EnterCriticalSection(&g_lock);

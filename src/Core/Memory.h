@@ -28,6 +28,52 @@ inline bool GetMainModuleText(ModuleText& out)
     return false;
 }
 
+// A section of the game exe, e.g. ".data".
+struct ModuleSection
+{
+    uint8_t* start;
+    size_t   size;
+};
+
+inline bool GetMainModuleSection(const char* name, ModuleSection& out)
+{
+    uint8_t* base = (uint8_t*)GetModuleHandleA(nullptr);
+    auto dos = (IMAGE_DOS_HEADER*)base;
+    auto nt  = (IMAGE_NT_HEADERS*)(base + dos->e_lfanew);
+    auto sec = IMAGE_FIRST_SECTION(nt);
+    for (int i = 0; i < nt->FileHeader.NumberOfSections; i++, sec++)
+    {
+        if (strncmp((const char*)sec->Name, name, IMAGE_SIZEOF_SHORT_NAME) == 0)
+        {
+            out.start = base + sec->VirtualAddress;
+            out.size  = sec->Misc.VirtualSize;
+            return true;
+        }
+    }
+    return false;
+}
+
+// Copies n bytes from p, returning false instead of crashing if p isn't readable. For reading
+// game data from the settings thread, where an object can be freed or moved at any time.
+inline bool SafeRead(const void* p, void* out, size_t n)
+{
+    __try
+    {
+        memcpy(out, p, n);
+        return true;
+    }
+    __except (EXCEPTION_EXECUTE_HANDLER)
+    {
+        return false;
+    }
+}
+
+template <typename T>
+inline bool SafeRead(const void* p, T& out)
+{
+    return SafeRead(p, &out, sizeof(T));
+}
+
 namespace MemoryDetail
 {
 // Parses "AA BB ?? CC" into bytes + mask. Returns pattern length.
