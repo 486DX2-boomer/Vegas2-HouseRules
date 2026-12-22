@@ -1,0 +1,2 @@
+﻿MinHook v1.3.4 (c3fcafdc10146beb5919319d0683e44e3c30d537) from https://github.com/TsudaKageyu/minhook
+Only include/, src/ and the license files are vendored. Unmodified.
