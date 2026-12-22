@@ -92,3 +92,8 @@ behavior; stair speed is then 340 u/s at any frame rate.
   `ghidra/DecompileAt.java` (headless decompile of chosen functions; Ghidra 11.4 can't load
   scripts under JDK 25, use JDK 21)
 - `re/` - local analysis files; game binaries and Ghidra projects are not committed
+
+## License
+
+MIT, see [LICENSE](LICENSE). MinHook (`third_party/minhook`), compiled into `dinput8.dll`, is under its own
+BSD 2-Clause license, reproduced in the same file. Distribute that notice with any build of the DLL.
