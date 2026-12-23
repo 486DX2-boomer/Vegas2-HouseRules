@@ -57,6 +57,31 @@ exactly what PunkBuster looks for, so don't play on PunkBuster servers with this
 Requires Visual Studio with the C++ x86 tools. Run `build.bat`; output is `build\dinput8.dll`.
 `install.bat` copies it into the game folder (found through Steam, or pass the `Binaries` path).
 
+## Debugging tools (debug builds only)
+
+`build.bat debug` builds a DLL with debugging tools for development and automated testing; player
+builds leave them out entirely. They listen on the named pipe `\.\pipe\HouseRules` and are
+driven by `tools/hr.py`, so an agent can start the game, set up a scene and check the result
+without anyone at the keyboard. Single player only.
+
+| Command | |
+|---|---|
+| `hr.py launch MAP` | Start the game straight into a map (e.g. `01_OldVegas_01`) and wait until the player has a pawn. |
+| `hr.py maps [FILTER]` | Map names, from the game's files. |
+| `hr.py open MAP` / `hr.py wait [MAP]` | Travel in a running game / wait until a map is loaded. |
+| `hr.py state` | Map, location, view rotation, weapon, rounds loaded and in reserve. |
+| `hr.py teleport X Y Z [PITCH YAW [ROLL]]` | Move the player (Unreal units) and optionally set the view (degrees). |
+| `hr.py aim PITCH YAW [ROLL]` | Set the view. |
+| `hr.py weapons` / `hr.py gadgets [FILTER]` | What can be given. |
+| `hr.py weapon NAME` / `hr.py gadget NAME` | Give one, e.g. `weapon AK47`. Given weapons come with a cheat-sized reserve; follow with `ammo`. |
+| `hr.py ammo [LOADED [RESERVE]]` | Set the rounds of the weapon in hand (default: a full magazine, reserve unchanged). |
+| `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
+| `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
+| `hr.py help` | Every command the running game accepts. |
+
+Each prints the game's JSON reply and exits with 1 if the command failed. Known limit: a map
+started directly (with `launch` or `open`) has a black sky, because its sky level isn't streamed in.
+
 ## How it works
 
 The Steam exe is wrapped by SteamStub, so its code is encrypted when Windows loads this DLL.
@@ -86,6 +111,7 @@ behavior; stair speed is then 340 u/s at any frame rate.
   `Features/` (one header per feature)
 - `src/Shaders/` - the mod's HLSL shaders and their compiled headers (`tools/compile_shaders.py`)
 - `third_party/minhook` - MinHook v1.3.4, unmodified, for function hooks
+- `tools/hr.py` - client for the debugging tools of a debug build
 - `tools/frida` - Frida scripts for inspecting the running game (`ue3.js` browses UE3 objects)
 - `tools/` - Python helpers used for the reverse engineering: `pe.py` / `disx.py` (PE reading and
   disassembly, needs `capstone`), `upk.py` (reads the game's UE3 `.u` script packages),

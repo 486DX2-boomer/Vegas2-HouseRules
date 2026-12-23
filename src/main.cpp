@@ -7,6 +7,9 @@
 // PunkBuster: the game always loads pbcl.dll/pbsv.dll, even with PunkBuster switched off in its
 // settings, so their presence alone means nothing. With [Safety] PunkBusterGuard=1 the mod still
 // refuses to run (and reverts its patches) whenever they are loaded.
+//
+// Debug builds (build.bat debug, HOUSERULES_DEBUG_TOOLS) add the debugging tools: a command
+// listener on a named pipe, driven by tools/hr.py. Player builds leave them out entirely.
 #include "Core/Feature.h"
 #include "Core/Hook.h"
 #include "Core/Log.h"
@@ -17,6 +20,13 @@
 #include "Features/MouseSensitivity.h"
 #include "Features/StairFix.h"
 #include "Features/WalkStats.h"
+#ifdef HOUSERULES_DEBUG_TOOLS
+#include "Features/CommandListener.h"
+#include "Features/InventoryControl.h"
+#include "Features/SceneLaunch.h"
+#include "Features/Screenshot.h"
+#include "Features/Teleport.h"
+#endif
 #include <unknwn.h>
 
 // ---- forwarding to the real dinput8.dll ----
@@ -60,8 +70,20 @@ static LaserSight       g_laserSight;
 static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
+#ifdef HOUSERULES_DEBUG_TOOLS
+static CommandListener  g_commandListener;
+static SceneLaunch      g_sceneLaunch;
+static InventoryControl g_inventoryControl;
+static Teleport         g_teleport;
+static Screenshot       g_screenshot;
+#endif
 
-static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_laserSight, &g_frameRateCap, &g_walkStats, &g_exeDump };
+static Feature* const g_features[] = {
+    &g_mouse, &g_stairFix, &g_laserSight, &g_frameRateCap, &g_walkStats, &g_exeDump,
+#ifdef HOUSERULES_DEBUG_TOOLS
+    &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport, &g_screenshot,
+#endif
+};
 static const size_t kFeatureCount = sizeof(g_features) / sizeof(g_features[0]);
 static bool g_featureInstalled[kFeatureCount];
 
@@ -237,7 +259,11 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID)
         InitializeCriticalSection(&g_lock);
         InitLog();
         ReloadSettings();
+#ifdef HOUSERULES_DEBUG_TOOLS
+        Log("Vegas 2 House Rules loaded (debug build, with debugging tools)");
+#else
         Log("Vegas 2 House Rules loaded");
+#endif
         CloseHandle(CreateThread(nullptr, 0, WatchThread, nullptr, 0, nullptr));
     }
     return TRUE;

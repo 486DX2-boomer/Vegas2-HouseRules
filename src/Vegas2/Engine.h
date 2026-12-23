@@ -15,6 +15,7 @@
 // objects, so all reads of game memory go through SafeRead.
 #pragma once
 #include "../Core/Memory.h"
+#include <string>
 
 namespace Vegas2::Engine
 {
@@ -169,4 +170,110 @@ inline bool IsAlive(const uint8_t* object)
     return object && Locate() && SafeRead(Detail::g_objects, objects) && SafeRead(object + ObjectIndex, index) &&
            index >= 0 && index < objects.num && SafeRead(objects.data + index * 4, at) && at == object;
 }
+
+// The text of a name table entry, or "" if there is none.
+inline const char* NameText(int index)
+{
+    TArray names;
+    char* p;
+    if (index < 0 || !Locate() || !SafeRead(Detail::g_names, names) || index >= names.num ||
+        !SafeRead(names.data + index * NameRecordSize, p) || !p)
+        return "";
+    return p;
+}
+
+// An object's own name, e.g. "GameEngine_0" (a name number n > 0 prints as _n-1).
+inline std::string ObjectNameOf(const uint8_t* object)
+{
+    std::string s = NameText(NameIndexOf(object));
+    if (uint32_t n = NameNumberOf(object))
+        s += "_" + std::to_string(n - 1);
+    return s;
+}
+
+inline uint8_t* ClassOf(const uint8_t* object)
+{
+    uint8_t* cls;
+    return object && SafeRead(object + ObjectClass, cls) ? cls : nullptr;
+}
+
+inline uint8_t* OuterOf(const uint8_t* object)
+{
+    uint8_t* outer;
+    return object && SafeRead(object + ObjectOuter, outer) ? outer : nullptr;
+}
+
+// A property's offset, looked up by name the first time it's needed and kept once found.
+struct CachedProperty
+{
+    const char* ownerClass;
+    const char* property;
+    const char* propertyClass;
+    int offset = -1;
+
+    int Get()
+    {
+        if (offset < 0)
+            offset = FindPropertyOffset(ownerClass, property, propertyClass);
+        return offset;
+    }
+};
+
+// UE3 strings: TArray<wchar_t> including the terminator.
+struct FString
+{
+    wchar_t* data;
+    int32_t  num;
+    int32_t  max;
+};
+
+// UFunction layout, as read by UObject::ProcessEvent and CallFunction.
+namespace Function
+{
+inline constexpr size_t Flags = 0x80;              // FUNC_Native = 0x400, FUNC_Defined = 0x2
+inline constexpr size_t ParmsSize = 0x92;          // uint16: bytes of parameters, return value included
+inline constexpr size_t ReturnValueOffset = 0x94;  // uint16
+}  // namespace Function
+
+// UObject::ProcessEvent(UFunction*, void* Parms, void* Result), virtual. Calls a function by its
+// UFunction, with parameters laid out as declared. Game thread only. Works for script functions,
+// and for native ones without parameters: in this engine version a native reads its parameters
+// from the calling script's bytecode, which ProcessEvent doesn't provide (a native called this
+// way gets garbage arguments).
+inline constexpr int ProcessEventSlot = 39;
+typedef void(__thiscall* ProcessEvent_t)(void* object, void* function, void* parms, void* result);
+
+inline void ProcessEvent(uint8_t* object, uint8_t* function, void* parms)
+{
+    auto vtable = *(ProcessEvent_t**)object;
+    vtable[ProcessEventSlot](object, function, parms, nullptr);
+}
+
+// UObject::StaticConstructObject(UClass* Class, UObject* Outer, FName Name, QWORD Flags,
+// UObject* Template, FOutputDevice* Error, UObject* SubobjectRoot), __cdecl: creates an object,
+// as script's `new` does. Script's `new` (UObject::execNew, GNatives[0x11]) passes SubobjectRoot
+// = (UObject*)-1 with a template, else nullptr. Name None makes a unique name. Error is only
+// written to when construction fails.
+inline constexpr const char* StaticConstructObjectSig =
+    "64 A1 00 00 00 00 8B 4C 24 1C 6A FF 8B 54 24 1C 68 ?? ?? ?? ?? 50 8B 44 24 2C 64 89 25 00 00 00 00 "
+    "83 EC 14 53 8B 5C 24 38 56 57 8B 7C 24 3C 50 8B 44 24 3C 6A 00 51";
+typedef uint8_t*(__cdecl* StaticConstructObject_t)(void* cls, void* outer, uint32_t name, uint32_t flagsLow,
+                                                   uint32_t flagsHigh, void* templateObject, void* error,
+                                                   void* subobjectRoot);
+
+// UGameEngine::Tick(float DeltaSeconds), __thiscall, once per frame on the game thread. Slot 50
+// of the engine's vtable: UEngine's own entry there is a pure-virtual `ret 4`.
+namespace GameEngine
+{
+inline constexpr const char* TickSig =
+    "55 8B EC 83 E4 F0 6A FF 68 ?? ?? ?? ?? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 81 EC C8 01 00 00 "
+    "53 56 57 8D 44 24 60 50 8B F1 FF 15 ?? ?? ?? ?? 8B 44 24 60 F7 D8 89 44 24 60";
+typedef void(__thiscall* Tick_t)(void* engine, float deltaSeconds);
+
+// Engine.GamePlayers: TArray<LocalPlayer*>; Player.Actor: the player's PlayerController.
+inline constexpr const char* Class = "Engine";
+inline constexpr const char* GamePlayersProperty = "GamePlayers";  // ArrayProperty
+inline constexpr const char* PlayerClass = "Player";
+inline constexpr const char* PlayerActorProperty = "Actor";  // ObjectProperty
+}  // namespace GameEngine
 }  // namespace Vegas2::Engine

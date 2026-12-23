@@ -1,6 +1,14 @@
 @echo off
 rem Builds build\dinput8.dll (32-bit). Run from any prompt; sets up MSVC itself.
+rem "build.bat debug" adds the debugging tools (command listener, driven by tools\hr.py);
+rem never give a debug build to players.
 setlocal
+set "DEFS="
+set "LIBS="
+if /i "%~1"=="debug" (
+    set "DEFS=/DHOUSERULES_DEBUG_TOOLS"
+    set "LIBS=ole32.lib windowscodecs.lib"
+)
 set "VCVARS=G:\Microsoft\VisualStudio\VC\Auxiliary\Build\vcvars32.bat"
 if exist "%VCVARS%" goto havevc
 set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -14,7 +22,7 @@ set "MH=third_party\minhook\src"
 cl /nologo /c /O2 /MT /W3 /GS- /DNDEBUG /Fobuild\minhook\ /Ithird_party\minhook\include ^
    %MH%\buffer.c %MH%\hook.c %MH%\trampoline.c %MH%\hde\hde32.c || exit /b 1
 rem The mod: main.cpp is the only C++ source file, everything else is header-only.
-cl /nologo /std:c++17 /O2 /MT /W4 /EHsc /GS- /DNDEBUG /Fobuild\ /Fdbuild\ /Ithird_party\minhook\include ^
+cl /nologo /std:c++17 /O2 /MT /W4 /EHsc /GS- /DNDEBUG %DEFS% /Fobuild\ /Fdbuild\ /Ithird_party\minhook\include ^
    src\main.cpp build\minhook\*.obj ^
-   /LD /Febuild\dinput8.dll /link /DEF:src\dinput8.def /SAFESEH:NO user32.lib || exit /b 1
-echo Built build\dinput8.dll
+   /LD /Febuild\dinput8.dll /link /DEF:src\dinput8.def /SAFESEH:NO user32.lib %LIBS% || exit /b 1
+if defined DEFS (echo Built build\dinput8.dll ^(debug build, with debugging tools^)) else (echo Built build\dinput8.dll)

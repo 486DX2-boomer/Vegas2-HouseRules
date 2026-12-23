@@ -22,6 +22,11 @@ Run `build.bat` from PowerShell (`& .\build.bat`); Git Bash can't run it directl
 `build\dinput8.dll` plus a copy of `HouseRules.ini`. A "'vswhere.exe' is not recognized" line
 during the build is harmless.
 
+`& .\build.bat debug` adds the debugging tools (`HOUSERULES_DEBUG_TOOLS`): a command listener on
+`\\.\pipe\HouseRules`, driven by `python tools\hr.py` (launch into a map, state, teleport, aim,
+inventory, screenshots, console commands; see the README). Use it to run and check the game
+without manual input. Player builds must not include it.
+
 `install.bat` copies `build\dinput8.dll` into the game's `Binaries` folder, found through Steam's library
 list (or pass the folder as an argument). It refuses while the game is running, since the DLL is locked.
 

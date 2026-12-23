@@ -98,3 +98,37 @@ inline constexpr int SocketTarget[3] = { 0, 0x8000, 0 };  // Pitch, Yaw, Roll
 // 2560x1440: the straight beam landed ~66 px left of and ~43 px above it at ~10 m, ~3.5 degrees).
 }  // namespace Alignment
 }  // namespace Vegas2::Weapons::Gadgets::LaserSight
+
+// What the player carries. Weapons and gadgets are R6Weapon and R6Gadget subclasses, loaded with
+// each map.
+namespace Vegas2::Weapons::Inventory
+{
+inline constexpr const char* WeaponClass = "R6Weapon";
+inline constexpr const char* LoadedProperty = "m_iNbAmmoInWeapon";  // IntProperty, rounds in the weapon
+inline constexpr const char* ReserveProperty = "m_iNbAmmoLeft";     // IntProperty, rounds in reserve
+// What the HUD shows: copies of the two above. The HUD rounds the reserve up to whole magazines
+// (244 rounds of a 26-round UMP45 shows as "26 x 10").
+inline constexpr const char* DisplayedLoadedProperty = "m_iDisplayedNbAmmoInWeapon";
+inline constexpr const char* DisplayedReserveProperty = "m_iDisplayedNbAmmoLeft";
+inline constexpr const char* MagSizeFunction = "GetMagSize";  // int GetMagSize()
+
+// Giving weapons and gadgets: R6CheatManager (see Vegas2::Actors::PlayerController::
+// CheatManagerProperty) lists what it can give as class paths, e.g. "R6Game.R6AssaultAK47", in
+// m_asWeapons and m_asGadgets. CheatSetWeapon() and CheatSetGadget() take no parameters: they
+// give the entry at m_iCurrentSelectedWeapon / m_iCurrentSelectedGadget (DynamicLoadObject, then
+// R6InventoryManager.CreateInventoryInSlot, which picks the slot).
+inline constexpr const char* CheatManagerClass = "R6CheatManager";
+namespace Give
+{
+struct List
+{
+    const char* names;          // ArrayProperty of strings
+    const char* selected;       // IntProperty
+    const char* giveFunction;
+};
+inline constexpr List Weapons = { "m_asWeapons", "m_iCurrentSelectedWeapon", "CheatSetWeapon" };
+inline constexpr List Gadgets = { "m_asGadgets", "m_iCurrentSelectedGadget", "CheatSetGadget" };
+}  // namespace Give
+
+// R6PlayerController.ServerFullAmmoCheat() is not a refill: it sets the reserve to ~10000.
+}  // namespace Vegas2::Weapons::Inventory
