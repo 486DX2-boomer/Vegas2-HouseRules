@@ -125,6 +125,12 @@ inline constexpr int SocketTarget[3] = { 0, 0x8000, 0 };  // Pitch, Yaw, Roll
 // The same two draws make the SMGs' built-in red dot (their BuiltIn attachment) and the MTAR-21's
 // integrated one, shown when no optic is fitted. The P90's integrated ring sight is different:
 // its own shaders, the reticle shown only when aiming.
+//
+// On screen the game's dot comes out salmon pink, about (235, 140, 110) on a bright wall: its
+// shader multiplies the color by 9, which saturates. The scene's colors are graded after it is
+// drawn: a pure, full-strength red (1, 0, 0) drawn there ends up as about (163, 38, 38), the
+// deepest red a dot can have. While aimed with a reflex sight the vertical field of view is
+// about 29.9 degrees.
 namespace Vegas2::Weapons::Gadgets::ReflexSight
 {
 namespace GlassPixelShader

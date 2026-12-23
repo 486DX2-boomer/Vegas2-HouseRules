@@ -30,6 +30,7 @@
 //
 // All settings are read live.
 #pragma once
+#include "../Core/Color.h"
 #include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
 #include "../Core/Log.h"
@@ -514,17 +515,7 @@ private:
 
     void GlowColor(float* rgb) const
     {
-        float hue = m_color == Red ? 0.0f : m_color == Green ? 120.0f : m_hue;
-        // Fully saturated hue: each channel is a triangle wave over the color wheel.
-        const float offsets[3] = { 0.0f, 240.0f, 120.0f };  // r, g, b
-        for (int i = 0; i < 3; i++)
-        {
-            float d = fmodf(hue + offsets[i], 360.0f);  // distance from this channel's peak
-            if (d > 180.0f)
-                d = 360.0f - d;
-            float v = 2.0f - d / 60.0f;  // 1 within 60 degrees of the peak, 0 beyond 120
-            rgb[i] = v < 0.0f ? 0.0f : v > 1.0f ? 1.0f : v;
-        }
+        ::Color::FromHue(m_color == Red ? 0.0f : m_color == Green ? 120.0f : m_hue, rgb);
         rgb[3] = 0.0f;
     }
 

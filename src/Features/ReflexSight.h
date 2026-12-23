@@ -1,20 +1,27 @@
-// Reflex sight ([ReflexSight]): in development, no effect yet.
+// Reflex sight ([ReflexSight]): a dot that behaves like a real, collimated reflex sight's,
+// instead of the game's dot painted on the glass (see Vegas2::Weapons::Gadgets::ReflexSight).
+// The dot sits at infinity along the sight's line, so it moves across the glass and leaves it as
+// the eye moves off that line, and it keeps its angular size (Size, in MOA) at any zoom.
 //
-// The goal (see Vegas2::Weapons::Gadgets::ReflexSight): a dot that behaves like a real,
-// collimated reflex sight's, far away along the sight's line, so it moves across the glass and
-// leaves it as the eye moves off that line, instead of the game's dot painted on the glass.
+// It is drawn in the glass draw: after the game's glass, the glass mesh is drawn again with our
+// pixel shader (src/Shaders/ReflexDot.hlsl), so the dot only shows on the glass. The
+// game's dot draw is skipped. Only the first-person sight is changed; other people's keep the
+// game's dot.
 //
 // The sight line depends on the weapon's aiming pose, so it is learned in play: while the player
 // is fully aimed in and the gun holds still, the view direction in the gun's frame is the sight
 // line (the game's dot is then on the screen center). It is kept per weapon class for the
 // session. A weapon not aimed with yet uses DefaultUpDegrees.
 //
-// The glass and dot draws are recognised by their pixel shaders (through D3D9Draws); only the
-// first-person sight's are used. Until the dot is drawn, the handlers are registered in debug
-// builds only, where the `reflex` command reports the draws, the aiming state and the sight lines.
+// The glass and dot draws are recognised by their pixel shaders (through D3D9Draws). In debug
+// builds the `reflex` command reports the draws, the aiming state and the sight lines.
+//
+// All settings are read live.
 #pragma once
+#include "../Core/Color.h"
 #include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
+#include "../Shaders/ReflexDot.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "MouseSensitivity.h"
 #include <map>
@@ -76,7 +83,14 @@ inline bool g_aimed;  // at the last glass draw
 // Field offsets in R6Weapon, resolved by Tick; -1 until then.
 inline int g_timerOffset = -1, g_fovOffset = -1;
 
+// Set by Apply: whether to draw our dot, and what ReflexDot.hlsl gets: Size (MOA), MinSize
+// (pixels), Brightness, Core, then the color (r, g, b).
+inline volatile bool g_enabled;
+inline volatile float g_settings[7];
+
 // Render thread state.
+inline IDirect3DPixelShader9* g_shader;
+inline bool g_shaderFailed;
 inline SightLine g_last;
 inline bool g_haveLast;
 inline LONGLONG g_steadySince;
@@ -123,8 +137,9 @@ inline bool Aimed(uint8_t* weapon)
            SafeRead(weapon + g_fovOffset, fov) && timer == 0.0f && fov < 0.999f;
 }
 
-// Render thread, at each first-person glass draw.
-inline void Learn(const Constants& k, LONGLONG now)
+// Render thread, at each first-person glass draw. Returns the weapon's sight line, learned or
+// the default.
+inline SightLine Learn(const Constants& k, LONGLONG now)
 {
     AcquireSRWLockShared(&g_lock);
     uint8_t* object = g_weapon.object;
@@ -144,7 +159,84 @@ inline void Learn(const Constants& k, LONGLONG now)
     g_aimed = aimed;
     if (learn)
         g_learned[name] = view;
+    auto it = g_learned.find(name);
+    SightLine line = it != g_learned.end() ? it->second : DefaultSightLine();
     ReleaseSRWLockExclusive(&g_lock);
+    return line;
+}
+
+// Created on first use, on the render thread. Never released: it lives as long as the device.
+inline bool OurShader(const D3D9Draws::Draw& d)
+{
+    if (!g_shader && !g_shaderFailed && FAILED(d.CreatePixelShader((const DWORD*)ReflexDotPS, &g_shader)))
+    {
+        g_shaderFailed = true;
+        Warn("reflex: couldn't create the dot shader, the game's dot stays");
+    }
+    return g_shader != nullptr;
+}
+
+// Draws the glass mesh again with our shader: the dot where the sight line, a point at
+// infinity, lands on the screen.
+inline void DrawDot(const D3D9Draws::Draw& d, const Constants& k, const SightLine& line)
+{
+    using namespace Vegas2::Weapons::Gadgets::ReflexSight::VertexConstants;
+    float world[3] = {};
+    for (int a = 0; a < 3; a++)
+    {
+        double scale = sqrt(Dot(k.c[LocalToWorld + a], k.c[LocalToWorld + a]));
+        for (int i = 0; i < 3; i++)
+            world[i] += (float)(line.dir[a] * k.c[LocalToWorld + a][i] / scale);
+    }
+    float clip[4] = {};  // world * ViewProjection with w = 0: a direction, not a point
+    for (int col = 0; col < 4; col++)
+        for (int i = 0; i < 3; i++)
+            clip[col] += world[i] * k.c[ViewProjectionMatrix + i][col];
+    D3DVIEWPORT9 vp;
+    if (clip[3] <= 1e-6f || FAILED(d.device->GetViewport(&vp)))
+        return;  // the sight line points behind the camera
+    // The y column of ViewProjection is the view's up axis times the projection's y scale
+    // (1 / tan(fov_y / 2)), so its length turns an angle into a distance on the screen.
+    double yScale = 0;
+    for (int i = 0; i < 3; i++)
+        yScale += (double)k.c[ViewProjectionMatrix + i][1] * k.c[ViewProjectionMatrix + i][1];
+    yScale = sqrt(yScale);
+    float sizeMoa = g_settings[0], minSize = g_settings[1];
+    float radius = (float)(tan(sizeMoa / 2.0 / 60.0 / Degrees) * yScale * vp.Height / 2);
+    if (radius < minSize / 2)
+        radius = minSize / 2;
+    // Pixel centers are at whole VPOS values, half a pixel in from the viewport's edge.
+    float c[12] = { vp.X + (clip[0] / clip[3] + 1) / 2 * vp.Width - 0.5f,
+                    vp.Y + (1 - clip[1] / clip[3]) / 2 * vp.Height - 0.5f,
+                    radius,
+                    0,
+                    g_settings[2],
+                    g_settings[3],
+                    0,
+                    0,
+                    g_settings[4],
+                    g_settings[5],
+                    g_settings[6],
+                    0 };
+    if (!OurShader(d))
+        return;
+    float saved[12];
+    DWORD blend, src, dst;
+    d.device->GetPixelShaderConstantF(0, saved, 3);
+    d.device->GetRenderState(D3DRS_ALPHABLENDENABLE, &blend);
+    d.device->GetRenderState(D3DRS_SRCBLEND, &src);
+    d.device->GetRenderState(D3DRS_DESTBLEND, &dst);
+    d.SetPixelShader(g_shader);
+    d.device->SetPixelShaderConstantF(0, c, 3);
+    d.device->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+    d.device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);  // premultiplied alpha, see ReflexDot.hlsl
+    d.device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+    d.Original();
+    d.device->SetRenderState(D3DRS_ALPHABLENDENABLE, blend);
+    d.device->SetRenderState(D3DRS_SRCBLEND, src);
+    d.device->SetRenderState(D3DRS_DESTBLEND, dst);
+    d.device->SetPixelShaderConstantF(0, saved, 3);
+    d.SetPixelShader(d.Shader());
 }
 
 // Reads the draw's constants; false for anything but the first-person sight.
@@ -167,25 +259,29 @@ inline bool Read(const D3D9Draws::Draw& d, Constants& k)
 inline HRESULT GlassDraw(const D3D9Draws::Draw& d)
 {
     Constants k;
-    if (Read(d, k))
-    {
-        Learn(k, k.at);
-        AcquireSRWLockExclusive(&g_lock);
-        g_glass = k;
-        ReleaseSRWLockExclusive(&g_lock);
-    }
-    return d.Original();
+    if (!Read(d, k))
+        return d.Original();
+    SightLine line = Learn(k, k.at);
+    AcquireSRWLockExclusive(&g_lock);
+    g_glass = k;
+    ReleaseSRWLockExclusive(&g_lock);
+    HRESULT hr = d.Original();
+    if (g_enabled)
+        DrawDot(d, k, line);
+    return hr;
 }
 
+// The game's dot: skipped on the first-person sight while ours is drawn.
 inline HRESULT DotDraw(const D3D9Draws::Draw& d)
 {
     Constants k;
-    if (Read(d, k))
-    {
-        AcquireSRWLockExclusive(&g_lock);
-        g_dot = k;
-        ReleaseSRWLockExclusive(&g_lock);
-    }
+    if (!Read(d, k))
+        return d.Original();
+    AcquireSRWLockExclusive(&g_lock);
+    g_dot = k;
+    ReleaseSRWLockExclusive(&g_lock);
+    if (g_enabled && !g_shaderFailed)
+        return D3D_OK;
     return d.Original();
 }
 
@@ -224,6 +320,10 @@ inline std::string Describe(const Constants& k, LONGLONG now, LONGLONG freq)
     }
     for (int i = 0; i < 9; i++)
         axes[i] = axis[i / 3][i % 3];
+    double yScale = 0;  // see DrawDot
+    for (int i = 0; i < 3; i++)
+        yScale += (double)k.c[ViewProjectionMatrix + i][1] * k.c[ViewProjectionMatrix + i][1];
+    yScale = sqrt(yScale);
     for (int i = 0; i < 3; i++)
         for (int a = 0; a < 3; a++)
             world[i] += view.dir[a] * axis[a][i] / scale[a];
@@ -239,6 +339,8 @@ inline std::string Describe(const Constants& k, LONGLONG now, LONGLONG freq)
         .Num("viewTowardsGunYDegrees", view.SidewaysDegrees())
         .Num("viewTowardsGunZDegrees", view.UpDegrees())
         .Nums("eyeInGun", eyeInGun, 3)
+        .Num("verticalFovDegrees", 2 * atan(1 / yScale) * Degrees)
+        .Num("pixelsPerMoaAt1440", tan(0.5 / 60 / Degrees) * 2 * yScale * 1440 / 2)
         .Object();
 }
 
@@ -272,14 +374,19 @@ inline void OnReflexCommand(const CommandPipe::RequestPtr& r)
 class ReflexSight final : public Feature
 {
 public:
-    ReflexSight() : Feature("ReflexSight", "Realistic reflex sight. In development: no effect yet.") {}
+    ReflexSight()
+        : Feature("ReflexSight",
+                  "Realistic reflex sight: the red dot sits at infinity along the sight's line, so it moves\n"
+                  "across the glass and leaves it when you aren't looking straight through the sight.")
+    {
+    }
 
     bool Install(const ModuleText&) override
     {
-#ifdef HOUSERULES_DEBUG_TOOLS
         using namespace Vegas2::Weapons::Gadgets::ReflexSight;
         D3D9Draws::Register(GlassPixelShader::Size, GlassPixelShader::Hash, &ReflexSightDetail::GlassDraw);
         D3D9Draws::Register(DotPixelShader::Size, DotPixelShader::Hash, &ReflexSightDetail::DotDraw);
+#ifdef HOUSERULES_DEBUG_TOOLS
         CommandPipe::Register("reflex",
                               "reflex  (the weapon in hand's sight line, learned or default, the sight lines "
                               "learned so far, and the first-person sight's last glass and dot draws)",
@@ -288,12 +395,22 @@ public:
         return true;
     }
 
+    void Apply() override
+    {
+        using namespace ReflexSightDetail;
+        float rgb[3];
+        ::Color::FromHue(m_color == Red ? 0.0f : m_color == Green ? 120.0f : m_hue, rgb);
+        const float values[7] = { m_size, m_minSize, m_brightness, m_core, rgb[0], rgb[1], rgb[2] };
+        memcpy((void*)g_settings, values, sizeof(values));
+        g_enabled = Enabled();
+        if (Enabled())
+            Tick();
+    }
+
     void Tick() override
     {
-#ifdef HOUSERULES_DEBUG_TOOLS
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
-#endif
         FindWeapon();
     }
 
@@ -304,7 +421,28 @@ public:
         m_drawsAcquired = false;
     }
 
+protected:
+    void DescribeOptions(OptionsVisitor& v) override
+    {
+        static const char* const colors[] = { "Red", "Green", "Custom" };
+        v.Float("Size", m_size, 3.0f, 0.5f, 20.0f,
+                "Dot size in MOA (minutes of angle), as real sights are rated. It keeps that angular size\n"
+                "at any zoom. Range 0.5 - 20.");
+        v.Float("MinSize", m_minSize, 2.0f, 0.0f, 20.0f,
+                "Smallest dot, in pixels across, so a small dot stays visible at low resolutions.");
+        v.Float("Brightness", m_brightness, 1.0f, 0.0f, 10.0f,
+                "Strength of the dot and its glow. Higher values widen the glow more than they brighten\n"
+                "the dot; use Core for a brighter dot.");
+        v.Float("Core", m_core, 0.25f, 0.0f, 10.0f, "White-hot center. 0 = off, for the deepest red.");
+        v.Choice("Color", m_color, Red, colors, 3, "Red, Green, or Custom to use Hue.");
+        v.Float("Hue", m_hue, 0.0f, 0.0f, 360.0f,
+                "Dot color when Color=Custom, in degrees: 0 = red, 60 = yellow, 120 = green, 180 = cyan,\n"
+                "240 = blue, 300 = magenta.");
+    }
+
 private:
+    enum DotColor { Red, Green, Custom };
+
     // The weapon in hand: PlayerController -> Pawn -> Weapon.
     void FindWeapon()
     {
@@ -339,6 +477,9 @@ private:
         g_weapon = { weapon, name };
         ReleaseSRWLockExclusive(&g_lock);
     }
+
+    float m_size = 3, m_minSize = 2, m_brightness = 1, m_core = 0.25f, m_hue = 0;
+    int   m_color = Red;
 
     bool m_drawsAcquired = false;
     int m_pawnOffset = -1, m_weaponOffset = -1;
