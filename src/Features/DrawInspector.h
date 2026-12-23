@@ -1,10 +1,16 @@
 // Debug builds only: lists the game's draws, to find the ones a feature should handle.
 //
-//   draws [N]   records the next N DrawIndexedPrimitive calls (default 2000, a few frames) and
-//               replies with each distinct one, in the order first seen: its pixel shader
-//               (bytecode size and FNV-1a 64 hash, as D3D9Draws::Register takes them), vertex and
-//               triangle counts, blending (source and destination blend factors, 0 = off) and
-//               how many times it was drawn.
+//   draws [N]   records the next N draws (default 2000, a few frames) and replies with each
+//               distinct one, in the order first seen: its pixel shader (bytecode size and FNV-1a
+//               64 hash, as D3D9Draws::Register takes them), vertex and triangle counts ("up" for
+//               a DrawPrimitiveUP, the game's full-screen passes), blending (source and
+//               destination blend factors, 0 = off), render target (format and size) and how
+//               many times it was drawn.
+//   textures PS [STAGES] [PREFIX]
+//               at the next draw with pixel shader PS (as `draws` prints it), saves level 0 of
+//               the textures bound to stages 0 .. STAGES-1 (default 4) as raw pixels in
+//               PREFIX<stage>.bin (default Binaries\Screenshots\textures_<stage>.bin), and
+//               replies with each one's format, size and row pitch.
 //
 // Records through D3D9Draws' observer on the render thread, which also sends the reply.
 #pragma once
@@ -21,6 +27,9 @@ public:
         CommandPipe::Register("draws", "draws [N]  (the next N draws, default 2000: each distinct one's pixel shader, "
                                        "vertices, triangles, blending and count)",
                               [](const CommandPipe::RequestPtr& r) { Start(r); });
+        CommandPipe::Register("textures", "textures PS [STAGES] [PREFIX]  (save the textures of the next draw with "
+                                          "pixel shader PS, as `draws` prints it)",
+                              [](const CommandPipe::RequestPtr& r) { StartTextures(r); });
         return true;
     }
 
@@ -43,7 +52,10 @@ private:
     {
         IDirect3DPixelShader9* shader;
         UINT  vertices, triangles;
+        bool  up;        // DrawPrimitiveUP
         DWORD src, dst;  // 0, 0 = no blending
+        D3DFORMAT target;
+        UINT  width, height;
         int   count;
     };
 
@@ -56,7 +68,7 @@ private:
             r->Fail("usage: draws [N]  (1 - 100000)");
             return;
         }
-        if (s_request)
+        if (s_request || s_texRequest)
         {
             r->Fail("already recording");
             return;
@@ -70,6 +82,11 @@ private:
     // Render thread.
     static void Observe(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
     {
+        if (s_texRequest)
+        {
+            ObserveTextures(d, shader);
+            return;
+        }
         if (!s_request || s_remaining <= 0)
             return;
         DWORD blend = 0, src = 0, dst = 0;
@@ -79,15 +96,23 @@ private:
             d.device->GetRenderState(D3DRS_SRCBLEND, &src);
             d.device->GetRenderState(D3DRS_DESTBLEND, &dst);
         }
+        D3DSURFACE_DESC rt = {};
+        IDirect3DSurface9* target = nullptr;
+        if (SUCCEEDED(d.device->GetRenderTarget(0, &target)) && target)
+        {
+            target->GetDesc(&rt);
+            target->Release();
+        }
+        bool up = d.vertexData != nullptr;
         Entry* found = nullptr;
         for (Entry& e : s_entries)
-            if (e.shader == shader && e.vertices == d.numVertices && e.triangles == d.primCount && e.src == src &&
-                e.dst == dst)
+            if (e.shader == shader && e.vertices == d.numVertices && e.triangles == d.primCount && e.up == up &&
+                e.src == src && e.dst == dst && e.target == rt.Format && e.width == rt.Width && e.height == rt.Height)
                 found = &e;
         if (found)
             found->count++;
         else
-            s_entries.push_back({ shader, d.numVertices, d.primCount, src, dst, 1 });
+            s_entries.push_back({ shader, d.numVertices, d.primCount, up, src, dst, rt.Format, rt.Width, rt.Height, 1 });
         if (--s_remaining == 0)
             Finish();
     }
@@ -98,17 +123,14 @@ private:
         std::string list;
         for (const Entry& e : s_entries)
         {
-            UINT size = 0;
-            if (e.shader)
-                e.shader->GetFunction(nullptr, &size);
-            char ps[48];
-            snprintf(ps, sizeof(ps), "%u:%016llx", size,
-                     (unsigned long long)(e.shader ? D3D9::ShaderHash(e.shader, size) : 0));
             CommandPipe::Json j;
-            j.Str("ps", e.shader ? ps : "none")
-                .Int("vertices", e.vertices)
+            j.Str("ps", ShaderId(e.shader));
+            if (e.up)
+                j.Bool("up", true);
+            j.Int("vertices", e.vertices)
                 .Int("triangles", e.triangles)
                 .Str("blend", e.src ? std::to_string(e.src) + "," + std::to_string(e.dst) : "")
+                .Str("target", FormatName(e.target) + " " + std::to_string(e.width) + "x" + std::to_string(e.height))
                 .Int("count", e.count);
             list += (list.empty() ? "" : ",") + j.Object();
         }
@@ -117,6 +139,160 @@ private:
         r->Reply(CommandPipe::Json().Raw("draws", "[" + list + "]"));
     }
 
+    static std::string ShaderId(IDirect3DPixelShader9* shader)
+    {
+        UINT size = 0;
+        if (!shader || FAILED(shader->GetFunction(nullptr, &size)))
+            return "none";
+        char ps[48];
+        snprintf(ps, sizeof(ps), "%u:%016llx", size, (unsigned long long)D3D9::ShaderHash(shader, size));
+        return ps;
+    }
+
+    static std::string FormatName(D3DFORMAT f)
+    {
+        switch (f)
+        {
+        case D3DFMT_A8R8G8B8: return "A8R8G8B8";
+        case D3DFMT_X8R8G8B8: return "X8R8G8B8";
+        case D3DFMT_A16B16G16R16F: return "A16B16G16R16F";
+        case D3DFMT_A32B32G32R32F: return "A32B32G32R32F";
+        case D3DFMT_R16F: return "R16F";
+        case D3DFMT_R32F: return "R32F";
+        case D3DFMT_G16R16F: return "G16R16F";
+        case D3DFMT_G32R32F: return "G32R32F";
+        case D3DFMT_A2R10G10B10: return "A2R10G10B10";
+        case D3DFMT_L8: return "L8";
+        case D3DFMT_DXT1: return "DXT1";
+        case D3DFMT_DXT3: return "DXT3";
+        case D3DFMT_DXT5: return "DXT5";
+        default:
+            if ((DWORD)f > 0xFF)  // FOURCC
+                return std::string((const char*)&f, 4);
+            return std::to_string((DWORD)f);
+        }
+    }
+
+    // Game thread.
+    static void StartTextures(const CommandPipe::RequestPtr& r)
+    {
+        if (r->args.empty() || r->args.size() > 3)
+        {
+            r->Fail("usage: textures PS [STAGES] [PREFIX]");
+            return;
+        }
+        long stages = r->args.size() > 1 ? strtol(r->args[1].c_str(), nullptr, 10) : 4;
+        if (stages < 1 || stages > 8)
+        {
+            r->Fail("STAGES: 1 - 8");
+            return;
+        }
+        if (s_request || s_texRequest)
+        {
+            r->Fail("already recording");
+            return;
+        }
+        if (r->args.size() > 2)
+            s_texPrefix = r->args[2];
+        else
+        {
+            char dir[MAX_PATH];
+            sprintf_s(dir, "%sScreenshots", ModuleDir());
+            CreateDirectoryA(dir, nullptr);
+            s_texPrefix = std::string(dir) + "\\textures_";
+        }
+        s_texShader = r->args[0];
+        s_texStages = stages;
+        s_texRequest = r;
+        D3D9Draws::SetObserver(&Observe);
+    }
+
+    // Render thread: saves level 0 of a texture to file, adding its description to j. Returns
+    // an error, or "" if it was saved.
+    static std::string SaveTexture(IDirect3DDevice9* device, IDirect3DBaseTexture9* base, const std::string& file,
+                                   CommandPipe::Json& j)
+    {
+        if (base->GetType() != D3DRTYPE_TEXTURE)
+            return "not a 2D texture";
+        IDirect3DSurface9 *surface = nullptr, *copy = nullptr;
+        D3DSURFACE_DESC desc;
+        if (FAILED(((IDirect3DTexture9*)base)->GetSurfaceLevel(0, &surface)) || FAILED(surface->GetDesc(&desc)))
+        {
+            if (surface)
+                surface->Release();
+            return "GetSurfaceLevel failed";
+        }
+        j.Str("format", FormatName(desc.Format)).Int("width", desc.Width).Int("height", desc.Height)
+            .Int("pool", desc.Pool).Int("usage", desc.Usage);
+        IDirect3DSurface9* readable = surface;
+        std::string error;
+        if (desc.Pool == D3DPOOL_DEFAULT)  // a render target: copy it to system memory first
+        {
+            if (FAILED(device->CreateOffscreenPlainSurface(desc.Width, desc.Height, desc.Format, D3DPOOL_SYSTEMMEM,
+                                                          &copy, nullptr)) ||
+                FAILED(device->GetRenderTargetData(surface, copy)))
+                error = "GetRenderTargetData failed";
+            readable = copy;
+        }
+        D3DLOCKED_RECT lr = {};
+        if (error.empty() && FAILED(readable->LockRect(&lr, nullptr, D3DLOCK_READONLY)))
+            error = "LockRect failed";
+        else if (error.empty())
+        {
+            UINT rows = desc.Height;
+            if (desc.Format == D3DFMT_DXT1 || desc.Format == D3DFMT_DXT3 || desc.Format == D3DFMT_DXT5)
+                rows = (rows + 3) / 4;  // a block row holds 4 pixel rows
+            FILE* f = nullptr;
+            if (fopen_s(&f, file.c_str(), "wb") == 0 && f)
+            {
+                fwrite(lr.pBits, 1, (size_t)lr.Pitch * rows, f);
+                fclose(f);
+                j.Int("pitch", lr.Pitch).Str("file", file);
+            }
+            else
+                error = "can't write " + file;
+            readable->UnlockRect();
+        }
+        if (copy)
+            copy->Release();
+        surface->Release();
+        return error;
+    }
+
+    // Render thread.
+    static void ObserveTextures(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
+    {
+        if (ShaderId(shader) != s_texShader)
+            return;
+        D3D9Draws::SetObserver(nullptr);
+        std::string list;
+        for (DWORD stage = 0; stage < (DWORD)s_texStages; stage++)
+        {
+            CommandPipe::Json j;
+            j.Int("stage", stage);
+            IDirect3DBaseTexture9* texture = nullptr;
+            if (FAILED(d.device->GetTexture(stage, &texture)) || !texture)
+                j.Bool("bound", false);
+            else
+            {
+                char address[16];
+                snprintf(address, sizeof(address), "%p", (void*)texture);
+                j.Str("texture", address);
+                std::string error = SaveTexture(d.device, texture, s_texPrefix + std::to_string(stage) + ".bin", j);
+                if (!error.empty())
+                    j.Str("error", error);
+                texture->Release();
+            }
+            list += (list.empty() ? "" : ",") + j.Object();
+        }
+        CommandPipe::RequestPtr r = s_texRequest;
+        s_texRequest = nullptr;
+        r->Reply(CommandPipe::Json().Raw("textures", "[" + list + "]"));
+    }
+
+    static inline CommandPipe::RequestPtr s_texRequest;
+    static inline std::string s_texShader, s_texPrefix;
+    static inline long s_texStages;
     static inline CommandPipe::RequestPtr s_request;
     static inline long s_remaining;
     static inline std::vector<Entry> s_entries;
