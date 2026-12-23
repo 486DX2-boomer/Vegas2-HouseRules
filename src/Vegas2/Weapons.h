@@ -173,6 +173,7 @@ inline constexpr int Count = 16;
 //
 // Aiming while leaning out of cover also zooms in, but the camera is then over the shoulder: on
 // the 552 the eye was at (72.5, -20.8, 10.5) in the gun's frame, to the side the player leans.
+}  // namespace Vegas2::Weapons::Gadgets::ReflexSight
 
 // Whether the player is aimed in, from R6Weapon fields (no script calls, so readable from any
 // thread). Aiming in or out takes 0.2 s: m_fScopeTransitionTimer counts down from 0.2 to 0
@@ -180,14 +181,23 @@ inline constexpr int Count = 16;
 // for the reflex sight). m_eTransitionStartZoomType / EndZoomType are set only during the
 // transition; m_eScopeType is the weapon's sight (EScopeType), whether aimed or not. The sight
 // line settles about 0.1 s after the timer reaches 0.
-namespace Aiming
+namespace Vegas2::Weapons::Aiming
 {
 inline constexpr const char* TransitionTimerProperty = "m_fScopeTransitionTimer";  // FloatProperty
 inline constexpr const char* FovModifierProperty = "m_fCurrentScopeFOVModifierFP";  // FloatProperty
 inline constexpr const char* ScopeTypeProperty = "m_eScopeType";                    // ByteProperty
 inline constexpr int ReflexScopeType = 2;                                          // EScope_ReflexSights
-}  // namespace Aiming
-}  // namespace Vegas2::Weapons::Gadgets::ReflexSight
+}  // namespace Vegas2::Weapons::Aiming
+
+// Magnified optics (the ACOG and the sniper scopes) are meshes on the gun. Their reticle is drawn
+// over the lens, alpha-blended (SRCALPHA, INVSRCALPHA) with this pixel shader, the reticle's
+// shape a 512x512 mask on stage 1. It isn't in the depth pass, so reticle pixels have the depth
+// of the world seen through the lens.
+namespace Vegas2::Weapons::Gadgets::Scopes::ReticlePixelShader
+{
+inline constexpr unsigned Size = 384;
+inline constexpr uint64_t Hash = 0x628cb7c4fa7aa6efull;  // FNV-1a 64 of the bytecode
+}  // namespace Vegas2::Weapons::Gadgets::Scopes::ReticlePixelShader
 
 // What the player carries. Weapons and gadgets are R6Weapon and R6Gadget subclasses, loaded with
 // each map.

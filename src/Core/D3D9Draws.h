@@ -12,6 +12,9 @@
 //   Acquire    from Apply or Tick until it returns true: false until the device exists. The hooks
 //              are created by the first successful Acquire.
 //   Release    in Remove, once per successful Acquire. The last one removes the hooks.
+//   OnReset    at Install: a function called on the render thread before the device is reset,
+//              which must release the feature's D3DPOOL_DEFAULT resources (render targets,
+//              state blocks), or the reset fails.
 //
 // Handlers run on the render thread, inside the game's draw call. Debug tools can also watch
 // every draw with SetObserver.
@@ -33,6 +36,8 @@ struct Draw
     UINT              vertexStride;  // DrawPrimitiveUP only
 
     HRESULT Original() const;                      // the draw as the game made it
+    // A draw of the handler's own, without going through the hub.
+    HRESULT DrawPrimitiveUP(D3DPRIMITIVETYPE type, UINT primCount, const void* data, UINT stride) const;
     IDirect3DPixelShader9* Shader() const;         // the game's pixel shader for it
     void SetPixelShader(IDirect3DPixelShader9* shader) const;  // without going through the hub
     HRESULT CreatePixelShader(const DWORD* code, IDirect3DPixelShader9** out) const;
@@ -50,6 +55,7 @@ typedef HRESULT(WINAPI* SetPixelShader_t)(IDirect3DDevice9*, IDirect3DPixelShade
 typedef HRESULT(WINAPI* CreatePixelShader_t)(IDirect3DDevice9*, const DWORD*, IDirect3DPixelShader9**);
 typedef HRESULT(WINAPI* DrawIndexedPrimitive_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, INT, UINT, UINT, UINT, UINT);
 typedef HRESULT(WINAPI* DrawPrimitiveUP_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, UINT, const void*, UINT);
+typedef HRESULT(WINAPI* Reset_t)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
 
 struct Registration
 {
@@ -65,6 +71,9 @@ inline FunctionHook<SetPixelShader_t>       g_setPixelShader;
 inline FunctionHook<CreatePixelShader_t>    g_createPixelShader;
 inline FunctionHook<DrawIndexedPrimitive_t> g_drawIndexedPrimitive;
 inline FunctionHook<DrawPrimitiveUP_t>      g_drawPrimitiveUP;
+inline FunctionHook<Reset_t>                g_reset;
+inline void (*g_resetHandlers[8])();
+inline volatile LONG g_resetCount;
 inline Observer volatile g_observer;
 inline int  g_refs;
 inline bool g_hooked;
@@ -184,8 +193,16 @@ inline HRESULT WINAPI DrawPrimitiveUP(IDirect3DDevice9* device, D3DPRIMITIVETYPE
     return g_drawPrimitiveUP.Original()(device, type, primCount, vertexData, vertexStride);
 }
 
+inline HRESULT WINAPI Reset(IDirect3DDevice9* device, D3DPRESENT_PARAMETERS* parameters)
+{
+    for (LONG i = 0; i < g_resetCount; i++)
+        g_resetHandlers[i]();
+    return g_reset.Original()(device, parameters);
+}
+
 inline void RemoveHooks()
 {
+    g_reset.Remove();
     g_drawPrimitiveUP.Remove();
     g_drawIndexedPrimitive.Remove();
     g_setPixelShader.Remove();
@@ -200,6 +217,11 @@ inline HRESULT Draw::Original() const
         return Detail::g_drawPrimitiveUP.Original()(device, type, primCount, vertexData, vertexStride);
     return Detail::g_drawIndexedPrimitive.Original()(device, type, baseVertex, minIndex, numVertices, startIndex,
                                                      primCount);
+}
+
+inline HRESULT Draw::DrawPrimitiveUP(D3DPRIMITIVETYPE t, UINT count, const void* data, UINT stride) const
+{
+    return Detail::g_drawPrimitiveUP.Original()(device, t, count, data, stride);
 }
 
 inline IDirect3DPixelShader9* Draw::Shader() const
@@ -233,6 +255,21 @@ inline bool Register(UINT size, uint64_t hash, Handler handler)
     return true;
 }
 
+// False if the table is full.
+inline bool OnReset(void (*handler)())
+{
+    using namespace Detail;
+    LONG i = g_resetCount;
+    if (i >= (LONG)(sizeof(g_resetHandlers) / sizeof(g_resetHandlers[0])))
+    {
+        Warn("d3d9: too many reset handlers");
+        return false;
+    }
+    g_resetHandlers[i] = handler;
+    InterlockedExchange(&g_resetCount, i + 1);
+    return true;
+}
+
 // Debug tools: watch every draw (nullptr stops). Only one observer at a time.
 inline void SetObserver(Observer observer)
 {
@@ -254,9 +291,10 @@ inline bool Acquire()
                   g_drawIndexedPrimitive.Create(D3D9::Method(device, D3D9::DrawIndexedPrimitive),
                                                 (void*)&DrawIndexedPrimitive, "DrawIndexedPrimitive") &&
                   g_drawPrimitiveUP.Create(D3D9::Method(device, D3D9::DrawPrimitiveUP), (void*)&DrawPrimitiveUP,
-                                           "DrawPrimitiveUP");
+                                           "DrawPrimitiveUP") &&
+                  g_reset.Create(D3D9::Method(device, D3D9::Reset), (void*)&Reset, "Reset");
         if (!ok || !g_createPixelShader.Enable() || !g_setPixelShader.Enable() || !g_drawIndexedPrimitive.Enable() ||
-            !g_drawPrimitiveUP.Enable())
+            !g_drawPrimitiveUP.Enable() || !g_reset.Enable())
         {
             RemoveHooks();
             return false;

@@ -484,11 +484,11 @@ private:
                                                         "ObjectProperty");
         if (g_timerOffset < 0)
             g_timerOffset = Engine::FindPropertyOffset(Inventory::WeaponClass,
-                                                       Gadgets::ReflexSight::Aiming::TransitionTimerProperty,
+                                                       Aiming::TransitionTimerProperty,
                                                        "FloatProperty");
         if (g_fovOffset < 0)
             g_fovOffset = Engine::FindPropertyOffset(Inventory::WeaponClass,
-                                                     Gadgets::ReflexSight::Aiming::FovModifierProperty,
+                                                     Aiming::FovModifierProperty,
                                                      "FloatProperty");
         uint8_t* controller = MouseSensitivity::LocalController();
         uint8_t *pawn = nullptr, *weapon = nullptr;

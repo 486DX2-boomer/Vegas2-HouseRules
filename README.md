@@ -48,6 +48,9 @@ get a fresh one.
 | `[ReflexSight] Core` | `0.8` | White-hot center, 0 - 10. 0 = off, for the deepest red. |
 | `[ReflexSight] Color` | `Red` | `Red`, `Green`, or `Custom` to use `Hue`. |
 | `[ReflexSight] Hue` | `0` | Dot color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
+| `[RearSightBlur] Enabled` | `1` | While aiming, the eye focuses on the front sight, so everything nearer (the rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front sight, the target and scope reticles stay sharp. |
+| `[RearSightBlur] Strength` | `2` | Blur radius in pixels at 1440p (scaled with the resolution) of a part half as far away as the front sight, 0 - 20. Nearer parts blur more: most rifles' rear sights about twice this, the AK47's (further forward) about as much. |
+| `[RearSightBlur] MaxRadius` | `8` | Largest blur radius in pixels at 1440p, 0 - 32, for the parts nearest the eye. |
 | `[CrossMenu] Enabled` | `1` | Hold-R and hold-E cross menus with a mouse: each flick selects once, like a thumbstick, instead of selecting again every 100 mouse counts while the mouse keeps moving. 0 = original. |
 | `[CrossMenu] Distance` | `100` | Mouse counts to move to select a slot, 20 - 2000. The original game uses 100. |
 | `[CrossMenu] ReturnTime` | `150` | Milliseconds the mouse has to rest before the next flick selects again, 20 - 2000. |
@@ -90,6 +93,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py ammo [LOADED [RESERVE]]` | Set the rounds of the weapon in hand (default: a full magazine, reserve unchanged). |
 | `hr.py attachment [NAME]` | The weapon in hand's attachment slots and the one fitted; with `NAME`, fit the matching one, e.g. `attachment reflex`. |
 | `hr.py reflex` | The reflex sight: the weapon in hand's sight line (learned while aimed in, or the default), every sight line learned so far, whether the player is aimed in, and the first-person sight's last glass and dot draws. |
+| `hr.py rearsight` | The rear sight blur: how far it has faded in (0 at the hip, 1 aimed in), its focus distance (Unreal units), and whether a scope reticle was masked. |
 | `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`up` marks the game's full-screen passes), blending, render target and count. |
 | `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format and size. |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |

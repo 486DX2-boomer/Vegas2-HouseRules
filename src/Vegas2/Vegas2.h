@@ -6,4 +6,5 @@
 #include "Hud.h"
 #include "Input.h"
 #include "Physics.h"
+#include "Rendering.h"
 #include "Weapons.h"

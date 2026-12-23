@@ -10,7 +10,8 @@ generated headers along with the .hlsl.
 import ctypes, os, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SHADERS = {"LaserBeam": "ps_3_0", "ReflexDot": "ps_3_0"}
+SHADERS = {"LaserBeam": "ps_3_0", "ReflexDot": "ps_3_0", "RearSightQuad": "vs_3_0", "RearSightFocus": "ps_3_0",
+           "RearSightPrepare": "ps_3_0", "RearSightGather": "ps_3_0", "RearSightComposite": "ps_3_0"}
 
 
 class Blob:
