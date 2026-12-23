@@ -35,6 +35,11 @@ inline constexpr float DepthScale = 16.0f;  // view depth = alpha * DepthScale
 // before the HUD. It reads the scene's color (A8R8G8B8, the size of the screen) and applies
 // motion blur, bloom, the edge blur while aimed, tone mapping and saturation, and the vision
 // modes; one shader per vision mode (Globals.shaders).
+//
+// In heat vision the scene target holds no colors: red is the heat, which the post-processing
+// maps through the heat palette (HeatVisionMapping), and blue marks reticles (the reflex dot),
+// which it paints HeatReticuleColor instead. Green is a depth that heat vision materials test
+// against; the post-processing doesn't read it.
 namespace Vegas2::Rendering::PostProcess
 {
 struct Shader

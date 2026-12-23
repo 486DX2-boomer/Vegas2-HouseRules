@@ -63,7 +63,7 @@ struct Registration
     uint64_t hash;
     Handler  handler;
 };
-inline Registration g_registered[8];
+inline Registration g_registered[16];
 inline volatile LONG g_count;       // entries of g_registered in use; written before it's raised
 inline volatile LONG g_generation;  // raised by Register: the render thread then forgets the cache
 

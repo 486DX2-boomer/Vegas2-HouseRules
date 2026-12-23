@@ -15,6 +15,10 @@
 // puts it. It is kept per weapon class for the
 // session. A weapon not aimed with yet uses DefaultUpDegrees.
 //
+// In heat vision the game draws no glass, only its heat vision dot, so the dot mesh is drawn
+// again with our shader instead, marking the dot as reticle: it then shows in the game's heat
+// vision reticle color, without the Core or Color settings.
+//
 // The glass and dot draws are recognised by their pixel shaders (through D3D9Draws). In debug
 // builds the `reflex` command reports the draws, the aiming state and the sight lines.
 //
@@ -58,10 +62,14 @@ struct Constants
     LONGLONG at;  // QueryPerformanceCounter; 0 = never seen
 };
 
-// A sight line: a unit direction in the gun's frame (-X = straight out of the gun).
+// A sight line: a unit direction in the gun's frame (-X = straight out of the gun), and once
+// learned, the eye it was learned from (along the gun's unit axes from its origin): the line
+// through it passes through the center of the glass.
 struct SightLine
 {
     double dir[3];
+    double eye[3] = {};
+    bool   eyeKnown = false;
     double UpDegrees() const { return atan2(dir[2], -dir[0]) * Degrees; }
     double SidewaysDegrees() const { return atan2(dir[1], -dir[0]) * Degrees; }
 };
@@ -179,7 +187,12 @@ inline SightLine Learn(const Constants& k, LONGLONG now)
     auto it = g_learned.find(name);
     bool changed = learn && (it == g_learned.end() || AngleBetween(it->second, view) > 0.02);
     if (learn)
+    {
+        for (int i = 0; i < 3; i++)  // local units to unit axes
+            view.eye[i] = eye[i] * sqrt(Dot(k.c[i], k.c[i]));  // c0 - c2: the gun's axes
+        view.eyeKnown = true;
         g_learned[name] = view;
+    }
     it = g_learned.find(name);
     SightLine line = it != g_learned.end() ? it->second : DefaultSightLine();
     ReleaseSRWLockExclusive(&g_lock);
@@ -202,9 +215,9 @@ inline bool OurShader(const D3D9Draws::Draw& d)
     return g_shader != nullptr;
 }
 
-// Draws the glass mesh again with our shader: the dot where the sight line, a point at
-// infinity, lands on the screen.
-inline void DrawDot(const D3D9Draws::Draw& d, const Constants& k, const SightLine& line)
+// Draws the glass mesh again with our shader (in heat vision, the dot mesh instead of the
+// game's dot): the dot where the sight line, a point at infinity, lands on the screen.
+inline void DrawDot(const D3D9Draws::Draw& d, const Constants& k, const SightLine& line, bool heatVision)
 {
     using namespace Vegas2::Weapons::Gadgets::ReflexSight::VertexConstants;
     float world[3] = {};
@@ -238,7 +251,7 @@ inline void DrawDot(const D3D9Draws::Draw& d, const Constants& k, const SightLin
                     0,
                     g_settings[2],
                     g_settings[3],
-                    0,
+                    heatVision ? 1.0f : 0.0f,
                     0,
                     g_settings[4],
                     g_settings[5],
@@ -247,17 +260,21 @@ inline void DrawDot(const D3D9Draws::Draw& d, const Constants& k, const SightLin
     if (!OurShader(d))
         return;
     float saved[12];
-    DWORD blend, src, dst;
+    DWORD blend, src, dst, writes;
     d.device->GetPixelShaderConstantF(0, saved, 3);
     d.device->GetRenderState(D3DRS_ALPHABLENDENABLE, &blend);
     d.device->GetRenderState(D3DRS_SRCBLEND, &src);
     d.device->GetRenderState(D3DRS_DESTBLEND, &dst);
+    d.device->GetRenderState(D3DRS_COLORWRITEENABLE, &writes);
     d.SetPixelShader(g_shader);
     d.device->SetPixelShaderConstantF(0, c, 3);
     d.device->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
     d.device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);  // premultiplied alpha, see ReflexDot.hlsl
     d.device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+    if (heatVision)  // heat and the reticle mark only: keep the depth in green
+        d.device->SetRenderState(D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_BLUE);
     d.Original();
+    d.device->SetRenderState(D3DRS_COLORWRITEENABLE, writes);
     d.device->SetRenderState(D3DRS_ALPHABLENDENABLE, blend);
     d.device->SetRenderState(D3DRS_SRCBLEND, src);
     d.device->SetRenderState(D3DRS_DESTBLEND, dst);
@@ -265,12 +282,19 @@ inline void DrawDot(const D3D9Draws::Draw& d, const Constants& k, const SightLin
     d.SetPixelShader(d.Shader());
 }
 
-// Reads the draw's constants; false for anything but the first-person sight.
-inline bool Read(const D3D9Draws::Draw& d, Constants& k)
+// Reads the draw's constants; false for anything but the first-person sight. The heat vision
+// dot's are rearranged into the other draws' layout.
+inline bool Read(const D3D9Draws::Draw& d, Constants& k, bool heatVision = false)
 {
     using namespace Vegas2::Weapons::Gadgets::ReflexSight;
-    if (FAILED(d.device->GetVertexShaderConstantF(0, &k.c[0][0], VertexConstants::Count)))
+    if (FAILED(d.device->GetVertexShaderConstantF(0, &k.c[0][0], heatVision ? HeatVertexConstants::Count
+                                                                             : VertexConstants::Count)))
         return false;
+    if (heatVision)
+    {
+        memcpy(k.c[VertexConstants::Eye], k.c[HeatVertexConstants::CameraPosition], sizeof(k.c[0]));
+        memcpy(k.c[VertexConstants::CameraPosition], k.c[HeatVertexConstants::CameraPosition], sizeof(k.c[0]));
+    }
     const float* origin = k.c[VertexConstants::LocalToWorld + 3];
     const float* eye = k.c[VertexConstants::Eye];
     float dx = origin[0] - eye[0], dy = origin[1] - eye[1], dz = origin[2] - eye[2];
@@ -293,7 +317,7 @@ inline HRESULT GlassDraw(const D3D9Draws::Draw& d)
     ReleaseSRWLockExclusive(&g_lock);
     HRESULT hr = d.Original();
     if (g_enabled)
-        DrawDot(d, k, line);
+        DrawDot(d, k, line, false);
     return hr;
 }
 
@@ -309,6 +333,80 @@ inline HRESULT DotDraw(const D3D9Draws::Draw& d)
     if (g_enabled && !g_shaderFailed)
         return D3D_OK;
     return d.Original();
+}
+
+// The dot's mesh widened to cover the glass: the gun's LocalToWorld (c0 - c3) with the mesh
+// stretched by GlassWidthInDotMeshes across the sight line, through the eye it was learned from
+// (the current eye for the default line). The mesh is centered on that line, and keeps its
+// distance along it.
+inline void WidenedLocalToWorld(const Constants& k, const SightLine& line, float out[4][4])
+{
+    using namespace Vegas2::Weapons::Gadgets::ReflexSight;
+    using namespace Vegas2::Weapons::Gadgets::ReflexSight::VertexConstants;
+    const double s = GlassWidthInDotMeshes;
+    const float* origin = k.c[LocalToWorld + 3];
+    double unit[3][3], scale[3], eye[3];  // the gun's axes, their lengths, the eye along them
+    for (int i = 0; i < 3; i++)
+    {
+        scale[i] = sqrt(Dot(k.c[LocalToWorld + i], k.c[LocalToWorld + i]));
+        for (int j = 0; j < 3; j++)
+            unit[i][j] = k.c[LocalToWorld + i][j] / scale[i];
+        eye[i] = 0;
+        for (int j = 0; j < 3; j++)
+            eye[i] += (k.c[Eye][j] - origin[j]) * unit[i][j];
+        if (line.eyeKnown)
+            eye[i] = line.eye[i];
+    }
+    // In the gun's frame (unit axes): p -> eye + A (p - eye), A = D D^T + s (I - D D^T).
+    const double* D = line.dir;
+    double A[3][3];
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++)
+            A[i][j] = D[i] * D[j] * (1 - s) + (i == j ? s : 0);
+    for (int j = 0; j < 3; j++)  // local axis j: s_j * sum_i A[i][j] * unit_i
+    {
+        for (int c = 0; c < 3; c++)
+        {
+            double v = 0;
+            for (int i = 0; i < 3; i++)
+                v += A[i][j] * unit[i][c];
+            out[j][c] = (float)(v * scale[j]);
+        }
+        out[j][3] = 0;
+    }
+    for (int c = 0; c < 3; c++)  // origin: + sum_i (eye - A eye)_i * unit_i
+    {
+        double v = origin[c];
+        for (int i = 0; i < 3; i++)
+        {
+            double aEye = A[i][0] * eye[0] + A[i][1] * eye[1] + A[i][2] * eye[2];
+            v += (eye[i] - aEye) * unit[i][c];
+        }
+        out[3][c] = (float)v;
+    }
+    out[3][3] = 1;
+}
+
+// The game's heat vision dot, with no glass drawn before it: ours is drawn on the dot's mesh in
+// its place, widened to the glass's size so the dot can move as far across it as elsewhere.
+inline HRESULT HeatDotDraw(const D3D9Draws::Draw& d)
+{
+    using namespace Vegas2::Weapons::Gadgets::ReflexSight::VertexConstants;
+    Constants k;
+    if (!Read(d, k, true))
+        return d.Original();
+    SightLine line = Learn(k, k.at);
+    AcquireSRWLockExclusive(&g_lock);
+    g_dot = k;
+    ReleaseSRWLockExclusive(&g_lock);
+    if (!g_enabled || !OurShader(d))
+        return d.Original();
+    float widened[4][4];
+    WidenedLocalToWorld(k, line, widened);
+    d.device->SetVertexShaderConstantF(LocalToWorld, &widened[0][0], 4);
+    DrawDot(d, k, line, true);
+    d.device->SetVertexShaderConstantF(LocalToWorld, &k.c[LocalToWorld][0], 4);
+    return D3D_OK;
 }
 
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -412,6 +510,7 @@ public:
         using namespace Vegas2::Weapons::Gadgets::ReflexSight;
         D3D9Draws::Register(GlassPixelShader::Size, GlassPixelShader::Hash, &ReflexSightDetail::GlassDraw);
         D3D9Draws::Register(DotPixelShader::Size, DotPixelShader::Hash, &ReflexSightDetail::DotDraw);
+        D3D9Draws::Register(HeatDotPixelShader::Size, HeatDotPixelShader::Hash, &ReflexSightDetail::HeatDotDraw);
 #ifdef HOUSERULES_DEBUG_TOOLS
         CommandPipe::Register("reflex",
                               "reflex  (the weapon in hand's sight line, learned or default, the sight lines "

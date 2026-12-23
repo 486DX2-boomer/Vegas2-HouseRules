@@ -97,6 +97,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py rearsight` | The rear sight blur: how far it has faded in (0 at the hip, 1 aimed in), its focus distance (Unreal units), and whether a scope reticle was masked. |
 | `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`up` marks the game's full-screen passes), blending, render target and count. |
 | `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format and size. |
+| `hr.py vsconstants PS [COUNT] [SKIP]` | At the next draw with pixel shader `PS` (after skipping SKIP of them), its vertex shader (size and hash; the bytecode is saved to `Binaries\Screenshotss_<hash>.bin`) and its vertex shader constants c0 .. c(COUNT-1) (default 32). |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |

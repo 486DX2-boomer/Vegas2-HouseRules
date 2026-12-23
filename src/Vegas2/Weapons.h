@@ -145,6 +145,20 @@ inline constexpr unsigned Size = 716;
 inline constexpr uint64_t Hash = 0x42fc2ac3d0a8fee5ull;
 }  // namespace DotPixelShader
 
+// In heat vision the glass isn't drawn at all, and the dot is drawn with the heat vision version
+// of its material: the same mesh and vertex shader, this pixel shader. It writes no color but
+// marks its pixels as reticle (see Vegas2::Rendering::PostProcess), so the dot shows in the
+// game's reticle color.
+namespace HeatDotPixelShader
+{
+inline constexpr unsigned Size = 1900;
+inline constexpr uint64_t Hash = 0xdaa55d75a6bdb346ull;
+}  // namespace HeatDotPixelShader
+
+// The dot's mesh is a 12-sided disc centered in the glass, smaller than it: the glass is about
+// this many times as wide (measured on the 552 Commando's sight, 195 against 111 pixels).
+inline constexpr double GlassWidthInDotMeshes = 1.75;
+
 // Vertex shader constant registers of both draws (float4 each). LocalToWorld's rows are the gun
 // mesh's local X, Y and Z axes and its origin, in world space: world = x*c0 + y*c1 + z*c2 + c3.
 // The gun points along its local -X.
@@ -157,6 +171,14 @@ inline constexpr int CameraPosition = 12;
 inline constexpr int Eye = 15;
 inline constexpr int Count = 16;
 }  // namespace VertexConstants
+
+// The heat vision dot's vertex shader has the same transforms, but the camera in another register
+// and no Eye (the camera is the eye).
+namespace HeatVertexConstants
+{
+inline constexpr int CameraPosition = 13;
+inline constexpr int Count = 14;
+}  // namespace HeatVertexConstants
 
 // The line of sight while aiming, which is where the game's dot is (on the screen center): the
 // view direction in the gun's frame, as degrees from the gun's -X towards its +Z (up) and +Y.

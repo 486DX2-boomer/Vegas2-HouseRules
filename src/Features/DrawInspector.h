@@ -11,6 +11,11 @@
 //               the textures bound to stages 0 .. STAGES-1 (default 4) as raw pixels in
 //               PREFIX<stage>.bin (default Binaries\Screenshots\textures_<stage>.bin), and
 //               replies with each one's format, size and row pitch.
+//   vsconstants PS [COUNT] [SKIP]
+//               at the next draw with pixel shader PS (after skipping SKIP of them, default 0),
+//               replies with its vertex shader (bytecode size and FNV-1a 64 hash, saved as
+//               Binaries\Screenshots\vs_<hash>.bin) and vertex shader constants c0 .. c(COUNT-1)
+//               (default 32).
 //
 // Records through D3D9Draws' observer on the render thread, which also sends the reply.
 #pragma once
@@ -30,6 +35,10 @@ public:
         CommandPipe::Register("textures", "textures PS [STAGES] [PREFIX]  (save the textures of the next draw with "
                                           "pixel shader PS, as `draws` prints it)",
                               [](const CommandPipe::RequestPtr& r) { StartTextures(r); });
+        CommandPipe::Register("vsconstants", "vsconstants PS [COUNT] [SKIP]  (the vertex shader, saved, and its constants "
+                                             "c0 .. c(COUNT-1), default 32, at the next draw with pixel shader PS "
+                                             "after skipping SKIP)",
+                              [](const CommandPipe::RequestPtr& r) { StartConstants(r); });
         return true;
     }
 
@@ -68,7 +77,7 @@ private:
             r->Fail("usage: draws [N]  (1 - 100000)");
             return;
         }
-        if (s_request || s_texRequest)
+        if (s_request || s_texRequest || s_constRequest)
         {
             r->Fail("already recording");
             return;
@@ -85,6 +94,11 @@ private:
         if (s_texRequest)
         {
             ObserveTextures(d, shader);
+            return;
+        }
+        if (s_constRequest)
+        {
+            ObserveConstants(d, shader);
             return;
         }
         if (!s_request || s_remaining <= 0)
@@ -187,7 +201,7 @@ private:
             r->Fail("STAGES: 1 - 8");
             return;
         }
-        if (s_request || s_texRequest)
+        if (s_request || s_texRequest || s_constRequest)
         {
             r->Fail("already recording");
             return;
@@ -290,6 +304,83 @@ private:
         r->Reply(CommandPipe::Json().Raw("textures", "[" + list + "]"));
     }
 
+    // Game thread.
+    static void StartConstants(const CommandPipe::RequestPtr& r)
+    {
+        if (r->args.empty() || r->args.size() > 3)
+        {
+            r->Fail("usage: vsconstants PS [COUNT] [SKIP]");
+            return;
+        }
+        long count = r->args.size() > 1 ? strtol(r->args[1].c_str(), nullptr, 10) : 32;
+        long skip = r->args.size() > 2 ? strtol(r->args[2].c_str(), nullptr, 10) : 0;
+        if (count < 1 || count > 256 || skip < 0)
+        {
+            r->Fail("COUNT: 1 - 256, SKIP: 0 or more");
+            return;
+        }
+        if (s_request || s_texRequest || s_constRequest)
+        {
+            r->Fail("already recording");
+            return;
+        }
+        s_constShader = r->args[0];
+        s_constCount = count;
+        s_constSkip = skip;
+        s_constRequest = r;
+        D3D9Draws::SetObserver(&Observe);
+    }
+
+    // Render thread.
+    static void ObserveConstants(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
+    {
+        if (ShaderId(shader) != s_constShader || s_constSkip-- > 0)
+            return;
+        D3D9Draws::SetObserver(nullptr);
+        std::string vs = "none";
+        IDirect3DVertexShader9* vertexShader = nullptr;
+        if (SUCCEEDED(d.device->GetVertexShader(&vertexShader)) && vertexShader)
+        {
+            UINT size = 0;
+            uint8_t buf[16384];
+            if (SUCCEEDED(vertexShader->GetFunction(nullptr, &size)) && size <= sizeof(buf) &&
+                SUCCEEDED(vertexShader->GetFunction(buf, &size)))
+            {
+                uint64_t h = 0xcbf29ce484222325ull;
+                for (UINT i = 0; i < size; i++)
+                    h = (h ^ buf[i]) * 0x100000001b3ull;
+                char id[48], file[MAX_PATH];
+                snprintf(id, sizeof(id), "%u:%016llx", size, (unsigned long long)h);
+                vs = id;
+                sprintf_s(file, "%sScreenshots", ModuleDir());
+                CreateDirectoryA(file, nullptr);
+                sprintf_s(file, "%sScreenshots\\vs_%016llx.bin", ModuleDir(), (unsigned long long)h);
+                FILE* f = nullptr;
+                if (fopen_s(&f, file, "wb") == 0 && f)
+                {
+                    fwrite(buf, 1, size, f);
+                    fclose(f);
+                }
+            }
+            vertexShader->Release();
+        }
+        std::vector<float> c(s_constCount * 4);
+        std::string list;
+        if (SUCCEEDED(d.device->GetVertexShaderConstantF(0, c.data(), s_constCount)))
+            for (long i = 0; i < s_constCount; i++)
+            {
+                char row[128];
+                snprintf(row, sizeof(row), "[%g,%g,%g,%g]", c[i * 4], c[i * 4 + 1], c[i * 4 + 2], c[i * 4 + 3]);
+                list += (list.empty() ? "" : ",") + std::string(row);
+            }
+        CommandPipe::RequestPtr r = s_constRequest;
+        s_constRequest = nullptr;
+        r->Reply(CommandPipe::Json().Str("vs", vs).Raw("constants", "[" + list + "]"));
+    }
+
+    static inline CommandPipe::RequestPtr s_constRequest;
+    static inline std::string s_constShader;
+    static inline long s_constCount, s_constSkip;
     static inline CommandPipe::RequestPtr s_texRequest;
     static inline std::string s_texShader, s_texPrefix;
     static inline long s_texStages;
