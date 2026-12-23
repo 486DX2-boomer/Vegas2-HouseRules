@@ -21,6 +21,10 @@ inline constexpr const char* ThicknessProperty = "m_fLaserThickness";  // FloatP
 
 inline constexpr float Thickness = 6.0f;  // VisualOptions value; the class default is 5
 
+// The weapon's laser is switched on and off from the weapon options menu (hold Reload, then
+// right), which calls this R6Weapon function (no parameters); it toggles m_bIsLaserActivated.
+inline constexpr const char* ToggleFunction = "ActivateUnderbarrelAttachment";
+
 // How the beam is drawn: one DrawIndexedPrimitive (a 15-vertex, 16-triangle cylinder), blended
 // additive (SRCALPHA, ONE) with this pixel shader:
 //
@@ -79,6 +83,7 @@ inline constexpr size_t PatchOffset = 0x15;
 inline constexpr size_t PatchLength = 5;
 inline constexpr size_t ResumeOffset = 0x3C;
 inline constexpr size_t DeltaOnStack = 0x14;
+inline constexpr size_t ComponentRotation = 0x25C;  // the beam component's Rotation (esi = component + this)
 
 // The choice between the two targets. Earlier in the same function: copying m_fLaserThickness
 // into the beam component, then `je` to the socket-direction path when there is no aim point

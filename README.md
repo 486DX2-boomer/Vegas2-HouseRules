@@ -38,7 +38,7 @@ get a fresh one.
 | `[LaserSight] Color` | `Red` | `Red` (original), `Green`, or `Custom` to use `Hue`. |
 | `[LaserSight] Hue` | `0` | Beam color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
 | `[LaserSight] Aim` | `Zeroed` | `Zeroed` = the beam is fixed to the gun, zeroed on the crosshair, and swings with the gun during reloads and commands. `Barrel` = always straight out of the laser (a few degrees off the crosshair). `Crosshair` (original) = bends towards the crosshair, but during reloads and commands follows the gun, pauses, then swings back. |
-| `[LaserSight] AlignTime` | `0.25` | Seconds the beam takes to swing to a new direction. 0 = original, nearly instant at high frame rates. |
+| `[LaserSight] AlignTime` | `0.25` | Seconds the beam takes to swing between the crosshair and the gun's own direction (reloads, squad commands). Otherwise it stays on the crosshair as the gun moves. 0 = original, nearly instant at high frame rates. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Limit` | `0` | Frame rate cap for testing, 0 = off. |

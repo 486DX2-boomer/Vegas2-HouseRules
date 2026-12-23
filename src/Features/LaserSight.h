@@ -19,8 +19,11 @@
 // written atomically, so it switches live.
 //
 // AlignTime replaces the game's per-frame halving of the beam's rotation (see
-// Vegas2::Weapons::Gadgets::LaserSight::Alignment) with easing over a fixed time, so the beam
-// swings the same at any frame rate. Both are patches inside a function, so they use Patch.
+// Vegas2::Weapons::Gadgets::LaserSight::Alignment). The beam follows its target exactly while the
+// target moves with the gun, and swings over a fixed time, the same at any frame rate, only when
+// the game switches between the aim point and the socket's direction. Easing every change lagged
+// the beam behind the gun when zooming in or out. Both are patches inside a function, so they use
+// Patch.
 //
 // All settings are read live.
 #pragma once
@@ -32,6 +35,9 @@
 #include "../Shaders/LaserBeam.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include <math.h>
+#ifdef HOUSERULES_DEBUG_TOOLS
+#include "CommandListener.h"
+#endif
 
 // Direct3D hooks that draw the beam with our shader. Detours run on the game's render thread.
 class LaserSightHooks
@@ -216,6 +222,23 @@ struct Beam
     LONGLONG last;
     int      zero[3];
     bool     haveZero;
+    // Easing (AlignTime > 0): whether the game's last target was the aim point, what's left of
+    // the swing after the last switch, and the rotation written last frame.
+    bool     wasAiming;
+    float    swing[3];
+    int      written[3];
+    bool     tracking;
+#ifdef HOUSERULES_DEBUG_TOOLS
+    // The game's target this frame, as Pitch/Yaw/Roll units away from straight out of the laser,
+    // whether that is the aim point, and the range of aim-point targets since the last reset.
+    int      target[3];
+    bool     aiming;
+    int      min[2], max[2];
+    bool     haveRange;
+    int      logged[3];
+    bool     loggedAiming;
+    LONGLONG loggedAt;
+#endif
 };
 inline Beam g_beams[16];
 
@@ -261,6 +284,56 @@ inline int Wrap(int v)
     return (int16_t)(uint16_t)v;
 }
 
+#ifdef HOUSERULES_DEBUG_TOOLS
+inline double Degrees(int units)
+{
+    return Wrap(units) * 360.0 / 65536.0;
+}
+
+// Debug builds: remembers the game's target for the `laser` command, and logs it when it switches
+// between the aim point and the socket, or moves by 0.1 degrees or more (then at most every 30 ms
+// per beam).
+inline void Record(Beam& beam, const int* delta)
+{
+    using Vegas2::Weapons::Gadgets::LaserSight::Alignment::SocketTarget;
+    static LARGE_INTEGER freq;
+    if (!freq.QuadPart)
+        QueryPerformanceFrequency(&freq);
+    bool aiming = false;
+    for (int i = 0; i < 3; i++)
+    {
+        beam.target[i] = Wrap(beam.rotation[i] + delta[i] - SocketTarget[i]);
+        aiming = aiming || beam.target[i] != 0;
+    }
+    beam.aiming = aiming;
+    if (aiming)
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            if (!beam.haveRange || beam.target[i] < beam.min[i])
+                beam.min[i] = beam.target[i];
+            if (!beam.haveRange || beam.target[i] > beam.max[i])
+                beam.max[i] = beam.target[i];
+        }
+        beam.haveRange = true;
+    }
+    const int step = 18;  // about 0.1 degrees
+    bool moved = false;
+    for (int i = 0; i < 3; i++)
+        moved = moved || abs(Wrap(beam.target[i] - beam.logged[i])) >= step;
+    bool switched = aiming != beam.loggedAiming;
+    if (switched || (moved && beam.last - beam.loggedAt >= freq.QuadPart * 3 / 100))
+    {
+        Log("laser: beam %p target pitch %+.2f yaw %+.2f (%s), beam at pitch %+.2f yaw %+.2f", beam.rotation,
+            Degrees(beam.target[0]), Degrees(beam.target[1]), aiming ? "aim point" : "socket",
+            Degrees(beam.rotation[0] - SocketTarget[0]), Degrees(beam.rotation[1] - SocketTarget[1]));
+        memcpy(beam.logged, beam.target, sizeof(beam.logged));
+        beam.loggedAiming = aiming;
+        beam.loggedAt = beam.last;
+    }
+}
+#endif
+
 // rotation += some of delta, where delta = target - rotation (FRotator: int Pitch, Yaw, Roll).
 inline void __cdecl Ease(int* rotation, const int* gameDelta)
 {
@@ -268,12 +341,15 @@ inline void __cdecl Ease(int* rotation, const int* gameDelta)
     float dt;
     Beam& beam = Find(rotation, dt);
     int delta[3] = { gameDelta[0], gameDelta[1], gameDelta[2] };
+#ifdef HOUSERULES_DEBUG_TOOLS
+    Record(beam, delta);
+#endif
 
+    bool socket = true;  // the game's target is straight out of the socket, not the aim point
+    for (int i = 0; i < 3; i++)
+        socket = socket && Wrap(rotation[i] + delta[i] - SocketTarget[i]) == 0;
     if (g_zeroed)
     {
-        bool socket = true;
-        for (int i = 0; i < 3; i++)
-            socket = socket && Wrap(rotation[i] + delta[i] - SocketTarget[i]) == 0;
         if (!socket)  // aiming at the crosshair: that's the zero
         {
             for (int i = 0; i < 3; i++)
@@ -292,17 +368,30 @@ inline void __cdecl Ease(int* rotation, const int* gameDelta)
     {
         for (int i = 0; i < 3; i++)
             rotation[i] += delta[i] / 2;  // the original
+        beam.tracking = false;
         return;
     }
-    // Most of the way (95%) in t seconds, at any frame rate.
-    float share = 1.0f - expf(-3.0f * dt / t);
+    // Follow the target exactly while it moves with the gun (zooming, recoil, sway), so the beam
+    // stays on the crosshair. Swing only when the game switches between the aim point and the
+    // socket (reloads, squad commands), or when something else moved the beam: then whatever
+    // separates the beam from its new target fades, most of the way (95%) in t seconds, at any
+    // frame rate.
+    bool restart = !beam.tracking || socket == beam.wasAiming;
+    for (int i = 0; i < 3; i++)
+        restart = restart || rotation[i] != beam.written[i];
+    float keep = expf(-3.0f * dt / t);
     for (int i = 0; i < 3; i++)
     {
-        int step = (int)lroundf(delta[i] * share);
-        if (step == 0 && delta[i] != 0)  // keep creeping, so it ends exactly on target
-            step = delta[i] > 0 ? 1 : -1;
-        rotation[i] += step;
+        if (restart)
+            beam.swing[i] = (float)-delta[i];  // rotation - target
+        beam.swing[i] *= keep;
+        if (fabsf(beam.swing[i]) < 1.0f)  // ends exactly on target
+            beam.swing[i] = 0.0f;
+        rotation[i] += delta[i] + (int)lroundf(beam.swing[i]);
+        beam.written[i] = rotation[i];
     }
+    beam.wasAiming = !socket;
+    beam.tracking = true;
 }
 // Entered by jmp from the patched easing code. esi = &Rotation, the delta is on the stack.
 __declspec(naked) inline void Stub()
@@ -350,13 +439,20 @@ public:
                  "Crosshair (original) = it bends towards the crosshair, but during reloads and commands it\n"
                  "follows the gun's own direction, pauses, then swings back.");
         v.Float("AlignTime", m_alignTime, 0.25f, 0.0f, 2.0f,
-                "Seconds the beam takes to swing to a new direction. 0 = original, which is nearly\n"
-                "instant at high frame rates.");
+                "Seconds the beam takes to swing between the crosshair and the gun's own direction\n"
+                "(reloads, squad commands). Otherwise it stays on the crosshair as the gun moves.\n"
+                "0 = original, which is nearly instant at high frame rates.");
     }
 
     bool Install(const ModuleText& m) override
     {
         using namespace Vegas2::Weapons::Gadgets::LaserSight::Alignment;
+#ifdef HOUSERULES_DEBUG_TOOLS
+        CommandPipe::Register("laser",
+                              "laser [reset|toggle]  (each beam's target, in degrees off straight out of the "
+                              "laser; reset clears min/max, toggle switches the laser of the weapon in hand)",
+                              [](const CommandPipe::RequestPtr& r) { OnLaserCommand(r); });
+#endif
         if (uint8_t* branch = FindUnique(m, AimBranchSig))
         {
             m_aimBranch = branch + AimBranch;
@@ -414,6 +510,66 @@ public:
 private:
     enum Color { Red, Green, Custom };
     enum Aim { Zeroed, Barrel, Crosshair };
+
+#ifdef HOUSERULES_DEBUG_TOOLS
+    // Beams updated in the last half second. Runs on the game thread, like the easing code.
+    static void OnLaserCommand(const CommandPipe::RequestPtr& r)
+    {
+        using namespace LaserAlignmentDetail;
+        using Vegas2::Weapons::Gadgets::LaserSight::Alignment::ComponentRotation;
+        namespace Engine = Vegas2::Engine;
+        std::string arg = r->args.empty() ? "" : r->args[0];
+        if (arg == "toggle")
+        {
+            using namespace Vegas2::Actors;
+            std::string error;
+            uint8_t* weapon = CommandListener::ObjectProperty(CommandListener::LocalPawn(), Pawn::Class,
+                                                              Pawn::WeaponProperty);
+            if (!CommandListener::Call(weapon, Vegas2::Weapons::Inventory::WeaponClass,
+                                       Vegas2::Weapons::Gadgets::LaserSight::ToggleFunction, nullptr, 0, error))
+                r->Fail("%s", error.c_str());
+            else
+                r->Reply();
+            return;
+        }
+        bool reset = arg == "reset";
+        LARGE_INTEGER now, freq;
+        QueryPerformanceCounter(&now);
+        QueryPerformanceFrequency(&freq);
+        std::string beams;
+        for (Beam& b : g_beams)
+        {
+            if (!b.rotation || now.QuadPart - b.last > freq.QuadPart / 2)
+                continue;
+            if (reset)
+                b.haveRange = false;
+            const uint8_t* component = (const uint8_t*)b.rotation - ComponentRotation;
+            double target[3], current[3], range[4] = {};
+            for (int i = 0; i < 3; i++)
+            {
+                target[i] = Degrees(b.target[i]);
+                current[i] = Degrees(b.rotation[i] - Vegas2::Weapons::Gadgets::LaserSight::Alignment::SocketTarget[i]);
+            }
+            if (b.haveRange)
+            {
+                range[0] = Degrees(b.min[0]);
+                range[1] = Degrees(b.max[0]);
+                range[2] = Degrees(b.min[1]);
+                range[3] = Degrees(b.max[1]);
+            }
+            CommandPipe::Json j;
+            j.Str("component", Engine::ObjectNameOf(component))
+                .Str("laser", Engine::ObjectNameOf(Engine::OuterOf(component)))
+                .Bool("aimPoint", b.aiming)
+                .Nums("target", target, 3)
+                .Nums("current", current, 3);
+            if (b.haveRange)
+                j.Nums("pitchMinMaxYawMinMax", range, 4);
+            beams += (beams.empty() ? "" : ",") + j.Object();
+        }
+        r->Reply(CommandPipe::Json().Raw("beams", "[" + beams + "]"));
+    }
+#endif
 
     // je rel32 (0F 84) -> nop; jmp rel32 (90 E9): same target, always taken.
     void ApplyAim()
