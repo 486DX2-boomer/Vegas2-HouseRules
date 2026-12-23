@@ -177,6 +177,21 @@ inline bool FindBoolProperty(const char* ownerClass, const char* property, int& 
     return true;
 }
 
+// Calls f(object) for every live object whose class is exactly cls (not subclasses).
+template <typename F>
+inline void ForEachObjectOfClass(const uint8_t* cls, F f)
+{
+    TArray objects;
+    if (!cls || !Locate() || !SafeRead(Detail::g_objects, objects))
+        return;
+    for (int i = 0; i < objects.num; i++)
+    {
+        uint8_t *o, *c;
+        if (SafeRead(objects.data + i * 4, o) && o && SafeRead(o + ObjectClass, c) && c == cls)
+            f(o);
+    }
+}
+
 // True if object is still the live object at its index (not destroyed or replaced).
 inline bool IsAlive(const uint8_t* object)
 {

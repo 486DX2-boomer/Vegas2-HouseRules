@@ -52,3 +52,30 @@ inline constexpr Shader Shaders[] = {
 inline constexpr unsigned SceneColorSampler = 0;  // PreviousLightingTexture
 inline constexpr unsigned DepthSampler = 2;       // CurFramePixelVelSampler: the depth pass's target
 }  // namespace Vegas2::Rendering::PostProcess
+
+// The post-processing pass's settings, one R6PostProcessParam object per vision mode and health
+// state: PostEffectsConfig.<Full|Wounded|Critical|Incapacited|Dead>.VISION_<NORMAL|NIGHT|HEAT...>,
+// plus the template Default__R6PostProcessManager.R6PostProcessParam0 and Transient copies the
+// manager makes at runtime. The heat vision ones are those with an m_HeatVisionMapping (the
+// heat palette texture); m_bHeatVisionEnable is set only on the runtime copies. The
+// current mode's distortion reaches the shader through LocalPlayer and Canvas
+// (m_fDistortionStrength/Scale); changing the params takes effect on the next frame.
+//
+// Lens distortion, in the shader (DistortionParams = strength, scale): the screen position p,
+// centered (-0.5 - 0.5 on both axes), is sampled from
+//     p * (1 + (|p| * strength)^2) / scale
+// so strength bends straight lines into a barrel and scale magnifies the center to fill the
+// screen. Strength 0 and scale 1 are flat. Heat vision's 1.3 and 1.8 magnify the center 1.8x.
+namespace Vegas2::Rendering::PostProcessParam
+{
+inline constexpr const char* Class = "R6PostProcessParam";
+inline constexpr const char* ClassOuter = "Engine";  // the class object's package
+inline constexpr const char* HeatVisionMappingProperty = "m_HeatVisionMapping";      // ObjectProperty
+inline constexpr const char* DistortionStrengthProperty = "m_fDistortionStrength";  // FloatProperty
+inline constexpr const char* DistortionScaleProperty = "m_fDistortionScale";        // FloatProperty
+
+// Every heat vision param, in every health state.
+inline constexpr float HeatDistortionStrength = 1.3f;
+inline constexpr float HeatDistortionScale = 1.8f;
+// Night vision's, for comparison: 0.5 and 1.12.
+}  // namespace Vegas2::Rendering::PostProcessParam

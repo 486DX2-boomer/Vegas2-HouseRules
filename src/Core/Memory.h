@@ -74,6 +74,26 @@ inline bool SafeRead(const void* p, T& out)
     return SafeRead(p, &out, sizeof(T));
 }
 
+// The write counterpart of SafeRead, for game data fields (not code: see Patch.h).
+inline bool SafeWrite(void* p, const void* in, size_t n)
+{
+    __try
+    {
+        memcpy(p, in, n);
+        return true;
+    }
+    __except (EXCEPTION_EXECUTE_HANDLER)
+    {
+        return false;
+    }
+}
+
+template <typename T>
+inline bool SafeWrite(void* p, const T& in)
+{
+    return SafeWrite(p, &in, sizeof(T));
+}
+
 namespace MemoryDetail
 {
 // Parses "AA BB ?? CC" into bytes + mask. Returns pattern length.
