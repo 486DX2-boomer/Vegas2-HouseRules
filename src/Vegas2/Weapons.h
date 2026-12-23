@@ -388,6 +388,16 @@ namespace Vegas2::Weapons::Magazines
 inline constexpr const char* NormalSizeProperty = "m_iNormalMagSize";              // IntProperty
 inline constexpr const char* HighCapacitySizeProperty = "m_iHighCapacityMagSize";  // IntProperty
 
+// What a weapon can be fitted with: one EWeaponAttachment byte per slot (see
+// Inventory::Attachments). Only pistols, submachine guns and assault rifles offer the
+// high-capacity magazine; the others' high-capacity sizes are never used. In vanilla it adds 10
+// rounds to assault rifles and submachine guns (8 to the MAC-11) and 3 to pistols (7 to the
+// Glock 18, 2 to the Desert Eagle).
+inline constexpr const char* const AttachmentProperties[] = { "m_eAttachmentBuiltIn", "m_eAttachmentOption1",
+                                                              "m_eAttachmentOption2", "m_eAttachmentOption3",
+                                                              "m_eAttachmentOption4" };
+inline constexpr int HighCapacityAttachment = 2;  // EAttachment_HighCapacityMag
+
 struct Magazine
 {
     const char* weapon;  // as in Ammunition's weapon lists
