@@ -24,6 +24,10 @@ inline constexpr float Thickness = 6.0f;  // VisualOptions value; the class defa
 // The weapon's laser is switched on and off from the weapon options menu (hold Reload, then
 // right), which calls this R6Weapon function (no parameters); it toggles m_bIsLaserActivated.
 inline constexpr const char* ToggleFunction = "ActivateUnderbarrelAttachment";
+// Whether a weapon takes a laser (bool SupportLaserAttachment()), and fitting one in place of its
+// current attachment (SetLaserAttachment(), no parameters). Both R6Weapon functions.
+inline constexpr const char* SupportsLaserFunction = "SupportLaserAttachment";
+inline constexpr const char* AttachFunction = "SetLaserAttachment";
 
 // How the beam is drawn: one DrawIndexedPrimitive (a 15-vertex, 16-triangle cylinder), blended
 // additive (SRCALPHA, ONE) with this pixel shader:

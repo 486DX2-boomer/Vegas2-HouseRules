@@ -449,8 +449,9 @@ public:
         using namespace Vegas2::Weapons::Gadgets::LaserSight::Alignment;
 #ifdef HOUSERULES_DEBUG_TOOLS
         CommandPipe::Register("laser",
-                              "laser [reset|toggle]  (each beam's target, in degrees off straight out of the "
-                              "laser; reset clears min/max, toggle switches the laser of the weapon in hand)",
+                              "laser [reset|toggle|attach]  (each beam's target, in degrees off straight out of "
+                              "the laser; reset clears min/max, toggle switches the laser of the weapon in hand, "
+                              "attach fits one if the weapon takes it)",
                               [](const CommandPipe::RequestPtr& r) { OnLaserCommand(r); });
 #endif
         if (uint8_t* branch = FindUnique(m, AimBranchSig))
@@ -519,17 +520,31 @@ private:
         using Vegas2::Weapons::Gadgets::LaserSight::Alignment::ComponentRotation;
         namespace Engine = Vegas2::Engine;
         std::string arg = r->args.empty() ? "" : r->args[0];
-        if (arg == "toggle")
+        if (arg == "toggle" || arg == "attach")
         {
-            using namespace Vegas2::Actors;
+            using namespace Vegas2::Weapons::Gadgets::LaserSight;
+            using Vegas2::Weapons::Inventory::WeaponClass;
+            namespace Actors = Vegas2::Actors;
             std::string error;
-            uint8_t* weapon = CommandListener::ObjectProperty(CommandListener::LocalPawn(), Pawn::Class,
-                                                              Pawn::WeaponProperty);
-            if (!CommandListener::Call(weapon, Vegas2::Weapons::Inventory::WeaponClass,
-                                       Vegas2::Weapons::Gadgets::LaserSight::ToggleFunction, nullptr, 0, error))
+            uint8_t* weapon = CommandListener::ObjectProperty(CommandListener::LocalPawn(), Actors::Pawn::Class,
+                                                              Actors::Pawn::WeaponProperty);
+            if (arg == "toggle")
+            {
+                if (!CommandListener::Call(weapon, WeaponClass, ToggleFunction, nullptr, 0, error))
+                    r->Fail("%s", error.c_str());
+                else
+                    r->Reply();
+                return;
+            }
+            uint32_t supported = 0;  // UBoolProperty return value
+            if (!CommandListener::Call(weapon, WeaponClass, SupportsLaserFunction, &supported, sizeof(supported),
+                                       error) ||
+                (supported && !CommandListener::Call(weapon, WeaponClass, AttachFunction, nullptr, 0, error)))
                 r->Fail("%s", error.c_str());
             else
-                r->Reply();
+                r->Reply(CommandPipe::Json()
+                             .Str("weapon", Engine::ObjectNameOf(Engine::ClassOf(weapon)))
+                             .Bool("supported", supported != 0));
             return;
         }
         bool reset = arg == "reset";
