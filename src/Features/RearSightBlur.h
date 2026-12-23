@@ -23,7 +23,8 @@
 // AK47's rear sight is far forward (about 0.4 - 0.5 of the front sight's distance), most rifles'
 // nearer the eye (about 0.3), so they blur more.
 //
-// It fades in and out with aiming. All settings are read live.
+// It fades in and out with aiming, and stays off while in cover, where aiming is over the shoulder.
+// All settings are read live.
 #pragma once
 #include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
@@ -58,9 +59,13 @@ inline constexpr float MaxHalfRadius = 16.0f;
 inline volatile bool g_enabled;
 inline volatile float g_strength, g_maxRadius;
 
-// The weapon in hand and its FOV modifier's offset, found by Tick and read on the render thread.
+// The weapon in hand and its FOV modifier's offset, and the controller and its take-cover flag,
+// found by Tick and read on the render thread.
 inline uint8_t* volatile g_weapon;
 inline volatile int g_fovOffset = -1;
+inline uint8_t* volatile g_controller;
+inline volatile int g_coverOffset = -1;
+inline volatile uint32_t g_coverMask;
 
 // Render thread state.
 inline double g_amount;  // 0 at the hip, 1 aimed in
@@ -311,13 +316,20 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     Pass(d, g_programs.composite, w, h);
 }
 
-// Render thread, once a frame: eases the fade towards aimed in or not.
+// Render thread, once a frame: eases the fade towards aimed in or not. Aiming from cover is over
+// the shoulder, with no sights near the eye, so it doesn't count.
 inline double Fade(double seconds)
 {
     float fov = 1;
     uint8_t* weapon = g_weapon;
     int offset = g_fovOffset;
     bool aimed = weapon && offset >= 0 && SafeRead(weapon + offset, fov) && fov < 0.999f;
+    uint8_t* controller = g_controller;
+    int coverOffset = g_coverOffset;
+    uint32_t coverBits;
+    if (aimed && controller && coverOffset >= 0 && SafeRead(controller + coverOffset, coverBits) &&
+        (coverBits & g_coverMask))
+        aimed = false;
     double step = seconds / FadeSeconds;
     g_amount = aimed ? (g_amount + step < 1 ? g_amount + step : 1) : (g_amount - step > 0 ? g_amount - step : 0);
     return g_amount;
@@ -612,7 +624,19 @@ private:
         if (RearSightBlurDetail::g_fovOffset < 0)
             RearSightBlurDetail::g_fovOffset =
                 Engine::FindPropertyOffset(Inventory::WeaponClass, Aiming::FovModifierProperty, "FloatProperty");
+        if (RearSightBlurDetail::g_coverOffset < 0)
+        {
+            int offset;
+            uint32_t mask;
+            if (Engine::FindBoolProperty(Actors::R6PlayerController::Class,
+                                         Actors::R6PlayerController::TakeCoverButtonProperty, offset, mask))
+            {
+                RearSightBlurDetail::g_coverMask = mask;
+                RearSightBlurDetail::g_coverOffset = offset;
+            }
+        }
         uint8_t* controller = MouseSensitivity::LocalController();
+        RearSightBlurDetail::g_controller = controller;
         uint8_t *pawn = nullptr, *weapon = nullptr;
         if (!controller || m_pawnOffset < 0 || m_weaponOffset < 0 || !SafeRead(controller + m_pawnOffset, pawn) ||
             !Engine::IsAlive(pawn) || !SafeRead(pawn + m_weaponOffset, weapon) || !Engine::IsAlive(weapon))

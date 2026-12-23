@@ -65,7 +65,45 @@ namespace R6PlayerController
 {
 inline constexpr const char* Class = "R6PlayerController";
 inline constexpr const char* ViewRotationProperty = "m_rRotationWithoutBase";  // StructProperty, FRotator
+
+// Cover is taken by holding the take-cover button (right mouse, the left trigger) and left by
+// letting go. The flag is set for as long as the player is in cover, peeking and aiming from it
+// included; aiming from cover uses a third-person camera over the shoulder.
+inline constexpr const char* TakeCoverButtonProperty = "m_bTakeCoverButtonPress";  // BoolProperty
+
+// The button, once a frame (__thiscall, the controller): the button is held while
+// m_R6PlayerInput.m_aTakeCover >= R6ControlsConfig.m_fTakeCoverButtonPressThreshold (0.25); it
+// sets or clears the flag, then calls the press (vtable +0x8C0) or release (+0x8C4)
+// implementation, every frame. The press takes cover from PlayerWalking at a cover segment
+// (state s_TakeCover); the release leaves it. Calling the PressTakeCoverButton native alone
+// takes cover for a frame, then the next update releases it.
+inline constexpr const char* UpdateTakeCoverButtonSig =
+    "56 8B F1 8B 8E A0 07 00 00 85 C9 0F 84 99 00 00 00 8B 01 8B 90 34 01 00 00 FF D2 85 C0 0F 85 87 00 00 00 "
+    "8B 86 F8 05 00 00 D9 80 EC 00 00 00 8B 0D ?? ?? ?? ?? D9 81 C8 01 00 00 8B 86 EC 05 00 00 DF F1 DD D8 76 2B A8";
+typedef void(__thiscall* UpdateTakeCoverButton_t)(void* controller);
+inline constexpr const char* PlayerInputProperty = "m_R6PlayerInput";  // ObjectProperty, an R6PlayerInput
+inline constexpr const char* PlayerInputClass = "R6PlayerInput";
+inline constexpr const char* TakeCoverAxisProperty = "m_aTakeCover";  // FloatProperty, 0 - 1
+// RequestTakeCoverPeekAction(ETakeCover ePeekMode, bool bTryAim), script: lean or peek out of
+// cover (what pushing towards a cover edge does). Parameters: the byte at 0, the bool at 4.
+inline constexpr const char* RequestPeekFunction = "RequestTakeCoverPeekAction";
 }  // namespace R6PlayerController
+
+// The pawn's cover action (ETakeCover, a byte each): what it wants, what it comes from, what it
+// is going to and the replicated current one. Leaning right out of cover, recorded:
+// Ready -> (wants PeekRight, from Ready, desired PeekRight) -> back with (Ready, PeekRight, Ready).
+namespace R6Pawn
+{
+inline constexpr const char* Class = "R6Pawn";
+inline constexpr const char* WantsTakeCoverActionProperty = "m_eWantsToTakeCoverAction";
+inline constexpr const char* FromTakeCoverActionProperty = "m_eFromTakeCoverAction";
+inline constexpr const char* DesiredTakeCoverActionProperty = "m_eDesiredTakeCoverAction";
+inline constexpr const char* RepTakeCoverActionProperty = "m_eRepTakeCoverAction";
+// ETakeCover
+inline constexpr const char* const TakeCoverActions[] = { "None",     "Ready",     "Aim",        "PeekUp",
+                                                          "PeekLeft", "PeekRight", "Transition" };
+inline constexpr int TakeCoverReady = 1, TakeCoverPeekUp = 3, TakeCoverPeekLeft = 4, TakeCoverPeekRight = 5;
+}  // namespace R6Pawn
 
 namespace Hud
 {

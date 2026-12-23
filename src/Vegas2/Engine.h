@@ -161,6 +161,22 @@ inline int FindPropertyOffset(const char* ownerClass, const char* property, cons
     return p && SafeRead(p + PropertyOffset, offset) ? offset : -1;
 }
 
+// A BoolProperty's value is one bit of a 32-bit word at its Offset; several bools share a word.
+inline constexpr size_t BoolPropertyBitMask = 0x78;  // uint32 on the UBoolProperty
+
+// Offset and bit of a bool property's value inside objects of ownerClass; false if not found.
+inline bool FindBoolProperty(const char* ownerClass, const char* property, int& offset, uint32_t& mask)
+{
+    uint8_t* p = FindObject("BoolProperty", ownerClass, property);
+    int32_t o;
+    uint32_t m;
+    if (!p || !SafeRead(p + PropertyOffset, o) || !SafeRead(p + BoolPropertyBitMask, m) || !m)
+        return false;
+    offset = o;
+    mask = m;
+    return true;
+}
+
 // True if object is still the live object at its index (not destroyed or replaced).
 inline bool IsAlive(const uint8_t* object)
 {
