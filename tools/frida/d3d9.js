@@ -43,7 +43,8 @@ function findDevice() {
     for (let i = 0; i < u.length; i++) {
       if (u[i] < 0x10000) continue;
       const p = ptr(u[i]);
-      let vt; try { vt = p.readPointer(); if (!inD3D9(vt) || !inD3D9(vt.readPointer())) continue; } catch (e) { continue; }
+      // The vtable can be on the heap (the system d3d9.dll copies it per device); its methods are in d3d9.dll.
+      let vt; try { vt = p.readPointer(); if (!inD3D9(vt.readPointer())) continue; } catch (e) { continue; }
       out.writePointer(NULL);
       let hr;
       try { hr = vfn(p, VT.QueryInterface, 'int', ['pointer', 'pointer'])(iid, out); } catch (e) { continue; }

@@ -89,7 +89,8 @@ struct Targets
     IDirect3DTexture9* focus[2];     // 1x1 R32F, this frame's and last frame's
     IDirect3DTexture9* prepared;     // half size: scene color, blur radius
     IDirect3DTexture9* horizontal;   // half size: the horizontal pass's layer
-    IDirect3DTexture9* radius;       // half size: the horizontal pass's radius
+    IDirect3DTexture9* radius;       // half size: the horizontal pass's radius (in red; 64-bit like
+                                     // the layer, as native D3D9 needs for two targets at once)
     IDirect3DTexture9* layer;        // half size: the near layer
     IDirect3DTexture9* mask;         // full size: reticle coverage in alpha
     IDirect3DSurface9* maskSamples;  // the same, multisampled like the scene, when it is
@@ -178,7 +179,7 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
               CreateTarget(device, 1, 1, D3DFMT_R32F, &t.focus[1]) &&
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.prepared) &&
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.horizontal) &&
-              CreateTarget(device, hw, hh, D3DFMT_R16F, &t.radius) &&
+              CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.radius) &&
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.layer) &&
               CreateTarget(device, w, h, D3DFMT_A8R8G8B8, &t.mask) &&
               SUCCEEDED(device->CreateStateBlock(D3DSBT_ALL, &t.state));

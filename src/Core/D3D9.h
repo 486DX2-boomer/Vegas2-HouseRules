@@ -1,8 +1,9 @@
 // Finding the game's Direct3D 9 device and identifying shaders, for features that hook rendering.
 //
-// The device is found by its shape: a pointer in the exe's .data to a COM object whose vtable
-// lives in d3d9.dll (DXVK or the system one) and that answers QueryInterface for
-// IDirect3DDevice9. Device methods must only be called on the game's render thread (the device
+// The device is found by its shape: a pointer in the exe's .data to a COM object whose
+// QueryInterface lives in d3d9.dll (DXVK or the system one) and that answers QueryInterface for
+// IDirect3DDevice9. The vtable itself can be anywhere: DXVK's is in d3d9.dll, but the system
+// d3d9.dll (Windows 10) gives each device a copy of it on the heap. Device methods must only be called on the game's render thread (the device
 // isn't created multithreaded); finding it and hooking its methods is safe from any thread.
 #pragma once
 #include "Memory.h"
@@ -60,10 +61,10 @@ inline IDirect3DDevice9* FindDevice()
 
     for (size_t off = 0; off + 4 <= data.size; off += 4)
     {
-        void* p = *(void**)(data.start + off);
+        void* p;
         void* vtable;
         void* first;
-        if ((uintptr_t)p < 0x10000 || !SafeRead(p, vtable) || !Detail::InModule(vtable, base, size) ||
+        if (!SafeRead(data.start + off, p) || (uintptr_t)p < 0x10000 || !SafeRead(p, vtable) ||
             !SafeRead(vtable, first) || !Detail::InModule(first, base, size))
             continue;
         if (Detail::IsDevice((IUnknown*)p))
