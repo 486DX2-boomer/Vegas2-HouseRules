@@ -41,6 +41,7 @@ get a fresh one.
 | `[LaserSight] Hue` | `0` | Beam color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
 | `[LaserSight] Aim` | `Zeroed` | `Zeroed` = the beam is fixed to the gun, zeroed on the crosshair, and swings with the gun during reloads and commands. `Barrel` = always straight out of the laser (a few degrees off the crosshair). `Crosshair` (original) = bends towards the crosshair, but during reloads and commands follows the gun, pauses, then swings back. |
 | `[LaserSight] AlignTime` | `0.25` | Seconds the beam takes to swing between the crosshair and the gun's own direction (reloads, squad commands). Otherwise it stays on the crosshair as the gun moves. 0 = original, nearly instant at high frame rates. |
+| `[ReflexSight] Enabled` | `1` | Realistic reflex sight. In development: no effect yet. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Enabled` | `0` | Frame rate cap for testing. |
@@ -79,6 +80,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py weapon NAME` / `hr.py gadget NAME` | Give one, e.g. `weapon AK47`. Given weapons come with a cheat-sized reserve; follow with `ammo`. |
 | `hr.py ammo [LOADED [RESERVE]]` | Set the rounds of the weapon in hand (default: a full magazine, reserve unchanged). |
 | `hr.py attachment [NAME]` | The weapon in hand's attachment slots and the one fitted; with `NAME`, fit the matching one, e.g. `attachment reflex`. |
+| `hr.py reflex` | The reflex sight's last glass and dot draws: the gun's transform, the view, and the view direction in the gun's frame. |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |

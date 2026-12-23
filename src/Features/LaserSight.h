@@ -6,8 +6,8 @@
 // startup, so Tick() keeps looking for it and then keeps the value set.
 //
 // The look has no game setting (the beam's color comes from its textures), so the beam is drawn
-// with our own pixel shader instead (src/Shaders/LaserBeam.hlsl). LaserSightHooks watches which
-// pixel shader the game binds and swaps ours in for draws with the beam's shader.
+// with our own pixel shader instead (src/Shaders/LaserBeam.hlsl): LaserBeamDraw, registered with
+// D3D9Draws for the beam's shader, swaps ours in for those draws.
 //
 // Aim=Zeroed keeps the beam fixed to the gun like a real, zeroed laser: whenever the game aims it
 // at the crosshair, that rotation is remembered, and when the game would switch to the socket's
@@ -30,9 +30,8 @@
 //
 // All settings are read live.
 #pragma once
-#include "../Core/D3D9.h"
+#include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
-#include "../Core/Hook.h"
 #include "../Core/Log.h"
 #include "../Core/Patch.h"
 #include "../Shaders/LaserBeam.ps.h"
@@ -42,8 +41,9 @@
 #include "CommandListener.h"
 #endif
 
-// Direct3D hooks that draw the beam with our shader. Detours run on the game's render thread.
-class LaserSightHooks
+// Draws the beam with our shader: the handler D3D9Draws calls for draws with the beam's shader.
+// Runs on the game's render thread.
+class LaserBeamDraw
 {
 public:
     // What the shader gets from the mod: Brightness, Core, Shimmer, LengthFade, then the glow color
@@ -53,115 +53,14 @@ public:
         float values[8];
     };
 
-    // Finds the device and hooks it. False until the device exists.
-    bool Create()
-    {
-        IDirect3DDevice9* device = D3D9::FindDevice();
-        if (!device)
-            return false;
-        bool ok = m_setPixelShader.Create(D3D9::Method(device, D3D9::SetPixelShader), (void*)&SetPixelShader,
-                                          "SetPixelShader") &&
-                  m_createPixelShader.Create(D3D9::Method(device, D3D9::CreatePixelShader),
-                                             (void*)&CreatePixelShader, "CreatePixelShader") &&
-                  m_drawIndexedPrimitive.Create(D3D9::Method(device, D3D9::DrawIndexedPrimitive),
-                                                (void*)&DrawIndexedPrimitive, "DrawIndexedPrimitive");
-        if (!ok)
-        {
-            Remove();
-            return false;
-        }
-        s_active = this;
-        m_createPixelShader.Enable();
-        m_setPixelShader.Enable();
-        m_drawIndexedPrimitive.Enable();
-        Log("laser: hooked Direct3D device %p", device);
-        return true;
-    }
-
-    void Remove()
-    {
-        m_drawIndexedPrimitive.Remove();
-        m_setPixelShader.Remove();
-        m_createPixelShader.Remove();
-    }
-
     static void SetShaderSettings(const ShaderSettings& settings)
     {
         memcpy((void*)s_settings, settings.values, sizeof(settings.values));
     }
 
-private:
-    typedef HRESULT(WINAPI* SetPixelShader_t)(IDirect3DDevice9*, IDirect3DPixelShader9*);
-    typedef HRESULT(WINAPI* CreatePixelShader_t)(IDirect3DDevice9*, const DWORD*, IDirect3DPixelShader9**);
-    typedef HRESULT(WINAPI* DrawIndexedPrimitive_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, INT, UINT, UINT, UINT,
-                                                    UINT);
-
-    // Remembers which pixel shaders are the beam's, so each is hashed only once.
-    struct ShaderCache
-    {
-        enum : uint8_t { Empty, Beam, Other };
-        static const size_t Slots = 2048;
-        IDirect3DPixelShader9* shader[Slots] = {};
-        uint8_t state[Slots] = {};
-
-        size_t Slot(IDirect3DPixelShader9* s) const
-        {
-            size_t i = ((uintptr_t)s >> 4) % Slots;
-            for (size_t n = 0; n < Slots && shader[i] && shader[i] != s; n++)
-                i = (i + 1) % Slots;
-            return i;
-        }
-
-        bool IsBeam(IDirect3DPixelShader9* s)
-        {
-            using namespace Vegas2::Weapons::Gadgets::LaserSight;
-            if (!s)
-                return false;
-            size_t i = Slot(s);
-            if (shader[i] != s)
-            {
-                if (shader[i])  // full: start over
-                {
-                    memset(shader, 0, sizeof(shader));
-                    memset(state, 0, sizeof(state));
-                    i = Slot(s);
-                }
-                shader[i] = s;
-                state[i] = D3D9::ShaderHash(s, BeamPixelShader::Size) == BeamPixelShader::Hash ? Beam : Other;
-            }
-            return state[i] == Beam;
-        }
-
-        // A newly created shader can reuse a freed one's address, so check it again.
-        void Recheck(IDirect3DPixelShader9* s)
-        {
-            using namespace Vegas2::Weapons::Gadgets::LaserSight;
-            size_t i = Slot(s);
-            if (shader[i] == s)
-                state[i] = D3D9::ShaderHash(s, BeamPixelShader::Size) == BeamPixelShader::Hash ? Beam : Other;
-        }
-    };
-
-    static HRESULT WINAPI SetPixelShader(IDirect3DDevice9* device, IDirect3DPixelShader9* shader)
-    {
-        s_current = shader;
-        s_beamBound = s_cache.IsBeam(shader);
-        return s_active->m_setPixelShader.Original()(device, shader);
-    }
-
-    static HRESULT WINAPI CreatePixelShader(IDirect3DDevice9* device, const DWORD* code, IDirect3DPixelShader9** out)
-    {
-        HRESULT hr = s_active->m_createPixelShader.Original()(device, code, out);
-        if (SUCCEEDED(hr) && out && *out)
-            s_cache.Recheck(*out);
-        return hr;
-    }
-
-    static HRESULT WINAPI DrawIndexedPrimitive(IDirect3DDevice9* device, D3DPRIMITIVETYPE type, INT baseVertex,
-                                               UINT minIndex, UINT numVertices, UINT startIndex, UINT primCount)
+    static HRESULT Draw(const D3D9Draws::Draw& d)
     {
         using namespace Vegas2::Weapons::Gadgets::LaserSight;
-        auto draw = s_active->m_drawIndexedPrimitive.Original();
         // c2 = our settings, c3 = facts about the game's textures, c4 = glow color (see LaserBeam.hlsl)
         float c[12];
         memcpy(c, (const void*)s_settings, 4 * sizeof(float));
@@ -172,25 +71,24 @@ private:
         memcpy(c + 8, (const void*)(s_settings + 4), 4 * sizeof(float));
         bool original = c[0] == 1.0f && c[1] == 0.0f && c[2] == 1.0f && c[3] == 1.0f && c[8] == 1.0f &&
                         c[9] == 0.0f && c[10] == 0.0f;
-        if (!s_beamBound || original || !OurShader(device))
-            return draw(device, type, baseVertex, minIndex, numVertices, startIndex, primCount);
+        if (original || !OurShader(d))
+            return d.Original();
 
         float saved[12] = {};
-        device->GetPixelShaderConstantF(2, saved, 3);
-        auto setShader = s_active->m_setPixelShader.Original();
-        setShader(device, s_ourShader);
-        device->SetPixelShaderConstantF(2, c, 3);
-        HRESULT hr = draw(device, type, baseVertex, minIndex, numVertices, startIndex, primCount);
-        device->SetPixelShaderConstantF(2, saved, 3);
-        setShader(device, s_current);
+        d.device->GetPixelShaderConstantF(2, saved, 3);
+        d.SetPixelShader(s_ourShader);
+        d.device->SetPixelShaderConstantF(2, c, 3);
+        HRESULT hr = d.Original();
+        d.device->SetPixelShaderConstantF(2, saved, 3);
+        d.SetPixelShader(d.Shader());
         return hr;
     }
 
+private:
     // Created on first use, on the render thread. Never released: it lives as long as the device.
-    static bool OurShader(IDirect3DDevice9* device)
+    static bool OurShader(const D3D9Draws::Draw& d)
     {
-        if (!s_ourShader && !s_ourShaderFailed &&
-            FAILED(s_active->m_createPixelShader.Original()(device, (const DWORD*)LaserBeamPS, &s_ourShader)))
+        if (!s_ourShader && !s_ourShaderFailed && FAILED(d.CreatePixelShader((const DWORD*)LaserBeamPS, &s_ourShader)))
         {
             s_ourShaderFailed = true;
             Warn("laser: couldn't create the beam shader, only Thickness and AlignTime will work");
@@ -198,17 +96,9 @@ private:
         return s_ourShader != nullptr;
     }
 
-    static inline LaserSightHooks* s_active;
     static inline volatile float s_settings[8] = { 1, 0, 1, 1, 1, 0, 0, 0 };
-    static inline ShaderCache s_cache;
-    static inline IDirect3DPixelShader9* s_current;
-    static inline bool s_beamBound;
     static inline IDirect3DPixelShader9* s_ourShader;
     static inline bool s_ourShaderFailed;
-
-    FunctionHook<SetPixelShader_t> m_setPixelShader;
-    FunctionHook<CreatePixelShader_t> m_createPixelShader;
-    FunctionHook<DrawIndexedPrimitive_t> m_drawIndexedPrimitive;
 };
 
 namespace LaserAlignmentDetail
@@ -420,6 +310,8 @@ public:
     bool Install(const ModuleText& m) override
     {
         using namespace Vegas2::Weapons::Gadgets::LaserSight::Alignment;
+        namespace Beam = Vegas2::Weapons::Gadgets::LaserSight::BeamPixelShader;
+        D3D9Draws::Register(Beam::Size, Beam::Hash, &LaserBeamDraw::Draw);
 #ifdef HOUSERULES_DEBUG_TOOLS
         CommandPipe::Register("laser",
                               "laser [reset|toggle|attach]  (each beam's target, in degrees off straight out of "
@@ -457,13 +349,13 @@ public:
         if (Enabled() != m_wasEnabled)
             Log("laser: %s", Enabled() ? "on" : "off");
         m_wasEnabled = Enabled();
-        LaserSightHooks::ShaderSettings s = { { 1, 0, 1, 1, 1, 0, 0, 0 } };  // the original look
+        LaserBeamDraw::ShaderSettings s = { { 1, 0, 1, 1, 1, 0, 0, 0 } };  // the original look
         if (Enabled())
         {
             s = { { m_brightness, m_core, m_shimmer, m_lengthFade } };
             GlowColor(s.values + 4);
         }
-        LaserSightHooks::SetShaderSettings(s);
+        LaserBeamDraw::SetShaderSettings(s);
         LaserAlignmentDetail::g_alignTime = Enabled() ? m_alignTime : 0.0f;
         LaserAlignmentDetail::g_zeroed = Enabled() && m_aim == Zeroed;
         ApplyAim();
@@ -475,8 +367,8 @@ public:
 
     void Tick() override
     {
-        if (!m_hooked)
-            m_hooked = m_hooks.Create();
+        if (!m_drawsAcquired)
+            m_drawsAcquired = D3D9Draws::Acquire();
         ApplyThickness();
     }
 
@@ -484,8 +376,9 @@ public:
     {
         m_aimPatch.Restore();
         m_alignPatch.Restore();
-        m_hooks.Remove();
-        m_hooked = false;
+        if (m_drawsAcquired)
+            D3D9Draws::Release();
+        m_drawsAcquired = false;
         RestoreThickness();
         m_config = nullptr;
     }
@@ -713,8 +606,7 @@ private:
     float    m_original = 0;
     bool     m_haveOriginal = false;
 
-    LaserSightHooks m_hooks;
-    bool m_hooked = false;
+    bool m_drawsAcquired = false;
     Patch m_alignPatch;
     uint8_t* m_aimBranch = nullptr;
     Patch m_aimPatch;

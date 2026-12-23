@@ -44,11 +44,14 @@ list (or pass the folder as an argument). It refuses while the game is running, 
 
 ### Hooks and patches
 - Every function hook goes through MinHook (`third_party/minhook`), wrapped by `Core/Hook.h`.
+- MinHook hooks a function only once, so the Direct3D device's draw methods are hooked once, in
+  `Core/D3D9Draws.h`: a feature registers a handler for a game pixel shader (by its bytecode)
+  instead of hooking the device itself.
 - MinHook only hooks function entry points. Patches in the middle of a function (replacing an
   instruction block, rewriting a jump) use `Core/Patch.h`.
 - Each feature owns its hooks and patches: it installs them, and it removes them in its own
   cleanup. When a feature has function hooks, they're grouped in a private class
-  `<Feature>Hooks` (e.g. `LaserSightHooks`) held as a member of the feature class. A
+  `<Feature>Hooks` (e.g. `WalkStatsHooks`) held as a member of the feature class. A
   data-only feature doesn't need one.
 - Find every hook and patch site by byte signature at startup and check it before writing. If
   anything doesn't match, the feature disables itself and logs why. The game keeps running

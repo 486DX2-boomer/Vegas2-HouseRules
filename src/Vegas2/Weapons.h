@@ -108,6 +108,57 @@ inline constexpr int SocketTarget[3] = { 0, 0x8000, 0 };  // Pitch, Yaw, Roll
 }  // namespace Alignment
 }  // namespace Vegas2::Weapons::Gadgets::LaserSight
 
+// The reflex sight (EAttachment_ReflexSights, see Inventory::Attachments). In first person it is
+// drawn as the sight's body (660 vertices, the gun's usual shaders), then two meshes blended
+// over the scene (SRCALPHA, INVSRCALPHA) without writing depth:
+//
+//   the glass  56 vertices, 52 triangles: a cubemap reflection at a fixed alpha of 0.13, tinted
+//              by a 128x128 DXT1 texture (a brownish disc). No dot in either texture.
+//   the dot    14 vertices, 12 triangles, drawn right after the glass: a 64x64 DXT1 texture with
+//              a 4x4-pixel red dot (189, 20, 16) in the middle, faded with distance by its
+//              material. The dot is painted on its mesh, so it stays put on the glass however
+//              the sight is viewed.
+//
+// Both draws use the same vertex shader, whose constants include the gun mesh's transform. The
+// pixel shaders are identified by their bytecode.
+namespace Vegas2::Weapons::Gadgets::ReflexSight
+{
+namespace GlassPixelShader
+{
+inline constexpr unsigned Size = 1024;
+inline constexpr uint64_t Hash = 0x09cd097c54a7bf4bull;  // FNV-1a 64 of the bytecode
+}  // namespace GlassPixelShader
+
+namespace DotPixelShader
+{
+inline constexpr unsigned Size = 716;
+inline constexpr uint64_t Hash = 0x42fc2ac3d0a8fee5ull;
+}  // namespace DotPixelShader
+
+// Vertex shader constant registers of both draws (float4 each). LocalToWorld's rows are the gun
+// mesh's local X, Y and Z axes and its origin, in world space: world = x*c0 + y*c1 + z*c2 + c3.
+// The gun points along its local -X.
+namespace VertexConstants
+{
+inline constexpr int LocalToWorld = 0;          // 4 registers
+inline constexpr int ViewProjectionMatrix = 4;  // 4 registers
+inline constexpr int WorldToLocal = 8;          // 3 registers
+inline constexpr int CameraPosition = 12;
+inline constexpr int Eye = 15;
+inline constexpr int Count = 16;
+}  // namespace VertexConstants
+
+// The line of sight while aiming (measured on the 552 Commando at 2560x1440; the game's dot is
+// then on the screen center): the view runs along the gun's -X tilted 0.90 degrees towards its
+// +Z (0.92 with the view level), with no sideways part, and the eye sits on the gun's center
+// line, at about (31.9, 0, 3.06) in the gun's frame. Steady while aiming; at the hip the view is
+// about 4.4 degrees off the gun's -X.
+namespace SightLine
+{
+inline constexpr float UpDegrees = 0.90f;
+}  // namespace SightLine
+}  // namespace Vegas2::Weapons::Gadgets::ReflexSight
+
 // What the player carries. Weapons and gadgets are R6Weapon and R6Gadget subclasses, loaded with
 // each map.
 namespace Vegas2::Weapons::Inventory

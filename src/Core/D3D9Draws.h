@@ -1,0 +1,243 @@
+// Shared Direct3D draw hooks, for features that change how particular game draws are rendered.
+//
+// MinHook hooks a function only once, so the device's SetPixelShader, CreatePixelShader and
+// DrawIndexedPrimitive are hooked here, once, for every feature. A feature registers a handler
+// for a game pixel shader, identified by its bytecode (size and FNV-1a 64 hash, see
+// D3D9::ShaderHash), and the handler is called in place of every DrawIndexedPrimitive made with
+// that shader bound. Other draws pass straight through.
+//
+//   Register   at Install: the shader and its handler. Handlers stay registered; a feature that
+//              is switched off has its handler draw as the game would (Draw::Original).
+//   Acquire    from Apply or Tick until it returns true: false until the device exists. The hooks
+//              are created by the first successful Acquire.
+//   Release    in Remove, once per successful Acquire. The last one removes the hooks.
+//
+// Handlers run on the render thread, inside the game's draw call.
+#pragma once
+#include "D3D9.h"
+#include "Hook.h"
+#include "Log.h"
+
+namespace D3D9Draws
+{
+// One DrawIndexedPrimitive, with the game's arguments.
+struct Draw
+{
+    IDirect3DDevice9* device;
+    D3DPRIMITIVETYPE  type;
+    INT               baseVertex;
+    UINT              minIndex, numVertices, startIndex, primCount;
+
+    HRESULT Original() const;                      // the draw as the game made it
+    IDirect3DPixelShader9* Shader() const;         // the game's pixel shader for it
+    void SetPixelShader(IDirect3DPixelShader9* shader) const;  // without going through the hub
+    HRESULT CreatePixelShader(const DWORD* code, IDirect3DPixelShader9** out) const;
+};
+
+// Called in place of the draw; returns what the draw should (normally d.Original()'s result).
+typedef HRESULT (*Handler)(const Draw& d);
+
+namespace Detail
+{
+typedef HRESULT(WINAPI* SetPixelShader_t)(IDirect3DDevice9*, IDirect3DPixelShader9*);
+typedef HRESULT(WINAPI* CreatePixelShader_t)(IDirect3DDevice9*, const DWORD*, IDirect3DPixelShader9**);
+typedef HRESULT(WINAPI* DrawIndexedPrimitive_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, INT, UINT, UINT, UINT, UINT);
+
+struct Registration
+{
+    UINT     size;
+    uint64_t hash;
+    Handler  handler;
+};
+inline Registration g_registered[8];
+inline volatile LONG g_count;       // entries of g_registered in use; written before it's raised
+inline volatile LONG g_generation;  // raised by Register: the render thread then forgets the cache
+
+inline FunctionHook<SetPixelShader_t>       g_setPixelShader;
+inline FunctionHook<CreatePixelShader_t>    g_createPixelShader;
+inline FunctionHook<DrawIndexedPrimitive_t> g_drawIndexedPrimitive;
+inline int  g_refs;
+inline bool g_hooked;
+
+// Render thread state.
+inline IDirect3DPixelShader9* g_current;  // last shader the game bound
+inline Handler g_currentHandler;          // its handler, or nullptr
+
+// Which handler each pixel shader has, so each is hashed only once.
+struct ShaderCache
+{
+    static const size_t Slots = 2048;
+    static const uint8_t Unknown = 0, None = 0xFF;  // else 1 + index into g_registered
+    IDirect3DPixelShader9* shader[Slots] = {};
+    uint8_t entry[Slots] = {};
+    LONG generation = 0;
+
+    size_t Slot(IDirect3DPixelShader9* s) const
+    {
+        size_t i = ((uintptr_t)s >> 4) % Slots;
+        for (size_t n = 0; n < Slots && shader[i] && shader[i] != s; n++)
+            i = (i + 1) % Slots;
+        return i;
+    }
+
+    static uint8_t Identify(IDirect3DPixelShader9* s)
+    {
+        UINT size = 0;
+        if (FAILED(s->GetFunction(nullptr, &size)))
+            return None;
+        uint64_t hash = 0;
+        LONG count = g_count;
+        for (LONG i = 0; i < count; i++)
+        {
+            if (g_registered[i].size != size)
+                continue;
+            if (!hash)
+                hash = D3D9::ShaderHash(s, size);
+            if (hash == g_registered[i].hash)
+                return (uint8_t)(1 + i);
+        }
+        return None;
+    }
+
+    Handler Find(IDirect3DPixelShader9* s)
+    {
+        if (!s)
+            return nullptr;
+        if (generation != g_generation)
+        {
+            Clear();
+            generation = g_generation;
+        }
+        size_t i = Slot(s);
+        if (shader[i] != s)
+        {
+            if (shader[i])  // full: start over
+            {
+                Clear();
+                i = Slot(s);
+            }
+            shader[i] = s;
+            entry[i] = Identify(s);
+        }
+        return entry[i] == None ? nullptr : g_registered[entry[i] - 1].handler;
+    }
+
+    // A newly created shader can reuse a freed one's address, so identify it again.
+    void Recheck(IDirect3DPixelShader9* s)
+    {
+        size_t i = Slot(s);
+        if (shader[i] == s)
+            entry[i] = Identify(s);
+    }
+
+    void Clear()
+    {
+        memset(shader, 0, sizeof(shader));
+        memset(entry, 0, sizeof(entry));
+    }
+};
+inline ShaderCache g_cache;
+
+inline HRESULT WINAPI SetPixelShader(IDirect3DDevice9* device, IDirect3DPixelShader9* shader)
+{
+    g_current = shader;
+    g_currentHandler = g_cache.Find(shader);
+    return g_setPixelShader.Original()(device, shader);
+}
+
+inline HRESULT WINAPI CreatePixelShader(IDirect3DDevice9* device, const DWORD* code, IDirect3DPixelShader9** out)
+{
+    HRESULT hr = g_createPixelShader.Original()(device, code, out);
+    if (SUCCEEDED(hr) && out && *out)
+        g_cache.Recheck(*out);
+    return hr;
+}
+
+inline HRESULT WINAPI DrawIndexedPrimitive(IDirect3DDevice9* device, D3DPRIMITIVETYPE type, INT baseVertex,
+                                           UINT minIndex, UINT numVertices, UINT startIndex, UINT primCount)
+{
+    if (Handler handler = g_currentHandler)
+        return handler(Draw{ device, type, baseVertex, minIndex, numVertices, startIndex, primCount });
+    return g_drawIndexedPrimitive.Original()(device, type, baseVertex, minIndex, numVertices, startIndex,
+                                             primCount);
+}
+
+inline void RemoveHooks()
+{
+    g_drawIndexedPrimitive.Remove();
+    g_setPixelShader.Remove();
+    g_createPixelShader.Remove();
+    g_hooked = false;
+}
+}  // namespace Detail
+
+inline HRESULT Draw::Original() const
+{
+    return Detail::g_drawIndexedPrimitive.Original()(device, type, baseVertex, minIndex, numVertices, startIndex,
+                                                     primCount);
+}
+
+inline IDirect3DPixelShader9* Draw::Shader() const
+{
+    return Detail::g_current;
+}
+
+inline void Draw::SetPixelShader(IDirect3DPixelShader9* shader) const
+{
+    Detail::g_setPixelShader.Original()(device, shader);
+}
+
+inline HRESULT Draw::CreatePixelShader(const DWORD* code, IDirect3DPixelShader9** out) const
+{
+    return Detail::g_createPixelShader.Original()(device, code, out);
+}
+
+// False if the table is full.
+inline bool Register(UINT size, uint64_t hash, Handler handler)
+{
+    using namespace Detail;
+    LONG i = g_count;
+    if (i >= (LONG)(sizeof(g_registered) / sizeof(g_registered[0])))
+    {
+        Warn("d3d9: too many shader handlers");
+        return false;
+    }
+    g_registered[i] = { size, hash, handler };
+    InterlockedExchange(&g_count, i + 1);
+    InterlockedIncrement(&g_generation);
+    return true;
+}
+
+inline bool Acquire()
+{
+    using namespace Detail;
+    if (!g_hooked)
+    {
+        IDirect3DDevice9* device = D3D9::FindDevice();
+        if (!device)
+            return false;
+        bool ok = g_setPixelShader.Create(D3D9::Method(device, D3D9::SetPixelShader), (void*)&SetPixelShader,
+                                          "SetPixelShader") &&
+                  g_createPixelShader.Create(D3D9::Method(device, D3D9::CreatePixelShader),
+                                             (void*)&CreatePixelShader, "CreatePixelShader") &&
+                  g_drawIndexedPrimitive.Create(D3D9::Method(device, D3D9::DrawIndexedPrimitive),
+                                                (void*)&DrawIndexedPrimitive, "DrawIndexedPrimitive");
+        if (!ok || !g_createPixelShader.Enable() || !g_setPixelShader.Enable() || !g_drawIndexedPrimitive.Enable())
+        {
+            RemoveHooks();
+            return false;
+        }
+        g_hooked = true;
+        Log("d3d9: hooked device %p", device);
+    }
+    g_refs++;
+    return true;
+}
+
+inline void Release()
+{
+    using namespace Detail;
+    if (g_refs > 0 && --g_refs == 0)
+        RemoveHooks();
+}
+}  // namespace D3D9Draws
