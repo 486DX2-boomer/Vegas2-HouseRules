@@ -170,6 +170,9 @@ inline constexpr int Count = 16;
 //   MK46          up 0.86  sideways -0.01   eye (33.3,  0.0,  3.05)
 //
 // At the hip the view is 4.2 - 4.7 degrees off the gun's -X (the M3: 1.2).
+//
+// Aiming while leaning out of cover also zooms in, but the camera is then over the shoulder: on
+// the 552 the eye was at (72.5, -20.8, 10.5) in the gun's frame, to the side the player leans.
 
 // Whether the player is aimed in, from R6Weapon fields (no script calls, so readable from any
 // thread). Aiming in or out takes 0.2 s: m_fScopeTransitionTimer counts down from 0.2 to 0

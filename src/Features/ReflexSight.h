@@ -9,8 +9,10 @@
 // game's dot.
 //
 // The sight line depends on the weapon's aiming pose, so it is learned in play: while the player
-// is fully aimed in and the gun holds still, the view direction in the gun's frame is the sight
-// line (the game's dot is then on the screen center). It is kept per weapon class for the
+// is fully aimed in from first person and the gun holds still, the view direction in the gun's
+// frame is the sight line (the game's dot is then on the screen center). Aiming from cover zooms
+// in too, but from over the shoulder, so learning also needs the eye where first-person aiming
+// puts it. It is kept per weapon class for the
 // session. A weapon not aimed with yet uses DefaultUpDegrees.
 //
 // The glass and dot draws are recognised by their pixel shaders (through D3D9Draws). In debug
@@ -39,6 +41,10 @@ inline constexpr double DefaultUpDegrees = 0.9;
 // Aimed in and the view within this angle of the last frame's for this long: learn the sight line.
 inline constexpr double SteadyDegrees = 0.01;
 inline constexpr double SteadySeconds = 0.15;
+// First-person aiming puts the eye on the gun's center line, 29.3 - 34.2 units behind its origin
+// (see Vegas2::Weapons::Gadgets::ReflexSight); over the shoulder it is far off both.
+inline constexpr double FirstPersonEyeOffCenter = 2.0;
+inline constexpr double FirstPersonEyeBehind = 50.0;
 // Only the first-person sight: the gun's origin is about 35 units from the eye then, while other
 // people's sights (the squad's, enemies') are much further away.
 inline constexpr float NearDistance = 100.0f;
@@ -129,6 +135,17 @@ inline double AngleBetween(const SightLine& a, const SightLine& b)
     return atan2(sqrt(cx * cx + cy * cy + cz * cz), u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) * Degrees;
 }
 
+// Where the eye is in the gun's frame (local units from the gun's origin along its axes).
+inline void EyeInGun(const Constants& k, double* out)
+{
+    using namespace Vegas2::Weapons::Gadgets::ReflexSight::VertexConstants;
+    float toEye[3];
+    for (int i = 0; i < 3; i++)
+        toEye[i] = k.c[Eye][i] - k.c[LocalToWorld + 3][i];
+    for (int a = 0; a < 3; a++)
+        out[a] = Dot(toEye, k.c[LocalToWorld + a]) / Dot(k.c[LocalToWorld + a], k.c[LocalToWorld + a]);
+}
+
 // Fully aimed in: no aiming transition running, and the first-person FOV zoomed in.
 inline bool Aimed(uint8_t* weapon)
 {
@@ -145,7 +162,9 @@ inline SightLine Learn(const Constants& k, LONGLONG now)
     uint8_t* object = g_weapon.object;
     std::string name = g_weapon.name;
     ReleaseSRWLockShared(&g_lock);
-    bool aimed = Aimed(object);
+    double eye[3];
+    EyeInGun(k, eye);
+    bool aimed = Aimed(object) && fabs(eye[1]) < FirstPersonEyeOffCenter && eye[0] > 0 && eye[0] < FirstPersonEyeBehind;
     SightLine view = ViewInGun(k);
     bool steady = aimed && g_haveLast && AngleBetween(view, g_last) < SteadyDegrees;
     if (!steady)
@@ -157,11 +176,18 @@ inline SightLine Learn(const Constants& k, LONGLONG now)
     bool learn = steady && !name.empty() && (double)(now - g_steadySince) / (double)freq.QuadPart >= SteadySeconds;
     AcquireSRWLockExclusive(&g_lock);
     g_aimed = aimed;
+    auto it = g_learned.find(name);
+    bool changed = learn && (it == g_learned.end() || AngleBetween(it->second, view) > 0.02);
     if (learn)
         g_learned[name] = view;
-    auto it = g_learned.find(name);
+    it = g_learned.find(name);
     SightLine line = it != g_learned.end() ? it->second : DefaultSightLine();
     ReleaseSRWLockExclusive(&g_lock);
+    if (changed)
+    {
+        Log("reflex: %s sight line up %+.3f sideways %+.3f degrees, eye at (%.2f, %.2f, %.2f) in the gun's frame",
+            name.c_str(), view.UpDegrees(), view.SidewaysDegrees(), eye[0], eye[1], eye[2]);
+    }
     return line;
 }
 
