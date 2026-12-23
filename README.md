@@ -44,8 +44,8 @@ get a fresh one.
 | `[ReflexSight] Enabled` | `1` | Realistic reflex sight: the dot sits at infinity along the sight's line, so it moves across the glass and leaves it when you aren't looking straight through the sight. Each weapon's sight line is learned the first time you aim with it. |
 | `[ReflexSight] Size` | `6` | Dot size in MOA, 0.5 - 20. Keeps that angular size at any zoom (6 MOA is about 4.7 pixels at 1440p while aiming). |
 | `[ReflexSight] MinSize` | `2` | Smallest dot in pixels across, 0 - 20, so small dots stay visible at low resolutions. |
-| `[ReflexSight] Brightness` | `1.5` | Dot and glow, 0 - 10. Higher values widen the glow more than they brighten the dot. |
-| `[ReflexSight] Core` | `0.25` | White-hot center, 0 - 10. 0 = off, for the deepest red. |
+| `[ReflexSight] Brightness` | `1.4` | Dot and glow, 0 - 10. Higher values widen the glow more than they brighten the dot. |
+| `[ReflexSight] Core` | `0.8` | White-hot center, 0 - 10. 0 = off, for the deepest red. |
 | `[ReflexSight] Color` | `Red` | `Red`, `Green`, or `Custom` to use `Hue`. |
 | `[ReflexSight] Hue` | `0` | Dot color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
