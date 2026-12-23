@@ -5,8 +5,9 @@
 // leaves it as the eye moves off the axis, instead of the game's dot painted on the glass.
 //
 // So far, debug builds only: the glass and dot draws are recognised by their pixel shaders
-// (through D3D9Draws), their vertex shader constants are recorded, and the `reflex` command
-// reports them with the view direction in the gun's own frame, to find the sight's axis.
+// (through D3D9Draws), the first-person sight's vertex shader constants are recorded, and the
+// `reflex` command reports them with the view direction in the gun's own frame, to find the
+// sight's axis.
 #pragma once
 #include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
@@ -28,11 +29,20 @@ struct Constants
 inline SRWLOCK g_lock = SRWLOCK_INIT;
 inline Constants g_glass, g_dot;
 
+// Only the first-person sight: the gun's origin is about 35 units from the eye then, while other
+// people's sights (the squad's, enemies') are much further away.
+inline constexpr float NearDistance = 100.0f;
+
 inline void Record(const D3D9Draws::Draw& d, Constants& out)
 {
     using namespace Vegas2::Weapons::Gadgets::ReflexSight;
     Constants now;
     if (FAILED(d.device->GetVertexShaderConstantF(0, &now.c[0][0], VertexConstants::Count)))
+        return;
+    const float* origin = now.c[VertexConstants::LocalToWorld + 3];
+    const float* eye = now.c[VertexConstants::Eye];
+    float dx = origin[0] - eye[0], dy = origin[1] - eye[1], dz = origin[2] - eye[2];
+    if (dx * dx + dy * dy + dz * dz > NearDistance * NearDistance)
         return;
     LARGE_INTEGER t;
     QueryPerformanceCounter(&t);
@@ -141,7 +151,7 @@ public:
         D3D9Draws::Register(GlassPixelShader::Size, GlassPixelShader::Hash, &ReflexSightDetail::GlassDraw);
         D3D9Draws::Register(DotPixelShader::Size, DotPixelShader::Hash, &ReflexSightDetail::DotDraw);
         CommandPipe::Register("reflex",
-                              "reflex  (the reflex sight's last glass and dot draws: the gun's transform, the view, "
+                              "reflex  (the first-person reflex sight's last glass and dot draws: the gun's transform, the view, "
                               "and the view direction in the gun's frame)",
                               [](const CommandPipe::RequestPtr& r) { ReflexSightDetail::OnReflexCommand(r); });
 #endif
