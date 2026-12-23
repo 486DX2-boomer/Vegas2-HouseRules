@@ -130,10 +130,10 @@ protected:
         v.Float("Spread", m_spread, 1.0f, 0.0f, 10.0f,
                 "How far the spread pushes the arrows out, 0 - 10. 1 = the game's own scale, where the\n"
                 "arrows mark about the farthest a shot can land; 0 = a fixed crosshair.");
-        v.Float("FadeStart", m_fadeStart, 0.75f, 0.0f, 20.0f,
+        v.Float("FadeStart", m_fadeStart, 4.5f, 0.0f, 20.0f,
                 "Spread in degrees at which the crosshair starts to fade out, 0 - 20. For scale: about 0.2\n"
                 "at rest, 0.6 after a single shot, 0.8 in a fast turn, 6.6 walking.");
-        v.Float("FadeEnd", m_fadeEnd, 1.0f, 0.0f, 20.0f,
+        v.Float("FadeEnd", m_fadeEnd, 7.0f, 0.0f, 20.0f,
                 "Spread in degrees at which the crosshair is gone, 0 - 20. Set both to 20 to never fade\n"
                 "(the game still fades it while moving).");
     }
@@ -143,6 +143,6 @@ private:
     Patch    m_patch;
     int      m_size = 12;
     float    m_spread = 1.0f;
-    float    m_fadeStart = 0.75f;
-    float    m_fadeEnd = 1.0f;
+    float    m_fadeStart = 4.5f;
+    float    m_fadeEnd = 7.0f;
 };

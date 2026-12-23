@@ -57,8 +57,8 @@ get a fresh one.
 | `[Crosshair] Enabled` | `1` | The crosshair shows the weapon's spread: tight when the shot is settled, wider while firing and turning, and faded out when the spread is too wide to aim with. 0 = original, which mostly shows the auto-aim radius and so widens as the aim settles. |
 | `[Crosshair] Size` | `12` | Gap between the center and the arrows at the smallest spread, in pixels, 0 - 200. The original's settled crosshair has about 22. |
 | `[Crosshair] Spread` | `1` | How far the spread pushes the arrows out, 0 - 10. 1 = the game's own scale, where the arrows mark about the farthest a shot can land; 0 = a fixed crosshair. |
-| `[Crosshair] FadeStart` | `0.75` | Spread in degrees at which the crosshair starts to fade out, 0 - 20. About 0.2 at rest, 0.6 after a single shot, 0.8 in a fast turn, 6.6 walking. |
-| `[Crosshair] FadeEnd` | `1` | Spread in degrees at which the crosshair is gone, 0 - 20. Both 20 = never (the game still fades it while moving). |
+| `[Crosshair] FadeStart` | `4.5` | Spread in degrees at which the crosshair starts to fade out, 0 - 20. About 0.2 at rest, 0.6 after a single shot, 0.8 in a fast turn, 6.6 walking. |
+| `[Crosshair] FadeEnd` | `7` | Spread in degrees at which the crosshair is gone, 0 - 20. Both 20 = never (the game still fades it while moving). |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Enabled` | `0` | Frame rate cap for testing. |
