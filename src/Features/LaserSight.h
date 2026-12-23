@@ -25,6 +25,9 @@
 // the beam behind the gun when zooming in or out. Both are patches inside a function, so they use
 // Patch.
 //
+// Enabled=0 gives the original laser sight, live: the shader hook passes the beam through, the
+// easing code does the game's own halving, the aim patch is undone and the thickness put back.
+//
 // All settings are read live.
 #pragma once
 #include "../Core/D3D9.h"
@@ -417,6 +420,7 @@ public:
         static const char* const colors[] = { "Red", "Green", "Custom" };
         static const char* const aims[] = { "Zeroed", "Barrel", "Crosshair" };
         v.Section("LaserSight", nullptr);
+        v.Bool("Enabled", m_enabled, true, "1 = on, 0 = original laser sight (the settings below are ignored).");
         v.Float("Thickness", m_thickness, 2.0f, 0.1f, 20.0f, "Beam thickness. The original game uses 6.");
         v.Float("Brightness", m_brightness, 2.0f, 0.0f, 10.0f,
                 "Glow of the beam. 1 = original. Higher values widen the glow more than they brighten it;\n"
@@ -481,17 +485,28 @@ public:
 
     void Apply() override
     {
-        LaserSightHooks::ShaderSettings s = { { m_brightness, m_core, m_shimmer, m_lengthFade } };
-        GlowColor(s.values + 4);
+        if (m_enabled != m_wasEnabled)
+            Log("laser: %s", m_enabled ? "on" : "off");
+        m_wasEnabled = m_enabled;
+        LaserSightHooks::ShaderSettings s = { { 1, 0, 1, 1, 1, 0, 0, 0 } };  // the original look
+        if (m_enabled)
+        {
+            s = { { m_brightness, m_core, m_shimmer, m_lengthFade } };
+            GlowColor(s.values + 4);
+        }
         LaserSightHooks::SetShaderSettings(s);
-        LaserAlignmentDetail::g_alignTime = m_alignTime;
-        LaserAlignmentDetail::g_zeroed = m_aim == Zeroed;
+        LaserAlignmentDetail::g_alignTime = m_enabled ? m_alignTime : 0.0f;
+        LaserAlignmentDetail::g_zeroed = m_enabled && m_aim == Zeroed;
         ApplyAim();
+        if (!m_enabled)
+            RestoreThickness();
         Tick();
     }
 
     void Tick() override
     {
+        if (!m_enabled)
+            return;
         if (!m_hooked)
             m_hooked = m_hooks.Create();
         ApplyThickness();
@@ -503,8 +518,7 @@ public:
         m_alignPatch.Restore();
         m_hooks.Remove();
         m_hooked = false;
-        if (m_haveOriginal && Vegas2::Engine::IsAlive(m_config))
-            *m_value = m_original;
+        RestoreThickness();
         m_config = nullptr;
     }
 
@@ -589,7 +603,7 @@ private:
     // je rel32 (0F 84) -> nop; jmp rel32 (90 E9): same target, always taken.
     void ApplyAim()
     {
-        bool barrel = m_aim == Barrel;
+        bool barrel = m_enabled && m_aim == Barrel;
         if (!m_aimBranch || barrel == m_aimPatch.Applied())
             return;
         if (!barrel)
@@ -642,6 +656,14 @@ private:
         Log("laser: thickness %g -> %g", current, m_thickness);
     }
 
+    void RestoreThickness()
+    {
+        if (!m_haveOriginal || !m_config || !Vegas2::Engine::IsAlive(m_config) || *m_value == m_original)
+            return;
+        *m_value = m_original;
+        Log("laser: thickness -> %g (original)", m_original);
+    }
+
     // Finds the config object and the thickness field. False until the object is loaded.
     bool ResolveConfig()
     {
@@ -676,6 +698,7 @@ private:
         return true;
     }
 
+    bool  m_enabled = false, m_wasEnabled = true;
     float m_thickness = 0;
     float m_brightness = 1, m_core = 0, m_shimmer = 1, m_lengthFade = 1;
     int   m_color = Red;

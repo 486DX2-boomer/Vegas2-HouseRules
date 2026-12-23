@@ -30,6 +30,7 @@ get a fresh one.
 | `[Mouse] SensitivityScale` | `1` | Multiplier on the in-game sensitivity, 0.01 - 10. |
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
+| `[LaserSight] Enabled` | `1` | Laser sight overhaul. 0 = the original laser sight; the settings below are ignored. |
 | `[LaserSight] Thickness` | `2` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
 | `[LaserSight] Brightness` | `2` | Glow of the beam, 0 - 10. 1 = original. Higher values widen the glow more than they brighten it. |
 | `[LaserSight] Core` | `0.5` | White-hot center line, 0 - 10. 0 = off (original). |
