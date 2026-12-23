@@ -377,6 +377,29 @@ inline constexpr const char* const Weapons[] = { "PistolMK23", "PistolUSP40",   
 }  // namespace Pistol
 }  // namespace Vegas2::Weapons::Ammunition
 
+// Magazine capacities, in each weapon's config defaults like the ammunition pools (see
+// Ammunition: ConfigR6<Weapon>, from KellerWeaponsConfig.ini). The high-capacity magazine is an
+// attachment with a size of its own. A tactical reload keeps a round in the chamber, so a full
+// weapon holds one more than its magazine.
+//
+// The weapons whose capacity differs from the real weapon's, probably for balance.
+namespace Vegas2::Weapons::Magazines
+{
+inline constexpr const char* NormalSizeProperty = "m_iNormalMagSize";              // IntProperty
+inline constexpr const char* HighCapacitySizeProperty = "m_iHighCapacityMagSize";  // IntProperty
+
+struct Magazine
+{
+    const char* weapon;  // as in Ammunition's weapon lists
+    int         normal, highCapacity;
+};
+inline constexpr Magazine SCARH = { "AssaultSCARHCQC", 30, 40 };
+inline constexpr Magazine G3KA4 = { "AssaultG3KA4", 30, 40 };
+inline constexpr Magazine L85A2 = { "AssaultL85A2", 25, 35 };
+inline constexpr Magazine SR25 = { "SniperSR25SD", 5, 8 };
+inline constexpr Magazine Glock18 = { "PistolGlock18", 10, 17 };
+}  // namespace Vegas2::Weapons::Magazines
+
 // The game's difficulty: R6GameManager.m_eGameDifficulty (an EGameDifficulty byte) on the one
 // game manager, Transient.R6GameManager_0, which lives for the whole session.
 namespace Vegas2::Weapons::Ammunition::Difficulty
