@@ -271,4 +271,119 @@ inline constexpr const char* const Types[] = { "None",          "Laser",        
                                                "SniperScopeB",  "SniperScopeC" };
 inline constexpr int TypeCount = sizeof(Types) / sizeof(Types[0]);
 }  // namespace Attachments
+
+// What a pawn carries: Pawn.InvManager, an R6InventoryManager, holds one R6InventorySlot per
+// weapon and gadget in m_inventorySlots; each slot's m_item is the weapon or gadget. UE3's own
+// inventory list (InventoryManager.InventoryChain, Inventory.Inventory) is unused: always None.
+namespace Slots
+{
+inline constexpr const char* PawnClass = "Pawn";
+inline constexpr const char* ManagerProperty = "InvManager";  // ObjectProperty, an R6InventoryManager
+inline constexpr const char* ManagerClass = "R6InventoryManager";
+inline constexpr const char* SlotsProperty = "m_inventorySlots";  // ArrayProperty of R6InventorySlot
+inline constexpr const char* SlotClass = "R6InventorySlot";
+inline constexpr const char* ItemProperty = "m_item";  // ObjectProperty
+}  // namespace Slots
+
+// The single-player player's pawn (squadmates are R6RainbowPawn subclasses).
+inline constexpr const char* PlayerPawnClass = "R6PlayerPawn";
+inline constexpr const char* PlayerPawnOuter = "R6Game";
 }  // namespace Vegas2::Weapons::Inventory
+
+// Ammunition pools: the reserve a weapon is given, not counting the magazine in it. Each weapon
+// reads its values from the default object of its config class, R6Weapon.m_ConfigClass
+// (R6Game.ConfigR6<Weapon> for the weapon class R6<Weapon>, e.g. ConfigR6Assault552Commando for
+// R6Assault552Commando). Those classes are loaded with R6Game, for every weapon, at startup. The
+// values come from the [R6Game.ConfigR6<Weapon>] sections of KellerWeaponsConfig.ini.
+//
+// The game sets a weapon's reserve to its pool for the current difficulty when it hands out
+// ammo: at a mission start, at a resupply crate (which sets the pool, it doesn't add to it). A
+// checkpoint gives back the counts saved with it instead. The pools are read at that moment, so
+// changing them takes effect at the next one. On Realistic, a squadmate's assault rifle was
+// refilled to the Normal pool (330), so the squad seems to use the Normal pools.
+//
+// m_iDefaultAmmunition<Difficulty> is lower than the pool on Realistic (150 against 270 for
+// assault rifles); what it's for isn't known yet. The MP values are multiplayer's.
+//
+// Every weapon in a class has the same pools, whatever its magazine size.
+namespace Vegas2::Weapons::Ammunition
+{
+inline constexpr const char* ConfigValuesClass = "R6WeaponConfigValues";
+inline constexpr const char* ConfigClassOuter = "R6Game";
+inline constexpr const char* ConfigClassPrefix = "ConfigR6";  // + the weapon's name below
+inline constexpr const char* DefaultObjectPrefix = "Default__";
+inline constexpr const char* WeaponConfigClassProperty = "m_ConfigClass";  // R6Weapon ClassProperty
+
+// R6WeaponConfigValues IntProperties: the pool per difficulty, Casual, Normal, Realistic.
+inline constexpr const char* const PoolProperties[] = { "m_iMaxAmmunitionCasual", "m_iMaxAmmunitionNormal",
+                                                        "m_iMaxAmmunitionRealistic" };
+inline constexpr int DifficultyCount = 3;
+// BoolProperty: the reserve never goes down (pistols, the shield). It is read when the weapon
+// reloads, so changing it takes effect on a weapon already in hand.
+inline constexpr const char* UnlimitedProperty = "m_bUnlimitedAmmo";
+
+struct Pools
+{
+    int casual, normal, realistic;
+};
+
+// The weapons' names, as in their classes (R6<name>) and config classes (ConfigR6<name>).
+// The mounted machine guns (FixedLMGM249, FixedLMGChopper) and the riot shield aren't listed:
+// the shield fires the player's pistol (R6Shield.m_FireableWeapon) and its own pool is unused.
+namespace AssaultRifle
+{
+inline constexpr Pools AmmunitionPool = { 450, 330, 270 };
+inline constexpr const char* const Weapons[] = { "AssaultSCARHCQC", "AssaultM8",    "AssaultAUGA3",
+                                                 "AssaultG3KA4",    "Assault552Commando", "AssaultG36C",
+                                                 "AssaultMTAR21",   "AssaultFamas", "AssaultAK47",
+                                                 "AssaultM468",     "AssaultFNC",   "AssaultL85A2",
+                                                 "AssaultAKS74U" };
+}  // namespace AssaultRifle
+
+namespace SubmachineGun
+{
+inline constexpr Pools AmmunitionPool = { 450, 450, 300 };
+inline constexpr const char* const Weapons[] = { "SubMP5N",  "SubMP7A1",   "SubUMP45",   "SubP90",    "SubMP9",
+                                                 "SubMAC11", "SubVZ83",    "SubType05JS", "SubAUGPara" };
+}  // namespace SubmachineGun
+
+namespace LightMachineGun
+{
+inline constexpr Pools AmmunitionPool = { 900, 900, 700 };
+inline constexpr const char* const Weapons[] = { "LMGMK46", "LMG21E", "LMGM249SPW", "LMGMG36" };
+}  // namespace LightMachineGun
+
+namespace Shotgun
+{
+inline constexpr Pools AmmunitionPool = { 200, 160, 80 };
+inline constexpr const char* const Weapons[] = { "ShotgunM3", "ShotgunSpas12", "Shotgun870MCS", "ShotgunXM26LSS",
+                                                 "Shotgun500Tactical" };
+}  // namespace Shotgun
+
+namespace SniperRifle
+{
+inline constexpr Pools AmmunitionPool = { 180, 75, 50 };
+inline constexpr const char* const Weapons[] = { "SniperPSG1",          "SniperM40A1",  "SniperSV98",
+                                                 "SniperScoutTactical", "SniperSR25SD", "SniperL96ArticWarfare" };
+}  // namespace SniperRifle
+
+// Pistols have unlimited ammo. They are still given a pool, which an unlimited weapon never uses.
+namespace Pistol
+{
+inline constexpr Pools AmmunitionPool = { 200, 160, 120 };
+inline constexpr bool Unlimited = true;
+inline constexpr const char* const Weapons[] = { "PistolMK23", "PistolUSP40",       "Pistol92FS",      "PistolGlock18",
+                                                 "PistolP99",  "PistolDesertEagle", "PistolRagingBull" };
+}  // namespace Pistol
+}  // namespace Vegas2::Weapons::Ammunition
+
+// The game's difficulty: R6GameManager.m_eGameDifficulty (an EGameDifficulty byte) on the one
+// game manager, Transient.R6GameManager_0, which lives for the whole session.
+namespace Vegas2::Weapons::Ammunition::Difficulty
+{
+inline constexpr const char* GameManagerClass = "R6GameManager";
+inline constexpr const char* GameManagerOuter = "R6Game";
+inline constexpr const char* Property = "m_eGameDifficulty";  // ByteProperty
+// EGameDifficulty
+inline constexpr int None = 0, Casual = 1, Normal = 2, Realistic = 3, Baby = 4;
+}  // namespace Vegas2::Weapons::Ammunition::Difficulty
