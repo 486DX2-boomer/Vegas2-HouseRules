@@ -81,6 +81,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py ammo [LOADED [RESERVE]]` | Set the rounds of the weapon in hand (default: a full magazine, reserve unchanged). |
 | `hr.py attachment [NAME]` | The weapon in hand's attachment slots and the one fitted; with `NAME`, fit the matching one, e.g. `attachment reflex`. |
 | `hr.py reflex` | The reflex sight's last glass and dot draws: the gun's transform, the view, and the view direction in the gun's frame. |
+| `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles, blending and count. |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |

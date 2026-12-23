@@ -121,6 +121,10 @@ inline constexpr int SocketTarget[3] = { 0, 0x8000, 0 };  // Pitch, Yaw, Roll
 //
 // Both draws use the same vertex shader, whose constants include the gun mesh's transform. The
 // pixel shaders are identified by their bytecode.
+//
+// The same two draws make the SMGs' built-in red dot (their BuiltIn attachment) and the MTAR-21's
+// integrated one, shown when no optic is fitted. The P90's integrated ring sight is different:
+// its own shaders, the reticle shown only when aiming.
 namespace Vegas2::Weapons::Gadgets::ReflexSight
 {
 namespace GlassPixelShader

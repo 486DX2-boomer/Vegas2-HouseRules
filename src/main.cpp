@@ -23,6 +23,7 @@
 #include "Features/WalkStats.h"
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "Features/CommandListener.h"
+#include "Features/DrawInspector.h"
 #include "Features/InventoryControl.h"
 #include "Features/SceneLaunch.h"
 #include "Features/Screenshot.h"
@@ -78,6 +79,7 @@ static SceneLaunch      g_sceneLaunch;
 static InventoryControl g_inventoryControl;
 static Teleport         g_teleport;
 static Screenshot       g_screenshot;
+static DrawInspector    g_drawInspector;
 #endif
 
 // Each listed once. Features in HouseRules.ini order: player-facing ones, then (after the mod's
@@ -86,7 +88,7 @@ static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_laserSight, &g_
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
 static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
-                                           &g_screenshot };
+                                           &g_screenshot, &g_drawInspector };
 #endif
 
 template <typename F>

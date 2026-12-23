@@ -12,7 +12,8 @@
 //              are created by the first successful Acquire.
 //   Release    in Remove, once per successful Acquire. The last one removes the hooks.
 //
-// Handlers run on the render thread, inside the game's draw call.
+// Handlers run on the render thread, inside the game's draw call. Debug tools can also watch
+// every draw with SetObserver.
 #pragma once
 #include "D3D9.h"
 #include "Hook.h"
@@ -37,6 +38,9 @@ struct Draw
 // Called in place of the draw; returns what the draw should (normally d.Original()'s result).
 typedef HRESULT (*Handler)(const Draw& d);
 
+// Sees every DrawIndexedPrimitive before it's made, with the game's pixel shader for it.
+typedef void (*Observer)(const Draw& d, IDirect3DPixelShader9* shader);
+
 namespace Detail
 {
 typedef HRESULT(WINAPI* SetPixelShader_t)(IDirect3DDevice9*, IDirect3DPixelShader9*);
@@ -56,6 +60,7 @@ inline volatile LONG g_generation;  // raised by Register: the render thread the
 inline FunctionHook<SetPixelShader_t>       g_setPixelShader;
 inline FunctionHook<CreatePixelShader_t>    g_createPixelShader;
 inline FunctionHook<DrawIndexedPrimitive_t> g_drawIndexedPrimitive;
+inline Observer volatile g_observer;
 inline int  g_refs;
 inline bool g_hooked;
 
@@ -156,6 +161,8 @@ inline HRESULT WINAPI CreatePixelShader(IDirect3DDevice9* device, const DWORD* c
 inline HRESULT WINAPI DrawIndexedPrimitive(IDirect3DDevice9* device, D3DPRIMITIVETYPE type, INT baseVertex,
                                            UINT minIndex, UINT numVertices, UINT startIndex, UINT primCount)
 {
+    if (Observer observer = g_observer)
+        observer(Draw{ device, type, baseVertex, minIndex, numVertices, startIndex, primCount }, g_current);
     if (Handler handler = g_currentHandler)
         return handler(Draw{ device, type, baseVertex, minIndex, numVertices, startIndex, primCount });
     return g_drawIndexedPrimitive.Original()(device, type, baseVertex, minIndex, numVertices, startIndex,
@@ -206,6 +213,12 @@ inline bool Register(UINT size, uint64_t hash, Handler handler)
     InterlockedExchange(&g_count, i + 1);
     InterlockedIncrement(&g_generation);
     return true;
+}
+
+// Debug tools: watch every draw (nullptr stops). Only one observer at a time.
+inline void SetObserver(Observer observer)
+{
+    Detail::g_observer = observer;
 }
 
 inline bool Acquire()
