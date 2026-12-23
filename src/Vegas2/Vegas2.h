@@ -3,6 +3,7 @@
 #pragma once
 #include "Actors.h"
 #include "Engine.h"
+#include "Hud.h"
 #include "Input.h"
 #include "Physics.h"
 #include "Weapons.h"

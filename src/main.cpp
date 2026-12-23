@@ -14,6 +14,7 @@
 #include "Core/Hook.h"
 #include "Core/Log.h"
 #include "Core/Settings.h"
+#include "Features/CrossMenu.h"
 #include "Features/ExeDump.h"
 #include "Features/FrameRateCap.h"
 #include "Features/LaserSight.h"
@@ -70,6 +71,7 @@ static MouseSensitivity g_mouse;
 static StairFix         g_stairFix;
 static LaserSight       g_laserSight;
 static ReflexSight      g_reflexSight;
+static CrossMenu        g_crossMenu;
 static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
@@ -84,7 +86,7 @@ static DrawInspector    g_drawInspector;
 
 // Each listed once. Features in HouseRules.ini order: player-facing ones, then (after the mod's
 // own settings) the debug ones.
-static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_laserSight, &g_reflexSight };
+static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_laserSight, &g_reflexSight, &g_crossMenu };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
 static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
