@@ -425,12 +425,12 @@ protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
         static const char* const colors[] = { "Red", "Green", "Custom" };
-        v.Float("Size", m_size, 3.0f, 0.5f, 20.0f,
+        v.Float("Size", m_size, 6.0f, 0.5f, 20.0f,
                 "Dot size in MOA (minutes of angle), as real sights are rated. It keeps that angular size\n"
                 "at any zoom. Range 0.5 - 20.");
         v.Float("MinSize", m_minSize, 2.0f, 0.0f, 20.0f,
                 "Smallest dot, in pixels across, so a small dot stays visible at low resolutions.");
-        v.Float("Brightness", m_brightness, 1.0f, 0.0f, 10.0f,
+        v.Float("Brightness", m_brightness, 1.5f, 0.0f, 10.0f,
                 "Strength of the dot and its glow. Higher values widen the glow more than they brighten\n"
                 "the dot; use Core for a brighter dot.");
         v.Float("Core", m_core, 0.25f, 0.0f, 10.0f, "White-hot center. 0 = off, for the deepest red.");
@@ -478,7 +478,7 @@ private:
         ReleaseSRWLockExclusive(&g_lock);
     }
 
-    float m_size = 3, m_minSize = 2, m_brightness = 1, m_core = 0.25f, m_hue = 0;
+    float m_size = 6, m_minSize = 2, m_brightness = 1.5f, m_core = 0.25f, m_hue = 0;
     int   m_color = Red;
 
     bool m_drawsAcquired = false;

@@ -42,9 +42,9 @@ get a fresh one.
 | `[LaserSight] Aim` | `Zeroed` | `Zeroed` = the beam is fixed to the gun, zeroed on the crosshair, and swings with the gun during reloads and commands. `Barrel` = always straight out of the laser (a few degrees off the crosshair). `Crosshair` (original) = bends towards the crosshair, but during reloads and commands follows the gun, pauses, then swings back. |
 | `[LaserSight] AlignTime` | `0.25` | Seconds the beam takes to swing between the crosshair and the gun's own direction (reloads, squad commands). Otherwise it stays on the crosshair as the gun moves. 0 = original, nearly instant at high frame rates. |
 | `[ReflexSight] Enabled` | `1` | Realistic reflex sight: the dot sits at infinity along the sight's line, so it moves across the glass and leaves it when you aren't looking straight through the sight. Each weapon's sight line is learned the first time you aim with it. |
-| `[ReflexSight] Size` | `3` | Dot size in MOA, 0.5 - 20. Keeps that angular size at any zoom (3 MOA is about 2.4 pixels at 1440p while aiming). |
+| `[ReflexSight] Size` | `6` | Dot size in MOA, 0.5 - 20. Keeps that angular size at any zoom (6 MOA is about 4.7 pixels at 1440p while aiming). |
 | `[ReflexSight] MinSize` | `2` | Smallest dot in pixels across, 0 - 20, so small dots stay visible at low resolutions. |
-| `[ReflexSight] Brightness` | `1` | Dot and glow, 0 - 10. Higher values widen the glow more than they brighten the dot. |
+| `[ReflexSight] Brightness` | `1.5` | Dot and glow, 0 - 10. Higher values widen the glow more than they brighten the dot. |
 | `[ReflexSight] Core` | `0.25` | White-hot center, 0 - 10. 0 = off, for the deepest red. |
 | `[ReflexSight] Color` | `Red` | `Red`, `Green`, or `Custom` to use `Hue`. |
 | `[ReflexSight] Hue` | `0` | Dot color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
