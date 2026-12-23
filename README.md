@@ -82,7 +82,7 @@ without anyone at the keyboard. Single player only.
 
 | Command | |
 |---|---|
-| `hr.py launch MAP` | Start the game straight into a map (e.g. `01_OldVegas_01`) and wait until the player has a pawn. |
+| `hr.py launch MAP` | Start the game straight into a map (e.g. `03_Convention_03`) and wait until the player has a pawn. |
 | `hr.py maps [FILTER]` | Map names, from the game's files. |
 | `hr.py open MAP` / `hr.py wait [MAP]` | Travel in a running game / wait until a map is loaded. |
 | `hr.py state` | Map, location, view rotation, weapon, rounds loaded and in reserve. |
@@ -103,6 +103,11 @@ without anyone at the keyboard. Single player only.
 
 Each prints the game's JSON reply and exits with 1 if the command failed. Known limit: a map
 started directly (with `launch` or `open`) has a black sky, because its sky level isn't streamed in.
+
+The test map is `03_Convention_03` (North Hall), which has resupply boxes for changing the loadout
+in game. `teleport 6470 -1343 759 0 -90` puts the player in front of one (`R6InteractiveReplenish_3`).
+To find actors around a spot, `python tools\frida\fr.py tools\frida\ue3.js near X Y Z RADIUS`
+lists those within RADIUS units, nearest first.
 
 ## How it works
 

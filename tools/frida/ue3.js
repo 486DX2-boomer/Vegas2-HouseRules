@@ -7,6 +7,7 @@
 //   FName     one u32: low 19 bits = name index, high bits = instance number + 1 (0 = none)
 //   UObject   +0x04 Index, +0x20 Outer, +0x24 Name, +0x28 Class
 //   UProperty +0x34 Next, +0x38 ArrayDim, +0x3C ElementSize, +0x50 Offset
+//   AActor    +0x160 Location (FVector)
 
 const EXE = Process.enumerateModules()[0].base;
 const GOBJ = EXE.add(0x1b1b618);
@@ -14,6 +15,7 @@ const GNAMES = EXE.add(0x1b1d4a8);
 
 const OBJ_INDEX = 0x04, OBJ_OUTER = 0x20, OBJ_NAME = 0x24, OBJ_CLASS = 0x28;
 const PROP_NEXT = 0x34, PROP_ARRAYDIM = 0x38, PROP_ELEMSIZE = 0x3c, PROP_OFFSET = 0x50;
+const ACTOR_LOCATION = 0x160;
 const NAME_INDEX_BITS = 19;
 
 function nameEntry(i) {
@@ -70,6 +72,21 @@ rpc.exports = {
       .map(x => `${x.name}  offset=0x${x.o.add(PROP_OFFSET).readU32().toString(16)}` +
                 ` size=${x.o.add(PROP_ELEMSIZE).readU32()} dim=${x.o.add(PROP_ARRAYDIM).readU32()}`)
       .join('\n');
+  },
+  // Actors in any loaded level within RADIUS Unreal units of (X, Y, Z), nearest first.
+  near(x, y, z, radius) {
+    const r = [], n = objCount();
+    for (let i = 0; i < n; i++) {
+      const o = objAt(i);
+      if (o.isNull()) continue;
+      const outer = o.add(OBJ_OUTER).readPointer();
+      if (outer.isNull() || objName(objClass(outer)) !== 'Level') continue;
+      const loc = o.add(ACTOR_LOCATION);
+      const dx = loc.readFloat() - x, dy = loc.add(4).readFloat() - y, dz = loc.add(8).readFloat() - z;
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (d <= radius) r.push({d, line: `${d.toFixed(0).padStart(5)} ${i} ${o} ${fullName(o)}`});
+    }
+    return r.sort((a, b) => a.d - b.d).map(e => e.line).join('\n');
   },
   dump(addr, len) { return hexdump(ptr(addr), {length: len, header: false, ansi: false}); },
   readf32(addr) { return ptr(addr).readFloat(); },

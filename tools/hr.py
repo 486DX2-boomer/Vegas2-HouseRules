@@ -4,8 +4,8 @@
     python tools/hr.py state                    map, location, rotation, weapon, ammo
     python tools/hr.py teleport 100 200 300 0 90
     python tools/hr.py screenshot nohud
-    python tools/hr.py launch 01_OldVegas_01    start the game straight into a map and wait for it
-    python tools/hr.py open 01_OldVegas_02      travel in a running game (doesn't wait)
+    python tools/hr.py launch 03_Convention_03  start the game straight into a map and wait for it
+    python tools/hr.py open 03_Convention_03a   travel in a running game (doesn't wait)
     python tools/hr.py wait [MAP]               wait until MAP (or any map) is loaded with a pawn
     python tools/hr.py maps [FILTER]            map names, from the game's files
 
