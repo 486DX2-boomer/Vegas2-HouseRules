@@ -42,9 +42,16 @@ inline constexpr size_t InteractionMouseDeltaY = 0x144;  // float m_fMouseDeltaY
 //     gap       = max(spreadGap, autoAim - 4, 5)                                     // edi
 //     ring diameter = 2 * autoAim   (texture reticule32 below 32*1.15 pixels, else reticule64)
 //
-// Spread is the weapon's spread angle in rotation units (R6Weapon vtable +0x754: the config's
+// Every part (arrows, ring, center dot) is drawn in one color whose alpha is the reticle color's
+// alpha times the movement fade (m_fLastReticleAlpha), which hides the crosshair at full running
+// speed. That alpha is final before the gap's max().
+//
+// Spread is the weapon's spread angle S in rotation units (R6Weapon vtable +0x754: the config's
 // initial spread plus the current firing, movement and rotation spread, capped at the maximum).
-// 9, 4 and 5 are R6VisualConfig (VisualOptions) +0x130, +0x150 and +0x154.
+// 9, 4 and 5 are R6VisualConfig (VisualOptions) +0x130, +0x150 and +0x154. ScreenHeight is a
+// global int. Each shot's yaw and pitch get (rand/32767 - 0.5) * S (R6Weapon::ApplyBulletSpread),
+// so shots land in a square up to S/2 either way; at the default 85 degree FOV the gap's 9 pixels
+// per degree at 720 lines lands close to that square's corner.
 //
 // m_fAutoAimRadius follows m_fCurrentAccuracy (x0.72 on the SCAR-H), which is highest when the
 // player has settled and drops to almost 0 while moving. At rest it outweighs the spread by far
@@ -65,4 +72,14 @@ inline constexpr size_t GapEnd = 0x24;      // after the last cmovl; edi = the g
 inline constexpr size_t SpreadGapStack = 0x1C;  // [esp+1Ch] at GapSub: spreadGap
 inline constexpr size_t AutoAimStack = 0x10;    // [esp+10h] at GapSub: autoAim, read again for the ring
 inline constexpr size_t GapOffset = 0x150;      // VisualOptions: the 4 subtracted from autoAim
+inline constexpr size_t AlphaStack = 0x54;      // [esp+54h] at GapSub: the crosshair color's alpha (float)
+
+// The spread gap's scaling: fild [ScreenHeight] / fdiv [720.0] / fmul [esp+10h] / ... / call ftol /
+// mov ecx,[VisualOptions] / mov edx,[ecx+134h] (the arrow texture).
+inline constexpr const char* ScreenHeightSig =
+    "DB 05 ?? ?? ?? ?? DC 35 ?? ?? ?? ?? D8 4C 24 10 D9 5C 24 20 D9 44 24 20 E8 ?? ?? ?? ?? 8B 0D ?? ?? ?? ?? "
+    "8B 91 34 01 00 00";
+inline constexpr size_t ScreenHeightAddr = 2;   // operand of the fild: int* ScreenHeight
+inline constexpr size_t SpreadScale = 0x130;          // VisualOptions: float, pixels per degree of S at 720 lines (9)
+inline constexpr float  SpreadScaleLines = 720.0f;
 }  // namespace Vegas2::Hud::Reticle
