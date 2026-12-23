@@ -140,4 +140,22 @@ inline constexpr List Gadgets = { "m_asGadgets", "m_iCurrentSelectedGadget", "Ch
 }  // namespace Give
 
 // R6PlayerController.ServerFullAmmoCheat() is not a refill: it sets the reserve to ~10000.
+
+// Attachments (lasers, sights, scopes, magazines, stocks). A weapon offers them in slots, the
+// EWeaponAttachmentLevel values BuiltIn (1) and Option1-4 (2-5); m_eAttachmentLevel is the slot
+// fitted. GetAttachmentType(level) returns what a slot holds, as an EWeaponAttachment, and
+// SetCustomAttachment(level) fits it in place of the current attachment. Both R6Weapon functions,
+// parameters in this order, one byte each.
+namespace Attachments
+{
+inline constexpr const char* TypeFunction = "GetAttachmentType";
+inline constexpr const char* FitFunction = "SetCustomAttachment";
+inline constexpr const char* LevelProperty = "m_eAttachmentLevel";  // ByteProperty
+inline constexpr int FirstLevel = 1, LastLevel = 5;
+// EWeaponAttachment, without its EAttachment_ prefix.
+inline constexpr const char* const Types[] = { "None",          "Laser",        "HighCapacityMag", "RecoilControlStock",
+                                               "ReflexSights",  "RifleScope",   "ACOGScope",       "SniperScopeA",
+                                               "SniperScopeB",  "SniperScopeC" };
+inline constexpr int TypeCount = sizeof(Types) / sizeof(Types[0]);
+}  // namespace Attachments
 }  // namespace Vegas2::Weapons::Inventory

@@ -7,6 +7,8 @@
 //   gadget NAME             the same for gadgets
 //   ammo [LOADED [RESERVE]] sets the weapon in hand's rounds: LOADED defaults to a full
 //                           magazine, RESERVE to what it has now
+//   attachment [NAME]       the weapon in hand's attachment slots and the one fitted; with NAME,
+//                           fits the slot whose attachment matches it, e.g. "reflex"
 //
 // They reply with the resulting state. Giving goes through R6CheatManager's own lists and give
 // functions (see Vegas2::Weapons::Inventory::Give), which pick the inventory slot.
@@ -30,6 +32,9 @@ public:
                               [](const CommandPipe::RequestPtr& r) { GiveItem(r, Give::Gadgets); });
         CommandPipe::Register("ammo", "ammo [LOADED [RESERVE]]  (set the rounds of the weapon in hand; default a full magazine)",
                               [](const CommandPipe::RequestPtr& r) { SetAmmo(r); });
+        CommandPipe::Register("attachment",
+                              "attachment [NAME]  (the weapon in hand's attachments; NAME fits one, e.g. reflex)",
+                              [](const CommandPipe::RequestPtr& r) { Attachment(r); });
         return true;
     }
 
@@ -177,5 +182,61 @@ private:
         *(int32_t*)(weapon + offsets[0]) = *(int32_t*)(weapon + offsets[2]) = loaded;
         *(int32_t*)(weapon + offsets[1]) = *(int32_t*)(weapon + offsets[3]) = reserve;
         r->Reply(CommandListener::State());
+    }
+
+    static void Attachment(const CommandPipe::RequestPtr& r)
+    {
+        using namespace Vegas2;
+        using namespace Weapons::Inventory;
+        using namespace Weapons::Inventory::Attachments;
+        if (r->args.size() > 1)
+        {
+            r->Fail("usage: attachment [NAME]");
+            return;
+        }
+        uint8_t* weapon = CommandListener::ObjectProperty(CommandListener::LocalPawn(), Actors::Pawn::Class,
+                                                          Actors::Pawn::WeaponProperty);
+        int levelOffset = CommandListener::PropertyOffset(WeaponClass, LevelProperty, "ByteProperty");
+        if (!weapon || levelOffset < 0)
+        {
+            r->Fail("no weapon in hand");
+            return;
+        }
+        std::string error, want = r->args.empty() ? "" : Lower(r->args[0]);
+        std::vector<std::string> slots;  // per level from FirstLevel; "" = empty
+        std::vector<int> matches;
+        for (int level = FirstLevel; level <= LastLevel; level++)
+        {
+            uint8_t parms[2] = { (uint8_t)level, 0 };
+            if (!CommandListener::Call(weapon, WeaponClass, TypeFunction, parms, sizeof(parms), error))
+            {
+                r->Fail("%s", error.c_str());
+                return;
+            }
+            std::string type = parms[1] < TypeCount ? Types[parms[1]] : "#" + std::to_string(parms[1]);
+            slots.push_back(parms[1] ? type : "");
+            if (!want.empty() && parms[1] && Lower(type).find(want) != std::string::npos)
+                matches.push_back(level);
+        }
+        if (!want.empty())
+        {
+            if (matches.size() != 1)
+            {
+                r->Fail(matches.empty() ? "the weapon has no \"%s\" attachment" : "\"%s\" is ambiguous",
+                        r->args[0].c_str());
+                return;
+            }
+            uint8_t level = (uint8_t)matches[0];
+            if (!CommandListener::Call(weapon, WeaponClass, FitFunction, &level, sizeof(level), error))
+            {
+                r->Fail("%s", error.c_str());
+                return;
+            }
+        }
+        int fitted = weapon[levelOffset];
+        r->Reply(CommandPipe::Json()
+                     .Str("weapon", Engine::ObjectNameOf(Engine::ClassOf(weapon)))
+                     .Strs("slots", slots)
+                     .Str("fitted", fitted >= FirstLevel && fitted <= LastLevel ? slots[fitted - FirstLevel] : ""));
     }
 };

@@ -78,6 +78,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py weapons` / `hr.py gadgets [FILTER]` | What can be given. |
 | `hr.py weapon NAME` / `hr.py gadget NAME` | Give one, e.g. `weapon AK47`. Given weapons come with a cheat-sized reserve; follow with `ammo`. |
 | `hr.py ammo [LOADED [RESERVE]]` | Set the rounds of the weapon in hand (default: a full magazine, reserve unchanged). |
+| `hr.py attachment [NAME]` | The weapon in hand's attachment slots and the one fitted; with `NAME`, fit the matching one, e.g. `attachment reflex`. |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |
