@@ -80,7 +80,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py weapon NAME` / `hr.py gadget NAME` | Give one, e.g. `weapon AK47`. Given weapons come with a cheat-sized reserve; follow with `ammo`. |
 | `hr.py ammo [LOADED [RESERVE]]` | Set the rounds of the weapon in hand (default: a full magazine, reserve unchanged). |
 | `hr.py attachment [NAME]` | The weapon in hand's attachment slots and the one fitted; with `NAME`, fit the matching one, e.g. `attachment reflex`. |
-| `hr.py reflex` | The reflex sight's last glass and dot draws: the gun's transform, the view, and the view direction in the gun's frame. |
+| `hr.py reflex` | The reflex sight: the weapon in hand's sight line (learned while aimed in, or the default), every sight line learned so far, whether the player is aimed in, and the first-person sight's last glass and dot draws. |
 | `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles, blending and count. |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
