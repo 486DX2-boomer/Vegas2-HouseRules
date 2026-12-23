@@ -8,15 +8,17 @@
 class ExeDump final : public Feature
 {
 public:
-    void DescribeSettings(SettingsVisitor& v) override
+    ExeDump()
+        : Feature("ExeDump",
+                  "Debug: write the decrypted game exe to R6Vegas2_Game.exe.dump, for reverse engineering.\n"
+                  "Read at game start.",
+                  false)
     {
-        v.Section("ExeDump", "Debug: for reverse engineering only. Read at game start.");
-        v.Bool("Enabled", m_enabled, false, "Write the decrypted game exe to R6Vegas2_Game.exe.dump.");
     }
 
     bool Install(const ModuleText&) override
     {
-        if (m_enabled)
+        if (Enabled())
             Write();
         return true;
     }
@@ -59,6 +61,4 @@ private:
         }
         VirtualFree(copy, 0, MEM_RELEASE);
     }
-
-    bool m_enabled = false;
 };

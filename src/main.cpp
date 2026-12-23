@@ -78,30 +78,40 @@ static Teleport         g_teleport;
 static Screenshot       g_screenshot;
 #endif
 
-static Feature* const g_features[] = {
-    &g_mouse, &g_stairFix, &g_laserSight, &g_frameRateCap, &g_walkStats, &g_exeDump,
+// Each listed once. Features in HouseRules.ini order: player-facing ones, then (after the mod's
+// own settings) the debug ones.
+static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_laserSight };
+static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
-    &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport, &g_screenshot,
+static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
+                                           &g_screenshot };
 #endif
-};
-static const size_t kFeatureCount = sizeof(g_features) / sizeof(g_features[0]);
-static bool g_featureInstalled[kFeatureCount];
+
+template <typename F>
+static void ForEachInstallable(F f)
+{
+    for (Feature* x : g_features)
+        f(*x);
+    for (Feature* x : g_debugFeatures)
+        f(*x);
+#ifdef HOUSERULES_DEBUG_TOOLS
+    for (DebugTool* x : g_debugTools)
+        f(*x);
+#endif
+}
 
 static CRITICAL_SECTION g_lock;  // guards install, Apply and Remove
 static bool g_installed;
 static bool g_disabledByPB;
 
-// Every setting, in HouseRules.ini order: player-facing features, then the mod's own settings,
-// then debug features.
+// Every setting, in HouseRules.ini order.
 static void DescribeAllSettings(SettingsVisitor& v)
 {
-    g_mouse.DescribeSettings(v);
-    g_stairFix.DescribeSettings(v);
-    g_laserSight.DescribeSettings(v);
+    for (Feature* f : g_features)
+        f->DescribeSettings(v);
     g_core.DescribeSettings(v);
-    g_frameRateCap.DescribeSettings(v);
-    g_walkStats.DescribeSettings(v);
-    g_exeDump.DescribeSettings(v);
+    for (Feature* f : g_debugFeatures)
+        f->DescribeSettings(v);
 }
 
 // Loads HouseRules.ini (creating it if missing) and logs any settings that fell back to defaults.
@@ -132,29 +142,30 @@ static const char* PunkBusterLoaded()
 
 static void RemoveAll()
 {
-    for (size_t i = 0; i < kFeatureCount; i++)
-    {
-        if (g_featureInstalled[i])
-            g_features[i]->Remove();
-        g_featureInstalled[i] = false;
-    }
+    ForEachInstallable([](Installable& x) {
+        if (x.installed)
+            x.Remove();
+        x.installed = false;
+    });
     Hooks::Shutdown();
 }
 
 // Call with g_lock held.
 static void ApplyAll()
 {
-    for (size_t i = 0; i < kFeatureCount; i++)
-        if (g_featureInstalled[i])
-            g_features[i]->Apply();
+    ForEachInstallable([](Installable& x) {
+        if (x.installed)
+            x.Apply();
+    });
 }
 
 // Call with g_lock held.
 static void TickAll()
 {
-    for (size_t i = 0; i < kFeatureCount; i++)
-        if (g_featureInstalled[i])
-            g_features[i]->Tick();
+    ForEachInstallable([](Installable& x) {
+        if (x.installed && x.Active())
+            x.Tick();
+    });
 }
 
 static void InstallAll()
@@ -174,8 +185,7 @@ static void InstallAll()
             if (GetMainModuleText(m))
             {
                 Hooks::Initialize();  // on failure, hook installs fail and log; patches still work
-                for (size_t i = 0; i < kFeatureCount; i++)
-                    g_featureInstalled[i] = g_features[i]->Install(m);
+                ForEachInstallable([&](Installable& x) { x.installed = x.Install(m); });
                 ApplyAll();
             }
         }

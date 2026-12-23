@@ -34,11 +34,9 @@ private:
     FunctionHook<Vegas2::Engine::GameEngine::Tick_t> m_tick;
 };
 
-class CommandListener final : public Feature
+class CommandListener final : public DebugTool
 {
 public:
-    void DescribeSettings(SettingsVisitor&) override {}  // compiled into debug builds only, always on
-
     bool Install(const ModuleText& m) override
     {
         if (!m_hooks.Create(m))

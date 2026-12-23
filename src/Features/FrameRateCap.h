@@ -8,11 +8,9 @@
 class FrameRateCap final : public Feature
 {
 public:
-    void DescribeSettings(SettingsVisitor& v) override
-    {
-        v.Section("FrameRateCap", "Debug: frame rate limit for testing.");
-        v.Int("Limit", s_limit, 0, 0, 1000, "Frames per second, 0 = off.");
-    }
+    FrameRateCap() : Feature("FrameRateCap", "Debug: frame rate limit for testing.", false) {}
+
+    void Apply() override { s_limit = Enabled() ? m_limit : 0; }
 
     // Called once per rendered frame; holds the frame until the next one is due.
     static void OnFrame()
@@ -39,6 +37,13 @@ public:
         last = now;
     }
 
+protected:
+    void DescribeOptions(OptionsVisitor& v) override
+    {
+        v.Int("Limit", m_limit, 60, 1, 1000, "Frames per second.");
+    }
+
 private:
-    static inline int s_limit;
+    int m_limit = 0;
+    static inline int s_limit;  // 0 = off
 };

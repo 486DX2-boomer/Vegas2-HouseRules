@@ -6,7 +6,8 @@
 // frame rate. Both settings are read every frame, so they apply live.
 //
 // This is a patch inside a function, so it uses Patch rather than a MinHook hook. It stays
-// installed: SensitivityScale=1 with CarryRemainder=0 is the vanilla math.
+// installed: SensitivityScale=1 with CarryRemainder=0 is the vanilla math, which is what
+// Enabled=0 uses.
 #pragma once
 #include "../Core/Feature.h"
 #include "../Core/Log.h"
@@ -16,7 +17,7 @@
 
 namespace MouseSensitivityDetail
 {
-inline float g_scale;
+inline float g_scale;  // with g_carryRemainder: 1 and false when the feature is off, the game's own math
 inline bool  g_carryRemainder;
 
 inline uint8_t* volatile g_localController;  // last PlayerController seen, read by WalkStats
@@ -92,16 +93,9 @@ __declspec(naked) inline void Stub()
 class MouseSensitivity final : public Feature
 {
 public:
-    void DescribeSettings(SettingsVisitor& v) override
+    MouseSensitivity()
+        : Feature("Mouse", "Mouse sensitivity below the game's minimum, and smooth slow mouse movement.")
     {
-        using namespace MouseSensitivityDetail;
-        v.Section("Mouse", nullptr);
-        v.Float("SensitivityScale", g_scale, 1.0f, 0.01f, 10.0f,
-                "Multiplier on top of the in-game MOUSE SENSITIVITY setting.\n"
-                "1.0 = unchanged, 0.7 = 70% of the in-game value, 0.5 = half. Range 0.01 - 10.");
-        v.Bool("CarryRemainder", g_carryRemainder, true,
-               "Keep the fraction of a rotation unit the game would otherwise throw away each frame.\n"
-               "Makes slow, precise mouse movement work properly at low sensitivity / high FPS.");
     }
 
     bool Install(const ModuleText& m) override
@@ -125,7 +119,10 @@ public:
 
     void Apply() override
     {
-        Log("mouse: scale=%.3f carry=%d", MouseSensitivityDetail::g_scale, MouseSensitivityDetail::g_carryRemainder);
+        using namespace MouseSensitivityDetail;
+        g_scale = Enabled() ? m_scale : 1.0f;
+        g_carryRemainder = Enabled() && m_carryRemainder;
+        Log("mouse: scale=%.3f carry=%d", g_scale, g_carryRemainder);
     }
 
     void Remove() override { m_patch.Restore(); }
@@ -133,6 +130,19 @@ public:
     // The local player's PlayerController, once the mouse code has run at least once.
     static uint8_t* LocalController() { return MouseSensitivityDetail::g_localController; }
 
+protected:
+    void DescribeOptions(OptionsVisitor& v) override
+    {
+        v.Float("SensitivityScale", m_scale, 1.0f, 0.01f, 10.0f,
+                "Multiplier on top of the in-game MOUSE SENSITIVITY setting.\n"
+                "1.0 = unchanged, 0.7 = 70% of the in-game value, 0.5 = half. Range 0.01 - 10.");
+        v.Bool("CarryRemainder", m_carryRemainder, true,
+               "Keep the fraction of a rotation unit the game would otherwise throw away each frame.\n"
+               "Makes slow, precise mouse movement work properly at low sensitivity / high FPS.");
+    }
+
 private:
+    float m_scale = 1;
+    bool  m_carryRemainder = false;
     Patch m_patch;
 };

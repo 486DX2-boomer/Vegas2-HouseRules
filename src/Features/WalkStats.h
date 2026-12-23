@@ -37,21 +37,20 @@ private:
 class WalkStats final : public Feature
 {
 public:
-    void DescribeSettings(SettingsVisitor& v) override
+    WalkStats()
+        : Feature("WalkStats", "Debug: log the player's walking speed once a second (needs [Debug] Log=1).", false)
     {
-        v.Section("WalkStats", "Debug: log the player's walking speed once a second (needs [Debug] Log=1).");
-        v.Bool("Enabled", m_enabled, false, nullptr);
     }
 
     bool Install(const ModuleText& m) override { return m_hooks.Create(m, *this); }
 
     void Apply() override
     {
-        if (m_enabled == m_hooks.Enabled())
+        if (Enabled() == m_hooks.Enabled())
             return;
-        if (m_enabled)
+        if (Enabled())
             Flush();  // hooks are still off, so this can't race the game thread
-        m_hooks.Enable(m_enabled);
+        m_hooks.Enable(Enabled());
     }
 
     void Remove() override { m_hooks.Remove(); }
@@ -156,7 +155,6 @@ private:
             m_s.stepUps++;
     }
 
-    bool     m_enabled = false;
     Stats    m_s = {};
     uint8_t* m_lastPawn = nullptr;
     size_t   m_pawnOfCtrl = Vegas2::Actors::PlayerController::PawnGuess;

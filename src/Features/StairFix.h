@@ -16,11 +16,7 @@
 class StairFix final : public Feature
 {
 public:
-    void DescribeSettings(SettingsVisitor& v) override
-    {
-        v.Section("StairFix", "Fix walking up stairs too fast (worse at high frame rates).");
-        v.Bool("Enabled", m_enabled, true, "1 = on, 0 = original behavior.");
-    }
+    StairFix() : Feature("StairFix", "Fix walking up stairs too fast (worse at high frame rates).") {}
 
     bool Install(const ModuleText& m) override
     {
@@ -44,9 +40,9 @@ public:
 
     void Apply() override
     {
-        if (!m_site || m_enabled == m_patch.Applied())
+        if (!m_site || Enabled() == m_patch.Applied())
             return;
-        if (!m_enabled)
+        if (!Enabled())
         {
             m_patch.Restore();
             Log("stairs: off");
@@ -63,7 +59,6 @@ public:
     void Remove() override { m_patch.Restore(); }
 
 private:
-    bool     m_enabled = false;
     uint8_t* m_site = nullptr;
     Patch    m_patch;
 };

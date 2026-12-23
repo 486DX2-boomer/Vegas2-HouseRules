@@ -27,6 +27,7 @@ get a fresh one.
 
 | Setting | Default | |
 |---|---|---|
+| `[Mouse] Enabled` | `1` | Mouse sensitivity scale and remainder carry. 0 = the game's original mouse handling. |
 | `[Mouse] SensitivityScale` | `1` | Multiplier on the in-game sensitivity, 0.01 - 10. |
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
@@ -42,7 +43,8 @@ get a fresh one.
 | `[LaserSight] AlignTime` | `0.25` | Seconds the beam takes to swing between the crosshair and the gun's own direction (reloads, squad commands). Otherwise it stays on the crosshair as the gun moves. 0 = original, nearly instant at high frame rates. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
-| `[FrameRateCap] Limit` | `0` | Frame rate cap for testing, 0 = off. |
+| `[FrameRateCap] Enabled` | `0` | Frame rate cap for testing. |
+| `[FrameRateCap] Limit` | `60` | Frames per second, 1 - 1000. |
 | `[WalkStats] Enabled` | `0` | Log the player's movement speed once a second (needs `Log=1`). |
 | `[ExeDump] Enabled` | `0` | Write the decrypted game exe next to it (reverse engineering only). Read at game start. |
 

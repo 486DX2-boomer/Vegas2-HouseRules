@@ -14,11 +14,9 @@
 #include "CommandListener.h"
 #include <algorithm>
 
-class InventoryControl final : public Feature
+class InventoryControl final : public DebugTool
 {
 public:
-    void DescribeSettings(SettingsVisitor&) override {}
-
     bool Install(const ModuleText&) override
     {
         using namespace Vegas2::Weapons::Inventory;

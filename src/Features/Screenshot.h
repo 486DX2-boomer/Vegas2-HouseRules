@@ -136,11 +136,9 @@ private:
     FunctionHook<Present_t> m_present;
 };
 
-class Screenshot final : public Feature
+class Screenshot final : public DebugTool
 {
 public:
-    void DescribeSettings(SettingsVisitor&) override {}
-
     bool Install(const ModuleText&) override
     {
         CommandPipe::Register("screenshot", "screenshot [nohud] [PATH]  (save the next frame as a PNG)",

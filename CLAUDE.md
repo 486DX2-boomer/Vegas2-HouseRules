@@ -55,10 +55,17 @@ list (or pass the folder as an argument). It refuses while the game is running, 
   unmodified.
 
 ### Features and settings
-- Every feature derives from `Feature` (`Core/Feature.h`) and is listed in `main.cpp`:
-  `DescribeSettings`, `Install` (once, find sites and create hooks), `Apply` (after install and
-  after every settings reload), `Tick` (about every 250 ms, for game data that loads later or
-  that the game may reset), `Remove`.
+- Every feature derives from `Feature` (`Core/Feature.h`) and is listed once in `main.cpp`:
+  `Install` (once, find sites and create hooks), `Apply` (after install and after every settings
+  reload), `Tick` (about every 250 ms, for game data that loads later or that the game may
+  reset), `Remove`.
+- Every feature can be switched off. Its constructor passes `Feature` its ini section and
+  comment, and `Feature` declares the section and its `Enabled` setting itself; the feature
+  declares the rest in `DescribeOptions`. With `Enabled=0`, `Apply` must give the game's original
+  behavior back, live if possible (otherwise the section comment says it needs a restart), and
+  `main.cpp` stops calling `Tick`. Check it in the game, on and off.
+- The debugging tools have no settings: they derive from `DebugTool` instead and are compiled
+  into debug builds only.
 - Every user-configurable value is a setting in `HouseRules.ini`, in the feature's own section,
   declared once in `DescribeSettings` with its default, valid range and comment. That one
   declaration drives reading (missing or malformed values fall back to the default, with a

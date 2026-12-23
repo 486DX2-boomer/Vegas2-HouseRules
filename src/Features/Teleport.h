@@ -9,11 +9,9 @@
 #pragma once
 #include "CommandListener.h"
 
-class Teleport final : public Feature
+class Teleport final : public DebugTool
 {
 public:
-    void DescribeSettings(SettingsVisitor&) override {}
-
     bool Install(const ModuleText& m) override
     {
         s_setLocation = (Vegas2::Actors::Actor::SetLocation_t)FindUnique(m, Vegas2::Actors::Actor::SetLocationSig);

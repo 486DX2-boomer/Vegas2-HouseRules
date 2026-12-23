@@ -8,11 +8,9 @@
 #pragma once
 #include "CommandListener.h"
 
-class SceneLaunch final : public Feature
+class SceneLaunch final : public DebugTool
 {
 public:
-    void DescribeSettings(SettingsVisitor&) override {}
-
     bool Install(const ModuleText&) override
     {
         CommandPipe::Register("open", "open MAP[?OPTIONS]  (travel to a map)", [](const CommandPipe::RequestPtr& r) {

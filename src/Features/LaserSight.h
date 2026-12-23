@@ -415,38 +415,7 @@ __declspec(naked) inline void Stub()
 class LaserSight final : public Feature
 {
 public:
-    void DescribeSettings(SettingsVisitor& v) override
-    {
-        static const char* const colors[] = { "Red", "Green", "Custom" };
-        static const char* const aims[] = { "Zeroed", "Barrel", "Crosshair" };
-        v.Section("LaserSight", nullptr);
-        v.Bool("Enabled", m_enabled, true, "1 = on, 0 = original laser sight (the settings below are ignored).");
-        v.Float("Thickness", m_thickness, 2.0f, 0.1f, 20.0f, "Beam thickness. The original game uses 6.");
-        v.Float("Brightness", m_brightness, 2.0f, 0.0f, 10.0f,
-                "Glow of the beam. 1 = original. Higher values widen the glow more than they brighten it;\n"
-                "use Core for a brighter beam.");
-        v.Float("Core", m_core, 0.5f, 0.0f, 10.0f, "White-hot center line. 0 = off (original).");
-        v.Float("Shimmer", m_shimmer, 1.0f, 0.0f, 4.0f,
-                "How much the beam flickers. 0 = steady at the same average brightness, 1 = original,\n"
-                "higher = stronger flicker. Range 0 - 4.");
-        v.Float("LengthFade", m_lengthFade, 1.0f, 0.0f, 10.0f,
-                "Fade towards the far end of the beam. 0 = full strength all the way, 1 = original,\n"
-                "higher = fades sooner. Range 0 - 10.");
-        v.Choice("Color", m_color, Red, colors, 3, "Red (original), Green, or Custom to use Hue.");
-        v.Float("Hue", m_hue, 0.0f, 0.0f, 360.0f,
-                "Beam color when Color=Custom, in degrees: 0 = red, 60 = yellow, 120 = green, 180 = cyan,\n"
-                "240 = blue, 300 = magenta.");
-        v.Choice("Aim", m_aim, Zeroed, aims, 3,
-                 "Zeroed = the beam is fixed to the gun, zeroed on the crosshair: it lands on the crosshair\n"
-                 "at idle and swings with the gun during reloads and squad commands.\n"
-                 "Barrel = the beam always comes straight out of the laser (a few degrees off the crosshair).\n"
-                 "Crosshair (original) = it bends towards the crosshair, but during reloads and commands it\n"
-                 "follows the gun's own direction, pauses, then swings back.");
-        v.Float("AlignTime", m_alignTime, 0.25f, 0.0f, 2.0f,
-                "Seconds the beam takes to swing between the crosshair and the gun's own direction\n"
-                "(reloads, squad commands). Otherwise it stays on the crosshair as the gun moves.\n"
-                "0 = original, which is nearly instant at high frame rates.");
-    }
+    LaserSight() : Feature("LaserSight", "Laser sight overhaul: the beam's look and thickness, and where it points.") {}
 
     bool Install(const ModuleText& m) override
     {
@@ -485,28 +454,27 @@ public:
 
     void Apply() override
     {
-        if (m_enabled != m_wasEnabled)
-            Log("laser: %s", m_enabled ? "on" : "off");
-        m_wasEnabled = m_enabled;
+        if (Enabled() != m_wasEnabled)
+            Log("laser: %s", Enabled() ? "on" : "off");
+        m_wasEnabled = Enabled();
         LaserSightHooks::ShaderSettings s = { { 1, 0, 1, 1, 1, 0, 0, 0 } };  // the original look
-        if (m_enabled)
+        if (Enabled())
         {
             s = { { m_brightness, m_core, m_shimmer, m_lengthFade } };
             GlowColor(s.values + 4);
         }
         LaserSightHooks::SetShaderSettings(s);
-        LaserAlignmentDetail::g_alignTime = m_enabled ? m_alignTime : 0.0f;
-        LaserAlignmentDetail::g_zeroed = m_enabled && m_aim == Zeroed;
+        LaserAlignmentDetail::g_alignTime = Enabled() ? m_alignTime : 0.0f;
+        LaserAlignmentDetail::g_zeroed = Enabled() && m_aim == Zeroed;
         ApplyAim();
-        if (!m_enabled)
+        if (Enabled())
+            Tick();
+        else
             RestoreThickness();
-        Tick();
     }
 
     void Tick() override
     {
-        if (!m_enabled)
-            return;
         if (!m_hooked)
             m_hooked = m_hooks.Create();
         ApplyThickness();
@@ -520,6 +488,38 @@ public:
         m_hooked = false;
         RestoreThickness();
         m_config = nullptr;
+    }
+
+protected:
+    void DescribeOptions(OptionsVisitor& v) override
+    {
+        static const char* const colors[] = { "Red", "Green", "Custom" };
+        static const char* const aims[] = { "Zeroed", "Barrel", "Crosshair" };
+        v.Float("Thickness", m_thickness, 2.0f, 0.1f, 20.0f, "Beam thickness. The original game uses 6.");
+        v.Float("Brightness", m_brightness, 2.0f, 0.0f, 10.0f,
+                "Glow of the beam. 1 = original. Higher values widen the glow more than they brighten it;\n"
+                "use Core for a brighter beam.");
+        v.Float("Core", m_core, 0.5f, 0.0f, 10.0f, "White-hot center line. 0 = off (original).");
+        v.Float("Shimmer", m_shimmer, 1.0f, 0.0f, 4.0f,
+                "How much the beam flickers. 0 = steady at the same average brightness, 1 = original,\n"
+                "higher = stronger flicker. Range 0 - 4.");
+        v.Float("LengthFade", m_lengthFade, 1.0f, 0.0f, 10.0f,
+                "Fade towards the far end of the beam. 0 = full strength all the way, 1 = original,\n"
+                "higher = fades sooner. Range 0 - 10.");
+        v.Choice("Color", m_color, Red, colors, 3, "Red (original), Green, or Custom to use Hue.");
+        v.Float("Hue", m_hue, 0.0f, 0.0f, 360.0f,
+                "Beam color when Color=Custom, in degrees: 0 = red, 60 = yellow, 120 = green, 180 = cyan,\n"
+                "240 = blue, 300 = magenta.");
+        v.Choice("Aim", m_aim, Zeroed, aims, 3,
+                 "Zeroed = the beam is fixed to the gun, zeroed on the crosshair: it lands on the crosshair\n"
+                 "at idle and swings with the gun during reloads and squad commands.\n"
+                 "Barrel = the beam always comes straight out of the laser (a few degrees off the crosshair).\n"
+                 "Crosshair (original) = it bends towards the crosshair, but during reloads and commands it\n"
+                 "follows the gun's own direction, pauses, then swings back.");
+        v.Float("AlignTime", m_alignTime, 0.25f, 0.0f, 2.0f,
+                "Seconds the beam takes to swing between the crosshair and the gun's own direction\n"
+                "(reloads, squad commands). Otherwise it stays on the crosshair as the gun moves.\n"
+                "0 = original, which is nearly instant at high frame rates.");
     }
 
 private:
@@ -603,7 +603,7 @@ private:
     // je rel32 (0F 84) -> nop; jmp rel32 (90 E9): same target, always taken.
     void ApplyAim()
     {
-        bool barrel = m_enabled && m_aim == Barrel;
+        bool barrel = Enabled() && m_aim == Barrel;
         if (!m_aimBranch || barrel == m_aimPatch.Applied())
             return;
         if (!barrel)
@@ -698,7 +698,7 @@ private:
         return true;
     }
 
-    bool  m_enabled = false, m_wasEnabled = true;
+    bool  m_wasEnabled = true;
     float m_thickness = 0;
     float m_brightness = 1, m_core = 0, m_shimmer = 1, m_lengthFade = 1;
     int   m_color = Red;
