@@ -164,6 +164,20 @@ inline constexpr int Count = 16;
 //   MK46          up 0.86  sideways -0.01   eye (33.3,  0.0,  3.05)
 //
 // At the hip the view is 4.2 - 4.7 degrees off the gun's -X (the M3: 1.2).
+
+// Whether the player is aimed in, from R6Weapon fields (no script calls, so readable from any
+// thread). Aiming in or out takes 0.2 s: m_fScopeTransitionTimer counts down from 0.2 to 0
+// while m_fCurrentScopeFOVModifierFP moves between 1 (at the hip) and the sight's value (0.667
+// for the reflex sight). m_eTransitionStartZoomType / EndZoomType are set only during the
+// transition; m_eScopeType is the weapon's sight (EScopeType), whether aimed or not. The sight
+// line settles about 0.1 s after the timer reaches 0.
+namespace Aiming
+{
+inline constexpr const char* TransitionTimerProperty = "m_fScopeTransitionTimer";  // FloatProperty
+inline constexpr const char* FovModifierProperty = "m_fCurrentScopeFOVModifierFP";  // FloatProperty
+inline constexpr const char* ScopeTypeProperty = "m_eScopeType";                    // ByteProperty
+inline constexpr int ReflexScopeType = 2;                                          // EScope_ReflexSights
+}  // namespace Aiming
 }  // namespace Vegas2::Weapons::Gadgets::ReflexSight
 
 // What the player carries. Weapons and gadgets are R6Weapon and R6Gadget subclasses, loaded with
