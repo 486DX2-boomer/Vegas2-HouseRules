@@ -148,15 +148,18 @@ inline constexpr int Eye = 15;
 inline constexpr int Count = 16;
 }  // namespace VertexConstants
 
-// The line of sight while aiming (measured on the 552 Commando at 2560x1440; the game's dot is
-// then on the screen center): the view runs along the gun's -X tilted 0.90 degrees towards its
-// +Z (0.92 with the view level), with no sideways part, and the eye sits on the gun's center
-// line, at about (31.9, 0, 3.06) in the gun's frame. Steady while aiming; at the hip the view is
-// about 4.4 degrees off the gun's -X.
-namespace SightLine
-{
-inline constexpr float UpDegrees = 0.90f;
-}  // namespace SightLine
+// The line of sight while aiming, which is where the game's dot is (on the screen center): the
+// view direction in the gun's frame, as degrees from the gun's -X towards its +Z (up) and +Y.
+// It depends on the weapon's aiming pose, so it isn't one value; steady while aiming. Measured
+// at 2560x1440, with the eye's position in the gun's frame:
+//
+//   552 Commando  up 0.90  sideways  0.00   eye (31.9,  0.0,  3.06)
+//   UMP45         up 0.99  sideways +0.24   eye (31.5, -0.18, 2.99)   built-in sight
+//   AK47          up 0.03  sideways  0.00   eye (32.8,  0.0,  3.57)
+//   M3            up 0.91  sideways -0.03   eye (34.2,  0.0,  3.02)
+//   MK46          up 0.86  sideways -0.01   eye (33.3,  0.0,  3.05)
+//
+// At the hip the view is 4.2 - 4.7 degrees off the gun's -X (the M3: 1.2).
 }  // namespace Vegas2::Weapons::Gadgets::ReflexSight
 
 // What the player carries. Weapons and gadgets are R6Weapon and R6Gadget subclasses, loaded with
