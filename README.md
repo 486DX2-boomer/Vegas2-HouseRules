@@ -101,8 +101,10 @@ without anyone at the keyboard. Single player only.
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |
 
-Each prints the game's JSON reply and exits with 1 if the command failed. Known limit: a map
-started directly (with `launch` or `open`) has a black sky, because its sky level isn't streamed in.
+Each prints the game's JSON reply and exits with 1 if the command failed. Known limits of starting
+a map directly (with `launch` or `open`) instead of through the game's own loading: some maps have
+a black sky (e.g. `01_OldVegas_01`, whose sky level isn't streamed in), and the engine can cull
+visible objects (North Hall's resupply boxes stop being drawn from some spots). Neither is the mod.
 
 The test map is `03_Convention_03` (North Hall), which has resupply boxes for changing the loadout
 in game. `teleport 6470 -1343 759 0 -90` puts the player in front of one (`R6InteractiveReplenish_3`).
