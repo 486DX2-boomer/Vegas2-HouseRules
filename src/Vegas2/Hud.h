@@ -33,3 +33,36 @@ inline constexpr size_t MenusMgrInteraction = 0x0C;    // UR6MagmaInteraction*
 inline constexpr size_t InteractionMouseDeltaX = 0x140;  // float m_fMouseDeltaX
 inline constexpr size_t InteractionMouseDeltaY = 0x144;  // float m_fMouseDeltaY
 }  // namespace Vegas2::Hud::CrossMenu
+
+// The crosshair (AR6HUD::RenderReticle). Four arrows (reticule_arrow) sit at a gap from the
+// center, and a ring (reticule32 or reticule64, by size) is drawn with the gap as its radius:
+//
+//     spreadGap = round(9 * Spread * 360/65536 / ZoomFactor * ScreenHeight / 720)   // [esp+1Ch]
+//     autoAim   = (int)Weapon->m_fAutoAimRadius   (0 if the weapon config has no auto-aim)  // [esp+10h]
+//     gap       = max(spreadGap, autoAim - 4, 5)                                     // edi
+//     ring diameter = 2 * autoAim   (texture reticule32 below 32*1.15 pixels, else reticule64)
+//
+// Spread is the weapon's spread angle in rotation units (R6Weapon vtable +0x754: the config's
+// initial spread plus the current firing, movement and rotation spread, capped at the maximum).
+// 9, 4 and 5 are R6VisualConfig (VisualOptions) +0x130, +0x150 and +0x154.
+//
+// m_fAutoAimRadius follows m_fCurrentAccuracy (x0.72 on the SCAR-H), which is highest when the
+// player has settled and drops to almost 0 while moving. At rest it outweighs the spread by far
+// (measured on the SCAR-H at 1440p: autoAim 26 against spreadGap 3; single shots 11, turning 15),
+// so the crosshair widens as the aim settles and narrows while moving. The ring follows the
+// auto-aim radius alone, so it doesn't react to firing or turning at all. Only large spreads, such
+// as running, outgrow it, and the crosshair fades out then.
+namespace Vegas2::Hud::Reticle
+{
+// The gap's max(): mov ecx,[VisualOptions] / mov eax,[esp+10h] / sub eax,[ecx+150h] /
+// mov edi,[esp+1Ch] / cmp / cmovl / mov eax,[ecx+154h] / cmp / cmovl.
+inline constexpr const char* GapSig =
+    "8B 0D ?? ?? ?? ?? 8B 44 24 10 2B 81 50 01 00 00 8B 7C 24 1C 3B F8 0F 4C F8 8B 81 54 01 00 00 "
+    "3B F8 0F 4C F8";
+inline constexpr size_t GapSub = 0x0A;      // the sub, 6 bytes; ecx = VisualOptions from here on
+inline constexpr size_t GapSubLen = 6;
+inline constexpr size_t GapEnd = 0x24;      // after the last cmovl; edi = the gap in pixels
+inline constexpr size_t SpreadGapStack = 0x1C;  // [esp+1Ch] at GapSub: spreadGap
+inline constexpr size_t AutoAimStack = 0x10;    // [esp+10h] at GapSub: autoAim, read again for the ring
+inline constexpr size_t GapOffset = 0x150;      // VisualOptions: the 4 subtracted from autoAim
+}  // namespace Vegas2::Hud::Reticle

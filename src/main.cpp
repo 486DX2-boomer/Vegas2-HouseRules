@@ -16,6 +16,7 @@
 #include "Core/Settings.h"
 #include "Features/AmmoPools.h"
 #include "Features/CrossMenu.h"
+#include "Features/Crosshair.h"
 #include "Features/ExeDump.h"
 #include "Features/FrameRateCap.h"
 #include "Features/LaserSight.h"
@@ -79,6 +80,7 @@ static ReflexSight      g_reflexSight;
 static RearSightBlur    g_rearSightBlur;
 static ThermalFisheye   g_thermalFisheye;
 static CrossMenu        g_crossMenu;
+static Crosshair        g_crosshair;
 static AmmoPools        g_ammoPools;
 static MagazineSizes    g_magazineSizes;
 static FrameRateCap     g_frameRateCap;
@@ -97,7 +99,7 @@ static CoverControl     g_coverControl;
 // Each listed once. Features in HouseRules.ini order: player-facing ones, then (after the mod's
 // own settings) the debug ones.
 static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur,
-                                       &g_thermalFisheye, &g_crossMenu, &g_ammoPools,
+                                       &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools,
                                        &g_magazineSizes };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS

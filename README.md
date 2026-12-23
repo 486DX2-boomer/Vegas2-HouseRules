@@ -54,6 +54,9 @@ get a fresh one.
 | `[CrossMenu] Enabled` | `1` | Hold-R and hold-E cross menus with a mouse: each flick selects once, like a thumbstick, instead of selecting again every 100 mouse counts while the mouse keeps moving. 0 = original. |
 | `[CrossMenu] Distance` | `100` | Mouse counts to move to select a slot, 20 - 2000. The original game uses 100. |
 | `[CrossMenu] ReturnTime` | `150` | Milliseconds the mouse has to rest before the next flick selects again, 20 - 2000. |
+| `[Crosshair] Enabled` | `1` | The crosshair shows the weapon's spread: tight when the shot is settled, wider while firing, turning and moving. 0 = original, which mostly shows the auto-aim radius and so widens as the aim settles. |
+| `[Crosshair] Size` | `12` | Gap between the center and the arrows at the smallest spread, in pixels, 0 - 200. The original's settled crosshair has about 22. |
+| `[Crosshair] Spread` | `1` | How far the spread pushes the arrows out, 0 - 10. 1 = the game's own scale; 0 = a fixed crosshair. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Enabled` | `0` | Frame rate cap for testing. |
