@@ -420,3 +420,72 @@ inline constexpr const char* Property = "m_eGameDifficulty";  // ByteProperty
 // EGameDifficulty
 inline constexpr int None = 0, Casual = 1, Normal = 2, Realistic = 3, Baby = 4;
 }  // namespace Vegas2::Weapons::Ammunition::Difficulty
+
+// Weapon switching. The player carries three weapons, in Inventory::Slots 0 (primary), 1
+// (secondary) and 2 (pistol); R6InventoryManager's m_pPrimaryWeapon, m_pSecondaryWeapon and
+// m_pPistol are None in single player. The riot shield is a weapon of its own (m_eWeaponAnimType
+// Shield) that fires the pistol.
+//
+// The SelectPistol exec (R6PlayerController) is SetActiveWeapon(2): it checks CanSwitchWeapon()
+// and that the slot can be equipped, leaves the scope,
+// then calls R6InventoryManager.SetCurrentWeaponIndex(2). The weapon in hand goes to state
+// WeaponPuttingDown, then the new one to WeaponEquipping. Each lasts GetSwitchAnimTime() seconds,
+// set when the state begins, and the first-person holster and draw animations are stretched to
+// fill it (a 2 s draw is still low at 1 s). SetCurrentWeaponIndex's bInstantSwitch skips both,
+// the draw included.
+namespace Vegas2::Weapons::Switching
+{
+// R6Weapon::GetSwitchAnimTime(), __thiscall, returns float. Returns R6WeaponsConfig
+// (WeaponsConfig.SampleWeaponsConfig) m_fSwitchAnimTimePistol (0.667 s) for m_eWeaponAnimType
+// Pistol, m_fSwitchAnimTimeShield (1.466) for Shield, m_fSwitchAnimTimeMG (1.0) for the others,
+// and m_fSwitchAnimTimeChest (0.5) in some pawn states. Measured: a MAC-11 to USP40 switch takes
+// 0.67 s down and 0.67 s up.
+inline constexpr const char* SwitchAnimTimeSig =
+    "56 8B F1 83 BE F0 00 00 00 00 0F 84 C7 00 00 00 8B 8E F0 00 00 00 8B 01 8B 90 6C 04 00 00 FF D2 "
+    "85 C0 0F 84 AF 00 00 00";
+typedef float(__thiscall* SwitchAnimTime_t)(void* weapon);
+
+// The player controller's fire input, __thiscall (controller), run every frame. (With a gamepad
+// it first sets bFire from the trigger axis.) On a new press (bFire set, m_bLastFireButton clear,
+// m_bFiringInputEnabled set), unless the weapon is busy:
+//
+//     if (!weapon->HasAmmo() && !weapon->CanReload())  NextWeaponWithAmmo()  // the secondary
+//     else if (weapon->CanReload())                    weapon->ForceReload()
+//     else if (CanFire())                              StartFire(0)
+//
+// and every frame it ends with m_bLastFireButton = bFire. So firing an empty weapon reloads it
+// only on a new press. The Fire binding's own StartFire exec doesn't reach an empty weapon.
+inline constexpr const char* FireInputSig =
+    "56 8B F1 8B 0D ?? ?? ?? ?? 8B 01 8B 90 D4 00 00 00 FF D2 85 C0 74 2C 8B 86 F8 05 00 00 D9 80 E8 00 "
+    "00 00 8B 0D ?? ?? ?? ?? D9 81 9C 02 00 00 D9 C9";
+typedef void(__thiscall* FireInput_t)(void* controller);
+
+inline constexpr const char* FireButtonOwnerClass = "Controller";
+inline constexpr const char* FireButtonProperty = "bFire";  // ByteProperty, the Fire button held
+inline constexpr const char* LastFireProperty = "m_bLastFireButton";        // BoolProperty, R6PlayerController
+inline constexpr const char* FiringEnabledProperty = "m_bFiringInputEnabled";  // BoolProperty, R6PlayerController
+
+inline constexpr const char* ControllerClass = "R6PlayerController";
+inline constexpr const char* SelectPistolFunction = "SelectPistol";  // exec, no parameters
+
+inline constexpr const char* PawnOwnerClass = "Controller";
+inline constexpr const char* PawnProperty = "Pawn";             // ObjectProperty
+inline constexpr const char* WeaponOwnerClass = "Pawn";
+inline constexpr const char* WeaponProperty = "Weapon";         // ObjectProperty, the weapon in hand
+inline constexpr int PrimarySlot = 0;  // Inventory::Slots indices
+inline constexpr int SecondarySlot = 1;
+inline constexpr int PistolSlot = 2;
+
+inline constexpr const char* StateProperty = "m_eWeaponState";        // ByteProperty, EWeaponState
+inline constexpr const char* AnimTypeProperty = "m_eWeaponAnimType";  // ByteProperty, EWeaponAnimType
+
+namespace State  // EWeaponState
+{
+inline constexpr uint8_t Active = 1;
+inline constexpr uint8_t Firing = 2;
+inline constexpr uint8_t Equipping = 5;
+inline constexpr uint8_t PuttingDown = 6;
+}  // namespace State
+
+inline constexpr uint8_t ShieldAnimType = 3;  // EWeaponAnimType: MG, Pistol, RPG, Shield, ...
+}  // namespace Vegas2::Weapons::Switching

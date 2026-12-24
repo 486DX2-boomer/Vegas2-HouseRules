@@ -1,0 +1,271 @@
+// Quickdraw pistol ([QuickdrawPistol]): firing an empty primary or secondary draws the pistol
+// fast, as an emergency.
+//
+// Vanilla, firing an empty weapon reloads it, or with no ammo left switches to the secondary.
+// With this, if the pistol has rounds loaded, the press calls the game's own SelectPistol instead
+// (so its checks still apply, e.g. no switching while climbing), the long gun disappears without
+// its holster animation, and the pistol's draw plays DrawSpeed times faster. Reload still
+// reloads, and switching to the pistol with its key is unchanged. See Vegas2::Weapons::Switching.
+//
+// Two hooks: the player controller's fire input catches the press, and
+// R6Weapon::GetSwitchAnimTime shortens the two halves of that one switch (the animations stretch
+// to fit the time). The press is read before the game updates it from a gamepad trigger, so for
+// now this works with the mouse (or any button bound to Fire), not the trigger axis.
+#pragma once
+#include "../Core/Feature.h"
+#include "../Core/Hook.h"
+#include "../Core/Log.h"
+#include "../Vegas2/Vegas2.h"
+
+class QuickdrawPistol;
+
+class QuickdrawPistolHooks
+{
+public:
+    bool Create(const ModuleText& m, QuickdrawPistol& owner);  // created disabled
+    void Enable(bool on);
+    void Remove();
+
+private:
+    static void __fastcall FireInput(uint8_t* controller, void*);
+    static float __fastcall SwitchAnimTime(uint8_t* weapon, void*);
+
+    static inline QuickdrawPistolHooks* s_active;
+    QuickdrawPistol* m_owner = nullptr;
+    FunctionHook<Vegas2::Weapons::Switching::FireInput_t> m_fireInput;
+    FunctionHook<Vegas2::Weapons::Switching::SwitchAnimTime_t> m_switchAnimTime;
+};
+
+class QuickdrawPistol final : public Feature
+{
+public:
+    QuickdrawPistol()
+        : Feature("QuickdrawPistol",
+                  "Firing an empty primary or secondary weapon quickly draws the pistol instead of reloading\n"
+                  "(or switching to the secondary when it's out of ammo). The long gun is put away at once\n"
+                  "and the pistol comes up faster. Only when the pistol has rounds loaded. Reload still\n"
+                  "reloads, and the pistol key switches as usual.")
+    {
+    }
+
+    bool Install(const ModuleText& m) override { return m_hooks.Create(m, *this); }
+
+    void Apply() override
+    {
+        m_speed = m_drawSpeed;
+        if (!Enabled())
+            m_longGun = nullptr;
+        m_hooks.Enable(Enabled());
+    }
+
+    // Game data appears with the first level, so look the names up until they're all found.
+    void Tick() override
+    {
+        if (!m_ready)
+            m_ready = Resolve();
+    }
+
+    void Remove() override { m_hooks.Remove(); }
+
+protected:
+    void DescribeOptions(OptionsVisitor& v) override
+    {
+        v.Float("DrawSpeed", m_drawSpeed, 2.0f, 1.0f, 10.0f,
+                "How many times faster than normal the pistol comes up on an emergency draw, 1 - 10.\n"
+                "1 = the normal draw (0.67 s); the long gun is put away at once either way.");
+    }
+
+private:
+    friend class QuickdrawPistolHooks;
+
+    // Seconds the long gun takes to go away: a frame or so. 0 would make the game's timer never fire.
+    static constexpr float PutAwayTime = 0.01f;
+    // The emergency switch's speed-up ends after this, whatever happened.
+    static constexpr ULONGLONG SwitchTimeoutMs = 2000;
+
+    template <typename T>
+    static T ReadAt(uint8_t* object, int offset)
+    {
+        T value{};
+        if (object && offset >= 0)
+            SafeRead(object + offset, value);
+        return value;
+    }
+
+    bool Resolve()
+    {
+        using namespace Vegas2::Engine;
+        using namespace Vegas2::Weapons::Switching;
+        using Vegas2::Weapons::Inventory::WeaponClass;
+        bool ok = true;
+        ok &= (m_pawn = FindPropertyOffset(PawnOwnerClass, PawnProperty, "ObjectProperty")) >= 0;
+        ok &= (m_weapon = FindPropertyOffset(WeaponOwnerClass, WeaponProperty, "ObjectProperty")) >= 0;
+        namespace Slots = Vegas2::Weapons::Inventory::Slots;
+        ok &= (m_manager = FindPropertyOffset(Slots::PawnClass, Slots::ManagerProperty, "ObjectProperty")) >= 0;
+        ok &= (m_slots = FindPropertyOffset(Slots::ManagerClass, Slots::SlotsProperty, "ArrayProperty")) >= 0;
+        ok &= (m_item = FindPropertyOffset(Slots::SlotClass, Slots::ItemProperty, "ObjectProperty")) >= 0;
+        ok &= (m_loaded = FindPropertyOffset(WeaponClass, Vegas2::Weapons::Inventory::LoadedProperty,
+                                             "IntProperty")) >= 0;
+        ok &= (m_state = FindPropertyOffset(WeaponClass, StateProperty, "ByteProperty")) >= 0;
+        ok &= (m_animType = FindPropertyOffset(WeaponClass, AnimTypeProperty, "ByteProperty")) >= 0;
+        ok &= (m_fireButton = FindPropertyOffset(FireButtonOwnerClass, FireButtonProperty, "ByteProperty")) >= 0;
+        ok &= FindBoolProperty(ControllerClass, LastFireProperty, m_flags, m_lastFireMask);
+        int enabledOffset = -1;
+        ok &= FindBoolProperty(ControllerClass, FiringEnabledProperty, enabledOffset, m_firingEnabledMask) &&
+              enabledOffset == m_flags;
+        ok &= (m_selectPistol = FindObject("Function", ControllerClass, SelectPistolFunction)) != nullptr;
+        if (ok)
+            Log("quickdraw: game data found");
+        return ok;
+    }
+
+    // The weapon in one of the inventory manager's slots, or null.
+    uint8_t* SlotItem(uint8_t* manager, int index) const
+    {
+        Vegas2::Engine::TArray slots{};
+        if (!manager || !SafeRead(manager + m_slots, slots) || index >= slots.num)
+            return nullptr;
+        uint8_t* slot = nullptr;
+        SafeRead(slots.data + index * 4, slot);
+        return ReadAt<uint8_t*>(slot, m_item);
+    }
+
+    // The game is about to handle the Fire button. True if a new press started an emergency
+    // draw; the game mustn't handle that press then.
+    bool OnFireInput(uint8_t* controller)
+    {
+        using namespace Vegas2::Weapons::Switching;
+        if (!m_ready || !ReadAt<uint8_t>(controller, m_fireButton))
+            return false;
+        uint32_t flags = ReadAt<uint32_t>(controller, m_flags);
+        if ((flags & m_lastFireMask) || !(flags & m_firingEnabledMask))
+            return false;
+        uint8_t* pawn = ReadAt<uint8_t*>(controller, m_pawn);
+        uint8_t* weapon = ReadAt<uint8_t*>(pawn, m_weapon);
+        uint8_t* manager = ReadAt<uint8_t*>(pawn, m_manager);
+        uint8_t* pistol = SlotItem(manager, PistolSlot);
+        if (!weapon || !pistol || weapon == pistol)
+            return false;
+        if (weapon != SlotItem(manager, PrimarySlot) && weapon != SlotItem(manager, SecondarySlot))
+            return false;
+        uint8_t state = ReadAt<uint8_t>(weapon, m_state);
+        if (ReadAt<uint8_t>(weapon, m_animType) == ShieldAnimType || (state != State::Active && state != State::Firing) ||
+            ReadAt<int>(weapon, m_loaded) != 0 || ReadAt<int>(pistol, m_loaded) <= 0)
+            return false;
+
+        m_longGun = weapon;
+        m_drawnPistol = pistol;
+        m_drawStarted = false;
+        m_deadline = GetTickCount64() + SwitchTimeoutMs;
+        uint8_t parms[16] = {};  // SelectPistol takes none
+        Vegas2::Engine::ProcessEvent(controller, m_selectPistol, parms);
+
+        if (ReadAt<uint8_t>(weapon, m_state) != State::PuttingDown && ReadAt<uint8_t*>(pawn, m_weapon) != pistol)
+        {
+            m_longGun = nullptr;
+            Log("quickdraw: the game refused the switch (state %d), firing as usual", ReadAt<uint8_t>(weapon, m_state));
+            return false;
+        }
+        // The press is handled: what the game does at the end of each frame.
+        *(volatile uint32_t*)(controller + m_flags) |= m_lastFireMask;
+        Log("quickdraw: emergency draw");
+        return true;
+    }
+
+    // How long one half of a switch takes; `original` is the game's time.
+    float OnSwitchAnimTime(uint8_t* weapon, float original)
+    {
+        using namespace Vegas2::Weapons::Switching;
+        if (!m_longGun)
+            return original;
+        if (GetTickCount64() > m_deadline)
+        {
+            m_longGun = nullptr;
+            return original;
+        }
+        uint8_t state = ReadAt<uint8_t>(weapon, m_state);
+        if (weapon == m_longGun && state == State::PuttingDown)
+            return PutAwayTime;
+        if (weapon == m_drawnPistol && state == State::Equipping)
+        {
+            m_drawStarted = true;
+            return original / m_speed;
+        }
+        if (m_drawStarted && ReadAt<uint8_t>(m_drawnPistol, m_state) != State::Equipping)
+            m_longGun = nullptr;  // the draw is over
+        return original;
+    }
+
+    QuickdrawPistolHooks m_hooks;
+    float m_drawSpeed = 2.0f;
+    volatile float m_speed = 2.0f;  // read by the game thread
+
+    // Offsets and the SelectPistol function, found by Tick; m_ready once all are.
+    volatile bool m_ready = false;
+    int m_pawn = -1, m_weapon = -1, m_manager = -1, m_slots = -1, m_item = -1;
+    int m_loaded = -1, m_state = -1, m_animType = -1, m_fireButton = -1, m_flags = -1;
+    uint32_t m_lastFireMask = 0, m_firingEnabledMask = 0;
+    uint8_t* m_selectPistol = nullptr;
+
+    // The emergency switch in progress (game thread only): the long gun going away and the pistol
+    // coming up.
+    uint8_t* m_longGun = nullptr;
+    uint8_t* m_drawnPistol = nullptr;
+    bool m_drawStarted = false;
+    ULONGLONG m_deadline = 0;
+};
+
+inline bool QuickdrawPistolHooks::Create(const ModuleText& m, QuickdrawPistol& owner)
+{
+    using namespace Vegas2::Weapons::Switching;
+    uint8_t* fireInput = FindUnique(m, FireInputSig);
+    uint8_t* switchAnimTime = FindUnique(m, SwitchAnimTimeSig);
+    if (!fireInput || !switchAnimTime)
+    {
+        Log("quickdraw: %s signature not found, quickdraw disabled", fireInput ? "GetSwitchAnimTime" : "fire input");
+        return false;
+    }
+    m_owner = &owner;
+    s_active = this;
+    if (!m_fireInput.Create(fireInput, (void*)&FireInput, "fire input"))
+        return false;
+    if (!m_switchAnimTime.Create(switchAnimTime, (void*)&SwitchAnimTime, "GetSwitchAnimTime"))
+    {
+        m_fireInput.Remove();
+        return false;
+    }
+    Log("quickdraw: found fire input at rva %06X, GetSwitchAnimTime at rva %06X", (unsigned)(fireInput - m.base),
+        (unsigned)(switchAnimTime - m.base));
+    return true;
+}
+
+inline void QuickdrawPistolHooks::Enable(bool on)
+{
+    if (on)
+    {
+        m_switchAnimTime.Enable();
+        m_fireInput.Enable();
+    }
+    else
+    {
+        m_fireInput.Disable();
+        m_switchAnimTime.Disable();
+    }
+}
+
+inline void QuickdrawPistolHooks::Remove()
+{
+    m_fireInput.Remove();
+    m_switchAnimTime.Remove();
+}
+
+inline void __fastcall QuickdrawPistolHooks::FireInput(uint8_t* controller, void*)
+{
+    if (!s_active->m_owner->OnFireInput(controller))
+        s_active->m_fireInput.Original()(controller);
+}
+
+inline float __fastcall QuickdrawPistolHooks::SwitchAnimTime(uint8_t* weapon, void*)
+{
+    return s_active->m_owner->OnSwitchAnimTime(weapon, s_active->m_switchAnimTime.Original()(weapon));
+}
