@@ -8,11 +8,11 @@
 // change the resting and jogging ones, and put them back right after. So aiming down the sights and
 // sprinting stay the game's own, and it does the blending in and out of them.
 //
-// The turn is measured, per weapon: when the player stands still at the hip with the laser on, the
-// game's own target for the beam says how far off the aim point the gun points. It takes a step or
-// two, then it's kept. It depends on where the gun is, so new settings measure it again. A weapon not
-// measured yet (no laser, or not on) gets a typical turn. That's within a degree for the rifles,
-// submachine guns and machine gun tried, but 2 to 2.5 degrees off for the USP40 and the M3.
+// The turn of each weapon was measured with the gun in its original place (Turns below), and moving
+// the gun adds a little that follows from the distances. It's checked in play: when the player stands
+// still at the hip with the laser on, the game's own target for the beam says how far off the aim
+// point the gun points, and if that's more than the gun's idle sway the turn is corrected. A weapon
+// that isn't in the table starts with a typical turn.
 //
 // Like a real laser it's exact at one distance only, ZeroDistance: the laser sits some 15 units below
 // and right of the eye. LaserSight.h bends the beam for the rest.
@@ -23,6 +23,7 @@
 #include "../Vegas2/Vegas2.h"
 #include "MouseSensitivity.h"
 #include <math.h>
+#include <string>
 
 class GunReorient
 {
@@ -198,7 +199,62 @@ private:
     static constexpr float SettleTime = 0.35f;   // still for this long before measuring
     static constexpr float SampleTime = 0.3f;
     static constexpr float SteadyRange = 0.4f;   // degrees; the gun sways a little at rest
-    static constexpr float CloseEnough = 0.08f;  // degrees
+    static constexpr float CloseEnough = 0.25f;  // degrees; pistols sway 0.2 either way
+
+    // Measured with GunLower and GunCenter at 0, over 4 seconds of idle sway.
+    struct KnownTurn
+    {
+        const char* weapon;
+        Turn        turn;
+    };
+    static constexpr KnownTurn Turns[] = {
+        { "R6Pistol92FS", { 5.70f, 3.64f } },
+        { "R6PistolDesertEagle", { 5.47f, 3.18f } },
+        { "R6PistolGlock18", { 6.33f, 4.47f } },
+        { "R6PistolP99", { 5.88f, 3.59f } },
+        { "R6PistolMK23", { 4.89f, 3.29f } },
+        { "R6PistolRagingBull", { 4.46f, 1.78f } },
+        { "R6PistolUSP40", { 5.19f, 3.35f } },
+        { "R6AssaultM8", { 1.98f, 2.14f } },
+        { "R6AssaultG36C", { 3.52f, 2.90f } },
+        { "R6AssaultMTAR21", { 3.40f, 2.01f } },
+        { "R6AssaultFamas", { 4.78f, 3.27f } },
+        { "R6AssaultAK47", { 2.99f, 2.15f } },
+        { "R6AssaultSCARHCQC", { 3.31f, 2.82f } },
+        { "R6AssaultAUGA3", { 2.55f, 1.94f } },
+        { "R6AssaultG3KA4", { 1.36f, 0.62f } },
+        { "R6Assault552Commando", { 3.08f, 2.39f } },
+        { "R6AssaultFNC", { 2.30f, 1.87f } },
+        { "R6AssaultL85A2", { 2.29f, 1.18f } },
+        { "R6AssaultAKS74U", { 3.10f, 2.49f } },
+        { "R6AssaultM468", { 2.86f, 1.90f } },
+        { "R6SniperPSG1", { 2.86f, 1.90f } },  // the snipers take no laser: the M468's, which rests the same way
+        { "R6SniperM40A1", { 2.86f, 1.90f } },
+        { "R6SniperSV98", { 2.86f, 1.90f } },
+        { "R6SniperScoutTactical", { 2.86f, 1.90f } },
+        { "R6SniperL96ArticWarfare", { 2.86f, 1.90f } },
+        { "R6SniperSR25SD", { 2.86f, 1.90f } },
+        { "R6ShotgunM3", { 0.83f, 0.05f } },
+        { "R6ShotgunSpas12", { 0.86f, 0.01f } },
+        { "R6Shotgun870MCS", { 1.35f, 0.47f } },
+        { "R6ShotgunXM26LSS", { 2.50f, 2.85f } },
+        { "R6Shotgun500Tactical", { 2.12f, 0.67f } },
+        { "R6LMGMK46", { 3.06f, 2.16f } },
+        { "R6LMG21E", { 0.61f, 0.73f } },
+        { "R6LMGM249SPW", { 3.22f, 2.17f } },
+        { "R6LMGMG36", { 2.13f, 2.18f } },
+        { "R6FixedLMGChopper", { 0.00f, 0.00f } },  // mounted
+        { "R6SubMP5N", { 3.71f, 2.36f } },
+        { "R6SubMP7A1", { 3.30f, 2.59f } },
+        { "R6SubUMP45", { 3.31f, 2.54f } },
+        { "R6SubP90", { 3.79f, 2.41f } },
+        { "R6SubMP9", { 4.66f, 2.25f } },
+        { "R6SubMAC11", { 5.18f, 2.06f } },
+        { "R6SubAUGPara", { 2.51f, 1.90f } },
+        { "R6SubType05JS", { 2.98f, 1.81f } },
+        { "R6SubVZ83", { 3.19f, 1.88f } },
+        { "R6Shield", { 5.72f, 5.21f } },  // with a pistol
+    };
 
     // By weapon class. Game thread only.
     struct Gun
@@ -215,6 +271,19 @@ private:
     static float DegreesOf(float radians) { return radians * (180.0f / 3.14159265f); }
     static int   Units(float degrees) { return (int)lroundf(degrees * (32768.0f / 180.0f)); }
 
+    // What a weapon's turn should be where the settings put it.
+    static Turn Start(const uint8_t* weaponClass)
+    {
+        std::string name = Vegas2::Engine::ObjectNameOf(weaponClass);
+        Turn turn = Typical;
+        for (const KnownTurn& known : Turns)
+            if (name == known.weapon)
+                turn = known.turn;
+        turn.yaw += DegreesOf(atanf(s_center / ZeroDistance));
+        turn.roll -= DegreesOf(atanf(s_lower / ZeroDistance));
+        return turn;
+    }
+
     static Gun* Find(const uint8_t* weapon)
     {
         namespace Engine = Vegas2::Engine;
@@ -225,13 +294,17 @@ private:
         for (Gun& gun : s_guns)
         {
             if (!gun.name)
-                gun = { name, Typical, Typical, false, s_lower, s_center };
+            {
+                Turn turn = Start(cls);
+                gun = { name, turn, turn, false, s_lower, s_center };
+            }
             if (gun.name != name)
                 continue;
             if (gun.lower != s_lower || gun.center != s_center)
             {
                 gun.lower = s_lower;
                 gun.center = s_center;
+                gun.turn = Start(cls);
                 gun.measured = false;
             }
             return &gun;

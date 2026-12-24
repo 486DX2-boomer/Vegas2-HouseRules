@@ -637,8 +637,9 @@ protected:
                  "follows the gun's own direction, pauses, then swings back.\n"
                  "Reorient (experimental) = the gun itself is turned, with or without a laser, so that the\n"
                  "beam comes straight out of the laser and lands on the crosshair (up close the beam bends\n"
-                 "to stay on it). Each gun is zeroed the first time you stand still with its laser on.\n"
-                 "GunLower and GunCenter move it.");
+                 "to stay on it). Each gun's turn is built in, and corrected if needed when you stand still\n"
+                 "with its laser on."
+                 " GunLower and GunCenter move it.");
         v.Float("GunLower", m_gunLower, 3.0f, -10.0f, 10.0f,
                 "With Aim=Reorient, how far to lower the gun at the hip. 0 = the original height.\n"
                 "The gun is zeroed again when this changes. Range -10 - 10.");
