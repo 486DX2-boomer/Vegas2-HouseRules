@@ -7,9 +7,9 @@
 // its holster animation, and the pistol's draw plays DrawSpeed times faster. Reload still
 // reloads, and switching to the pistol with its key is unchanged. See Vegas2::Weapons::Switching.
 //
-// Two hooks: the player controller's fire input catches the press, and
-// R6Weapon::GetSwitchAnimTime shortens the two halves of that one switch (the animations stretch
-// to fit the time). The press is read before the game updates it from a gamepad trigger, so for
+// Three hooks: the player controller's fire input catches the press, R6Weapon::GetSwitchAnimTime
+// shortens the two halves of that one switch (the animations stretch to fit the time), and
+// R6Weapon::GetScopeTransitionLength makes the long gun leave the scope at once if aimed in. The press is read before the game updates it from a gamepad trigger, so for
 // now this works with the mouse (or any button bound to Fire), not the trigger axis.
 #pragma once
 #include "../Core/Feature.h"
@@ -29,11 +29,13 @@ public:
 private:
     static void __fastcall FireInput(uint8_t* controller, void*);
     static float __fastcall SwitchAnimTime(uint8_t* weapon, void*);
+    static float __fastcall ScopeTransitionLength(uint8_t* weapon, void*);
 
     static inline QuickdrawPistolHooks* s_active;
     QuickdrawPistol* m_owner = nullptr;
     FunctionHook<Vegas2::Weapons::Switching::FireInput_t> m_fireInput;
     FunctionHook<Vegas2::Weapons::Switching::SwitchAnimTime_t> m_switchAnimTime;
+    FunctionHook<Vegas2::Weapons::Switching::ScopeTransitionLength_t> m_scopeTransitionLength;
 };
 
 class QuickdrawPistol final : public Feature
@@ -78,7 +80,8 @@ protected:
 private:
     friend class QuickdrawPistolHooks;
 
-    // Seconds the long gun takes to go away: a frame or so. 0 would make the game's timer never fire.
+    // Seconds the long gun takes to leave the scope and to go away: a frame or so. 0 would make
+    // the game's timer never fire.
     static constexpr float PutAwayTime = 0.01f;
     // The emergency switch's speed-up ends after this, whatever happened.
     // (Leaving the scope first takes a moment.)
@@ -200,6 +203,14 @@ private:
         return original;
     }
 
+    // How long leaving the scope takes; `original` is the game's time.
+    float OnScopeTransitionLength(uint8_t* weapon, float original)
+    {
+        if (weapon == m_longGun && GetTickCount64() <= m_deadline)
+            return PutAwayTime;
+        return original;
+    }
+
     QuickdrawPistolHooks m_hooks;
     float m_drawSpeed = 2.0f;
     volatile float m_speed = 2.0f;  // read by the game thread
@@ -224,22 +235,25 @@ inline bool QuickdrawPistolHooks::Create(const ModuleText& m, QuickdrawPistol& o
     using namespace Vegas2::Weapons::Switching;
     uint8_t* fireInput = FindUnique(m, FireInputSig);
     uint8_t* switchAnimTime = FindUnique(m, SwitchAnimTimeSig);
-    if (!fireInput || !switchAnimTime)
+    uint8_t* scopeLength = FindUnique(m, ScopeTransitionLengthSig);
+    if (!fireInput || !switchAnimTime || !scopeLength)
     {
-        Log("quickdraw: %s signature not found, quickdraw disabled", fireInput ? "GetSwitchAnimTime" : "fire input");
+        Log("quickdraw: %s signature not found, quickdraw disabled",
+            !fireInput ? "fire input" : !switchAnimTime ? "GetSwitchAnimTime" : "GetScopeTransitionLength");
         return false;
     }
     m_owner = &owner;
     s_active = this;
     if (!m_fireInput.Create(fireInput, (void*)&FireInput, "fire input"))
         return false;
-    if (!m_switchAnimTime.Create(switchAnimTime, (void*)&SwitchAnimTime, "GetSwitchAnimTime"))
+    if (!m_switchAnimTime.Create(switchAnimTime, (void*)&SwitchAnimTime, "GetSwitchAnimTime") ||
+        !m_scopeTransitionLength.Create(scopeLength, (void*)&ScopeTransitionLength, "GetScopeTransitionLength"))
     {
-        m_fireInput.Remove();
+        Remove();
         return false;
     }
-    Log("quickdraw: found fire input at rva %06X, GetSwitchAnimTime at rva %06X", (unsigned)(fireInput - m.base),
-        (unsigned)(switchAnimTime - m.base));
+    Log("quickdraw: found fire input at rva %06X, GetSwitchAnimTime at rva %06X, GetScopeTransitionLength at rva %06X",
+        (unsigned)(fireInput - m.base), (unsigned)(switchAnimTime - m.base), (unsigned)(scopeLength - m.base));
     return true;
 }
 
@@ -247,6 +261,7 @@ inline void QuickdrawPistolHooks::Enable(bool on)
 {
     if (on)
     {
+        m_scopeTransitionLength.Enable();
         m_switchAnimTime.Enable();
         m_fireInput.Enable();
     }
@@ -254,6 +269,7 @@ inline void QuickdrawPistolHooks::Enable(bool on)
     {
         m_fireInput.Disable();
         m_switchAnimTime.Disable();
+        m_scopeTransitionLength.Disable();
     }
 }
 
@@ -261,6 +277,7 @@ inline void QuickdrawPistolHooks::Remove()
 {
     m_fireInput.Remove();
     m_switchAnimTime.Remove();
+    m_scopeTransitionLength.Remove();
 }
 
 inline void __fastcall QuickdrawPistolHooks::FireInput(uint8_t* controller, void*)
@@ -272,4 +289,9 @@ inline void __fastcall QuickdrawPistolHooks::FireInput(uint8_t* controller, void
 inline float __fastcall QuickdrawPistolHooks::SwitchAnimTime(uint8_t* weapon, void*)
 {
     return s_active->m_owner->OnSwitchAnimTime(weapon, s_active->m_switchAnimTime.Original()(weapon));
+}
+
+inline float __fastcall QuickdrawPistolHooks::ScopeTransitionLength(uint8_t* weapon, void*)
+{
+    return s_active->m_owner->OnScopeTransitionLength(weapon, s_active->m_scopeTransitionLength.Original()(weapon));
 }

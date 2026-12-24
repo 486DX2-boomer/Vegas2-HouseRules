@@ -472,6 +472,14 @@ inline constexpr const char* PawnOwnerClass = "Controller";
 inline constexpr const char* PawnProperty = "Pawn";             // ObjectProperty
 inline constexpr const char* WeaponOwnerClass = "Pawn";
 inline constexpr const char* WeaponProperty = "Weapon";         // ObjectProperty, the weapon in hand
+// R6Weapon::GetScopeTransitionLength(), __thiscall, returns float: how long aiming in or out
+// takes, 0.2 s (in one pawn state R6WeaponsConfig +0x64 times 0.2). The FOV and the weapon's
+// aiming pose follow m_fScopeTransitionTimer / this length.
+inline constexpr const char* ScopeTransitionLengthSig =
+    "51 8B 81 F0 00 00 00 85 C0 F3 0F 10 05 ?? ?? ?? ?? F3 0F 11 04 24 74 33 80 B8 8C 02 00 00 00 74 2A "
+    "8B C8 8B 01 8B 90 68 04 00 00 FF D2";
+typedef float(__thiscall* ScopeTransitionLength_t)(void* weapon);
+
 // While aimed in, SelectPistol leaves the scope first and the switch waits for that: the weapon
 // to come is then InventoryManager.PendingWeapon, and the one in hand isn't putting down yet.
 inline constexpr const char* PendingOwnerClass = "InventoryManager";
