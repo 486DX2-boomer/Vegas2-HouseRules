@@ -88,6 +88,9 @@ inline constexpr size_t PatchLength = 5;
 inline constexpr size_t ResumeOffset = 0x3C;
 inline constexpr size_t DeltaOnStack = 0x14;
 inline constexpr size_t ComponentRotation = 0x25C;  // the beam component's Rotation (esi = component + this)
+// The beam's length: the distance from the laser to where it lands, in Unreal units, a float set
+// just before the easing.
+inline constexpr size_t ComponentLength = 0x26C;
 
 // The choice between the two targets. Earlier in the same function: copying m_fLaserThickness
 // into the beam component, then `je` to the socket-direction path when there is no aim point
@@ -102,6 +105,31 @@ inline constexpr size_t AimBranch = 0x62;  // the `je rel32` (0F 84)
 // The target rotation on the socket-direction path: straight out of the socket. On the aim-point
 // path the target is the rotation that puts the beam on the point under the crosshair.
 inline constexpr int SocketTarget[3] = { 0, 0x8000, 0 };  // Pitch, Yaw, Roll
+// Rotation + delta can come out one unit short of it (yaw 0x7FFF): the game's delta is rounded
+// when the beam is on one side of straight ahead.
+inline constexpr int SocketTargetSlack = 1;
+
+// Whether there is an aim point: a virtual R6Weapon function taking the first-person flag, false
+// during reloads, weapon switches, running, climbing, scripted animations and so on, and while the
+// gun isn't up: unless the pawn's m_bForceGunUp is set, it wants m_bGunUp, no m_bGunInsideWall and
+// m_fWeaponStanceTransitionTimer at 0 (it counts down from 0.25 s when the gun comes up).
+//
+// The gun is lowered while the player looks at a squad mate (m_bGunUp clear) or stands right up
+// against something (m_bGunInsideWall set). Aiming in then brings the sights up as usual, but the
+// flags stay as they are until the player looks or steps away, so there is no aim point the whole
+// time.
+typedef int(__thiscall* HasAimPoint_t)(uint8_t* weapon, int firstPerson);
+inline constexpr const char* HasAimPointSig =
+    "51 56 57 8B F9 83 BF F0 00 00 00 00 0F 84 ?? ?? ?? ?? 8B 8F F0 00 00 00 8B 01 8B 90 68 04 00 00 "
+    "FF D2 8B F0 85 F6";
+// The laser's call to it: mov eax, [eax+888h] / push edx / call eax / test eax, eax.
+inline constexpr const char* HasAimPointCallSig = "8B 80 88 08 00 00 52 FF D0 85 C0";
+inline constexpr size_t HasAimPointReturn = 9;  // the instruction after the call
+
+inline constexpr const char* WeaponOwnerClass = "Actor";
+inline constexpr const char* WeaponOwnerProperty = "Instigator";  // ObjectProperty, the pawn
+inline constexpr const char* PawnClass = "R6Pawn";
+inline constexpr const char* ForceGunUpProperty = "m_bForceGunUp";  // BoolProperty
 
 // At idle the first-person gun points a few degrees off the crosshair (measured on one rifle at
 // 2560x1440: the straight beam landed ~66 px left of and ~43 px above it at ~10 m, ~3.5 degrees).

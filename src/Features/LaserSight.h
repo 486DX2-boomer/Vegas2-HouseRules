@@ -14,6 +14,14 @@
 // own direction (reloads, squad commands) the beam keeps the remembered one instead. Done in the
 // easing code below, which sees each frame's target.
 //
+// The gun is lowered while the player looks at a squad mate or stands right up against something
+// (a wall, a resupply box), and the game then has no aim point, not even once the player aims in
+// and the sights are up. The zero differs by about 3 degrees between the hip and the sights, so
+// the beam sat well off the sights until the player looked or stepped away. With Aim=Zeroed,
+// LaserSightHooks gives the laser its aim point while the player is aimed in with the gun lowered,
+// and the easing code brings the beam from the hip's zero onto it as the sights come up. The hip's
+// zero is kept apart, for when the player stops aiming.
+//
 // Aim=Barrel makes the beam always come straight out of the laser: the game's choice between the
 // two targets becomes an unconditional jump to its own socket-direction path. A 2-byte patch
 // written atomically, so it switches live.
@@ -26,17 +34,20 @@
 // Patch.
 //
 // Enabled=0 gives the original laser sight, live: the shader hook passes the beam through, the
-// easing code does the game's own halving, the aim patch is undone and the thickness put back.
+// easing code does the game's own halving, the aim point hook and the aim patch are
+// undone and the thickness put back.
 //
 // All settings are read live.
 #pragma once
 #include "../Core/Color.h"
 #include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
+#include "../Core/Hook.h"
 #include "../Core/Log.h"
 #include "../Core/Patch.h"
 #include "../Shaders/LaserBeam.ps.h"
 #include "../Vegas2/Vegas2.h"
+#include <intrin.h>
 #include <math.h>
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "CommandListener.h"
@@ -108,6 +119,27 @@ inline volatile float g_alignTime;  // seconds; 0 = the game's original per-fram
 inline volatile bool  g_zeroed;     // Aim=Zeroed: hold the last aim-point rotation instead of the socket's
 inline void* g_resume;
 
+// What LaserSightHooks saw when the laser asked for its aim point, for the Ease call that follows
+// in the same update.
+struct AimQuery
+{
+    bool  valid;   // a first-person laser with Aim=Zeroed
+    bool  forced;  // the aim point was refused because the gun is lowered, and we gave it anyway
+    float fov;     // the weapon's scope FOV modifier: 1 at the hip, less when aimed in
+};
+inline AimQuery g_query;
+
+// Seconds a lowered gun takes to come up and settle on the sights (measured on the M249; the zoom
+// itself takes 0.2).
+inline constexpr float SightsTime = 0.25f;
+inline constexpr float ZoomedFov = 0.999f;  // below this, aimed in or on the way
+
+// A zero is only taken from an aim point at least this far from the laser, in Unreal units. The
+// laser sits off to the side of the eye, so the beam bends more the closer the aim point is: 3
+// degrees at 150, 44 at 12, right in front of a resupply box. The game then has no aim point (the
+// gun is inside the wall), and a zero from there pointed the beam at the ceiling.
+inline constexpr float MinZeroDistance = 150.0f;
+
 // Per beam component (first and third person, the player's and AI weapons): when it was last
 // updated, and its zero, the last rotation the game picked to put the beam on the aim point.
 struct Beam
@@ -116,9 +148,16 @@ struct Beam
     LONGLONG last;
     int      zero[3];
     bool     haveZero;
-    // Easing (AlignTime > 0): whether the game's last target was the aim point, what's left of
-    // the swing after the last switch, and the rotation written last frame.
-    bool     wasAiming;
+    // The same, from the hip only, and how far the sights are up (0 at the hip, 1 aimed in),
+    // from which way the scope FOV last moved.
+    int      hipZero[3];
+    bool     haveHipZero;
+    float    sights;
+    bool     sightsRising;
+    float    lastFov;  // 0 = none yet
+    // Easing (AlignTime > 0): where the last target came from, what's left of the swing after
+    // the last switch, and the rotation written last frame.
+    int      source;
     float    swing[3];
     int      written[3];
     bool     tracking;
@@ -178,6 +217,29 @@ inline int Wrap(int v)
     return (int16_t)(uint16_t)v;
 }
 
+inline void UpdateSights(Beam& beam, float fov, float dt)
+{
+    bool zoomed = fov < ZoomedFov;
+    if (beam.lastFov == 0.0f)
+    {
+        beam.sightsRising = zoomed;
+        beam.sights = zoomed ? 1.0f : 0.0f;
+    }
+    else if (fov != beam.lastFov)
+        beam.sightsRising = fov < beam.lastFov;
+    beam.lastFov = fov;
+    float step = dt / SightsTime;
+    beam.sights = beam.sightsRising ? fminf(beam.sights + step, 1.0f) : fmaxf(beam.sights - step, 0.0f);
+}
+
+// Whether a target, as units away from SocketTarget, is straight out of the socket.
+inline bool IsSocket(const int* offset)
+{
+    using Vegas2::Weapons::Gadgets::LaserSight::Alignment::SocketTargetSlack;
+    return abs(offset[0]) <= SocketTargetSlack && abs(offset[1]) <= SocketTargetSlack &&
+           abs(offset[2]) <= SocketTargetSlack;
+}
+
 #ifdef HOUSERULES_DEBUG_TOOLS
 inline double Degrees(int units)
 {
@@ -193,12 +255,9 @@ inline void Record(Beam& beam, const int* delta)
     static LARGE_INTEGER freq;
     if (!freq.QuadPart)
         QueryPerformanceFrequency(&freq);
-    bool aiming = false;
     for (int i = 0; i < 3; i++)
-    {
         beam.target[i] = Wrap(beam.rotation[i] + delta[i] - SocketTarget[i]);
-        aiming = aiming || beam.target[i] != 0;
-    }
+    bool aiming = !IsSocket(beam.target);
     beam.aiming = aiming;
     if (aiming)
     {
@@ -239,21 +298,49 @@ inline void __cdecl Ease(int* rotation, const int* gameDelta)
     Record(beam, delta);
 #endif
 
-    bool socket = true;  // the game's target is straight out of the socket, not the aim point
+    int offset[3];
     for (int i = 0; i < 3; i++)
-        socket = socket && Wrap(rotation[i] + delta[i] - SocketTarget[i]) == 0;
+        offset[i] = Wrap(rotation[i] + delta[i] - SocketTarget[i]);
+    bool socket = IsSocket(offset);  // the game's target is straight out of the socket, not the aim point
+    enum Source { Socket, AimPoint, Lowered };
+    int source = socket ? Socket : AimPoint;
+    AimQuery query = g_query;
+    g_query = AimQuery();
     if (g_zeroed)
     {
-        if (!socket)  // aiming at the crosshair: that's the zero
+        if (query.valid)
+            UpdateSights(beam, query.fov, dt);
+        bool lowered = !socket && query.forced;
+        if (lowered)
+            source = Lowered;
+        // Aiming at the crosshair: that's the zero, unless it's too close. With the gun lowered,
+        // only once it's up on the sights.
+        if (!socket && (!lowered || beam.sights >= 1.0f))
         {
-            for (int i = 0; i < 3; i++)
+            using namespace Vegas2::Weapons::Gadgets::LaserSight::Alignment;
+            float distance = *(const float*)((const uint8_t*)rotation - ComponentRotation + ComponentLength);
+            bool farEnough = distance >= MinZeroDistance;
+            for (int i = 0; farEnough && i < 3; i++)
                 beam.zero[i] = rotation[i] + delta[i];
-            beam.haveZero = true;
+            beam.haveZero = beam.haveZero || farEnough;
+            if (farEnough && !lowered && beam.sights <= 0.0f)
+            {
+                memcpy(beam.hipZero, beam.zero, sizeof(beam.hipZero));
+                beam.haveHipZero = true;
+            }
         }
-        else if (beam.haveZero)  // not aiming: stay on the zero, fixed to the gun
+        else  // stay on the zero, fixed to the gun
         {
+            const int* aimed = beam.haveZero ? beam.zero : SocketTarget;
+            const int* hip = beam.haveHipZero ? beam.hipZero : aimed;
+            // Cubed: early on the gun still points far from the aim point, and the beam should
+            // stay with the gun.
+            float up = beam.sights * beam.sights * beam.sights;
             for (int i = 0; i < 3; i++)
-                delta[i] = Wrap(beam.zero[i] - rotation[i]);
+            {
+                int to = lowered ? rotation[i] + delta[i] : aimed[i];
+                delta[i] = Wrap(hip[i] + (int)lroundf(Wrap(to - hip[i]) * up) - rotation[i]);
+            }
         }
     }
 
@@ -267,10 +354,10 @@ inline void __cdecl Ease(int* rotation, const int* gameDelta)
     }
     // Follow the target exactly while it moves with the gun (zooming, recoil, sway), so the beam
     // stays on the crosshair. Swing only when the game switches between the aim point and the
-    // socket (reloads, squad commands), or when something else moved the beam: then whatever
-    // separates the beam from its new target fades, most of the way (95%) in t seconds, at any
+    // socket (reloads, squad commands, a lowered gun), or when something else moved the beam: then
+    // whatever separates the beam from its new target fades, most of the way (95%) in t seconds, at any
     // frame rate.
-    bool restart = !beam.tracking || socket == beam.wasAiming;
+    bool restart = !beam.tracking || source != beam.source;
     for (int i = 0; i < 3; i++)
         restart = restart || rotation[i] != beam.written[i];
     float keep = expf(-3.0f * dt / t);
@@ -284,7 +371,7 @@ inline void __cdecl Ease(int* rotation, const int* gameDelta)
         rotation[i] += delta[i] + (int)lroundf(beam.swing[i]);
         beam.written[i] = rotation[i];
     }
-    beam.wasAiming = !socket;
+    beam.source = source;
     beam.tracking = true;
 }
 // Entered by jmp from the patched easing code. esi = &Rotation, the delta is on the stack.
@@ -302,6 +389,87 @@ __declspec(naked) inline void Stub()
     }
 }
 }  // namespace LaserAlignmentDetail
+
+// Gives the laser its aim point while the player is aimed in with the gun lowered. Only answers
+// the laser's own question: other callers of the function get the game's answer.
+class LaserSightHooks
+{
+public:
+    // Created disabled.
+    bool Create(const ModuleText& m)
+    {
+        using namespace Vegas2::Weapons::Gadgets::LaserSight::Alignment;
+        uint8_t* call = FindUnique(m, HasAimPointCallSig);
+        uint8_t* target = FindUnique(m, HasAimPointSig);
+        if (!call || !target)
+        {
+            Log("laser: aim point %s signature not found, the beam will be off when aiming in with the gun lowered",
+                call ? "check" : "call");
+            return false;
+        }
+        s_laserReturn = call + HasAimPointReturn;
+        s_active = this;
+        return m_hasAimPoint.Create(target, (void*)&HasAimPoint, "laser aim point");
+    }
+
+    // Game data appears with the first level; until it's found, the game's answer stands.
+    void Resolve()
+    {
+        using namespace Vegas2::Engine;
+        using namespace Vegas2::Weapons::Gadgets::LaserSight::Alignment;
+        namespace Aiming = Vegas2::Weapons::Aiming;
+        if (m_ready)
+            return;
+        if ((m_owner = FindPropertyOffset(WeaponOwnerClass, WeaponOwnerProperty, "ObjectProperty")) < 0 ||
+            (m_fov = FindPropertyOffset(Vegas2::Weapons::Inventory::WeaponClass, Aiming::FovModifierProperty,
+                                        "FloatProperty")) < 0 ||
+            !FindBoolProperty(PawnClass, ForceGunUpProperty, m_flags, m_forceMask))
+            return;
+        m_ready = true;
+        Log("laser: aim point data found");
+    }
+
+    void Enable(bool on) { on ? m_hasAimPoint.Enable() : m_hasAimPoint.Disable(); }
+    void Remove() { m_hasAimPoint.Remove(); }
+
+private:
+    static int __fastcall HasAimPoint(uint8_t* weapon, void*, int firstPerson)
+    {
+        LaserSightHooks& self = *s_active;
+        auto original = self.m_hasAimPoint.Original();
+        int has = original(weapon, firstPerson);
+        if (_ReturnAddress() != s_laserReturn)
+            return has;
+        LaserAlignmentDetail::AimQuery& query = LaserAlignmentDetail::g_query;
+        query = LaserAlignmentDetail::AimQuery();
+        if (!firstPerson || !self.m_ready || !LaserAlignmentDetail::g_zeroed ||
+            !SafeRead(weapon + self.m_fov, query.fov))
+            return has;
+        query.valid = true;
+        if (has || query.fov >= LaserAlignmentDetail::ZoomedFov)
+            return has;
+        uint8_t* pawn = nullptr;
+        uint32_t flags = 0;
+        if (!SafeRead(weapon + self.m_owner, pawn) || !pawn || !SafeRead(pawn + self.m_flags, flags) ||
+            (flags & self.m_forceMask))
+            return has;
+        // Ask again as if the gun were up, so every other reason to refuse still counts. The flag
+        // is only set during the call, on the game thread.
+        volatile uint32_t* word = (volatile uint32_t*)(pawn + self.m_flags);
+        *word |= self.m_forceMask;
+        has = original(weapon, firstPerson);
+        *word &= ~self.m_forceMask;
+        query.forced = has != 0;
+        return has;
+    }
+
+    static inline LaserSightHooks* s_active;
+    static inline void* s_laserReturn;
+    FunctionHook<Vegas2::Weapons::Gadgets::LaserSight::Alignment::HasAimPoint_t> m_hasAimPoint;
+    bool m_ready = false;
+    int m_owner = -1, m_fov = -1, m_flags = -1;
+    uint32_t m_forceMask = 0;
+};
 
 class LaserSight final : public Feature
 {
@@ -329,6 +497,8 @@ public:
         {
             Log("laser: aim branch signature not found, Aim disabled");
         }
+
+        m_hooks.Create(m);
 
         uint8_t* hit = FindUnique(m, EaseSig);
         if (!hit)
@@ -359,6 +529,7 @@ public:
         LaserBeamDraw::SetShaderSettings(s);
         LaserAlignmentDetail::g_alignTime = Enabled() ? m_alignTime : 0.0f;
         LaserAlignmentDetail::g_zeroed = Enabled() && m_aim == Zeroed;
+        m_hooks.Enable(LaserAlignmentDetail::g_zeroed && m_alignPatch.Applied());
         ApplyAim();
         if (Enabled())
             Tick();
@@ -370,11 +541,13 @@ public:
     {
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
+        m_hooks.Resolve();
         ApplyThickness();
     }
 
     void Remove() override
     {
+        m_hooks.Remove();
         m_aimPatch.Restore();
         m_alignPatch.Restore();
         if (m_drawsAcquired)
@@ -598,6 +771,7 @@ private:
     bool     m_haveOriginal = false;
 
     bool m_drawsAcquired = false;
+    LaserSightHooks m_hooks;
     Patch m_alignPatch;
     uint8_t* m_aimBranch = nullptr;
     Patch m_aimPatch;
