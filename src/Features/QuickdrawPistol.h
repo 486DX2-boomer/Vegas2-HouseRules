@@ -81,7 +81,8 @@ private:
     // Seconds the long gun takes to go away: a frame or so. 0 would make the game's timer never fire.
     static constexpr float PutAwayTime = 0.01f;
     // The emergency switch's speed-up ends after this, whatever happened.
-    static constexpr ULONGLONG SwitchTimeoutMs = 2000;
+    // (Leaving the scope first takes a moment.)
+    static constexpr ULONGLONG SwitchTimeoutMs = 3000;
 
     template <typename T>
     static T ReadAt(uint8_t* object, int offset)
@@ -108,6 +109,7 @@ private:
                                              "IntProperty")) >= 0;
         ok &= (m_state = FindPropertyOffset(WeaponClass, StateProperty, "ByteProperty")) >= 0;
         ok &= (m_animType = FindPropertyOffset(WeaponClass, AnimTypeProperty, "ByteProperty")) >= 0;
+        ok &= (m_pending = FindPropertyOffset(PendingOwnerClass, PendingProperty, "ObjectProperty")) >= 0;
         ok &= (m_fireButton = FindPropertyOffset(FireButtonOwnerClass, FireButtonProperty, "ByteProperty")) >= 0;
         ok &= FindBoolProperty(ControllerClass, LastFireProperty, m_flags, m_lastFireMask);
         int enabledOffset = -1;
@@ -160,7 +162,9 @@ private:
         uint8_t parms[16] = {};  // SelectPistol takes none
         Vegas2::Engine::ProcessEvent(controller, m_selectPistol, parms);
 
-        if (ReadAt<uint8_t>(weapon, m_state) != State::PuttingDown && ReadAt<uint8_t*>(pawn, m_weapon) != pistol)
+        // Started, or waiting for the scope to come down.
+        if (ReadAt<uint8_t>(weapon, m_state) != State::PuttingDown && ReadAt<uint8_t*>(pawn, m_weapon) != pistol &&
+            ReadAt<uint8_t*>(manager, m_pending) != pistol)
         {
             m_longGun = nullptr;
             Log("quickdraw: the game refused the switch (state %d), firing as usual", ReadAt<uint8_t>(weapon, m_state));
@@ -203,7 +207,7 @@ private:
     // Offsets and the SelectPistol function, found by Tick; m_ready once all are.
     volatile bool m_ready = false;
     int m_pawn = -1, m_weapon = -1, m_manager = -1, m_slots = -1, m_item = -1;
-    int m_loaded = -1, m_state = -1, m_animType = -1, m_fireButton = -1, m_flags = -1;
+    int m_loaded = -1, m_state = -1, m_animType = -1, m_fireButton = -1, m_flags = -1, m_pending = -1;
     uint32_t m_lastFireMask = 0, m_firingEnabledMask = 0;
     uint8_t* m_selectPistol = nullptr;
 

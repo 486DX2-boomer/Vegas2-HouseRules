@@ -472,6 +472,11 @@ inline constexpr const char* PawnOwnerClass = "Controller";
 inline constexpr const char* PawnProperty = "Pawn";             // ObjectProperty
 inline constexpr const char* WeaponOwnerClass = "Pawn";
 inline constexpr const char* WeaponProperty = "Weapon";         // ObjectProperty, the weapon in hand
+// While aimed in, SelectPistol leaves the scope first and the switch waits for that: the weapon
+// to come is then InventoryManager.PendingWeapon, and the one in hand isn't putting down yet.
+inline constexpr const char* PendingOwnerClass = "InventoryManager";
+inline constexpr const char* PendingProperty = "PendingWeapon";  // ObjectProperty
+
 inline constexpr int PrimarySlot = 0;  // Inventory::Slots indices
 inline constexpr int SecondarySlot = 1;
 inline constexpr int PistolSlot = 2;
