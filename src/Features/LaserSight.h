@@ -560,7 +560,7 @@ public:
 protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
-        static const char* const colors[] = { "Red", "Green", "Custom" };
+        static const char* const colors[] = { "Red", "Green", "Cyan", "Blue", "Purple", "Custom" };
         static const char* const aims[] = { "Zeroed", "Barrel", "Crosshair" };
         v.Float("Thickness", m_thickness, 2.0f, 0.1f, 20.0f, "Beam thickness. The original game uses 6.");
         v.Float("Brightness", m_brightness, 2.0f, 0.0f, 10.0f,
@@ -573,7 +573,8 @@ protected:
         v.Float("LengthFade", m_lengthFade, 1.0f, 0.0f, 10.0f,
                 "Fade towards the far end of the beam. 0 = full strength all the way, 1 = original,\n"
                 "higher = fades sooner. Range 0 - 10.");
-        v.Choice("Color", m_color, Red, colors, 3, "Red (original), Green, or Custom to use Hue.");
+        v.Choice("Color", m_color, Red, colors, 6,
+                 "Red (original), Green, Cyan, Blue, Purple, or Custom to use Hue.");
         v.Float("Hue", m_hue, 0.0f, 0.0f, 360.0f,
                 "Beam color when Color=Custom, in degrees: 0 = red, 60 = yellow, 120 = green, 180 = cyan,\n"
                 "240 = blue, 300 = magenta.");
@@ -590,7 +591,8 @@ protected:
     }
 
 private:
-    enum Color { Red, Green, Custom };
+    enum Color { Red, Green, Cyan, Blue, Purple, Custom };
+    static constexpr float PresetHues[] = { 0.0f, 120.0f, 180.0f, 240.0f, 270.0f };  // by Color, except Custom
     enum Aim { Zeroed, Barrel, Crosshair };
 
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -688,7 +690,7 @@ private:
 
     void GlowColor(float* rgb) const
     {
-        ::Color::FromHue(m_color == Red ? 0.0f : m_color == Green ? 120.0f : m_hue, rgb);
+        ::Color::FromHue(m_color == Custom ? m_hue : PresetHues[m_color], rgb);
         rgb[3] = 0.0f;
     }
 

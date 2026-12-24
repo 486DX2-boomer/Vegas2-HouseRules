@@ -37,7 +37,7 @@ get a fresh one.
 | `[LaserSight] Core` | `0.5` | White-hot center line, 0 - 10. 0 = off (original). |
 | `[LaserSight] Shimmer` | `1` | Beam flicker, 0 - 4. 0 = steady, 1 = original, higher = stronger. |
 | `[LaserSight] LengthFade` | `1` | Fade towards the far end, 0 - 10. 0 = none, 1 = original, higher = fades sooner. |
-| `[LaserSight] Color` | `Red` | `Red` (original), `Green`, or `Custom` to use `Hue`. |
+| `[LaserSight] Color` | `Red` | `Red` (original), `Green`, `Cyan`, `Blue`, `Purple`, or `Custom` to use `Hue`. |
 | `[LaserSight] Hue` | `0` | Beam color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
 | `[LaserSight] Aim` | `Zeroed` | `Zeroed` = the beam is fixed to the gun, zeroed on the crosshair, and swings with the gun during reloads and commands. `Barrel` = always straight out of the laser (a few degrees off the crosshair). `Crosshair` (original) = bends towards the crosshair, but during reloads and commands follows the gun, pauses, then swings back. |
 | `[LaserSight] AlignTime` | `0.25` | Seconds the beam takes to swing between the crosshair and the gun's own direction (reloads, squad commands). Otherwise it stays on the crosshair as the gun moves. 0 = original, nearly instant at high frame rates. |
@@ -46,7 +46,7 @@ get a fresh one.
 | `[ReflexSight] MinSize` | `2` | Smallest dot in pixels across, 0 - 20, so small dots stay visible at low resolutions. |
 | `[ReflexSight] Brightness` | `1.4` | Dot and glow, 0 - 10. Higher values widen the glow more than they brighten the dot. |
 | `[ReflexSight] Core` | `0.8` | White-hot center, 0 - 10. 0 = off, for the deepest red. |
-| `[ReflexSight] Color` | `Red` | `Red`, `Green`, or `Custom` to use `Hue`. |
+| `[ReflexSight] Color` | `Red` | `Red`, `Green`, `Amber`, `Blue`, or `Custom` to use `Hue`. |
 | `[ReflexSight] Hue` | `0` | Dot color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
 | `[RearSightBlur] Enabled` | `1` | While aiming, the eye focuses on the front sight, so everything nearer (the rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front sight, the target and scope reticles stay sharp. Off while in cover, where aiming is over the shoulder. |
 | `[RearSightBlur] Strength` | `2` | Blur radius in pixels at 1440p (scaled with the resolution) of a part half as far away as the front sight, 0 - 20. Nearer parts blur more: most rifles' rear sights about twice this, the AK47's (further forward) about as much. |

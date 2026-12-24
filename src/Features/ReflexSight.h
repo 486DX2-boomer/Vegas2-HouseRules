@@ -524,7 +524,7 @@ public:
     {
         using namespace ReflexSightDetail;
         float rgb[3];
-        ::Color::FromHue(m_color == Red ? 0.0f : m_color == Green ? 120.0f : m_hue, rgb);
+        ::Color::FromHue(m_color == Custom ? m_hue : PresetHues[m_color], rgb);
         const float values[7] = { m_size, m_minSize, m_brightness, m_core, rgb[0], rgb[1], rgb[2] };
         memcpy((void*)g_settings, values, sizeof(values));
         g_enabled = Enabled();
@@ -549,7 +549,7 @@ public:
 protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
-        static const char* const colors[] = { "Red", "Green", "Custom" };
+        static const char* const colors[] = { "Red", "Green", "Amber", "Blue", "Custom" };
         v.Float("Size", m_size, 6.0f, 0.5f, 20.0f,
                 "Dot size in MOA (minutes of angle), as real sights are rated. It keeps that angular size\n"
                 "at any zoom. Range 0.5 - 20.");
@@ -559,14 +559,15 @@ protected:
                 "Strength of the dot and its glow. Higher values widen the glow more than they brighten\n"
                 "the dot; use Core for a brighter dot.");
         v.Float("Core", m_core, 0.8f, 0.0f, 10.0f, "White-hot center. 0 = off, for the deepest red.");
-        v.Choice("Color", m_color, Red, colors, 3, "Red, Green, or Custom to use Hue.");
+        v.Choice("Color", m_color, Red, colors, 5, "Red, Green, Amber, Blue, or Custom to use Hue.");
         v.Float("Hue", m_hue, 0.0f, 0.0f, 360.0f,
                 "Dot color when Color=Custom, in degrees: 0 = red, 60 = yellow, 120 = green, 180 = cyan,\n"
                 "240 = blue, 300 = magenta.");
     }
 
 private:
-    enum DotColor { Red, Green, Custom };
+    enum DotColor { Red, Green, Amber, Blue, Custom };
+    static constexpr float PresetHues[] = { 0.0f, 120.0f, 40.0f, 240.0f };  // by DotColor, except Custom
 
     // The weapon in hand: PlayerController -> Pawn -> Weapon.
     void FindWeapon()
