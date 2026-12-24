@@ -25,6 +25,12 @@
 // The same goes for aiming in right after a sprint: the game has no aim point for 0.4 s, but the
 // sights are up sooner, and the beam sat below and right of them until it swung over.
 //
+// Aim=Reorient turns the gun at the hip so that the aim point is straight out of the laser (see
+// GunReorient.h). That's exact at one distance; the beam makes up the rest by following the game's
+// aim point, as with Zeroed: under a degree from 700 units on, but 27 degrees with the gun 48 units
+// from a wall, as when leaving cover. Without an aim point (reloads, squad commands) it comes
+// straight out. Aiming in puts the gun where the sights need it, and the beam follows the aim point.
+//
 // Aim=Barrel makes the beam always come straight out of the laser: the game's choice between the
 // two targets becomes an unconditional jump to its own socket-direction path. A 2-byte patch
 // written atomically, so it switches live.
@@ -50,6 +56,7 @@
 #include "../Core/Patch.h"
 #include "../Shaders/LaserBeam.ps.h"
 #include "../Vegas2/Vegas2.h"
+#include "GunReorient.h"
 #include "MouseSensitivity.h"
 #include <intrin.h>
 #include <math.h>
@@ -121,16 +128,18 @@ namespace LaserAlignmentDetail
 {
 inline volatile float g_alignTime;  // seconds; 0 = the game's original per-frame halving
 inline volatile bool  g_zeroed;     // Aim=Zeroed: hold the last aim-point rotation instead of the socket's
+inline volatile bool  g_reorient;   // Aim=Reorient, along with g_zeroed: the hip's zero is straight out of the laser
 inline void* g_resume;
 
 // What LaserSightHooks saw when the laser asked for its aim point, for the Ease call that follows
 // in the same update.
 struct AimQuery
 {
-    bool  valid;   // a first-person laser with Aim=Zeroed
+    bool  valid;   // a first-person laser with Aim=Zeroed or Reorient
     bool  forced;  // the aim point was refused because the gun is lowered or coming up after a
                    // sprint, and we gave it anyway
     float fov;     // the weapon's scope FOV modifier: 1 at the hip, less when aimed in
+    uint8_t* weapon;
 };
 inline AimQuery g_query;
 
@@ -321,13 +330,17 @@ inline void __cdecl Ease(int* rotation, const int* gameDelta)
         bool lowered = !socket && (query.forced || rising);
         if (lowered)
             source = Lowered;
+        bool reorient = g_reorient && query.valid;
+        if (reorient && !socket && !query.forced && beam.sights <= 0.0f)
+            GunReorient::Measure(query.weapon, rotation, delta, dt);
+        bool haveTarget = !socket;
         // Aiming at the crosshair: that's the zero, unless it's too close. With the gun lowered,
         // only once it's up on the sights.
-        if (!socket && (!lowered || beam.sights >= 1.0f))
+        if (haveTarget && (!lowered || beam.sights >= 1.0f))
         {
             using namespace Vegas2::Weapons::Gadgets::LaserSight::Alignment;
             float distance = *(const float*)((const uint8_t*)rotation - ComponentRotation + ComponentLength);
-            bool farEnough = distance >= MinZeroDistance;
+            bool farEnough = distance >= MinZeroDistance && (!reorient || beam.sights >= 1.0f);
             for (int i = 0; farEnough && i < 3; i++)
                 beam.zero[i] = rotation[i] + delta[i];
             beam.haveZero = beam.haveZero || farEnough;
@@ -340,13 +353,13 @@ inline void __cdecl Ease(int* rotation, const int* gameDelta)
         else  // stay on the zero, fixed to the gun
         {
             const int* aimed = beam.haveZero ? beam.zero : SocketTarget;
-            const int* hip = beam.haveHipZero ? beam.hipZero : aimed;
+            const int* hip = reorient ? SocketTarget : beam.haveHipZero ? beam.hipZero : aimed;
             // Cubed: early on the gun still points far from the aim point, and the beam should
             // stay with the gun.
             float up = beam.sights * beam.sights * beam.sights;
             for (int i = 0; i < 3; i++)
             {
-                int to = lowered ? rotation[i] + delta[i] : aimed[i];
+                int to = haveTarget ? rotation[i] + delta[i] : aimed[i];
                 delta[i] = Wrap(hip[i] + (int)lroundf(Wrap(to - hip[i]) * up) - rotation[i]);
             }
         }
@@ -458,6 +471,7 @@ private:
             !SafeRead(weapon + self.m_fov, query.fov))
             return has;
         query.valid = true;
+        query.weapon = weapon;
         if (has || query.fov >= LaserAlignmentDetail::ZoomedFov)
             return has;
         uint8_t* pawn = nullptr;
@@ -528,6 +542,7 @@ public:
         }
 
         m_hooks.Create(m);
+        m_canReorient = m_gun.Create(m);
 
         uint8_t* hit = FindUnique(m, EaseSig);
         if (!hit)
@@ -557,7 +572,11 @@ public:
         }
         LaserBeamDraw::SetShaderSettings(s);
         LaserAlignmentDetail::g_alignTime = Enabled() ? m_alignTime : 0.0f;
-        LaserAlignmentDetail::g_zeroed = Enabled() && m_aim == Zeroed;
+        bool reorient = Enabled() && m_aim == Reorient;
+        LaserAlignmentDetail::g_zeroed = Enabled() && (m_aim == Zeroed || reorient);
+        m_gun.SetPosition(m_gunLower, m_gunCenter);
+        m_gun.Enable(reorient && m_canReorient && m_alignPatch.Applied());
+        LaserAlignmentDetail::g_reorient = m_gun.Active();
         m_hooks.Enable(LaserAlignmentDetail::g_zeroed && m_alignPatch.Applied());
         ApplyAim();
         if (Enabled())
@@ -571,12 +590,15 @@ public:
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
         m_hooks.Resolve();
+        m_gun.Resolve();
+        LaserAlignmentDetail::g_reorient = m_gun.Active();
         ApplyThickness();
     }
 
     void Remove() override
     {
         m_hooks.Remove();
+        m_gun.Remove();
         m_aimPatch.Restore();
         m_alignPatch.Restore();
         if (m_drawsAcquired)
@@ -590,7 +612,7 @@ protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
         static const char* const colors[] = { "Red", "Green", "Cyan", "Blue", "Purple", "Custom" };
-        static const char* const aims[] = { "Zeroed", "Barrel", "Crosshair" };
+        static const char* const aims[] = { "Zeroed", "Barrel", "Crosshair", "Reorient" };
         v.Float("Thickness", m_thickness, 2.0f, 0.1f, 20.0f, "Beam thickness. The original game uses 6.");
         v.Float("Brightness", m_brightness, 2.0f, 0.0f, 10.0f,
                 "Glow of the beam. 1 = original. Higher values widen the glow more than they brighten it;\n"
@@ -607,12 +629,22 @@ protected:
         v.Float("Hue", m_hue, 0.0f, 0.0f, 360.0f,
                 "Beam color when Color=Custom, in degrees: 0 = red, 60 = yellow, 120 = green, 180 = cyan,\n"
                 "240 = blue, 300 = magenta.");
-        v.Choice("Aim", m_aim, Zeroed, aims, 3,
+        v.Choice("Aim", m_aim, Zeroed, aims, 4,
                  "Zeroed = the beam is fixed to the gun, zeroed on the crosshair: it lands on the crosshair\n"
                  "at idle and swings with the gun during reloads and squad commands.\n"
                  "Barrel = the beam always comes straight out of the laser (a few degrees off the crosshair).\n"
                  "Crosshair (original) = it bends towards the crosshair, but during reloads and commands it\n"
-                 "follows the gun's own direction, pauses, then swings back.");
+                 "follows the gun's own direction, pauses, then swings back.\n"
+                 "Reorient (experimental) = the gun itself is turned, with or without a laser, so that the\n"
+                 "beam comes straight out of the laser and lands on the crosshair (up close the beam bends\n"
+                 "to stay on it). Each gun is zeroed the first time you stand still with its laser on.\n"
+                 "GunLower and GunCenter move it.");
+        v.Float("GunLower", m_gunLower, 3.0f, -10.0f, 10.0f,
+                "With Aim=Reorient, how far to lower the gun at the hip. 0 = the original height.\n"
+                "The gun is zeroed again when this changes. Range -10 - 10.");
+        v.Float("GunCenter", m_gunCenter, 4.0f, -10.0f, 10.0f,
+                "With Aim=Reorient, how far to move the gun towards the center of the view at the hip.\n"
+                "0 = the original position. Range -10 - 10.");
         v.Float("AlignTime", m_alignTime, 0.25f, 0.0f, 2.0f,
                 "Seconds the beam takes to swing between the crosshair and the gun's own direction\n"
                 "(reloads, squad commands). Otherwise it stays on the crosshair as the gun moves.\n"
@@ -622,7 +654,7 @@ protected:
 private:
     enum Color { Red, Green, Cyan, Blue, Purple, Custom };
     static constexpr float PresetHues[] = { 0.0f, 120.0f, 180.0f, 240.0f, 270.0f };  // by Color, except Custom
-    enum Aim { Zeroed, Barrel, Crosshair };
+    enum Aim { Zeroed, Barrel, Crosshair, Reorient };
 
 #ifdef HOUSERULES_DEBUG_TOOLS
     // Beams updated in the last half second. Runs on the game thread, like the easing code.
@@ -694,7 +726,18 @@ private:
                 j.Nums("pitchMinMaxYawMinMax", range, 4);
             beams += (beams.empty() ? "" : ",") + j.Object();
         }
-        r->Reply(CommandPipe::Json().Raw("beams", "[" + beams + "]"));
+        CommandPipe::Json reply;
+        reply.Raw("beams", "[" + beams + "]");
+        GunReorient::Turn turn;
+        bool measured;
+        uint8_t* held = CommandListener::ObjectProperty(CommandListener::LocalPawn(), Vegas2::Actors::Pawn::Class,
+                                                        Vegas2::Actors::Pawn::WeaponProperty);
+        if (g_reorient && held && GunReorient::Get(held, turn, measured))
+        {
+            double turned[2] = { turn.yaw, turn.roll };
+            reply.Nums("gunTurned", turned, 2).Bool("gunZeroed", measured);
+        }
+        r->Reply(reply);
     }
 #endif
 
@@ -793,6 +836,7 @@ private:
     float m_hue = 0;
     float m_alignTime = 0;
     int   m_aim = Zeroed;
+    float m_gunLower = 0, m_gunCenter = 0;
 
     uint8_t* m_config = nullptr;
     int      m_offset = -1;
@@ -803,6 +847,8 @@ private:
 
     bool m_drawsAcquired = false;
     LaserSightHooks m_hooks;
+    GunReorient m_gun;
+    bool m_canReorient = false;
     Patch m_alignPatch;
     uint8_t* m_aimBranch = nullptr;
     Patch m_aimPatch;

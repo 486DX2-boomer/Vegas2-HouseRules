@@ -87,6 +87,9 @@ inline constexpr size_t PatchOffset = 0x15;
 inline constexpr size_t PatchLength = 5;
 inline constexpr size_t ResumeOffset = 0x3C;
 inline constexpr size_t DeltaOnStack = 0x14;
+// The component's LocalToWorld, an FMatrix: rows of 4 floats, the beam's X (along it), Y and Z axes,
+// scaled, then its origin.
+inline constexpr size_t ComponentLocalToWorld = 0x70;
 inline constexpr size_t ComponentRotation = 0x25C;  // the beam component's Rotation (esi = component + this)
 // The beam's length: the distance from the laser to where it lands, in Unreal units, a float set
 // just before the easing.
@@ -230,6 +233,31 @@ inline constexpr int Count = 14;
 // Aiming while leaning out of cover also zooms in, but the camera is then over the shoulder: on
 // the 552 the eye was at (72.5, -20.8, 10.5) in the gun's frame, to the side the player leans.
 }  // namespace Vegas2::Weapons::Gadgets::ReflexSight
+
+// Where the first-person gun is, with the arms holding it. Each weapon's config (the default object
+// of its m_ConfigClass) has a translation and rotation of that mesh for resting, jogging and
+// sprinting, and one for each kind of sight (m_vReflexSightsFPMeshTranslation and so on). Every
+// frame an R6Weapon function sets m_vCurrentFPMeshTranslation and m_rCurrentFPMeshRotation from them:
+// at the hip a mix of the first three, while zooming a blend towards the sight's.
+//
+// The mesh points along its Y axis. Translation: +X = left, +Y = forward, +Z = up. Rotation: Yaw
+// turns the gun sideways, Roll tips it up or down, Pitch rolls it about the barrel. At the hip, guns
+// point up and to the left of the view, by about 2 and 3.5 degrees (MTAR-21, UMP45, MK46).
+namespace Vegas2::Weapons::FirstPersonMesh
+{
+inline constexpr const char* UpdateSig =
+    "83 EC 78 0F 57 C0 53 55 56 8B F1 8B 06 8B 90 E4 07 00 00 57 33 FF 33 ED 33 DB 89 7C 24 60 "
+    "F3 0F 11 44 24 40 F3 0F 11 44 24 44 F3 0F 11 44 24 48 FF D2";
+typedef void(__thiscall* Update_t)(uint8_t* weapon, float deltaTime);  // virtual, shared by all weapons
+
+inline constexpr const char* ConfigClassProperty = "m_ConfigClass";  // R6Weapon, ClassProperty
+inline constexpr const char* ConfigClass = "R6WeaponConfigValues";
+// Resting, jogging. StructProperty: FVector and FRotator.
+inline constexpr const char* TranslationProperties[2] = { "m_vFirstPersonMeshTranslation",
+                                                          "m_vJogFirstPersonMeshTranslation" };
+inline constexpr const char* RotationProperties[2] = { "m_rFirstPersonMeshRotation",
+                                                       "m_rJogFirstPersonMeshRotation" };
+}  // namespace Vegas2::Weapons::FirstPersonMesh
 
 // Whether the player is aimed in, from R6Weapon fields (no script calls, so readable from any
 // thread). Aiming in or out takes 0.2 s: m_fScopeTransitionTimer counts down from 0.2 to 0

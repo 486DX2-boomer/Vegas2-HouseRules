@@ -163,6 +163,7 @@ inline int FindPropertyOffset(const char* ownerClass, const char* property, cons
 
 // A BoolProperty's value is one bit of a 32-bit word at its Offset; several bools share a word.
 inline constexpr size_t BoolPropertyBitMask = 0x78;  // uint32 on the UBoolProperty
+inline constexpr size_t ClassDefaultObject = 0x120;  // UObject* on the UClass
 
 // Offset and bit of a bool property's value inside objects of ownerClass; false if not found.
 inline bool FindBoolProperty(const char* ownerClass, const char* property, int& offset, uint32_t& mask)
