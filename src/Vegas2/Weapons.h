@@ -118,6 +118,10 @@ inline constexpr int SocketTargetSlack = 1;
 // against something (m_bGunInsideWall set). Aiming in then brings the sights up as usual, but the
 // flags stay as they are until the player looks or steps away, so there is no aim point the whole
 // time.
+//
+// A sprint refuses the aim point too: while the player controller's m_bIsRunning is set, and then
+// until its m_fRunTransitionTimer, 0.5 s counting down from the end of the sprint, is at 0.1. The
+// gun comes up during that time, sooner if the player aims in: the sights can be up 0.25 s in.
 typedef int(__thiscall* HasAimPoint_t)(uint8_t* weapon, int firstPerson);
 inline constexpr const char* HasAimPointSig =
     "51 56 57 8B F9 83 BF F0 00 00 00 00 0F 84 ?? ?? ?? ?? 8B 8F F0 00 00 00 8B 01 8B 90 68 04 00 00 "
@@ -130,6 +134,8 @@ inline constexpr const char* WeaponOwnerClass = "Actor";
 inline constexpr const char* WeaponOwnerProperty = "Instigator";  // ObjectProperty, the pawn
 inline constexpr const char* PawnClass = "R6Pawn";
 inline constexpr const char* ForceGunUpProperty = "m_bForceGunUp";  // BoolProperty
+inline constexpr const char* PlayerControllerClass = "R6PlayerController";
+inline constexpr const char* RunTransitionTimerProperty = "m_fRunTransitionTimer";  // FloatProperty
 
 // At idle the first-person gun points a few degrees off the crosshair (measured on one rifle at
 // 2560x1440: the straight beam landed ~66 px left of and ~43 px above it at ~10 m, ~3.5 degrees).

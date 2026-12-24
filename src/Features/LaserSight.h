@@ -22,6 +22,9 @@
 // and the easing code brings the beam from the hip's zero onto it as the sights come up. The hip's
 // zero is kept apart, for when the player stops aiming.
 //
+// The same goes for aiming in right after a sprint: the game has no aim point for 0.4 s, but the
+// sights are up sooner, and the beam sat below and right of them until it swung over.
+//
 // Aim=Barrel makes the beam always come straight out of the laser: the game's choice between the
 // two targets becomes an unconditional jump to its own socket-direction path. A 2-byte patch
 // written atomically, so it switches live.
@@ -47,6 +50,7 @@
 #include "../Core/Patch.h"
 #include "../Shaders/LaserBeam.ps.h"
 #include "../Vegas2/Vegas2.h"
+#include "MouseSensitivity.h"
 #include <intrin.h>
 #include <math.h>
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -124,7 +128,8 @@ inline void* g_resume;
 struct AimQuery
 {
     bool  valid;   // a first-person laser with Aim=Zeroed
-    bool  forced;  // the aim point was refused because the gun is lowered, and we gave it anyway
+    bool  forced;  // the aim point was refused because the gun is lowered or coming up after a
+                   // sprint, and we gave it anyway
     float fov;     // the weapon's scope FOV modifier: 1 at the hip, less when aimed in
 };
 inline AimQuery g_query;
@@ -310,7 +315,10 @@ inline void __cdecl Ease(int* rotation, const int* gameDelta)
     {
         if (query.valid)
             UpdateSights(beam, query.fov, dt);
-        bool lowered = !socket && query.forced;
+        // Once the gun is coming up onto the sights, finish that even if the game gets its aim point
+        // back on the way (the end of a sprint): a swing from there would trail behind the sights.
+        bool rising = query.valid && beam.source == Lowered && beam.sightsRising && beam.sights < 1.0f;
+        bool lowered = !socket && (query.forced || rising);
         if (lowered)
             source = Lowered;
         // Aiming at the crosshair: that's the zero, unless it's too close. With the gun lowered,
@@ -390,8 +398,9 @@ __declspec(naked) inline void Stub()
 }
 }  // namespace LaserAlignmentDetail
 
-// Gives the laser its aim point while the player is aimed in with the gun lowered. Only answers
-// the laser's own question: other callers of the function get the game's answer.
+// Gives the laser its aim point while the player is aimed in with the gun lowered, or coming up
+// after a sprint. Only answers the laser's own question: other callers of the function get the
+// game's answer.
 class LaserSightHooks
 {
 public:
@@ -423,6 +432,9 @@ public:
         if ((m_owner = FindPropertyOffset(WeaponOwnerClass, WeaponOwnerProperty, "ObjectProperty")) < 0 ||
             (m_fov = FindPropertyOffset(Vegas2::Weapons::Inventory::WeaponClass, Aiming::FovModifierProperty,
                                         "FloatProperty")) < 0 ||
+            (m_controller = FindPropertyOffset(Vegas2::Actors::Pawn::Class, Vegas2::Actors::Pawn::ControllerProperty,
+                                               "ObjectProperty")) < 0 ||
+            (m_runTimer = FindPropertyOffset(PlayerControllerClass, RunTransitionTimerProperty, "FloatProperty")) < 0 ||
             !FindBoolProperty(PawnClass, ForceGunUpProperty, m_flags, m_forceMask))
             return;
         m_ready = true;
@@ -449,16 +461,33 @@ private:
         if (has || query.fov >= LaserAlignmentDetail::ZoomedFov)
             return has;
         uint8_t* pawn = nullptr;
+        uint8_t* controller = nullptr;
         uint32_t flags = 0;
+        float runTimer = 0.0f;
         if (!SafeRead(weapon + self.m_owner, pawn) || !pawn || !SafeRead(pawn + self.m_flags, flags) ||
-            (flags & self.m_forceMask))
+            !SafeRead(pawn + self.m_controller, controller))
             return has;
-        // Ask again as if the gun were up, so every other reason to refuse still counts. The flag
-        // is only set during the call, on the game thread.
+        if (!controller || controller != MouseSensitivity::LocalController() ||
+            !SafeRead(controller + self.m_runTimer, runTimer))
+            runTimer = 0.0f;
+        bool lowered = !(flags & self.m_forceMask);
+        bool afterSprint = runTimer > 0.0f;
+        if (!lowered && !afterSprint)
+            return has;
+        // Ask again as if the gun were up and the sprint long over, so every other reason to refuse
+        // (still sprinting, for one) counts. The game's values are only changed during the call, on
+        // the game thread.
         volatile uint32_t* word = (volatile uint32_t*)(pawn + self.m_flags);
-        *word |= self.m_forceMask;
+        volatile float* timer = (volatile float*)(controller + self.m_runTimer);
+        if (lowered)
+            *word |= self.m_forceMask;
+        if (afterSprint)
+            *timer = 0.0f;
         has = original(weapon, firstPerson);
-        *word &= ~self.m_forceMask;
+        if (lowered)
+            *word &= ~self.m_forceMask;
+        if (afterSprint)
+            *timer = runTimer;
         query.forced = has != 0;
         return has;
     }
@@ -467,7 +496,7 @@ private:
     static inline void* s_laserReturn;
     FunctionHook<Vegas2::Weapons::Gadgets::LaserSight::Alignment::HasAimPoint_t> m_hasAimPoint;
     bool m_ready = false;
-    int m_owner = -1, m_fov = -1, m_flags = -1;
+    int m_owner = -1, m_fov = -1, m_flags = -1, m_controller = -1, m_runTimer = -1;
     uint32_t m_forceMask = 0;
 };
 

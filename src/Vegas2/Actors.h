@@ -26,6 +26,7 @@ namespace Pawn
 {
 inline constexpr const char* Class = "Pawn";
 inline constexpr const char* WeaponProperty = "Weapon";  // ObjectProperty, the weapon in hand
+inline constexpr const char* ControllerProperty = "Controller";  // ObjectProperty
 }  // namespace Pawn
 
 namespace Controller
