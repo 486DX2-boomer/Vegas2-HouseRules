@@ -1,7 +1,7 @@
 // Finding the game's Direct3D 9 device and identifying shaders, for features that hook rendering.
 //
-// The device is found by its shape: a pointer in the exe's .data to a COM object whose
-// QueryInterface lives in d3d9.dll (DXVK or the system one) and that answers QueryInterface for
+// The device is found by its shape: a pointer in the exe's .data to a COM object with a
+// device's vtable (its IUnknown methods in d3d9.dll, DXVK or the system one) that answers QueryInterface for
 // IDirect3DDevice9. The vtable itself can be anywhere: DXVK's is in d3d9.dll, but the system
 // d3d9.dll (Windows 10) gives each device a copy of it on the heap. Device methods must only be called on the game's render thread (the device
 // isn't created multithreaded); finding it and hooking its methods is safe from any thread.
@@ -18,6 +18,7 @@ inline constexpr int DrawIndexedPrimitive = 82;
 inline constexpr int DrawPrimitiveUP = 83;
 inline constexpr int CreatePixelShader = 106;
 inline constexpr int SetPixelShader = 107;
+inline constexpr int MethodCount = 119;
 
 // {D0223B96-BF7A-43fd-92BD-A43B0D82B9EB}
 inline const GUID IID_Device9 = { 0xD0223B96, 0xBF7A, 0x43fd, { 0x92, 0xBD, 0xA4, 0x3B, 0x0D, 0x82, 0xB9, 0xEB } };
@@ -27,6 +28,28 @@ namespace Detail
 inline bool InModule(const void* p, const uint8_t* base, size_t size)
 {
     return (const uint8_t*)p >= base && (const uint8_t*)p < base + size;
+}
+
+// True if vtable can be a device's: QueryInterface, AddRef and Release in d3d9.dll, and every other
+// method some code. One entry isn't enough to go by: depending on where Windows loads d3d9.dll, four
+// letters of text can be an address inside it, and calling that corrupts the stack.
+inline bool LooksLikeDeviceVtable(const void* vtable, const uint8_t* base, size_t size)
+{
+    void* methods[MethodCount];
+    if (!SafeRead(vtable, methods))
+        return false;
+    for (int i = 0; i < 3; i++)
+        if (!InModule(methods[i], base, size))
+            return false;
+    for (void* method : methods)
+    {
+        MEMORY_BASIC_INFORMATION mbi;
+        constexpr DWORD Executable =
+            PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+        if (!VirtualQuery(method, &mbi, sizeof(mbi)) || mbi.State != MEM_COMMIT || !(mbi.Protect & Executable))
+            return false;
+    }
+    return true;
 }
 
 // QueryInterface on something that may not be a COM object at all.
@@ -63,9 +86,8 @@ inline IDirect3DDevice9* FindDevice()
     {
         void* p;
         void* vtable;
-        void* first;
         if (!SafeRead(data.start + off, p) || (uintptr_t)p < 0x10000 || !SafeRead(p, vtable) ||
-            !SafeRead(vtable, first) || !Detail::InModule(first, base, size))
+            !Detail::LooksLikeDeviceVtable(vtable, base, size))
             continue;
         if (Detail::IsDevice((IUnknown*)p))
             return (IDirect3DDevice9*)p;
