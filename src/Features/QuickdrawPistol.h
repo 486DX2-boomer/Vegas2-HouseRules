@@ -86,6 +86,8 @@ private:
     // The emergency switch's speed-up ends after this, whatever happened.
     // (Leaving the scope first takes a moment.)
     static constexpr ULONGLONG SwitchTimeoutMs = 3000;
+    // How long a press waits for the weapon to recover from its last shot.
+    static constexpr ULONGLONG RecoveryWaitMs = 1000;
 
     template <typename T>
     static T ReadAt(uint8_t* object, int offset)
@@ -112,6 +114,7 @@ private:
                                              "IntProperty")) >= 0;
         ok &= (m_state = FindPropertyOffset(WeaponClass, StateProperty, "ByteProperty")) >= 0;
         ok &= (m_animType = FindPropertyOffset(WeaponClass, AnimTypeProperty, "ByteProperty")) >= 0;
+        ok &= FindBoolProperty(WeaponClass, RecoveredProperty, m_recovered, m_recoveredMask);
         ok &= (m_pending = FindPropertyOffset(PendingOwnerClass, PendingProperty, "ObjectProperty")) >= 0;
         ok &= (m_fireButton = FindPropertyOffset(FireButtonOwnerClass, FireButtonProperty, "ByteProperty")) >= 0;
         ok &= FindBoolProperty(ControllerClass, LastFireProperty, m_flags, m_lastFireMask);
@@ -135,29 +138,34 @@ private:
         return ReadAt<uint8_t*>(slot, m_item);
     }
 
-    // The game is about to handle the Fire button. True if a new press started an emergency
-    // draw; the game mustn't handle that press then.
-    bool OnFireInput(uint8_t* controller)
+    bool Recovered(uint8_t* weapon) const
+    {
+        return (ReadAt<uint32_t>(weapon, m_recovered) & m_recoveredMask) != 0;
+    }
+
+    // The weapon in hand, if it's an empty primary or secondary that an emergency draw can replace
+    // now (also returns the manager and a pistol with rounds loaded); else null.
+    uint8_t* EmptyLongGun(uint8_t* pawn, uint8_t*& manager, uint8_t*& pistol) const
     {
         using namespace Vegas2::Weapons::Switching;
-        if (!m_ready || !ReadAt<uint8_t>(controller, m_fireButton))
-            return false;
-        uint32_t flags = ReadAt<uint32_t>(controller, m_flags);
-        if ((flags & m_lastFireMask) || !(flags & m_firingEnabledMask))
-            return false;
-        uint8_t* pawn = ReadAt<uint8_t*>(controller, m_pawn);
         uint8_t* weapon = ReadAt<uint8_t*>(pawn, m_weapon);
-        uint8_t* manager = ReadAt<uint8_t*>(pawn, m_manager);
-        uint8_t* pistol = SlotItem(manager, PistolSlot);
+        manager = ReadAt<uint8_t*>(pawn, m_manager);
+        pistol = SlotItem(manager, PistolSlot);
         if (!weapon || !pistol || weapon == pistol)
-            return false;
+            return nullptr;
         if (weapon != SlotItem(manager, PrimarySlot) && weapon != SlotItem(manager, SecondarySlot))
-            return false;
+            return nullptr;
         uint8_t state = ReadAt<uint8_t>(weapon, m_state);
         if (ReadAt<uint8_t>(weapon, m_animType) == ShieldAnimType || (state != State::Active && state != State::Firing) ||
             ReadAt<int>(weapon, m_loaded) != 0 || ReadAt<int>(pistol, m_loaded) <= 0)
-            return false;
+            return nullptr;
+        return weapon;
+    }
 
+    // Asks the game for the pistol, with this switch sped up. False if the game refused.
+    bool StartDraw(uint8_t* controller, uint8_t* pawn, uint8_t* manager, uint8_t* weapon, uint8_t* pistol)
+    {
+        using namespace Vegas2::Weapons::Switching;
         m_longGun = weapon;
         m_drawnPistol = pistol;
         m_drawStarted = false;
@@ -170,12 +178,50 @@ private:
             ReadAt<uint8_t*>(manager, m_pending) != pistol)
         {
             m_longGun = nullptr;
-            Log("quickdraw: the game refused the switch (state %d), firing as usual", ReadAt<uint8_t>(weapon, m_state));
+            Log("quickdraw: the game refused the switch (state %d)", ReadAt<uint8_t>(weapon, m_state));
             return false;
         }
+        Log("quickdraw: emergency draw");
+        return true;
+    }
+
+    // The game is about to handle the Fire button, every frame. True if a new press is taken for
+    // an emergency draw; the game mustn't handle that press then.
+    bool OnFireInput(uint8_t* controller)
+    {
+        if (!m_ready)
+            return false;
+        uint8_t* pawn = ReadAt<uint8_t*>(controller, m_pawn);
+        uint8_t *manager, *pistol;
+        uint8_t* weapon = EmptyLongGun(pawn, manager, pistol);
+
+        // A press while the weapon was still recovering from its last shot (the game won't switch
+        // then): draw as soon as it has, as the game does with a reload.
+        if (m_waiting)
+        {
+            if (weapon != m_waiting || GetTickCount64() > m_waitDeadline)
+                m_waiting = nullptr;
+            else if (Recovered(weapon))
+            {
+                m_waiting = nullptr;
+                StartDraw(controller, pawn, manager, weapon, pistol);
+            }
+        }
+
+        if (!ReadAt<uint8_t>(controller, m_fireButton))
+            return false;
+        uint32_t flags = ReadAt<uint32_t>(controller, m_flags);
+        if ((flags & m_lastFireMask) || !(flags & m_firingEnabledMask) || !weapon)
+            return false;
+        if (!Recovered(weapon))
+        {
+            m_waiting = weapon;
+            m_waitDeadline = GetTickCount64() + RecoveryWaitMs;
+        }
+        else if (!StartDraw(controller, pawn, manager, weapon, pistol))
+            return false;
         // The press is handled: what the game does at the end of each frame.
         *(volatile uint32_t*)(controller + m_flags) |= m_lastFireMask;
-        Log("quickdraw: emergency draw");
         return true;
     }
 
@@ -219,7 +265,8 @@ private:
     volatile bool m_ready = false;
     int m_pawn = -1, m_weapon = -1, m_manager = -1, m_slots = -1, m_item = -1;
     int m_loaded = -1, m_state = -1, m_animType = -1, m_fireButton = -1, m_flags = -1, m_pending = -1;
-    uint32_t m_lastFireMask = 0, m_firingEnabledMask = 0;
+    int m_recovered = -1;
+    uint32_t m_lastFireMask = 0, m_firingEnabledMask = 0, m_recoveredMask = 0;
     uint8_t* m_selectPistol = nullptr;
 
     // The emergency switch in progress (game thread only): the long gun going away and the pistol
@@ -228,6 +275,9 @@ private:
     uint8_t* m_drawnPistol = nullptr;
     bool m_drawStarted = false;
     ULONGLONG m_deadline = 0;
+    // A press waiting for this weapon to recover from its last shot (game thread only).
+    uint8_t* m_waiting = nullptr;
+    ULONGLONG m_waitDeadline = 0;
 };
 
 inline bool QuickdrawPistolHooks::Create(const ModuleText& m, QuickdrawPistol& owner)

@@ -490,6 +490,10 @@ inline constexpr int SecondarySlot = 1;
 inline constexpr int PistolSlot = 2;
 
 inline constexpr const char* StateProperty = "m_eWeaponState";        // ByteProperty, EWeaponState
+// R6Pawn.CanSwitchWeapon() also needs the weapon recovered from its last shot (HasRecoveredFromShoot,
+// m_bShootRecovered); a quick second press after a semi-auto shot comes before that. ForceReload
+// waits for it with m_bPendingReload.
+inline constexpr const char* RecoveredProperty = "m_bShootRecovered";  // BoolProperty
 inline constexpr const char* AnimTypeProperty = "m_eWeaponAnimType";  // ByteProperty, EWeaponAnimType
 
 namespace State  // EWeaponState
