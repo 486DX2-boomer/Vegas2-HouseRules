@@ -640,10 +640,10 @@ protected:
                  "to stay on it). Each gun's turn is built in, and corrected if needed when you stand still\n"
                  "with its laser on."
                  " GunLower and GunCenter move it.");
-        v.Float("GunLower", m_gunLower, 3.0f, -10.0f, 10.0f,
+        v.Float("GunLower", m_gunLower, 0.0f, -10.0f, 10.0f,
                 "With Aim=Reorient, how far to lower the gun at the hip. 0 = the original height.\n"
                 "The gun is zeroed again when this changes. Range -10 - 10.");
-        v.Float("GunCenter", m_gunCenter, 4.0f, -10.0f, 10.0f,
+        v.Float("GunCenter", m_gunCenter, 0.0f, -10.0f, 10.0f,
                 "With Aim=Reorient, how far to move the gun towards the center of the view at the hip.\n"
                 "0 = the original position. Range -10 - 10.");
         v.Float("AlignTime", m_alignTime, 0.25f, 0.0f, 2.0f,
