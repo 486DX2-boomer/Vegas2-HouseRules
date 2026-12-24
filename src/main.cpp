@@ -18,6 +18,7 @@
 #include "Features/CrossMenu.h"
 #include "Features/Crosshair.h"
 #include "Features/ExeDump.h"
+#include "Features/FieldOfView.h"
 #include "Features/FrameRateCap.h"
 #include "Features/LaserSight.h"
 #include "Features/MagazineSizes.h"
@@ -85,6 +86,7 @@ static Crosshair        g_crosshair;
 static AmmoPools        g_ammoPools;
 static MagazineSizes    g_magazineSizes;
 static QuickdrawPistol  g_quickdrawPistol;
+static FieldOfView      g_fieldOfView;
 static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
@@ -102,7 +104,7 @@ static CoverControl     g_coverControl;
 // own settings) the debug ones.
 static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur,
                                        &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools,
-                                       &g_magazineSizes, &g_quickdrawPistol };
+                                       &g_magazineSizes, &g_quickdrawPistol, &g_fieldOfView };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
 static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
