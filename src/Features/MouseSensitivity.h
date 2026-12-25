@@ -5,7 +5,11 @@
 // and added to the next frame, so slow mouse movement isn't eaten at low sensitivity / high
 // frame rate. Both settings are read every frame, so they apply live.
 //
-// This is a patch inside a function, so it uses Patch rather than a MinHook hook. It stays
+// The game then scales the rotation down by the zoom and drops the fraction again, which at 12x
+// swallows slow movement and flattens diagonals. A second patch replaces that step, and
+// CarryRemainder keeps its fraction too.
+//
+// These are patches inside a function, so they use Patch rather than MinHook hooks. They stay
 // installed: SensitivityScale=1 with CarryRemainder=0 is the vanilla math, which is what
 // Enabled=0 uses.
 #pragma once
@@ -23,6 +27,10 @@ inline bool  g_carryRemainder;
 inline uint8_t* volatile g_localController;  // last PlayerController seen, read by WalkStats
 inline void* g_return;
 inline float g_remYaw, g_remPitch;
+
+inline void* g_zoomReturn;
+inline float g_zoomRemYaw, g_zoomRemPitch;
+inline bool  g_mouseFrame;  // the rotation being scaled came from the mouse, not a controller
 
 // Debug stats, logged about once a second while Log=1.
 inline DWORD g_statTick;
@@ -55,6 +63,7 @@ inline void __cdecl Compute(const uint8_t* options, const uint8_t* input, int32_
     }
     out[1] = yaw;
     out[0] = pitch;
+    g_mouseFrame = true;
 
     if (g_core.log)
     {
@@ -88,6 +97,53 @@ __declspec(naked) inline void Stub()
         jmp dword ptr [g_return]
     }
 }
+
+// value * scale, multiplied by the FPU as the game does, so that dropping the fraction gives
+// exactly its result.
+inline double Scaled(int32_t value, float scale)
+{
+    double r;
+    __asm {
+        fild value
+        fmul scale
+        fstp r
+    }
+    return r;
+}
+
+inline void __cdecl Zoom(int32_t* out, float scale)
+{
+    bool carry = g_carryRemainder && g_mouseFrame;
+    g_mouseFrame = false;
+
+    double yaw   = Scaled(out[1], scale);
+    double pitch = Scaled(out[0], scale);
+    if (carry)
+    {
+        yaw += g_zoomRemYaw;
+        pitch += g_zoomRemPitch;
+    }
+    out[1] = (int32_t)yaw;
+    out[0] = (int32_t)pitch;
+    g_zoomRemYaw   = carry ? (float)(yaw - out[1]) : 0;
+    g_zoomRemPitch = carry ? (float)(pitch - out[0]) : 0;
+}
+
+// Entered by jmp from the zoom block. esi = out, scale = [esp+1Ch] (+20h after pushad). The code
+// after the block restores the registers it needs and returns out.
+__declspec(naked) inline void ZoomStub()
+{
+    static_assert(Vegas2::Input::Mouse::ZoomScaleStack == 0x1C, "ZoomStub's stack offset");
+    __asm {
+        pushad
+        push dword ptr [esp + 0x3C]
+        push esi
+        call Zoom
+        add esp, 8
+        popad
+        jmp dword ptr [g_zoomReturn]
+    }
+}
 }  // namespace MouseSensitivityDetail
 
 class MouseSensitivity final : public Feature
@@ -114,6 +170,11 @@ public:
             return false;
         }
         Log("mouse: hooked at %p (rva %06X)", site, (unsigned)(site - m.base));
+
+        uint8_t* zoom = FindUnique(m, ZoomSig);
+        MouseSensitivityDetail::g_zoomReturn = zoom + ZoomEnd;
+        if (!zoom || !m_zoomPatch.WriteJump(zoom, (void*)&MouseSensitivityDetail::ZoomStub, ZoomFirstInstrsLen))
+            Log("mouse: zoom step not found, slow movement is still lost while zoomed in");
         return true;
     }
 
@@ -125,7 +186,11 @@ public:
         Log("mouse: scale=%.3f carry=%d", g_scale, g_carryRemainder);
     }
 
-    void Remove() override { m_patch.Restore(); }
+    void Remove() override
+    {
+        m_patch.Restore();
+        m_zoomPatch.Restore();
+    }
 
     // The local player's PlayerController, once the mouse code has run at least once.
     static uint8_t* LocalController() { return MouseSensitivityDetail::g_localController; }
@@ -138,11 +203,12 @@ protected:
                 "1.0 = unchanged, 0.7 = 70% of the in-game value, 0.5 = half. Range 0.01 - 10.");
         v.Bool("CarryRemainder", m_carryRemainder, true,
                "Keep the fraction of a rotation unit the game would otherwise throw away each frame.\n"
-               "Makes slow, precise mouse movement work properly at low sensitivity / high FPS.");
+               "Makes slow, precise mouse movement work properly at low sensitivity / high FPS,\n"
+               "and while aiming through a scope.");
     }
 
 private:
     float m_scale = 1;
     bool  m_carryRemainder = false;
-    Patch m_patch;
+    Patch m_patch, m_zoomPatch;
 };

@@ -169,6 +169,10 @@ mouse count is 240 units of `aMouseX`, so sensitivity 1 turns 48 rotation units 
 per count. The hook replaces that block with the same math times `SensitivityScale`, optionally
 carrying the sub-unit remainder over to the next frame.
 
+While aiming, the game then multiplies the rotation by the zoom (1/12 at 12x) and drops the fraction of
+each axis again, so slow movement does nothing and diagonals turn horizontal or vertical. A second
+patch carries that remainder over too.
+
 **Stairs** (`src/Features/StairFix.h`). R6V2's stairs are ramps. In `APawn::physWalking`, R6 added a
 branch for walking uphill on a slope that does the frame's move and then sets `Hit.Time = 0`,
 so the following `stepUp(Delta * (1 - Hit.Time))` repeats the entire move. Because the pawn
