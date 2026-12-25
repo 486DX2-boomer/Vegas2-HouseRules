@@ -34,6 +34,7 @@ get a fresh one.
 | `[ReflectionFix] Enabled` | `1` | Removes the black, shimmering pixels along the Desert Eagle's edges. |
 | `[HeadMotionFix] Enabled` | `1` | Stops characters' heads and eyes from twitching at high frame rates. |
 | `[HeadMotionFix] Rate` | `30` | Head and eye movement steps per second, 15 - 120. 30 = as on the consoles, 60 = as in the original game at 60 fps. Always shown smoothly. |
+| `[RopeFix] Enabled` | `1` | Stops ropes, cables and strip curtains from jittering at high frame rates, and hanging ropes from bobbing up and down. |
 | `[LaserSight] Enabled` | `1` | Laser sight overhaul. 0 = the original laser sight; the settings below are ignored. |
 | `[LaserSight] Thickness` | `2` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
 | `[LaserSight] Brightness` | `2` | Glow of the beam, 0 - 10. 1 = original. Higher values widen the glow more than they brighten it. |
@@ -159,6 +160,12 @@ of any cube map with this flaw with the average color of the level above it.
 simulation that advances one step per frame without looking at the time, so at 250 fps their eyes
 dart around about 13 times a second instead of 1.5 at 30 fps. The fix advances it at a fixed rate and blends
 between steps on the frames in between.
+
+**Ropes** (`src/Features/RopeFix.h`). The game moves ropes, cables and other soft bodies by a fixed
+1/30 s per frame, so at 300 fps they run ten times too fast and jitter. The fix runs 30 steps a
+second and blends between them. It also damps hanging ropes, which otherwise never come to rest:
+they have an air resistance, but the game doesn't apply it. The points where someone holds a rope
+still follow their hands every frame.
 
 ## Repository layout
 

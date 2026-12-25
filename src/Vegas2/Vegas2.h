@@ -9,4 +9,5 @@
 #include "Input.h"
 #include "Physics.h"
 #include "Rendering.h"
+#include "SoftBody.h"
 #include "Weapons.h"
