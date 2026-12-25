@@ -11,6 +11,9 @@
 //              is switched off has its handler draw as the game would (Draw::Original).
 //              Several features can register the same shader: the first registered is called for
 //              the draw, and its Draw::Original calls the next one's handler.
+//   RegisterMesh  at Install: a mesh, by its vertex and triangle counts, and its handler, called for
+//              the mesh's draws in every pass, whatever the shader. Its Draw::Original goes on to
+//              the shader's handlers. The handler has to check that the mesh is the one it means.
 //   Acquire    from Apply or Tick until it returns true: false until the device exists. The hooks
 //              are created by the first successful Acquire.
 //   Release    in Remove, once per successful Acquire. The last one removes the hooks.
@@ -72,6 +75,14 @@ struct Registration
     uint64_t hash;
     Handler  handler;
 };
+struct MeshRegistration
+{
+    UINT    numVertices, primCount;
+    Handler handler;
+};
+inline MeshRegistration g_meshes[8];
+inline volatile LONG g_meshCount;  // entries of g_meshes in use; written before it's raised
+
 inline Registration g_registered[24];
 inline volatile LONG g_count;       // entries of g_registered in use; written before it's raised
 inline volatile LONG g_generation;  // raised by Register: the render thread then forgets the cache
@@ -195,6 +206,10 @@ inline HRESULT WINAPI DrawIndexedPrimitive(IDirect3DDevice9* device, D3DPRIMITIV
 {
     if (Observer observer = g_observer)
         observer(Draw{ device, type, baseVertex, minIndex, numVertices, startIndex, primCount }, g_current);
+    for (LONG i = 0; i < g_meshCount; i++)
+        if (g_meshes[i].numVertices == numVertices && g_meshes[i].primCount == primCount)
+            return g_meshes[i].handler(Draw{ device, type, baseVertex, minIndex, numVertices, startIndex, primCount,
+                                             nullptr, 0, g_currentHandler });
     if (const Registration* r = g_currentHandler)
         return r->handler(Draw{ device, type, baseVertex, minIndex, numVertices, startIndex, primCount, nullptr, 0,
                                 After(r) });
@@ -277,6 +292,21 @@ inline bool Register(UINT size, uint64_t hash, Handler handler)
     g_registered[i] = { size, hash, handler };
     InterlockedExchange(&g_count, i + 1);
     InterlockedIncrement(&g_generation);
+    return true;
+}
+
+// False if the table is full. One handler per mesh.
+inline bool RegisterMesh(UINT numVertices, UINT primCount, Handler handler)
+{
+    using namespace Detail;
+    LONG i = g_meshCount;
+    if (i >= (LONG)(sizeof(g_meshes) / sizeof(g_meshes[0])))
+    {
+        Warn("d3d9: too many mesh handlers");
+        return false;
+    }
+    g_meshes[i] = { numVertices, primCount, handler };
+    InterlockedExchange(&g_meshCount, i + 1);
     return true;
 }
 

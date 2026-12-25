@@ -59,6 +59,7 @@ get a fresh one.
 | `[RearSightBlur] MaxRadius` | `8` | Largest blur radius in pixels at 1440p, 0 - 32, for the parts nearest the eye. |
 | `[OpticsRework] Enabled` | `1` | Clear glass and sharp, realistic reticles for the magnified scopes: a red chevron in the ACOG, a Duplex in the 6x, a mil-dot in the 6-12x and a fine milling reticle in the 12x. They also replace the crosshair of the scope view when aiming from cover. 0 = the original scopes. |
 | `[OpticsRework] GlassReflections` | `0` | Reflections on the glass while aiming, 0 - 1. 0 = clear, 1 = original. |
+| `[OpticsRework] HideFrontSight` | `1` | Hides the front sight of the MP5 and UMP45 while aiming with the rifle scope, where it otherwise sticks through the scope's tube. |
 | `[OpticsRework] Scale` | `1` | Size of every reticle, 0.5 - 3. |
 | `[OpticsRework] Opacity` | `1` | How solid the reticles are, 0.2 - 1. |
 | `[OpticsRework] MinLineWidth` | `1.5` | Thinnest line in pixels, 1 - 10, so fine lines stay visible at low resolutions. |

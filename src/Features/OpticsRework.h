@@ -25,6 +25,10 @@
 // its dark edges, and the reticle is drawn at the screen center into the scene, just before the
 // game's post-processing, so its colors come out as on the gun.
 //
+// Front sight: on the MP5 and UMP45 it sticks through the rifle scope's tube (see Vegas2's
+// Scopes::ClippingFrontSights). While aimed in through that scope, the player's own gun is drawn without
+// those triangles, in every pass.
+//
 // RearSightBlur handles the reticle's draw and the post-processing too: it keeps the reticle sharp, drawing it
 // twice. It has to be registered first (listed first in main.cpp), so that both of its draws come here.
 //
@@ -57,6 +61,7 @@ namespace OpticsReworkDetail
 {
 using ReflexSightDetail::Constants;
 using ReflexSightDetail::SightLine;
+namespace ClippingFrontSights = Vegas2::Weapons::Gadgets::Scopes::ClippingFrontSights;
 
 inline constexpr float MoaPerMil = 3.438f;
 // The lens shows as much as the real scope would (S&B 3-12x50: 25 mils at 12x). Pixels at 1440p.
@@ -111,7 +116,7 @@ inline SRWLOCK g_lock = SRWLOCK_INIT;
 inline Settings g_settings;
 inline Weapon g_weapon;
 
-inline volatile bool g_enabled;
+inline volatile bool g_enabled, g_hideFrontSight;
 // Field offsets in R6Weapon, resolved by Tick; -1 until then.
 inline int g_timerOffset = -1, g_fovOffset = -1, g_worldFovOffset = -1, g_typeOffset = -1;
 
@@ -154,19 +159,77 @@ inline bool ReadScope(Scope& s)
     return type >= RifleScope && type <= SniperScopeC;
 }
 
+// Whether a view-projection matrix is the first-person gun's, by its squeezed depths.
+inline bool IsFirstPerson(const float (*matrix)[4])
+{
+    double zw = 0, ww = 0;  // clip z per clip w, along the view direction
+    for (int i = 0; i < 3; i++)
+    {
+        zw += (double)matrix[i][2] * matrix[i][3];
+        ww += (double)matrix[i][3] * matrix[i][3];
+    }
+    return ww > 0 && zw / ww < (1 + Vegas2::Camera::FirstPersonWeapon::DepthScale) / 2;
+}
+
+// The same for the draw about to be made, with any vertex shader.
+inline bool IsFirstPersonDraw(IDirect3DDevice9* device)
+{
+    IDirect3DVertexShader9* shader = nullptr;
+    if (FAILED(device->GetVertexShader(&shader)) || !shader)
+        return false;
+    int reg = D3D9::ConstantRegister(shader, Vegas2::Camera::FirstPersonWeapon::ViewProjectionConstant);
+    shader->Release();
+    float matrix[4][4];
+    return reg >= 0 && SUCCEEDED(device->GetVertexShaderConstantF(reg, &matrix[0][0], 4)) && IsFirstPerson(matrix);
+}
+
 // The draw's constants; false if it isn't part of the player's first-person gun.
 inline bool ReadFirstPerson(const D3D9Draws::Draw& d, Constants& k)
 {
     using namespace Vegas2::Weapons::Gadgets::ReflexSight::VertexConstants;
     if (FAILED(d.device->GetVertexShaderConstantF(0, &k.c[0][0], Count)))
         return false;
-    double zw = 0, ww = 0;  // clip z per clip w, along the view direction
-    for (int i = 0; i < 3; i++)
+    return IsFirstPerson(&k.c[ViewProjectionMatrix]);
+}
+
+// The gun without its front sight, while the player aims through the rifle scope.
+inline HRESULT DrawWithoutSight(const D3D9Draws::Draw& d, const ClippingFrontSights::Mesh& mesh)
+{
+    Scope scope;
+    if (!g_enabled || !g_hideFrontSight || d.type != D3DPT_TRIANGLELIST || !ReadScope(scope) ||
+        scope.type != Vegas2::Weapons::Aiming::RifleScope || scope.aimed < 1 || !IsFirstPersonDraw(d.device))
+        return d.Original();
+    HRESULT hr = D3D_OK;
+    UINT next = 0;  // the first triangle not dealt with yet
+    auto drawUpTo = [&](UINT end) {
+        if (end <= next)
+            return;
+        D3D9Draws::Draw part = d;
+        part.startIndex += next * 3;
+        part.primCount = end - next;
+        HRESULT result = part.Original();
+        if (FAILED(result))
+            hr = result;
+    };
+    for (const ClippingFrontSights::Run& run : mesh.sight)
     {
-        zw += (double)k.c[ViewProjectionMatrix + i][2] * k.c[ViewProjectionMatrix + i][3];
-        ww += (double)k.c[ViewProjectionMatrix + i][3] * k.c[ViewProjectionMatrix + i][3];
+        if (!run.count)
+            break;
+        drawUpTo(run.first);
+        next = run.first + run.count;
     }
-    return ww > 0 && zw / ww < (1 + Vegas2::Camera::FirstPersonWeapon::DepthScale) / 2;
+    drawUpTo(mesh.triangles);
+    return hr;
+}
+
+inline HRESULT Mp5nDraw(const D3D9Draws::Draw& d)
+{
+    return DrawWithoutSight(d, ClippingFrontSights::Mp5n);
+}
+
+inline HRESULT Ump45Draw(const D3D9Draws::Draw& d)
+{
+    return DrawWithoutSight(d, ClippingFrontSights::Ump45);
 }
 
 // Created on first use, on the render thread. Never released: they live as long as the device.
@@ -649,6 +712,10 @@ public:
         D3D9Draws::Register(ReticlePixelShader::Size, ReticlePixelShader::Hash, &OpticsReworkDetail::ReticleDraw);
         D3D9Draws::Register(HeatReticlePixelShader::Size, HeatReticlePixelShader::Hash,
                             &OpticsReworkDetail::HeatReticleDraw);
+        D3D9Draws::RegisterMesh(ClippingFrontSights::Mp5n.vertices, ClippingFrontSights::Mp5n.triangles,
+                                &OpticsReworkDetail::Mp5nDraw);
+        D3D9Draws::RegisterMesh(ClippingFrontSights::Ump45.vertices, ClippingFrontSights::Ump45.triangles,
+                                &OpticsReworkDetail::Ump45Draw);
         if (m_hooks.Create(m))
         {
             using namespace Vegas2::Rendering::PostProcess;
@@ -677,6 +744,7 @@ public:
         AcquireSRWLockExclusive(&g_lock);
         g_settings = s;
         ReleaseSRWLockExclusive(&g_lock);
+        g_hideFrontSight = m_hideFrontSight;
         g_enabled = Enabled();
         if (Enabled())
             Tick();
@@ -706,6 +774,9 @@ protected:
         OpticsReworkDetail::Settings& s = m_settings;
         v.Float("GlassReflections", s.reflections, 0.0f, 0.0f, 1.0f,
                 "Reflections on the glass while aiming. 0 = clear, 1 = original. Range 0 - 1.");
+        v.Bool("HideFrontSight", m_hideFrontSight, true,
+               "Aiming the MP5 or UMP45 with the rifle scope: 1 = hide the front sight, which otherwise sticks\n"
+               "through the scope's tube.");
         v.Float("Scale", s.scale, 1.0f, 0.5f, 3.0f, "Size of every reticle. Range 0.5 - 3.");
         v.Float("Opacity", s.opacity, 1.0f, 0.2f, 1.0f, "How solid the reticles are. Range 0.2 - 1.");
         v.Float("MinLineWidth", s.minLine, 1.5f, 1.0f, 10.0f,
@@ -788,6 +859,8 @@ private:
     float m_acogHue = 0, m_acogBrightness = 1;
     float m_litHue = 0, m_litBrightness = 1;
     int   m_acogColor = Red, m_litColor = Red, m_variablePlane = First;
+
+    bool  m_hideFrontSight = true;
 
     bool m_drawsAcquired = false;
     int m_pawnOffset = -1, m_weaponOffset = -1;

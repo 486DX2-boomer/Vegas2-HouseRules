@@ -296,6 +296,28 @@ inline constexpr unsigned Size = 1168;
 inline constexpr uint64_t Hash = 0x1d715645ac216fd9ull;  // FNV-1a 64 of the bytecode
 }  // namespace Vegas2::Weapons::Gadgets::Scopes::GlassPixelShader
 
+// The rifle scope (Aiming::RifleScope) sits so low on two guns that their front sight sticks up through
+// the bottom of its tube, in view while aiming. Each gun is one skeletal mesh with a single section, so
+// one draw per pass; these are the front sight's triangles in it, as runs in the index buffer.
+namespace Vegas2::Weapons::Gadgets::Scopes::ClippingFrontSights
+{
+struct Run
+{
+    unsigned first, count;  // triangles
+};
+struct Mesh
+{
+    unsigned vertices, triangles;  // the whole gun's
+    Run      sight[12];            // in order; count 0 ends the list
+};
+// RS5Weapons.SMG.W_SMG_MP5N: the ring with its collar, and the post, both loose pieces.
+inline constexpr Mesh Mp5n = { 1838, 1469, { { 503, 48 }, { 749, 42 }, { 962, 4 }, { 1062, 42 }, { 1108, 10 },
+                                             { 1173, 26 }, { 1225, 6 } } };
+// RS5Weapons.SMG.W_SMG_UMP45: the ring and the block under it, part of the body, and the post.
+inline constexpr Mesh Ump45 = { 2174, 1663, { { 0, 1 }, { 661, 12 }, { 940, 2 }, { 1084, 12 }, { 1139, 1 },
+                                              { 1241, 10 }, { 1352, 52 }, { 1410, 2 }, { 1609, 24 } } };
+}  // namespace Vegas2::Weapons::Gadgets::Scopes::ClippingFrontSights
+
 // The reticle is drawn over the lens, after the glass, alpha-blended (SRCALPHA, INVSRCALPHA) with
 // this pixel shader, the reticle's shape a mask on stage 1 (256x256 for the ACOG, 512x512 for the
 // sniper scopes). It isn't in the depth pass, so reticle pixels have the depth

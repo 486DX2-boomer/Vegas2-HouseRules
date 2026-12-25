@@ -102,6 +102,37 @@ inline void* Method(IDirect3DDevice9* device, int index)
     return (*(void***)device)[index];
 }
 
+// The register of a vertex shader's float constant, from the constant table the HLSL compiler left in
+// its bytecode; -1 if it has none by that name. Render thread only.
+inline int ConstantRegister(IDirect3DVertexShader9* shader, const char* name)
+{
+    static uint8_t code[16384];
+    UINT size = 0;
+    if (!shader || FAILED(shader->GetFunction(nullptr, &size)) || size > sizeof(code) || size < 12 ||
+        FAILED(shader->GetFunction(code, &size)))
+        return -1;
+    // The table is the comment after the version token: its length in tokens, "CTAB", D3DXSHADER_CONSTANTTABLE.
+    const uint32_t* tokens = (const uint32_t*)code;
+    if ((tokens[1] & 0xFFFF) != 0xFFFE || memcmp(&tokens[2], "CTAB", 4) != 0)
+        return -1;
+    const uint8_t* table = code + 12;
+    const size_t bytes = size - 12;
+    struct Header { uint32_t size, creator, version, constants, constantInfo, flags, target; };
+    struct Info { uint32_t name; uint16_t set, index, count, reserved; uint32_t typeInfo, defaultValue; };
+    if (bytes < sizeof(Header))
+        return -1;
+    const Header& h = *(const Header*)table;
+    const size_t length = strlen(name) + 1;
+    if (h.constantInfo > bytes || h.constants > (bytes - h.constantInfo) / sizeof(Info))
+        return -1;
+    const Info* info = (const Info*)(table + h.constantInfo);
+    for (uint32_t i = 0; i < h.constants; i++)
+        if (info[i].set == 2 && info[i].name < bytes && length <= bytes - info[i].name &&  // 2 = float4
+            memcmp(table + info[i].name, name, length) == 0)
+            return info[i].index;
+    return -1;
+}
+
 // FNV-1a 64 of a shader's bytecode if it is exactly `size` bytes long, else 0. Render thread only.
 inline uint64_t ShaderHash(IDirect3DPixelShader9* shader, UINT size)
 {

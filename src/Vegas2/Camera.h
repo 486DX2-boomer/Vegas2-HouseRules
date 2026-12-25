@@ -71,5 +71,7 @@ inline constexpr float VanillaScale = 1.8f;
 // Its depths are squeezed towards the eye so it doesn't sink into walls: clip z is about a tenth of
 // clip w, where the world's is nearly equal to it. That tells its draws, and only its, apart.
 inline constexpr float DepthScale = 0.1f;
+// The vertex shaders' view-projection matrix (4 registers, which ones depends on the shader).
+inline constexpr const char* ViewProjectionConstant = "ViewProjectionMatrix";
 }  // namespace FirstPersonWeapon
 }  // namespace Vegas2::Camera
