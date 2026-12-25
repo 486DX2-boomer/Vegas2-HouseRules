@@ -58,6 +58,17 @@ inline constexpr unsigned SceneColorSampler = 0;  // PreviousLightingTexture
 inline constexpr unsigned DepthSampler = 2;       // CurFramePixelVelSampler: the depth pass's target
 }  // namespace Vegas2::Rendering::PostProcess
 
+// Reflection cube maps: shiny materials sample one along the reflected view direction. The Desert
+// Eagle's, KellerGenericCubeMaps.GenericCubeMapA (128x128, DXT1, 8 levels, also used by the Raging
+// Bull and by glass, car paint and other shiny materials), has a flaw: its 1x1 level is all zero
+// (black) on all six faces, while the larger levels average a mid grey. Where the normal map
+// changes sharply between neighboring pixels, the GPU samples that level: hard black pixels that
+// move with the gun.
+namespace Vegas2::Rendering::ReflectionCubes
+{
+inline constexpr uint32_t Format = 0x31545844;  // D3DFMT_DXT1, the flawed cube map's format
+}  // namespace Vegas2::Rendering::ReflectionCubes
+
 // The post-processing pass's settings, one R6PostProcessParam object per vision mode and health
 // state: PostEffectsConfig.<Full|Wounded|Critical|Incapacited|Dead>.VISION_<NORMAL|NIGHT|HEAT...>,
 // plus the template Default__R6PostProcessManager.R6PostProcessParam0 and Transient copies the

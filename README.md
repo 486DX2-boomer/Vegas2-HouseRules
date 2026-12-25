@@ -31,6 +31,7 @@ get a fresh one.
 | `[Mouse] SensitivityScale` | `1` | Multiplier on the in-game sensitivity, 0.01 - 10. |
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
+| `[ReflectionFix] Enabled` | `1` | Removes the black, shimmering pixels along the Desert Eagle's edges. |
 | `[LaserSight] Enabled` | `1` | Laser sight overhaul. 0 = the original laser sight; the settings below are ignored. |
 | `[LaserSight] Thickness` | `2` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
 | `[LaserSight] Brightness` | `2` | Glow of the beam, 0 - 10. 1 = original. Higher values widen the glow more than they brighten it. |
@@ -146,6 +147,11 @@ ramp, so the shorter the frame the more of the move is doubled. Measured horizon
 up stairs: 340 u/s walking speed on flat ground, ~1.15x on stairs at 60 fps and up to ~1.6x at
 230 fps. The fix is a 2-byte jump that skips the forced `Hit.Time = 0`, which is the stock UE3
 behavior; stair speed is then 340 u/s at any frame rate.
+
+**Reflections** (`src/Features/ReflectionFix.h`). The Desert Eagle's metal reflects a cube map whose
+smallest level (1x1) is black, and the GPU samples that level wherever the gun's normal map changes
+sharply, which leaves hard black pixels that shimmer as the gun moves. The fix fills the 1x1 level
+of any cube map with this flaw with the average color of the level above it.
 
 ## Repository layout
 
