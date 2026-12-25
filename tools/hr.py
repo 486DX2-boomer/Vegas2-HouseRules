@@ -51,7 +51,7 @@ def send(line, timeout=0):
         except (FileNotFoundError, OSError) as e:
             if time.time() >= deadline:
                 return {"ok": False, "error": "the game isn't running with a debug build of the mod (%s)" % e}
-            time.sleep(1)
+            time.sleep(0.02)
 
 
 def running():
