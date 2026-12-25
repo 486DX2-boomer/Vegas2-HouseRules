@@ -9,6 +9,8 @@
 //
 //   Register   at Install: the shader and its handler. Handlers stay registered; a feature that
 //              is switched off has its handler draw as the game would (Draw::Original).
+//              Several features can register the same shader: the first registered is called for
+//              the draw, and its Draw::Original calls the next one's handler.
 //   Acquire    from Apply or Tick until it returns true: false until the device exists. The hooks
 //              are created by the first successful Acquire.
 //   Release    in Remove, once per successful Acquire. The last one removes the hooks.
@@ -25,6 +27,11 @@
 
 namespace D3D9Draws
 {
+namespace Detail
+{
+struct Registration;
+}
+
 // One DrawIndexedPrimitive, or one DrawPrimitiveUP (vertexData set), with the game's arguments.
 struct Draw
 {
@@ -34,8 +41,10 @@ struct Draw
     UINT              minIndex, numVertices, startIndex, primCount;
     const void*       vertexData;    // DrawPrimitiveUP only: the vertices
     UINT              vertexStride;  // DrawPrimitiveUP only
+    const Detail::Registration* next;  // the shader's next handler, or nullptr
 
-    HRESULT Original() const;                      // the draw as the game made it
+    // The draw as the game made it, or as the shader's next handler makes it.
+    HRESULT Original() const;
     // A draw of the handler's own, without going through the hub.
     HRESULT DrawPrimitiveUP(D3DPRIMITIVETYPE type, UINT primCount, const void* data, UINT stride) const;
     IDirect3DPixelShader9* Shader() const;         // the game's pixel shader for it
@@ -63,7 +72,7 @@ struct Registration
     uint64_t hash;
     Handler  handler;
 };
-inline Registration g_registered[16];
+inline Registration g_registered[24];
 inline volatile LONG g_count;       // entries of g_registered in use; written before it's raised
 inline volatile LONG g_generation;  // raised by Register: the render thread then forgets the cache
 
@@ -80,7 +89,16 @@ inline bool g_hooked;
 
 // Render thread state.
 inline IDirect3DPixelShader9* g_current;  // last shader the game bound
-inline Handler g_currentHandler;          // its handler, or nullptr
+inline const Registration* g_currentHandler;  // its first handler, or nullptr
+
+// The next handler registered for the same shader, or nullptr.
+inline const Registration* After(const Registration* r)
+{
+    for (const Registration* n = r + 1; n < g_registered + g_count; n++)
+        if (n->size == r->size && n->hash == r->hash)
+            return n;
+    return nullptr;
+}
 
 // Which handler each pixel shader has, so each is hashed only once.
 struct ShaderCache
@@ -118,7 +136,7 @@ struct ShaderCache
         return None;
     }
 
-    Handler Find(IDirect3DPixelShader9* s)
+    const Registration* Find(IDirect3DPixelShader9* s)
     {
         if (!s)
             return nullptr;
@@ -138,7 +156,7 @@ struct ShaderCache
             shader[i] = s;
             entry[i] = Identify(s);
         }
-        return entry[i] == None ? nullptr : g_registered[entry[i] - 1].handler;
+        return entry[i] == None ? nullptr : &g_registered[entry[i] - 1];
     }
 
     // A newly created shader can reuse a freed one's address, so identify it again.
@@ -177,8 +195,9 @@ inline HRESULT WINAPI DrawIndexedPrimitive(IDirect3DDevice9* device, D3DPRIMITIV
 {
     if (Observer observer = g_observer)
         observer(Draw{ device, type, baseVertex, minIndex, numVertices, startIndex, primCount }, g_current);
-    if (Handler handler = g_currentHandler)
-        return handler(Draw{ device, type, baseVertex, minIndex, numVertices, startIndex, primCount });
+    if (const Registration* r = g_currentHandler)
+        return r->handler(Draw{ device, type, baseVertex, minIndex, numVertices, startIndex, primCount, nullptr, 0,
+                                After(r) });
     return g_drawIndexedPrimitive.Original()(device, type, baseVertex, minIndex, numVertices, startIndex,
                                              primCount);
 }
@@ -188,8 +207,8 @@ inline HRESULT WINAPI DrawPrimitiveUP(IDirect3DDevice9* device, D3DPRIMITIVETYPE
 {
     if (Observer observer = g_observer)
         observer(Draw{ device, type, 0, 0, 0, 0, primCount, vertexData, vertexStride }, g_current);
-    if (Handler handler = g_currentHandler)
-        return handler(Draw{ device, type, 0, 0, 0, 0, primCount, vertexData, vertexStride });
+    if (const Registration* r = g_currentHandler)
+        return r->handler(Draw{ device, type, 0, 0, 0, 0, primCount, vertexData, vertexStride, After(r) });
     return g_drawPrimitiveUP.Original()(device, type, primCount, vertexData, vertexStride);
 }
 
@@ -213,6 +232,12 @@ inline void RemoveHooks()
 
 inline HRESULT Draw::Original() const
 {
+    if (next)
+    {
+        Draw d = *this;
+        d.next = Detail::After(next);
+        return next->handler(d);
+    }
     if (vertexData)
         return Detail::g_drawPrimitiveUP.Original()(device, type, primCount, vertexData, vertexStride);
     return Detail::g_drawIndexedPrimitive.Original()(device, type, baseVertex, minIndex, numVertices, startIndex,

@@ -269,19 +269,50 @@ namespace Vegas2::Weapons::Aiming
 {
 inline constexpr const char* TransitionTimerProperty = "m_fScopeTransitionTimer";  // FloatProperty
 inline constexpr const char* FovModifierProperty = "m_fCurrentScopeFOVModifierFP";  // FloatProperty
+// The same for the world's view: the sight's zoom, 1/3 for the ACOG and 1/12 for a 12x scope.
+inline constexpr const char* WorldFovModifierProperty = "m_fCurrentScopeFOVModifierTP";  // FloatProperty
 inline constexpr const char* ScopeTypeProperty = "m_eScopeType";                    // ByteProperty
-inline constexpr int ReflexScopeType = 2;                                          // EScope_ReflexSights
+enum ScopeType  // EScopeType
+{
+    IronSights = 1,
+    ReflexScopeType = 2,
+    RifleScope = 3,
+    AcogScope = 4,
+    SniperScopeA = 5,  // 6x
+    SniperScopeB = 6,  // 12x
+    SniperScopeC = 7,  // 6x and 12x
+};
 }  // namespace Vegas2::Weapons::Aiming
 
-// Magnified optics (the ACOG and the sniper scopes) are meshes on the gun. Their reticle is drawn
-// over the lens, alpha-blended (SRCALPHA, INVSRCALPHA) with this pixel shader, the reticle's
-// shape a 512x512 mask on stage 1. It isn't in the depth pass, so reticle pixels have the depth
+// Magnified optics (the ACOG and the sniper scopes) are meshes on the gun, all with the same two
+// shaders: the glass, which reflects a cube map, then the reticle. Both are alpha-blended with the
+// vertex shader and constants of the reflex sight (ReflexSight::VertexConstants).
+//
+// The glass covers what's behind it by the mask on stage 5, and adds a cube map's reflection
+// (stage 1) to a dim lit color, so streaks of the reflection lie over the aiming picture.
+namespace Vegas2::Weapons::Gadgets::Scopes::GlassPixelShader
+{
+inline constexpr unsigned Size = 1168;
+inline constexpr uint64_t Hash = 0x1d715645ac216fd9ull;  // FNV-1a 64 of the bytecode
+}  // namespace Vegas2::Weapons::Gadgets::Scopes::GlassPixelShader
+
+// The reticle is drawn over the lens, after the glass, alpha-blended (SRCALPHA, INVSRCALPHA) with
+// this pixel shader, the reticle's shape a mask on stage 1 (256x256 for the ACOG, 512x512 for the
+// sniper scopes). It isn't in the depth pass, so reticle pixels have the depth
 // of the world seen through the lens.
 namespace Vegas2::Weapons::Gadgets::Scopes::ReticlePixelShader
 {
 inline constexpr unsigned Size = 384;
 inline constexpr uint64_t Hash = 0x628cb7c4fa7aa6efull;  // FNV-1a 64 of the bytecode
 }  // namespace Vegas2::Weapons::Gadgets::Scopes::ReticlePixelShader
+
+// In heat vision the glass isn't drawn, and the same reticle mesh is drawn with this shader. Its
+// vertex shader has the gun's LocalToWorld and the view projection in the same registers.
+namespace Vegas2::Weapons::Gadgets::Scopes::HeatReticlePixelShader
+{
+inline constexpr unsigned Size = 1704;
+inline constexpr uint64_t Hash = 0xd2a926c0550d740cull;  // FNV-1a 64 of the bytecode
+}  // namespace Vegas2::Weapons::Gadgets::Scopes::HeatReticlePixelShader
 
 // What the player carries. Weapons and gadgets are R6Weapon and R6Gadget subclasses, loaded with
 // each map.

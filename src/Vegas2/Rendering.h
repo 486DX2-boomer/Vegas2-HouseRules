@@ -47,10 +47,11 @@ struct Shader
     unsigned size;
     uint64_t hash;  // FNV-1a 64 of the bytecode
 };
+inline constexpr Shader ThermalVision = { 3084, 0xbe2f62ad83ddd7cdull };
 inline constexpr Shader Shaders[] = {
     { 3428, 0x014644db0cadd417ull },  // normal vision
     { 3044, 0x8db798d9d4fa9075ull },  // night vision
-    { 3084, 0xbe2f62ad83ddd7cdull },  // thermal vision
+    ThermalVision,
 };
 
 // Sampler registers, the same in every variant.

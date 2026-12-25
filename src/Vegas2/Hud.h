@@ -1,6 +1,7 @@
 // HUD menus (Steam build).
 #pragma once
 #include <stddef.h>
+#include <stdint.h>
 
 // The cross menus: hold Reload for weapon options (R6MagmaWeaponOptionsSelectorManager), hold
 // Switch Weapon for weapons and gadgets (R6MagmaItemSelectManager), and the other selectors built
@@ -83,3 +84,37 @@ inline constexpr size_t ScreenHeightAddr = 2;   // operand of the fild: int* Scr
 inline constexpr size_t SpreadScale = 0x130;          // VisualOptions: float, pixels per degree of S at 720 lines (9)
 inline constexpr float  SpreadScaleLines = 720.0f;
 }  // namespace Vegas2::Hud::Reticle
+
+// The scope view while aiming from cover. The camera is then over the shoulder, so the gun's own
+// scope isn't on the screen, and the HUD draws one over the picture instead: element A_Scope of
+// the page P_Reticule, showing one of two areas of R6Hud_common.mgb, A_ScopeSniper (the same for
+// every sniper scope) or A_ScopeACOG. Each has two elements for the dark edges and A_Mire, the
+// crosshair.
+//
+// R6MagmaReticleCommon::Update (slot 4 of its vtable; R6MagmaReticleMP, which single player uses
+// too, shares it) runs every frame. It shows and hides A_Scope, and fades it with the weapon's
+// zoom. With the ACOG the dark edges also show when aiming out of cover, over the first-person
+// gun, and Update hides A_Mire then; it never touches the sniper area's A_Mire.
+namespace Vegas2::Hud::ScopeOverlay
+{
+inline constexpr const char* UpdateSig =
+    "83 EC 0C 56 8B F1 83 7E 0C 00 0F 84 ?? ?? ?? ?? 8B 4E 04 8B 01 8B 50 50 53 55 57 FF D2 8B E8 55 "
+    "8B CE E8 ?? ?? ?? ?? 85 C0 0F 84 ?? ?? ?? ?? 8B 85 F0 05 00 00";
+typedef void(__thiscall* Update_t)(uint8_t* self, float deltaSeconds);
+
+// R6MagmaReticleCommon's fields.
+inline constexpr size_t Shown = 0x0C;       // int, nonzero while the page is open (checked by the signature)
+inline constexpr size_t SniperArea = 0x4C;  // area*, A_ScopeSniper
+inline constexpr size_t AcogArea = 0x50;    // area*, A_ScopeACOG
+inline constexpr size_t CurrentArea = 0x91;  // uint8_t, which area A_Scope shows
+inline constexpr uint8_t ShowsAcog = 2;      // 1 and 3 are the sniper area
+inline constexpr size_t ScopeShown = 0x94;   // int, nonzero while A_Scope is shown
+
+// An area's elements: a vector of pointers, {begin, end}.
+inline constexpr size_t AreaElementsBegin = 0x24;
+inline constexpr size_t AreaElementsEnd = 0x28;
+inline constexpr size_t ElementName = 0x04;   // uint32_t, CRC-32 of the name
+inline constexpr size_t ElementFlags = 0x18;  // uint8_t
+inline constexpr uint8_t ElementVisible = 1;
+inline constexpr uint32_t CrosshairName = 0xc12cde9c;  // CRC-32 of "A_Mire"
+}  // namespace Vegas2::Hud::ScopeOverlay

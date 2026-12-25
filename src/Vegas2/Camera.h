@@ -68,5 +68,8 @@ inline constexpr const char* ScaleSig =
 inline constexpr size_t ScaleConfigAddr = 1;  // in ScaleSig: the address of the R6WeaponsConfig pointer
 inline constexpr size_t Scale = 0x120;        // R6WeaponsConfig.m_fFirstPersonFOV
 inline constexpr float VanillaScale = 1.8f;
+// Its depths are squeezed towards the eye so it doesn't sink into walls: clip z is about a tenth of
+// clip w, where the world's is nearly equal to it. That tells its draws, and only its, apart.
+inline constexpr float DepthScale = 0.1f;
 }  // namespace FirstPersonWeapon
 }  // namespace Vegas2::Camera

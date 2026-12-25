@@ -57,6 +57,32 @@ get a fresh one.
 | `[RearSightBlur] Enabled` | `1` | While aiming, the eye focuses on the front sight, so everything nearer (the rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front sight, the target and scope reticles stay sharp. Off while in cover, where aiming is over the shoulder. |
 | `[RearSightBlur] Strength` | `2` | Blur radius in pixels at 1440p (scaled with the resolution) of a part half as far away as the front sight, 0 - 20. Nearer parts blur more: most rifles' rear sights about twice this, the AK47's (further forward) about as much. |
 | `[RearSightBlur] MaxRadius` | `8` | Largest blur radius in pixels at 1440p, 0 - 32, for the parts nearest the eye. |
+| `[OpticsRework] Enabled` | `1` | Clear glass and sharp, realistic reticles for the magnified scopes: a red chevron in the ACOG, a Duplex in the 6x, a mil-dot in the 6-12x and a fine milling reticle in the 12x. They also replace the crosshair of the scope view when aiming from cover. 0 = the original scopes. |
+| `[OpticsRework] GlassReflections` | `0` | Reflections on the glass while aiming, 0 - 1. 0 = clear, 1 = original. |
+| `[OpticsRework] Scale` | `1` | Size of every reticle, 0.5 - 3. |
+| `[OpticsRework] Opacity` | `1` | How solid the reticles are, 0.2 - 1. |
+| `[OpticsRework] MinLineWidth` | `1.5` | Thinnest line in pixels, 1 - 10, so fine lines stay visible at low resolutions. |
+| `[OpticsRework] AcogColor` | `Red` | ACOG: `Red`, `Green`, `Amber`, or `Custom` to use `AcogHue`. |
+| `[OpticsRework] AcogHue` | `0` | ACOG color for `AcogColor=Custom`, in degrees: 0 red, 120 green, 240 blue. |
+| `[OpticsRework] AcogBrightness` | `1` | ACOG: glow of the chevron, 0 - 2. 0 = black, above 1 it turns towards white. |
+| `[OpticsRework] AcogSize` | `1` | ACOG: size of the reticle, 0.5 - 3. |
+| `[OpticsRework] AcogChevronThickness` | `1` | ACOG: thickness of the chevron, 0.25 - 1.75 times the real one. It grows inwards, so the aim point stays put. |
+| `[OpticsRework] AcogLineThickness` | `1` | ACOG: thickness of the post and range lines, 0.25 - 4 times the real ones. |
+| `[OpticsRework] AcogHoldover` | `1` | ACOG: the post and range lines below the chevron. |
+| `[OpticsRework] DuplexThinLine` | `1` | 6x: width of the thin lines, 0.25 - 4 times the real ones. |
+| `[OpticsRework] DuplexThickLine` | `1` | 6x: width of the thick lines, 0.25 - 4 times the real ones. |
+| `[OpticsRework] DuplexCenter` | `1` | 6x: size of the thin section in the middle, 0.5 - 3 times the real one. |
+| `[OpticsRework] DuplexIlluminated` | `0` | 6x: 1 = light the center of the reticle. |
+| `[OpticsRework] VariableLine` | `1` | 6-12x: width of the thin lines, 0.25 - 4 times the real ones. |
+| `[OpticsRework] VariablePost` | `1` | 6-12x: width of the posts, 0.1 - 2 times the real ones. |
+| `[OpticsRework] VariableFocalPlane` | `First` | 6-12x: `First` = the reticle grows with the zoom, `Second` = it stays the same size. |
+| `[OpticsRework] VariableIlluminated` | `0` | 6-12x: 1 = light the center of the reticle. |
+| `[OpticsRework] TmrLine` | `1` | 12x: width of the lines, 0.25 - 4 times the real ones. |
+| `[OpticsRework] TmrHashMarks` | `1` | 12x: the hash marks every half mil. |
+| `[OpticsRework] TmrIlluminated` | `0` | 12x: 1 = light the center of the reticle. |
+| `[OpticsRework] IlluminatedColor` | `Red` | Color of the illuminated centers: `Red`, `Green`, `Amber`, or `Custom` to use `IlluminatedHue`. |
+| `[OpticsRework] IlluminatedHue` | `0` | Their color for `IlluminatedColor=Custom`, in degrees: 0 red, 120 green, 240 blue. |
+| `[OpticsRework] IlluminatedBrightness` | `1` | Glow of the illuminated centers, 0.1 - 2. Above 1 it turns towards white. |
 | `[CrossMenu] Enabled` | `1` | Hold-R and hold-E cross menus with a mouse: each flick selects once, like a thumbstick, instead of selecting again every 100 mouse counts while the mouse keeps moving. 0 = original. |
 | `[CrossMenu] Distance` | `100` | Mouse counts to move to select a slot, 20 - 2000. The original game uses 100. |
 | `[CrossMenu] ReturnTime` | `150` | Milliseconds the mouse has to rest before the next flick selects again, 20 - 2000. |
@@ -110,6 +136,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py ammo [LOADED [RESERVE]]` | Set the rounds of the weapon in hand (default: a full magazine, reserve unchanged). |
 | `hr.py attachment [NAME]` | The weapon in hand's attachment slots and the one fitted; with `NAME`, fit the matching one, e.g. `attachment reflex`. |
 | `hr.py reflex` | The reflex sight: the weapon in hand's sight line (learned while aimed in, or the default), every sight line learned so far, whether the player is aimed in, and the first-person sight's last glass and dot draws. |
+| `hr.py optics` | The magnified scope in hand: its type, zoom, and the center and scale of the last reticle drawn. |
 | `hr.py cover [take | leave | peek left|right|up [aim] | ready]` | Take cover (holds the take-cover button until `leave`, or until the real button is pressed), lean or peek out, go back behind cover, leave; replies with the cover state. Aim and fire from cover with `exec NextScope` and `exec StartFire` / `exec StopFire`. |
 | `hr.py rearsight` | The rear sight blur: how far it has faded in (0 at the hip, 1 aimed in), its focus distance (Unreal units), and whether a scope reticle was masked. |
 | `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`up` marks the game's full-screen passes), blending, render target and count. |
