@@ -35,10 +35,12 @@
 #include "Features/ThermalFisheye.h"
 #include "Features/WalkStats.h"
 #include "Features/WeaponRecentering.h"
+#include "Features/XInputController.h"
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "Features/CommandListener.h"
 #include "Features/CoverControl.h"
 #include "Features/DrawInspector.h"
+#include "Features/GamepadControl.h"
 #include "Features/InventoryControl.h"
 #include "Features/SceneLaunch.h"
 #include "Features/Screenshot.h"
@@ -82,6 +84,7 @@ static bool LoadReal()
 
 // ---- features ----
 static MouseSensitivity g_mouse;
+static XInputController g_controller;
 static StairFix         g_stairFix;
 static ReflectionFix    g_reflectionFix;
 static HeadMotionFix    g_headMotionFix;
@@ -110,18 +113,19 @@ static Teleport         g_teleport;
 static Screenshot       g_screenshot;
 static DrawInspector    g_drawInspector;
 static CoverControl     g_coverControl;
+static GamepadControl   g_gamepadControl;
 #endif
 
 // Each listed once, RearSightBlur before OpticsRework (see OpticsRework.h). Features in HouseRules.ini order: player-facing ones, then (after the mod's
 // own settings) the debug ones.
-static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_reflectionFix, &g_headMotionFix, &g_ropeFix,
+static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_headMotionFix, &g_ropeFix,
                                        &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework,
                                        &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_fieldOfView,
                                        &g_weaponRecentering };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
 static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
-                                           &g_screenshot, &g_drawInspector, &g_coverControl };
+                                           &g_screenshot, &g_drawInspector, &g_coverControl, &g_gamepadControl };
 #endif
 
 template <typename F>

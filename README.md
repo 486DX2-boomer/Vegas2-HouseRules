@@ -30,6 +30,7 @@ get a fresh one.
 | `[Mouse] Enabled` | `1` | Mouse sensitivity scale and remainder carry. 0 = the game's original mouse handling. |
 | `[Mouse] SensitivityScale` | `1` | Multiplier on the in-game sensitivity, 0.01 - 10. |
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
+| `[Controller] Enabled` | `1` | Makes USE XBOX 360 CONTROLLER in the game's options work with any XInput controller (Xbox One, Xbox Series and so on), plugged in at any time. Switch it on there; the button prompts change with it, and the game ignores mouse look while it's on. Without a controller it switches off, and back on when the controller returns. 0 = only the controllers the game knows. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
 | `[ReflectionFix] Enabled` | `1` | Removes the black, shimmering pixels along the Desert Eagle's edges. |
 | `[HeadMotionFix] Enabled` | `1` | Stops characters' heads and eyes from twitching at high frame rates. |
@@ -140,6 +141,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py reflex` | The reflex sight: the weapon in hand's sight line (learned while aimed in, or the default), every sight line learned so far, whether the player is aimed in, and the first-person sight's last glass and dot draws. |
 | `hr.py optics` | The magnified scope in hand: its type, zoom, and the center and scale of the last reticle drawn. |
 | `hr.py cover [take | leave | peek left|right|up [aim] | ready]` | Take cover (holds the take-cover button until `leave`, or until the real button is pressed), lean or peek out, go back behind cover, leave; replies with the cover state. Aim and fire from cover with `exec NextScope` and `exec StartFire` / `exec StopFire`. |
+| `hr.py pad [plug SLOT | unplug | real | hold BUTTONS [MS] | stick LX LY RX RY [MS] | option 0|1]` | The controller option, the slot in use and the vibration sent; simulate a controller in a slot, or none (`real` goes back to the real ones), press its buttons, move its sticks, or set the option. |
 | `hr.py rearsight` | The rear sight blur: how far it has faded in (0 at the hip, 1 aimed in), its focus distance (Unreal units), and whether a scope reticle was masked. |
 | `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`up` marks the game's full-screen passes), blending, render target and count. |
 | `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format and size. |
@@ -174,6 +176,13 @@ carrying the sub-unit remainder over to the next frame.
 While aiming, the game then multiplies the rotation by the zoom (1/12 at 12x) and drops the fraction of
 each axis again, so slow movement does nothing and diagonals turn horizontal or vertical. A second
 patch carries that remainder over too.
+
+**Controller** (`src/Features/XInputController.h`). At startup the game keeps only the joysticks whose
+product ID is listed in `PCKellerJoysticks.ini`, and reads only the wired Xbox 360 controller through
+XInput. With any other controller it finds none and switches its own option off again. The mod adds a
+joystick entry of its own for the game's XInput code to read, pointed at whichever slot the controller
+is in, and pauses the game's entries for the same controller so a press doesn't count twice. It also
+guards the options menu's 360 CONTROLLER tab, which the game could add twice, crashing on exit.
 
 **Stairs** (`src/Features/StairFix.h`). R6V2's stairs are ramps. In `APawn::physWalking`, R6 added a
 branch for walking uphill on a slope that does the frame's move and then sets `Hit.Time = 0`,

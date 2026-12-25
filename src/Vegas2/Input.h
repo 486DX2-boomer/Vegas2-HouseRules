@@ -1,6 +1,7 @@
 // Player input (Steam build).
 #pragma once
 #include <stddef.h>
+#include <stdint.h>
 
 namespace Vegas2::Input::Mouse
 {
@@ -40,3 +41,76 @@ inline constexpr size_t ZoomEnd = 0x1E;
 inline constexpr size_t ZoomFirstInstrsLen = 7;  // fild [esi+4] / fld [esp+1Ch]
 inline constexpr size_t ZoomScaleStack = 0x1C;
 }  // namespace Vegas2::Input::Mouse
+
+// Controllers (UWinJoystickMgr). At startup the game lists the DirectInput joysticks once and keeps
+// the ones whose vendor and product ID have a [JoystickN] section in PCKellerJoysticks.ini. A section
+// with UseXInput=true, which only the wired Xbox 360 controller (045E:028E) has, is read through
+// XInput; the others through DirectInput. A joystick without a section is dropped.
+//
+// Each kept joystick is an Entry. The XInput user index is a counter of XInput entries, not the slot
+// the controller is in. With no entries, PollAll sets the menu's USE XBOX 360 CONTROLLER back to off
+// every frame; that option is also what switches the button prompts to a controller's.
+namespace Vegas2::Input::Joystick
+{
+// Polls every active entry, once per frame: __thiscall (manager, viewport, float DeltaSeconds).
+inline constexpr const char* PollAllSig = "53 56 8B F1 33 DB 39 5E 3C 57 75 29 A1 ?? ?? ?? ?? 89 98 48 08 00 00";
+typedef void(__thiscall* PollAll_t)(void* manager, void* viewport, float deltaSeconds);
+inline constexpr size_t PollAllOptions = 0x0D;      // address of the options pointer
+inline constexpr size_t PollAllGameManager = 0x24;  // address of the R6GameManager pointer
+
+// Reads an entry's XInput controller and sends its buttons and axes to the viewport. Doesn't use the
+// entry's DirectInput device. While the controller doesn't answer, it releases every button, shows
+// "reconnect the pad" once if the option is on and the controller had answered before, and sets the
+// option to off if no message is up. After its own message that check keeps finding one even when it's
+// closed, so the option stays on and mouse look stays off. __thiscall (entry, viewport, float DeltaSeconds).
+inline constexpr const char* PollXInputSig =
+    "6A FF 68 ?? ?? ?? ?? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 81 EC 88 00 00 00 53 55 33 C0 56 57 "
+    "89 44 24 14 89 44 24 18 89 44 24 1C 89 44 24 20 8B F1 8B 4E 48 8D 44 24 14 50 51 33 ED E8";
+typedef void(__thiscall* PollXInput_t)(void* entry, void* viewport, float deltaSeconds);
+
+// Fills in an XInput entry's key names (XboxTypeS_A and so on): __thiscall (entry).
+inline constexpr const char* SetXInputKeysSig =
+    "51 56 6A 00 8B F1 68 ?? ?? ?? ?? 8D 4C 24 0C E8 ?? ?? ?? ?? 8B 08 33 4E 7C 6A 00 81 E1 FF FF 07 00 31 4E 7C";
+typedef void(__thiscall* SetXInputKeys_t)(void* entry);
+
+// UPCForceFeedbackManager: works out the vibration and passes it to XInputSetState, with the player's
+// controller ID (0) as the user index. __thiscall (manager, float DeltaSeconds, int userIndex).
+inline constexpr const char* VibrateSig =
+    "D9 44 24 04 8D 44 24 06 50 8D 54 24 08 52 51 D9 1C 24 E8 ?? ?? ?? ?? 8B 4C 24 08 8D 44 24 04 50 51 E8";
+typedef void(__thiscall* Vibrate_t)(void* manager, float deltaSeconds, uint32_t userIndex);
+
+inline constexpr const char* XInputDll = "XINPUT1_3.dll";  // imported by the exe
+
+// The manager.
+inline constexpr size_t ManagerEntries = 0x38;     // Entry*
+inline constexpr size_t ManagerNumEntries = 0x3C;  // int
+
+// An Entry.
+inline constexpr size_t EntrySize = 0x128;
+inline constexpr size_t EntryDevice = 0x00;     // IDirectInputDevice8W*
+inline constexpr size_t EntryUseXInput = 0x44;  // int
+inline constexpr size_t EntryUserIndex = 0x48;  // XInput user index
+inline constexpr size_t EntryIniSection = 0xBC; // int, the N of its [JoystickN], -1 = none
+inline constexpr size_t EntryActive = 0x120;    // int, polled by PollAll
+inline constexpr size_t EntryConnected = 0x124; // int, the XInput controller answered the last poll
+
+// USE XBOX 360 CONTROLLER FOR WINDOWS, copied to a flag in the R6GameManager whenever it changes.
+inline constexpr size_t OptionsUseController = 0x848;     // int
+inline constexpr size_t GameManagerFlags = 0x58;
+inline constexpr uint32_t GameManagerUseController = 0x4;
+
+// Switching that option in the menu adds the 360 CONTROLLER tab to the options menu at index 2, or
+// removes the tab at index 2, without checking what is there. If the option was changed outside the
+// menu, that adds a second tab with the same page, which crashes the game when it quits (it deletes the
+// page twice), or removes the VIDEO tab instead. Both functions: __thiscall (tabs, int index), and only
+// the menu's option calls them.
+inline constexpr const char* AddOptionsTabSig =
+    "6A FF 68 ?? ?? ?? ?? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 83 EC 0C 56 57 8B 7C 24 24 8B 04 BD ?? ?? ?? ?? "
+    "8B F1 50 8D 4C 24 0C 51 E8 ?? ?? ?? ?? 83 C4 08 8B 56 7C 57 50 52 8B CE";
+inline constexpr const char* RemoveOptionsTabSig =
+    "57 8B F9 83 7F 0C 00 75 06 33 C0 5F C2 04 00 55 8B 6C 24 0C 3B 6F 6C 7D 60 8B 47 60";
+typedef int(__thiscall* OptionsTab_t)(void* tabs, int index);
+inline constexpr size_t OptionsTabs = 0x60;            // Tab**, whose first field is the tab's page
+inline constexpr size_t OptionsNumTabs = 0x6C;         // int
+inline constexpr size_t OptionsControllerPage = 0x7C;  // the 360 CONTROLLER page, kept while its tab is gone
+}  // namespace Vegas2::Input::Joystick
