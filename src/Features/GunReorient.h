@@ -1,15 +1,9 @@
 // Turns the first-person gun so that its laser, pointing straight out of its mount, is zeroed on the
-// aim point ([LaserSight] Aim=Reorient), and moves it lower and nearer the center of the view.
-// Used by LaserSight.h, which points the beam.
+// aim point ([LaserSight] Aim=Reorient). Used by LaserSight.h, which points the beam; GunPose.h turns
+// the gun.
 //
-// The game keeps a position and angle for the first-person gun (with the arms) in each weapon's
-// config: at rest, jogging, sprinting, and aiming with each kind of sight, and blends between them
-// every frame (see Vegas2::Weapons::FirstPersonMesh). While that runs for the player's own weapon we
-// change the resting and jogging ones, and put them back right after. So aiming down the sights and
-// sprinting stay the game's own, and it does the blending in and out of them.
-//
-// The turn of each weapon was measured with the gun in its original place (Turns below), and moving
-// the gun adds a little that follows from the distances. It's checked in play: when the player stands
+// The turn of each weapon was measured with the gun in its original place (Turns below). Where
+// WeaponRecentering moves the gun, that adds a little that follows from the distances. It's checked in play: when the player stands
 // still at the hip with the laser on, the game's own target for the beam says how far off the aim
 // point the gun points, and if that's more than the gun's idle sway the turn is corrected. A weapon
 // that isn't in the table starts with a typical turn.
@@ -17,71 +11,59 @@
 // Like a real laser it's exact at one distance only, ZeroDistance: the laser sits some 15 units below
 // and right of the eye. LaserSight.h bends the beam for the rest.
 #pragma once
-#include "../Core/Hook.h"
 #include "../Core/Log.h"
 #include "../Core/Memory.h"
 #include "../Vegas2/Vegas2.h"
-#include "MouseSensitivity.h"
+#include "GunPose.h"
 #include <math.h>
 #include <string>
 
 class GunReorient
 {
 public:
-    // A turn of the gun, in degrees added to the config's Yaw (positive = right) and Roll (down).
-    struct Turn
-    {
-        float yaw, roll;
-    };
+    typedef GunPose::Turn Turn;
 
-    // Created disabled.
+    // False if the game's function wasn't found.
     bool Create(const ModuleText& m)
     {
-        using namespace Vegas2::Weapons::FirstPersonMesh;
-        uint8_t* target = FindUnique(m, UpdateSig);
-        if (!target)
-        {
-            Log("laser: gun position signature not found, Aim=Reorient will act as Zeroed");
-            return false;
-        }
-        return m_update.Create(target, (void*)&Update, "gun position");
+        m_created = GunPose::Create(m);
+        if (!m_created)
+            Log("laser: Aim=Reorient will act as Zeroed");
+        return m_created;
     }
 
     // Game data appears with the first level.
     void Resolve()
     {
         using namespace Vegas2::Engine;
-        using namespace Vegas2::Weapons::FirstPersonMesh;
         namespace Actors = Vegas2::Actors;
         namespace Alignment = Vegas2::Weapons::Gadgets::LaserSight::Alignment;
-        if (s_ready)
+        GunPose::Resolve();
+        if (s_ready || !GunPose::Ready())
             return;
-        if ((s_configClass = FindPropertyOffset(Vegas2::Weapons::Inventory::WeaponClass, ConfigClassProperty,
-                                                "ClassProperty")) < 0 ||
-            (s_owner = FindPropertyOffset(Alignment::WeaponOwnerClass, Alignment::WeaponOwnerProperty,
-                                          "ObjectProperty")) < 0 ||
-            (s_controller = FindPropertyOffset(Actors::Pawn::Class, Actors::Pawn::ControllerProperty,
-                                               "ObjectProperty")) < 0 ||
-            (s_view = FindPropertyOffset(Actors::Actor::Class, Actors::Actor::RotationProperty,
-                                         "StructProperty")) < 0)
-            return;
-        for (int i = 0; i < 2; i++)
-            if ((s_translation[i] = FindPropertyOffset(ConfigClass, TranslationProperties[i], "StructProperty")) < 0 ||
-                (s_rotation[i] = FindPropertyOffset(ConfigClass, RotationProperties[i], "StructProperty")) < 0)
-                return;
-        s_ready = true;
-        Log("laser: gun position data found");
+        s_ready = (s_owner = FindPropertyOffset(Alignment::WeaponOwnerClass, Alignment::WeaponOwnerProperty,
+                                                "ObjectProperty")) >= 0 &&
+                  (s_controller = FindPropertyOffset(Actors::Pawn::Class, Actors::Pawn::ControllerProperty,
+                                                     "ObjectProperty")) >= 0 &&
+                  (s_view = FindPropertyOffset(Actors::Actor::Class, Actors::Actor::RotationProperty,
+                                               "StructProperty")) >= 0;
     }
 
-    void Enable(bool on) { on ? m_update.Enable() : m_update.Disable(); }
-    void Remove() { m_update.Remove(); }
-    bool Active() const { return s_ready && m_update.Enabled(); }
-
-    void SetPosition(float lower, float center)
+    void Enable(bool on)
     {
-        s_lower = lower;
-        s_center = center;
+        m_on = on && m_created;
+        GunPose::SetTurn(m_on ? &TurnOf : nullptr);
     }
+
+    void Remove()
+    {
+        Enable(false);
+        if (m_created)
+            GunPose::Remove();
+        m_created = false;
+    }
+
+    bool Active() const { return s_ready && m_on; }
 
     // From the laser's update, for the player's first-person beam at the hip when the game has an aim
     // point. rotation is the beam's, delta how far it is from the game's target.
@@ -201,7 +183,7 @@ private:
     static constexpr float SteadyRange = 0.4f;   // degrees; the gun sways a little at rest
     static constexpr float CloseEnough = 0.25f;  // degrees; pistols sway 0.2 either way
 
-    // Measured with GunLower and GunCenter at 0, over 4 seconds of idle sway.
+    // Measured with the gun in its original place, over 4 seconds of idle sway.
     struct KnownTurn
     {
         const char* weapon;
@@ -269,9 +251,8 @@ private:
     static float Radians(int units) { return (float)(int16_t)(uint16_t)units * (3.14159265f / 32768.0f); }
     static float Degrees(int units) { return (float)(int16_t)(uint16_t)units * (180.0f / 32768.0f); }
     static float DegreesOf(float radians) { return radians * (180.0f / 3.14159265f); }
-    static int   Units(float degrees) { return (int)lroundf(degrees * (32768.0f / 180.0f)); }
 
-    // What a weapon's turn should be where the settings put it.
+    // What a weapon's turn should be where the gun is held.
     static Turn Start(const uint8_t* weaponClass)
     {
         std::string name = Vegas2::Engine::ObjectNameOf(weaponClass);
@@ -279,8 +260,8 @@ private:
         for (const KnownTurn& known : Turns)
             if (name == known.weapon)
                 turn = known.turn;
-        turn.yaw += DegreesOf(atanf(s_center / ZeroDistance));
-        turn.roll -= DegreesOf(atanf(s_lower / ZeroDistance));
+        turn.yaw += DegreesOf(atanf(GunPose::Center() / ZeroDistance));
+        turn.roll -= DegreesOf(atanf(GunPose::Lower() / ZeroDistance));
         return turn;
     }
 
@@ -289,6 +270,7 @@ private:
         namespace Engine = Vegas2::Engine;
         const uint8_t* cls = Engine::ClassOf(weapon);
         int name = cls ? Engine::NameIndexOf(cls) : 0;
+        const float lower = GunPose::Lower(), center = GunPose::Center();
         if (name <= 0)
             return nullptr;
         for (Gun& gun : s_guns)
@@ -296,14 +278,14 @@ private:
             if (!gun.name)
             {
                 Turn turn = Start(cls);
-                gun = { name, turn, turn, false, s_lower, s_center };
+                gun = { name, turn, turn, false, lower, center };
             }
             if (gun.name != name)
                 continue;
-            if (gun.lower != s_lower || gun.center != s_center)
+            if (gun.lower != lower || gun.center != center)
             {
-                gun.lower = s_lower;
-                gun.center = s_center;
+                gun.lower = lower;
+                gun.center = center;
                 gun.turn = Start(cls);
                 gun.measured = false;
             }
@@ -317,55 +299,21 @@ private:
         return fabsf(to - from) <= step ? to : from + (to > from ? step : -step);
     }
 
-    static void __fastcall Update(uint8_t* weapon, void*, float dt)
+    // GunPose's turn function.
+    static bool TurnOf(uint8_t* weapon, float dt, Turn& turn)
     {
-        auto original = s_active->m_update.Original();
-        uint8_t *pawn = nullptr, *controller = nullptr, *cls = nullptr, *config = nullptr;
-        Gun* gun = nullptr;
-        if (s_ready && SafeRead(weapon + s_owner, pawn) && pawn && SafeRead(pawn + s_controller, controller) &&
-            controller && controller == MouseSensitivity::LocalController() &&
-            SafeRead(weapon + s_configClass, cls) && cls &&
-            SafeRead(cls + Vegas2::Engine::ClassDefaultObject, config) && config)
-            gun = Find(weapon);
+        Gun* gun = s_ready ? Find(weapon) : nullptr;
         if (!gun)
-        {
-            original(weapon, dt);
-            return;
-        }
+            return false;
         gun->applied.yaw = Toward(gun->applied.yaw, gun->turn.yaw, TurnSpeed * dt);
         gun->applied.roll = Toward(gun->applied.roll, gun->turn.roll, TurnSpeed * dt);
-
-        // Resting and jogging, only during the call: other players' weapons share the config.
-        float translation[2][3];
-        int   rotation[2][3];
-        for (int i = 0; i < 2; i++)
-        {
-            float* t = (float*)(config + s_translation[i]);
-            int*   r = (int*)(config + s_rotation[i]);
-            memcpy(translation[i], t, sizeof(translation[i]));
-            memcpy(rotation[i], r, sizeof(rotation[i]));
-            t[0] += s_center;  // left
-            t[2] -= s_lower;   // up
-            r[1] += Units(gun->applied.yaw);
-            r[2] += Units(gun->applied.roll);
-        }
-        original(weapon, dt);
-        for (int i = 0; i < 2; i++)
-        {
-            memcpy(config + s_translation[i], translation[i], sizeof(translation[i]));
-            memcpy(config + s_rotation[i], rotation[i], sizeof(rotation[i]));
-        }
+        turn = gun->applied;
+        return true;
     }
 
-public:
-    GunReorient() { s_active = this; }
-
-private:
-    static inline GunReorient* s_active;
-    static inline volatile float s_lower, s_center;
+    bool m_created = false, m_on = false;
     static inline bool s_ready;
-    static inline int s_configClass = -1, s_owner = -1, s_controller = -1, s_view = -1;
-    static inline int s_translation[2] = { -1, -1 }, s_rotation[2] = { -1, -1 };
+    static inline int s_owner = -1, s_controller = -1, s_view = -1;
     static inline Gun s_guns[64];
     // The measurement in progress.
     static inline int   s_lastView[2];
@@ -373,6 +321,4 @@ private:
     static inline float s_time;
     static inline int   s_samples;
     static inline Turn  s_sum, s_min, s_max;
-
-    FunctionHook<Vegas2::Weapons::FirstPersonMesh::Update_t> m_update;
 };

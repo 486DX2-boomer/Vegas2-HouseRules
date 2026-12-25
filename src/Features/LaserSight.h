@@ -574,7 +574,6 @@ public:
         LaserAlignmentDetail::g_alignTime = Enabled() ? m_alignTime : 0.0f;
         bool reorient = Enabled() && m_aim == Reorient;
         LaserAlignmentDetail::g_zeroed = Enabled() && (m_aim == Zeroed || reorient);
-        m_gun.SetPosition(m_gunLower, m_gunCenter);
         m_gun.Enable(reorient && m_canReorient && m_alignPatch.Applied());
         LaserAlignmentDetail::g_reorient = m_gun.Active();
         m_hooks.Enable(LaserAlignmentDetail::g_zeroed && m_alignPatch.Applied());
@@ -638,14 +637,7 @@ protected:
                  "Reorient (experimental) = the gun itself is turned, with or without a laser, so that the\n"
                  "beam comes straight out of the laser and lands on the crosshair (up close the beam bends\n"
                  "to stay on it). Each gun's turn is built in, and corrected if needed when you stand still\n"
-                 "with its laser on."
-                 " GunLower and GunCenter move it.");
-        v.Float("GunLower", m_gunLower, 0.0f, -10.0f, 10.0f,
-                "With Aim=Reorient, how far to lower the gun at the hip. 0 = the original height.\n"
-                "The gun is zeroed again when this changes. Range -10 - 10.");
-        v.Float("GunCenter", m_gunCenter, 0.0f, -10.0f, 10.0f,
-                "With Aim=Reorient, how far to move the gun towards the center of the view at the hip.\n"
-                "0 = the original position. Range -10 - 10.");
+                 "with its laser on.");
         v.Float("AlignTime", m_alignTime, 0.25f, 0.0f, 2.0f,
                 "Seconds the beam takes to swing between the crosshair and the gun's own direction\n"
                 "(reloads, squad commands). Otherwise it stays on the crosshair as the gun moves.\n"
@@ -837,7 +829,6 @@ private:
     float m_hue = 0;
     float m_alignTime = 0;
     int   m_aim = Zeroed;
-    float m_gunLower = 0, m_gunCenter = 0;
 
     uint8_t* m_config = nullptr;
     int      m_offset = -1;

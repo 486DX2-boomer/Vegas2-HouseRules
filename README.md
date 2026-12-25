@@ -45,8 +45,6 @@ get a fresh one.
 | `[LaserSight] Color` | `Red` | `Red` (original), `Green`, `Cyan`, `Blue`, `Purple`, or `Custom` to use `Hue`. |
 | `[LaserSight] Hue` | `0` | Beam color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
 | `[LaserSight] Aim` | `Zeroed` | `Zeroed` = the beam is fixed to the gun, zeroed on the crosshair, and swings with the gun during reloads and commands. `Barrel` = always straight out of the laser (a few degrees off the crosshair). `Crosshair` (original) = bends towards the crosshair, but during reloads and commands follows the gun, pauses, then swings back. `Reorient` (experimental) = the gun itself is turned, with or without a laser, so the beam comes straight out of the laser and lands on the crosshair (up close the beam bends to stay on it); each gun's turn is built in, and corrected if needed when you stand still with its laser on. |
-| `[LaserSight] GunLower` | `0` | With `Aim=Reorient`, how far to lower the gun at the hip, -10 - 10. 0 = the original height. |
-| `[LaserSight] GunCenter` | `0` | With `Aim=Reorient`, how far to move the gun towards the center of the view at the hip, -10 - 10. 0 = the original position. |
 | `[LaserSight] AlignTime` | `0.25` | Seconds the beam takes to swing between the crosshair and the gun's own direction (reloads, squad commands). Otherwise it stays on the crosshair as the gun moves. 0 = original, nearly instant at high frame rates. |
 | `[ReflexSight] Enabled` | `1` | Realistic reflex sight: the dot sits at infinity along the sight's line, so it moves across the glass and leaves it when you aren't looking straight through the sight. Each weapon's sight line is learned the first time you aim with it. |
 | `[ReflexSight] Size` | `6` | Dot size in MOA, 0.5 - 20. Keeps that angular size at any zoom (6 MOA is about 4.7 pixels at 1440p while aiming). |
@@ -98,6 +96,9 @@ get a fresh one.
 | `[FieldOfView] FirstPerson` | `77` | The view in first person, 40 - 120. Sights zoom in from it by their usual factor. |
 | `[FieldOfView] ThirdPerson` | `77` | The view in third person: in cover, on ropes and ladders, 40 - 120. Aiming from cover zooms in from it by the usual factor. |
 | `[FieldOfView] Weapon` | `47.7` | The first-person arms and weapon, 20 - 100. Higher makes them smaller and further away; from about 55 the ends of the sleeves can show. |
+| `[WeaponRecentering] Enabled` | `1` | Holds the gun lower and nearer the center of the view at the hip. Only for looks, and it works with any laser sight setting. |
+| `[WeaponRecentering] Lower` | `0` | How far to lower the gun, -10 - 10. 0 = the original height. |
+| `[WeaponRecentering] Center` | `0` | How far to move the gun towards the center of the view, -10 - 10. 0 = the original position. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Enabled` | `0` | Frame rate cap for testing. |

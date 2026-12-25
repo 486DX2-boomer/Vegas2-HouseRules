@@ -34,6 +34,7 @@
 #include "Features/StairFix.h"
 #include "Features/ThermalFisheye.h"
 #include "Features/WalkStats.h"
+#include "Features/WeaponRecentering.h"
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "Features/CommandListener.h"
 #include "Features/CoverControl.h"
@@ -97,6 +98,7 @@ static AmmoPools        g_ammoPools;
 static MagazineSizes    g_magazineSizes;
 static QuickdrawPistol  g_quickdrawPistol;
 static FieldOfView      g_fieldOfView;
+static WeaponRecentering g_weaponRecentering;
 static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
@@ -114,7 +116,8 @@ static CoverControl     g_coverControl;
 // own settings) the debug ones.
 static Feature* const g_features[] = { &g_mouse, &g_stairFix, &g_reflectionFix, &g_headMotionFix, &g_ropeFix,
                                        &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework,
-                                       &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_fieldOfView };
+                                       &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_fieldOfView,
+                                       &g_weaponRecentering };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
 static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
