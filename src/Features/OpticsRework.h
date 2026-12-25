@@ -25,10 +25,6 @@
 // its dark edges, and the reticle is drawn at the screen center into the scene, just before the
 // game's post-processing, so its colors come out as on the gun.
 //
-// Front sight: on the MP5 and UMP45 it sticks through the rifle scope's tube (see Vegas2's
-// Scopes::ClippingFrontSights). While aimed in through that scope, the player's own gun is drawn without
-// those triangles, in every pass.
-//
 // RearSightBlur handles the reticle's draw and the post-processing too: it keeps the reticle sharp, drawing it
 // twice. It has to be registered first (listed first in main.cpp), so that both of its draws come here.
 //
@@ -48,7 +44,7 @@
 #include "../Shaders/RearSightQuad.vs.h"
 #include "../Shaders/ScopeGlass.ps.h"
 #include "../Vegas2/Vegas2.h"
-#include "MouseSensitivity.h"
+#include "HeldScope.h"
 #include "ReflexSight.h"
 #include <map>
 #include <math.h>
@@ -61,7 +57,7 @@ namespace OpticsReworkDetail
 {
 using ReflexSightDetail::Constants;
 using ReflexSightDetail::SightLine;
-namespace ClippingFrontSights = Vegas2::Weapons::Gadgets::Scopes::ClippingFrontSights;
+using HeldScope::Scope;
 
 inline constexpr float MoaPerMil = 3.438f;
 // The lens shows as much as the real scope would (S&B 3-12x50: 25 mils at 12x). Pixels at 1440p.
@@ -73,9 +69,6 @@ inline constexpr float ReferenceHeight = 1440.0f;
 inline constexpr float IlluminatedReach = 1.0f;  // mils from the center
 inline constexpr float Everywhere = 1000.0f;     // mils: past any lens
 
-// Aimed in as far as this, by the first-person zoom (1 at the hip, 1/3 or less through a scope),
-// the glass is clear and the reticle solid.
-inline constexpr float AimedFov = 0.5f;
 // The gun turning less than this per frame, for this long: learn the sight line. At 12x, 0.001
 // degrees is under a pixel.
 inline constexpr double SteadyDegrees = 0.001;
@@ -105,20 +98,11 @@ struct Settings
     float litColor[3] = {};  // of the illuminated centers, brightness included
 };
 
-// The weapon in hand: written by Tick (settings thread), read on the render thread.
-struct Weapon
-{
-    uint8_t *object, *cls;
-};
-
 // Under g_lock.
 inline SRWLOCK g_lock = SRWLOCK_INIT;
 inline Settings g_settings;
-inline Weapon g_weapon;
 
-inline volatile bool g_enabled, g_hideFrontSight;
-// Field offsets in R6Weapon, resolved by Tick; -1 until then.
-inline int g_timerOffset = -1, g_fovOffset = -1, g_worldFovOffset = -1, g_typeOffset = -1;
+inline volatile bool g_enabled;
 
 // Render thread state.
 inline IDirect3DPixelShader9 *g_crosshairShader, *g_chevronShader, *g_glassShader;
@@ -128,108 +112,13 @@ inline SightLine g_last;
 inline bool g_haveLast;
 inline LONGLONG g_steadySince;
 
-// The scope in use, read at each draw.
-struct Scope
-{
-    uint8_t* weaponClass;
-    int      type;       // Vegas2::Weapons::Aiming::ScopeType
-    float    fov;        // first-person zoom: 1 at the hip
-    float    worldFov;   // the world's zoom: 1/12 at 12x
-    bool     settled;    // no aiming transition running
-    float    aimed;      // 0 at the hip, 1 aimed in
-};
-
-inline bool ReadScope(Scope& s)
-{
-    using namespace Vegas2::Weapons::Aiming;
-    AcquireSRWLockShared(&g_lock);
-    Weapon w = g_weapon;
-    ReleaseSRWLockShared(&g_lock);
-    uint8_t type;
-    float timer;
-    if (!w.object || g_timerOffset < 0 || g_fovOffset < 0 || g_worldFovOffset < 0 || g_typeOffset < 0 ||
-        !SafeRead(w.object + g_typeOffset, type) || !SafeRead(w.object + g_timerOffset, timer) ||
-        !SafeRead(w.object + g_fovOffset, s.fov) || !SafeRead(w.object + g_worldFovOffset, s.worldFov))
-        return false;
-    s.weaponClass = w.cls;
-    s.type = type;
-    s.settled = timer == 0.0f;
-    float aimed = (1 - s.fov) / (1 - AimedFov);
-    s.aimed = aimed < 0 ? 0.0f : aimed > 1 ? 1.0f : aimed;
-    return type >= RifleScope && type <= SniperScopeC;
-}
-
-// Whether a view-projection matrix is the first-person gun's, by its squeezed depths.
-inline bool IsFirstPerson(const float (*matrix)[4])
-{
-    double zw = 0, ww = 0;  // clip z per clip w, along the view direction
-    for (int i = 0; i < 3; i++)
-    {
-        zw += (double)matrix[i][2] * matrix[i][3];
-        ww += (double)matrix[i][3] * matrix[i][3];
-    }
-    return ww > 0 && zw / ww < (1 + Vegas2::Camera::FirstPersonWeapon::DepthScale) / 2;
-}
-
-// The same for the draw about to be made, with any vertex shader.
-inline bool IsFirstPersonDraw(IDirect3DDevice9* device)
-{
-    IDirect3DVertexShader9* shader = nullptr;
-    if (FAILED(device->GetVertexShader(&shader)) || !shader)
-        return false;
-    int reg = D3D9::ConstantRegister(shader, Vegas2::Camera::FirstPersonWeapon::ViewProjectionConstant);
-    shader->Release();
-    float matrix[4][4];
-    return reg >= 0 && SUCCEEDED(device->GetVertexShaderConstantF(reg, &matrix[0][0], 4)) && IsFirstPerson(matrix);
-}
-
 // The draw's constants; false if it isn't part of the player's first-person gun.
 inline bool ReadFirstPerson(const D3D9Draws::Draw& d, Constants& k)
 {
     using namespace Vegas2::Weapons::Gadgets::ReflexSight::VertexConstants;
     if (FAILED(d.device->GetVertexShaderConstantF(0, &k.c[0][0], Count)))
         return false;
-    return IsFirstPerson(&k.c[ViewProjectionMatrix]);
-}
-
-// The gun without its front sight, while the player aims through the rifle scope.
-inline HRESULT DrawWithoutSight(const D3D9Draws::Draw& d, const ClippingFrontSights::Mesh& mesh)
-{
-    Scope scope;
-    if (!g_enabled || !g_hideFrontSight || d.type != D3DPT_TRIANGLELIST || !ReadScope(scope) ||
-        scope.type != Vegas2::Weapons::Aiming::RifleScope || scope.aimed < 1 || !IsFirstPersonDraw(d.device))
-        return d.Original();
-    HRESULT hr = D3D_OK;
-    UINT next = 0;  // the first triangle not dealt with yet
-    auto drawUpTo = [&](UINT end) {
-        if (end <= next)
-            return;
-        D3D9Draws::Draw part = d;
-        part.startIndex += next * 3;
-        part.primCount = end - next;
-        HRESULT result = part.Original();
-        if (FAILED(result))
-            hr = result;
-    };
-    for (const ClippingFrontSights::Run& run : mesh.sight)
-    {
-        if (!run.count)
-            break;
-        drawUpTo(run.first);
-        next = run.first + run.count;
-    }
-    drawUpTo(mesh.triangles);
-    return hr;
-}
-
-inline HRESULT Mp5nDraw(const D3D9Draws::Draw& d)
-{
-    return DrawWithoutSight(d, ClippingFrontSights::Mp5n);
-}
-
-inline HRESULT Ump45Draw(const D3D9Draws::Draw& d)
-{
-    return DrawWithoutSight(d, ClippingFrontSights::Ump45);
+    return HeldScope::IsFirstPerson(&k.c[ViewProjectionMatrix]);
 }
 
 // Created on first use, on the render thread. Never released: they live as long as the device.
@@ -268,7 +157,7 @@ inline HRESULT GlassDraw(const D3D9Draws::Draw& d)
 {
     Constants k;
     Scope scope;
-    if (!g_enabled || !ReadScope(scope) || scope.aimed <= 0 || !ReadFirstPerson(d, k) || !CreateShaders(d))
+    if (!g_enabled || !HeldScope::Read(scope) || scope.aimed <= 0 || !ReadFirstPerson(d, k) || !CreateShaders(d))
         return d.Original();
     AcquireSRWLockShared(&g_lock);
     float reflections = g_settings.reflections;
@@ -424,7 +313,7 @@ inline HRESULT DrawReticle(const D3D9Draws::Draw& d, bool heatVision)
     Constants k;
     Scope scope;
     D3DVIEWPORT9 vp;
-    if (!g_enabled || !ReadScope(scope) || !ReadFirstPerson(d, k) || !CreateShaders(d) ||
+    if (!g_enabled || !HeldScope::Read(scope) || !ReadFirstPerson(d, k) || !CreateShaders(d) ||
         FAILED(d.device->GetViewport(&vp)))
         return d.Original();
     float x, y;
@@ -452,7 +341,7 @@ inline HRESULT HeatReticleDraw(const D3D9Draws::Draw& d)
 {
     Constants k;
     Scope scope;
-    if (!g_enabled || !ReadScope(scope) || !ReadFirstPerson(d, k) || !CreateShaders(d))
+    if (!g_enabled || !HeldScope::Read(scope) || !ReadFirstPerson(d, k) || !CreateShaders(d))
         return d.Original();
     DWORD writes;
     d.device->GetRenderState(D3DRS_COLORWRITEENABLE, &writes);
@@ -564,7 +453,7 @@ inline void DrawOverScene(const D3D9Draws::Draw& d, IDirect3DSurface9* scene, co
 inline HRESULT PostProcessDraw(const D3D9Draws::Draw& d, bool heatVision)
 {
     Scope scope;
-    if (!g_enabled || !OverlayWanted() || !ReadScope(scope) || scope.aimed <= 0 || !CreateShaders(d) ||
+    if (!g_enabled || !OverlayWanted() || !HeldScope::Read(scope) || scope.aimed <= 0 || !CreateShaders(d) ||
         !CreateQuad(d.device))
         return d.Original();
     IDirect3DBaseTexture9* base = nullptr;
@@ -604,7 +493,7 @@ inline HRESULT HeatPostProcess(const D3D9Draws::Draw& d)
 inline void OnOpticsCommand(const CommandPipe::RequestPtr& r)
 {
     Scope now = {};
-    bool scoped = ReadScope(now);
+    bool scoped = HeldScope::Read(now);
     AcquireSRWLockShared(&g_lock);
     Report last = g_report;
     ReleaseSRWLockShared(&g_lock);
@@ -712,10 +601,6 @@ public:
         D3D9Draws::Register(ReticlePixelShader::Size, ReticlePixelShader::Hash, &OpticsReworkDetail::ReticleDraw);
         D3D9Draws::Register(HeatReticlePixelShader::Size, HeatReticlePixelShader::Hash,
                             &OpticsReworkDetail::HeatReticleDraw);
-        D3D9Draws::RegisterMesh(ClippingFrontSights::Mp5n.vertices, ClippingFrontSights::Mp5n.triangles,
-                                &OpticsReworkDetail::Mp5nDraw);
-        D3D9Draws::RegisterMesh(ClippingFrontSights::Ump45.vertices, ClippingFrontSights::Ump45.triangles,
-                                &OpticsReworkDetail::Ump45Draw);
         if (m_hooks.Create(m))
         {
             using namespace Vegas2::Rendering::PostProcess;
@@ -744,7 +629,6 @@ public:
         AcquireSRWLockExclusive(&g_lock);
         g_settings = s;
         ReleaseSRWLockExclusive(&g_lock);
-        g_hideFrontSight = m_hideFrontSight;
         g_enabled = Enabled();
         if (Enabled())
             Tick();
@@ -754,7 +638,7 @@ public:
     {
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
-        FindWeapon();
+        HeldScope::Find();
     }
 
     void Remove() override
@@ -774,9 +658,6 @@ protected:
         OpticsReworkDetail::Settings& s = m_settings;
         v.Float("GlassReflections", s.reflections, 0.0f, 0.0f, 1.0f,
                 "Reflections on the glass while aiming. 0 = clear, 1 = original. Range 0 - 1.");
-        v.Bool("HideFrontSight", m_hideFrontSight, true,
-               "Aiming the MP5 or UMP45 with the rifle scope: 1 = hide the front sight, which otherwise sticks\n"
-               "through the scope's tube.");
         v.Float("Scale", s.scale, 1.0f, 0.5f, 3.0f, "Size of every reticle. Range 0.5 - 3.");
         v.Float("Opacity", s.opacity, 1.0f, 0.2f, 1.0f, "How solid the reticles are. Range 0.2 - 1.");
         v.Float("MinLineWidth", s.minLine, 1.5f, 1.0f, 10.0f,
@@ -826,42 +707,11 @@ private:
             rgb[i] = brightness <= 1 ? rgb[i] * brightness : rgb[i] + (1 - rgb[i]) * (brightness - 1);
     }
 
-    // The weapon in hand: PlayerController -> Pawn -> Weapon.
-    void FindWeapon()
-    {
-        using namespace OpticsReworkDetail;
-        namespace Engine = Vegas2::Engine;
-        namespace Actors = Vegas2::Actors;
-        using namespace Vegas2::Weapons;
-        auto find = [](int& offset, const char* cls, const char* property, const char* type) {
-            if (offset < 0)
-                offset = Engine::FindPropertyOffset(cls, property, type);
-        };
-        find(m_pawnOffset, Actors::Controller::Class, Actors::Controller::PawnProperty, "ObjectProperty");
-        find(m_weaponOffset, Actors::Pawn::Class, Actors::Pawn::WeaponProperty, "ObjectProperty");
-        find(g_timerOffset, Inventory::WeaponClass, Aiming::TransitionTimerProperty, "FloatProperty");
-        find(g_fovOffset, Inventory::WeaponClass, Aiming::FovModifierProperty, "FloatProperty");
-        find(g_worldFovOffset, Inventory::WeaponClass, Aiming::WorldFovModifierProperty, "FloatProperty");
-        find(g_typeOffset, Inventory::WeaponClass, Aiming::ScopeTypeProperty, "ByteProperty");
-        uint8_t* controller = MouseSensitivity::LocalController();
-        uint8_t *pawn = nullptr, *weapon = nullptr;
-        if (!controller || m_pawnOffset < 0 || m_weaponOffset < 0 || !SafeRead(controller + m_pawnOffset, pawn) ||
-            !Engine::IsAlive(pawn) || !SafeRead(pawn + m_weaponOffset, weapon) || !Engine::IsAlive(weapon))
-            weapon = nullptr;
-        Weapon found = { weapon, weapon ? Engine::ClassOf(weapon) : nullptr };
-        AcquireSRWLockExclusive(&g_lock);
-        g_weapon = found;
-        ReleaseSRWLockExclusive(&g_lock);
-    }
-
     OpticsReworkHooks m_hooks;
     OpticsReworkDetail::Settings m_settings;
     float m_acogHue = 0, m_acogBrightness = 1;
     float m_litHue = 0, m_litBrightness = 1;
     int   m_acogColor = Red, m_litColor = Red, m_variablePlane = First;
 
-    bool  m_hideFrontSight = true;
-
     bool m_drawsAcquired = false;
-    int m_pawnOffset = -1, m_weaponOffset = -1;
 };

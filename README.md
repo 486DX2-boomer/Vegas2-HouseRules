@@ -35,6 +35,7 @@ get a fresh one.
 | `[HeadMotionFix] Enabled` | `1` | Stops characters' heads and eyes from twitching at high frame rates. |
 | `[HeadMotionFix] Rate` | `30` | Head and eye movement steps per second, 15 - 120. 30 = as on the consoles, 60 = as in the original game at 60 fps. Always shown smoothly. |
 | `[RopeFix] Enabled` | `1` | Stops ropes, cables and strip curtains from jittering at high frame rates, and hanging ropes from bobbing up and down. |
+| `[ScopeClippingFix] Enabled` | `1` | Stops the front sight of the MP5 and UMP45 from sticking through the rifle scope while aiming. |
 | `[LaserSight] Enabled` | `1` | Laser sight overhaul. 0 = the original laser sight; the settings below are ignored. |
 | `[LaserSight] Thickness` | `2` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
 | `[LaserSight] Brightness` | `2` | Glow of the beam, 0 - 10. 1 = original. Higher values widen the glow more than they brighten it. |
@@ -59,7 +60,6 @@ get a fresh one.
 | `[RearSightBlur] MaxRadius` | `8` | Largest blur radius in pixels at 1440p, 0 - 32, for the parts nearest the eye. |
 | `[OpticsRework] Enabled` | `1` | Clear glass and sharp, realistic reticles for the magnified scopes: a red chevron in the ACOG, a Duplex in the 6x, a mil-dot in the 6-12x and a fine milling reticle in the 12x. They also replace the crosshair of the scope view when aiming from cover. 0 = the original scopes. |
 | `[OpticsRework] GlassReflections` | `0` | Reflections on the glass while aiming, 0 - 1. 0 = clear, 1 = original. |
-| `[OpticsRework] HideFrontSight` | `1` | Hides the front sight of the MP5 and UMP45 while aiming with the rifle scope, where it otherwise sticks through the scope's tube. |
 | `[OpticsRework] Scale` | `1` | Size of every reticle, 0.5 - 3. |
 | `[OpticsRework] Opacity` | `1` | How solid the reticles are, 0.2 - 1. |
 | `[OpticsRework] MinLineWidth` | `1.5` | Thinnest line in pixels, 1 - 10, so fine lines stay visible at low resolutions. |
@@ -198,6 +198,10 @@ between steps on the frames in between.
 second and blends between them. It also damps hanging ropes, which otherwise never come to rest:
 they have an air resistance, but the game doesn't apply it. The points where someone holds a rope
 still follow their hands every frame.
+
+**Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45
+that their front sight sticks up through the bottom of its tube. The front sight is part of the gun's
+mesh, so while you aim through that scope, the fix draws your gun without the front sight's triangles.
 
 ## Repository layout
 
