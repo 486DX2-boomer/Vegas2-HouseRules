@@ -25,13 +25,15 @@
 // The same goes for aiming in right after a sprint: the game has no aim point for 0.4 s, but the
 // sights are up sooner, and the beam sat below and right of them until it swung over.
 //
-// Aim=Reorient turns the gun at the hip so that the aim point is straight out of the laser (see
+// Aim=Reorient, the default, turns the gun at the hip so that the aim point is straight out of the laser (see
 // GunReorient.h). That's exact at one distance; the beam makes up the rest by following the game's
 // aim point, as with Zeroed: under a degree from 700 units on, but 27 degrees with the gun 48 units
 // from a wall, as when leaving cover. Without an aim point (reloads, squad commands) it comes
 // straight out. Aiming in puts the gun where the sights need it, and the beam follows the aim point.
 //
-// Aim=Barrel makes the beam always come straight out of the laser: the game's choice between the
+// Aim=Original leaves where the beam points, and how it gets there, to the game: AlignTime is ignored.
+//
+// Aim=Free makes the beam always come straight out of the laser, wherever that points: the game's choice between the
 // two targets becomes an unconditional jump to its own socket-direction path. A 2-byte patch
 // written atomically, so it switches live.
 //
@@ -571,7 +573,7 @@ public:
             GlowColor(s.values + 4);
         }
         LaserBeamDraw::SetShaderSettings(s);
-        LaserAlignmentDetail::g_alignTime = Enabled() ? m_alignTime : 0.0f;
+        LaserAlignmentDetail::g_alignTime = Enabled() && m_aim != Original ? m_alignTime : 0.0f;
         bool reorient = Enabled() && m_aim == Reorient;
         LaserAlignmentDetail::g_zeroed = Enabled() && (m_aim == Zeroed || reorient);
         m_gun.Enable(reorient && m_canReorient && m_alignPatch.Applied());
@@ -611,7 +613,7 @@ protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
         static const char* const colors[] = { "Red", "Green", "Cyan", "Blue", "Purple", "Custom" };
-        static const char* const aims[] = { "Zeroed", "Barrel", "Crosshair", "Reorient" };
+        static const char* const aims[] = { "Reorient", "Zeroed", "Original", "Free" };
         v.Float("Thickness", m_thickness, 2.0f, 0.1f, 20.0f, "Beam thickness. The original game uses 6.");
         v.Float("Brightness", m_brightness, 2.0f, 0.0f, 10.0f,
                 "Glow of the beam. 1 = original. Higher values widen the glow more than they brighten it;\n"
@@ -628,26 +630,24 @@ protected:
         v.Float("Hue", m_hue, 0.0f, 0.0f, 360.0f,
                 "Beam color when Color=Custom, in degrees: 0 = red, 60 = yellow, 120 = green, 180 = cyan,\n"
                 "240 = blue, 300 = magenta.");
-        v.Choice("Aim", m_aim, Zeroed, aims, 4,
-                 "Zeroed = the beam is fixed to the gun, zeroed on the crosshair: it lands on the crosshair\n"
-                 "at idle and swings with the gun during reloads and squad commands.\n"
-                 "Barrel = the beam always comes straight out of the laser (a few degrees off the crosshair).\n"
-                 "Crosshair (original) = it bends towards the crosshair, but during reloads and commands it\n"
-                 "follows the gun's own direction, pauses, then swings back.\n"
-                 "Reorient (experimental) = the gun itself is turned, with or without a laser, so that the\n"
-                 "beam comes straight out of the laser and lands on the crosshair (up close the beam bends\n"
-                 "to stay on it). Each gun's turn is built in, and corrected if needed when you stand still\n"
-                 "with its laser on.");
+        v.Choice("Aim", m_aim, Reorient, aims, 4,
+                 "Reorient = the gun is turned slightly, with or without a laser, so that the beam comes straight\n"
+                 "out of the laser and lands on the crosshair. Up close the beam bends to stay on it.\n"
+                 "Zeroed = the gun stays as it is, and the beam is angled to land on the crosshair. It's fixed to\n"
+                 "the gun, so it swings with it during reloads and squad commands.\n"
+                 "Original (NOT RECOMMENDED) = original laser behavior.\n"
+                 "Free (NOT RECOMMENDED) = the beam points wherever the laser does, a few degrees off the\n"
+                 "crosshair.");
         v.Float("AlignTime", m_alignTime, 0.25f, 0.0f, 2.0f,
                 "Seconds the beam takes to swing between the crosshair and the gun's own direction\n"
                 "(reloads, squad commands). Otherwise it stays on the crosshair as the gun moves.\n"
-                "0 = original, which is nearly instant at high frame rates.");
+                "0 = original, which is nearly instant at high frame rates. Not used by Aim=Original or Free.");
     }
 
 private:
     enum Color { Red, Green, Cyan, Blue, Purple, Custom };
     static constexpr float PresetHues[] = { 0.0f, 120.0f, 180.0f, 240.0f, 270.0f };  // by Color, except Custom
-    enum Aim { Zeroed, Barrel, Crosshair, Reorient };
+    enum Aim { Reorient, Zeroed, Original, Free };
 
 #ifdef HOUSERULES_DEBUG_TOOLS
     // Beams updated in the last half second. Runs on the game thread, like the easing code.
@@ -737,10 +737,10 @@ private:
     // je rel32 (0F 84) -> nop; jmp rel32 (90 E9): same target, always taken.
     void ApplyAim()
     {
-        bool barrel = Enabled() && m_aim == Barrel;
-        if (!m_aimBranch || barrel == m_aimPatch.Applied())
+        bool free = Enabled() && m_aim == Free;
+        if (!m_aimBranch || free == m_aimPatch.Applied())
             return;
-        if (!barrel)
+        if (!free)
         {
             m_aimPatch.Restore();
             Log("laser: aim crosshair");
@@ -748,7 +748,7 @@ private:
         }
         static const uint8_t always[2] = { 0x90, 0xE9 };
         if (m_aimPatch.WriteBytes(m_aimBranch, always, sizeof(always)))
-            Log("laser: aim barrel");
+            Log("laser: aim free");
         else
             Log("laser: failed to patch aim branch at %p", m_aimBranch);
     }
@@ -828,7 +828,7 @@ private:
     int   m_color = Red;
     float m_hue = 0;
     float m_alignTime = 0;
-    int   m_aim = Zeroed;
+    int   m_aim = Reorient;
 
     uint8_t* m_config = nullptr;
     int      m_offset = -1;
