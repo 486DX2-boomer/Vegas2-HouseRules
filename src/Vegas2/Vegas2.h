@@ -2,6 +2,7 @@
 // object and field offsets, UE3 object and property names. The mod's own values don't go here.
 #pragma once
 #include "Actors.h"
+#include "Animation.h"
 #include "Camera.h"
 #include "Engine.h"
 #include "Hud.h"
