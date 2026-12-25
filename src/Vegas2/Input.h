@@ -5,6 +5,12 @@
 
 namespace Vegas2::Input::Mouse
 {
+// Turns the frame's mouse or controller input into view rotation, once per rendered frame for the local
+// player: __thiscall (PlayerController, FRotator* out, float), returns out. The blocks below are in it.
+inline constexpr const char* ViewInputSig =
+    "83 EC 0C 53 56 8B 74 24 18 57 8B F9 8B 0D ?? ?? ?? ?? 8B 01 8B 90 D4 00 00 00 33 DB 89 1E 89 5E 04 89 5E 08 FF D2";
+typedef int32_t*(__thiscall* ViewInput_t)(void* controller, int32_t* out, float unknown);
+
 // The game turns mouse input into view rotation like this (mouse branch, not controller):
 //
 //     S          = Options->MouseSensitivity          // menu shows S * 5

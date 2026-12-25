@@ -9,11 +9,15 @@
 // swallows slow movement and flattens diagonals. A second patch replaces that step, and
 // CarryRemainder keeps its fraction too.
 //
+// The function both are in is hooked as well: it also runs for a controller, when the first patch
+// doesn't, and tells the other features who the local player is.
+//
 // These are patches inside a function, so they use Patch rather than MinHook hooks. They stay
 // installed: SensitivityScale=1 with CarryRemainder=0 is the vanilla math, which is what
 // Enabled=0 uses.
 #pragma once
 #include "../Core/Feature.h"
+#include "../Core/Hook.h"
 #include "../Core/Log.h"
 #include "../Core/Patch.h"
 #include "../Vegas2/Vegas2.h"
@@ -24,7 +28,7 @@ namespace MouseSensitivityDetail
 inline float g_scale;  // with g_carryRemainder: 1 and false when the feature is off, the game's own math
 inline bool  g_carryRemainder;
 
-inline uint8_t* volatile g_localController;  // last PlayerController seen, read by WalkStats
+inline uint8_t* volatile g_localController;  // last PlayerController seen, read by other features
 inline void* g_return;
 inline float g_remYaw, g_remPitch;
 
@@ -39,8 +43,6 @@ inline int   g_statCalls, g_statMoving;
 inline void __cdecl Compute(const uint8_t* options, const uint8_t* input, int32_t* out)
 {
     using namespace Vegas2::Input::Mouse;
-
-    FrameRateCap::OnFrame();
 
     float s  = *(const float*)(options + OptionsSensitivity) * g_scale;
     float dx = *(const float*)(input + InputAxisX);
@@ -81,12 +83,10 @@ inline void __cdecl Compute(const uint8_t* options, const uint8_t* input, int32_
     }
 }
 
-// Entered by jmp from the patched block. eax = options, ebp = input, esi = out (int Pitch, int Yaw),
-// edi = the PlayerController.
+// Entered by jmp from the patched block. eax = options, ebp = input, esi = out (int Pitch, int Yaw).
 __declspec(naked) inline void Stub()
 {
     __asm {
-        mov g_localController, edi
         pushad
         push esi
         push ebp
@@ -146,6 +146,30 @@ __declspec(naked) inline void ZoomStub()
 }
 }  // namespace MouseSensitivityDetail
 
+// MinHook hook on the function that reads the mouse or the controller, once per rendered frame.
+class MouseSensitivityHooks
+{
+public:
+    bool Install(const ModuleText& m)
+    {
+        uint8_t* viewInput = FindUnique(m, Vegas2::Input::Mouse::ViewInputSig);
+        s_viewInput = &m_viewInput;
+        return viewInput && m_viewInput.Create(viewInput, (void*)&ViewInput, "view input") && m_viewInput.Enable();
+    }
+    void Remove() { m_viewInput.Remove(); }
+
+private:
+    static int32_t* __fastcall ViewInput(uint8_t* controller, void*, int32_t* out, float unknown)
+    {
+        MouseSensitivityDetail::g_localController = controller;
+        FrameRateCap::OnFrame();
+        return s_viewInput->Original()(controller, out, unknown);
+    }
+
+    static inline FunctionHook<Vegas2::Input::Mouse::ViewInput_t>* s_viewInput;
+    FunctionHook<Vegas2::Input::Mouse::ViewInput_t> m_viewInput;
+};
+
 class MouseSensitivity final : public Feature
 {
 public:
@@ -157,6 +181,8 @@ public:
     bool Install(const ModuleText& m) override
     {
         using namespace Vegas2::Input::Mouse;
+        if (!m_hooks.Install(m))
+            Warn("mouse: view input not found, features that need the local player don't work");
         uint8_t* site = FindUnique(m, ConversionSig);
         if (!site)
         {
@@ -188,11 +214,12 @@ public:
 
     void Remove() override
     {
+        m_hooks.Remove();
         m_patch.Restore();
         m_zoomPatch.Restore();
     }
 
-    // The local player's PlayerController, once the mouse code has run at least once.
+    // The local player's PlayerController, once it has read mouse or controller input.
     static uint8_t* LocalController() { return MouseSensitivityDetail::g_localController; }
 
 protected:
@@ -211,4 +238,5 @@ private:
     float m_scale = 1;
     bool  m_carryRemainder = false;
     Patch m_patch, m_zoomPatch;
+    MouseSensitivityHooks m_hooks;
 };
