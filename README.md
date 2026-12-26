@@ -30,7 +30,9 @@ get a fresh one.
 | `[Mouse] Enabled` | `1` | Mouse sensitivity scale and remainder carry. 0 = the game's original mouse handling. |
 | `[Mouse] SensitivityScale` | `1` | Multiplier on the in-game sensitivity, 0.01 - 10. |
 | `[Mouse] CarryRemainder` | `1` | Keep the fraction of a rotation step the game would otherwise drop each frame. |
-| `[Controller] Enabled` | `1` | Makes USE XBOX 360 CONTROLLER in the game's options work with any XInput controller (Xbox One, Xbox Series and so on), plugged in at any time. Switch it on there; the button prompts change with it, and the game ignores mouse look while it's on. Without a controller it switches off, and back on when the controller returns. 0 = only the controllers the game knows. |
+| `[Controller] Enabled` | `1` | Makes USE XBOX 360 CONTROLLER in the game's options work with any XInput controller (Xbox One, Xbox Series and so on), plugged in at any time. The button prompts change with it. 0 = only the controllers the game knows. |
+| `[Controller] AutoSwitch` | `1` | The option switches by itself: on when the controller is used, off when the mouse or keyboard is. 0 = only the options menu switches it. While it's on, the game ignores the mouse for looking around. |
+| `[Controller] SmoothAiming` | `1` | Keep the small stick movements the game rounds away, so slow aiming works through scopes. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
 | `[ReflectionFix] Enabled` | `1` | Removes the black, shimmering pixels along the Desert Eagle's edges. |
 | `[HeadMotionFix] Enabled` | `1` | Stops characters' heads and eyes from twitching at high frame rates. |
@@ -182,7 +184,9 @@ product ID is listed in `PCKellerJoysticks.ini`, and reads only the wired Xbox 3
 XInput. With any other controller it finds none and switches its own option off again. The mod adds a
 joystick entry of its own for the game's XInput code to read, pointed at whichever slot the controller
 is in, and pauses the game's entries for the same controller so a press doesn't count twice. It also
-guards the options menu's 360 CONTROLLER tab, which the game could add twice, crashing on exit.
+guards the options menu's 360 CONTROLLER tab, which the game could add twice, crashing on exit. The game
+rounds the stick's turning down on every frame, up to three times, so at 12x a stick less than about
+halfway out did nothing; `SmoothAiming` works it out from the game's own speeds and keeps the fractions.
 
 **Stairs** (`src/Features/StairFix.h`). R6V2's stairs are ramps. In `APawn::physWalking`, R6 added a
 branch for walking uphill on a slope that does the frame's move and then sets `Hit.Time = 0`,

@@ -9,6 +9,8 @@
 // swallows slow movement and flattens diagonals. A second patch replaces that step, and
 // CarryRemainder keeps its fraction too.
 //
+// A stick's rotation goes through the zoom step too, and XInputController can ask to keep its fraction.
+//
 // The function both are in is hooked as well: it also runs for a controller, when the first patch
 // doesn't, and tells the other features who the local player is.
 //
@@ -34,7 +36,7 @@ inline float g_remYaw, g_remPitch;
 
 inline void* g_zoomReturn;
 inline float g_zoomRemYaw, g_zoomRemPitch;
-inline bool  g_mouseFrame;  // the rotation being scaled came from the mouse, not a controller
+inline bool  g_carryZoom;  // keep the fraction of the rotation being scaled; also set by XInputController
 
 // Debug stats, logged about once a second while Log=1.
 inline DWORD g_statTick;
@@ -65,7 +67,7 @@ inline void __cdecl Compute(const uint8_t* options, const uint8_t* input, int32_
     }
     out[1] = yaw;
     out[0] = pitch;
-    g_mouseFrame = true;
+    g_carryZoom = g_carryRemainder;
 
     if (g_core.log)
     {
@@ -113,8 +115,8 @@ inline double Scaled(int32_t value, float scale)
 
 inline void __cdecl Zoom(int32_t* out, float scale)
 {
-    bool carry = g_carryRemainder && g_mouseFrame;
-    g_mouseFrame = false;
+    bool carry = g_carryZoom;
+    g_carryZoom = false;
 
     double yaw   = Scaled(out[1], scale);
     double pitch = Scaled(out[0], scale);

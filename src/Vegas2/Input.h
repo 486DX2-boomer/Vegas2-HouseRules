@@ -32,6 +32,23 @@ inline constexpr size_t OptionsSensitivity = 0x84C;  // float S
 inline constexpr size_t InputAxisX = 0xB4;           // float aMouseX
 inline constexpr size_t InputAxisY = 0xC0;           // float aMouseY
 
+// With a controller, this turns the stick into rotation instead: __thiscall (input, FRotator* out, float
+// DeltaSeconds, float), returns out. It works out a turning speed for each axis from how far out the stick
+// is (response curve, dead zone, speeding up at the edge), then for each axis:
+//
+//     step = (int)(speed * DeltaSeconds)          // out.Yaw has the sign of aMouseX, out.Pitch the opposite
+//     out  = (int)(Speeds->Yaw or Pitch * step)   // the menu's look sensitivity, inverted look
+inline constexpr const char* StickTurnSig =
+    "51 0F 57 C0 D9 44 24 0C D9 E8 F3 0F 10 15 ?? ?? ?? ?? DD 05 ?? ?? ?? ?? 53 8B 5C 24 0C 55 56 33 C0 8B F1 "
+    "F3 0F 10 8E F8 00 00 00";
+typedef int32_t*(__thiscall* StickTurn_t)(void* input, int32_t* out, float deltaSeconds, float unknown);
+inline constexpr size_t InputYawSpeed = 0xF0;     // float, always positive
+inline constexpr size_t InputPitchSpeed = 0xF4;   // float
+inline constexpr size_t InputOwner = 0x20;        // the PlayerController
+inline constexpr size_t OwnerStickSpeeds = 0x5C0; // Speeds, in the PlayerController
+inline constexpr size_t StickSpeedsPitch = 0x84;  // float
+inline constexpr size_t StickSpeedsYaw = 0x88;    // float
+
 // Later in the same function (also run for a controller), the rotation is scaled down by the zoom:
 //
 //     scale      = FOV angle / default FOV * GetFOVScaleFactor()   // 1/12 at 12x
@@ -84,6 +101,17 @@ typedef void(__thiscall* SetXInputKeys_t)(void* entry);
 inline constexpr const char* VibrateSig =
     "D9 44 24 04 8D 44 24 06 50 8D 54 24 08 52 51 D9 1C 24 E8 ?? ?? ?? ?? 8B 4C 24 08 8D 44 24 04 50 51 E8";
 typedef void(__thiscall* Vibrate_t)(void* manager, float deltaSeconds, uint32_t userIndex);
+
+// UGameViewportClient's input events, from the keyboard and mouse as well as from PollAll:
+// __thiscall (client's input interface, viewport, int userIndex, FName key, ...).
+inline constexpr const char* InputKeySig =
+    "53 8B 5C 24 14 83 FB 03 55 56 57 75 02 33 DB 8B 74 24 18 8D 79 D0 56 8B CF E8";
+typedef int(__thiscall* InputKey_t)(void* client, void* viewport, int userIndex, int key, int event, float amount);
+inline constexpr int EventPressed = 0, EventDoubleClick = 3;  // 1 released, 2 repeat
+inline constexpr const char* InputAxisSig =
+    "53 56 8B 74 24 10 57 8D 79 D0 56 8B CF E8 ?? ?? ?? ?? 85 C0 8B 5C 24 18 74 27 D9 44 24 20 83 EC 08";
+typedef int(__thiscall* InputAxis_t)(void* client, void* viewport, int userIndex, int key, float delta,
+                                     float deltaSeconds);
 
 inline constexpr const char* XInputDll = "XINPUT1_3.dll";  // imported by the exe
 
