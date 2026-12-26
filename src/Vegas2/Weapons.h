@@ -615,6 +615,10 @@ inline constexpr const char* StateProperty = "m_eWeaponState";        // BytePro
 // m_bShootRecovered); a quick second press after a semi-auto shot comes before that. ForceReload
 // waits for it with m_bPendingReload.
 inline constexpr const char* RecoveredProperty = "m_bShootRecovered";  // BoolProperty
+// It also refuses while the weapon's shoot sequence (its firing animation) runs, which on the PSG1 goes on
+// after the recovery: 0.4 s and 1.0 s after the shot. CancelShootSequence() ends both at once.
+inline constexpr const char* ShootSequenceProperty = "m_bShootSequence";  // BoolProperty
+inline constexpr const char* CancelShootSequenceFunction = "CancelShootSequence";  // of R6Weapon, no parameters
 inline constexpr const char* AnimTypeProperty = "m_eWeaponAnimType";  // ByteProperty, EWeaponAnimType
 
 namespace State  // EWeaponState

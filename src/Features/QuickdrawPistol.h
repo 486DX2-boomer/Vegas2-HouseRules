@@ -115,12 +115,14 @@ private:
         ok &= (m_state = FindPropertyOffset(WeaponClass, StateProperty, "ByteProperty")) >= 0;
         ok &= (m_animType = FindPropertyOffset(WeaponClass, AnimTypeProperty, "ByteProperty")) >= 0;
         ok &= FindBoolProperty(WeaponClass, RecoveredProperty, m_recovered, m_recoveredMask);
+        ok &= FindBoolProperty(WeaponClass, ShootSequenceProperty, m_shootSequence, m_shootSequenceMask);
         ok &= (m_pending = FindPropertyOffset(PendingOwnerClass, PendingProperty, "ObjectProperty")) >= 0;
         ok &= (m_fireButton = FindPropertyOffset(FireButtonOwnerClass, FireButtonProperty, "ByteProperty")) >= 0;
         ok &= FindBoolProperty(ControllerClass, LastFireProperty, m_flags, m_lastFireMask);
         int enabledOffset = -1;
         ok &= FindBoolProperty(ControllerClass, FiringEnabledProperty, enabledOffset, m_firingEnabledMask) &&
               enabledOffset == m_flags;
+        ok &= (m_cancelShootSequence = FindObject("Function", WeaponClass, CancelShootSequenceFunction)) != nullptr;
         ok &= (m_selectPistol = FindObject("Function", ControllerClass, SelectPistolFunction)) != nullptr;
         if (ok)
             Log("quickdraw: game data found");
@@ -170,7 +172,10 @@ private:
         m_drawnPistol = pistol;
         m_drawStarted = false;
         m_deadline = GetTickCount64() + SwitchTimeoutMs;
-        uint8_t parms[16] = {};  // SelectPistol takes none
+        uint8_t parms[16] = {};  // neither function takes any
+        // A sniper rifle's firing animation outlasts its recovery, and the game won't switch until it ends.
+        if (ReadAt<uint32_t>(weapon, m_shootSequence) & m_shootSequenceMask)
+            Vegas2::Engine::ProcessEvent(weapon, m_cancelShootSequence, parms);
         Vegas2::Engine::ProcessEvent(controller, m_selectPistol, parms);
 
         // Started, or waiting for the scope to come down.
@@ -281,9 +286,9 @@ private:
     volatile bool m_ready = false;
     int m_pawn = -1, m_weapon = -1, m_manager = -1, m_slots = -1, m_item = -1;
     int m_loaded = -1, m_state = -1, m_animType = -1, m_fireButton = -1, m_flags = -1, m_pending = -1;
-    int m_recovered = -1;
-    uint32_t m_lastFireMask = 0, m_firingEnabledMask = 0, m_recoveredMask = 0;
-    uint8_t* m_selectPistol = nullptr;
+    int m_recovered = -1, m_shootSequence = -1;
+    uint32_t m_lastFireMask = 0, m_firingEnabledMask = 0, m_recoveredMask = 0, m_shootSequenceMask = 0;
+    uint8_t *m_selectPistol = nullptr, *m_cancelShootSequence = nullptr;
 
     // The emergency switch in progress (game thread only): the long gun going away and the pistol
     // coming up.
