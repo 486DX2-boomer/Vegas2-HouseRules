@@ -156,6 +156,26 @@ namespace Vegas2::Rendering::ReflectionCubes
 inline constexpr uint32_t Format = 0x31545844;  // D3DFMT_DXT1, the flawed cube map's format
 }  // namespace Vegas2::Rendering::ReflectionCubes
 
+// Film grain: the post-processing blends a noise texture over the picture. Its settings are the
+// R6PostProcessParam's m_NoiseTexture, m_fNoiseScale, m_fNoiseBrightness and m_fNoiseSpeed. The texture
+// is moved to a new random place whenever floor(time * speed) changes, whatever the frame rate, so a
+// speed of 0 leaves it where it is. The speeds as shipped:
+//
+//   10       PostEffectsConfig's normal vision, healthy and wounded
+//   0, 1     normal vision of some areas, e.g. 0 in 03_sfx.Postprocess.03_VISION_NORMAL_Convention_03_INT
+//   12 - 16  not film grain but a sensor's noise: night vision 12, heat vision 15, the snake cam 16
+namespace Vegas2::Rendering::FilmGrain
+{
+inline constexpr float StandardSpeed = 10;  // times a second
+
+// Sets the noise for one post-processing draw, in every vision mode.
+//     void __thiscall SetNoise(void* shader, void* texture, float scale, float brightness, float speed)
+inline constexpr const char* SetNoiseSig =
+    "64 A1 00 00 00 00 6A FF 68 ?? ?? ?? ?? 50 64 89 25 00 00 00 00 83 EC 20 56 8B F1 8B 8E 20 04 00 00 83 F9 FF "
+    "57 0F 84 ?? ?? ?? ?? A1 ?? ?? ?? ?? 8B 7C 24 38";
+typedef void(__thiscall* SetNoise_t)(void* shader, void* texture, float scale, float brightness, float speed);
+}  // namespace Vegas2::Rendering::FilmGrain
+
 // The post-processing pass's settings, one R6PostProcessParam object per vision mode and health
 // state: PostEffectsConfig.<Full|Wounded|Critical|Incapacited|Dead>.VISION_<NORMAL|NIGHT|HEAT...>,
 // plus the template Default__R6PostProcessManager.R6PostProcessParam0 and Transient copies the

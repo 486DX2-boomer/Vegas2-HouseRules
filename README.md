@@ -40,6 +40,8 @@ get a fresh one.
 | `[RopeFix] Enabled` | `1` | Stops ropes, cables and strip curtains from jittering at high frame rates, and hanging ropes from bobbing up and down. |
 | `[MotionBlurFix] Enabled` | `1` | Makes the game's motion blur equally strong at any frame rate, instead of fading away as the frame rate rises. Needs motion blur switched on in the video options. |
 | `[MotionBlurFix] Strength` | `0.5` | Length of the blur, 0 - 5. 1 = the original game's at 30 FPS. |
+| `[FilmGrain] Enabled` | `1` | Turns the game's film grain off, or (with `Strength` above 0) keeps it and fixes the areas where it stands still on the screen like dirt on a lens. Night vision, thermal vision and the snake cam keep their own noise. |
+| `[FilmGrain] Strength` | `0` | How strong the film grain is, 0 - 2. 0 = no film grain, 1 = the original game's, but always moving. |
 | `[ScopeClippingFix] Enabled` | `1` | Stops the front sight of the MP5 and UMP45 from sticking through the rifle scope while aiming. |
 | `[LaserSight] Enabled` | `1` | Laser sight overhaul. 0 = the original laser sight; the settings below are ignored. |
 | `[LaserSight] Thickness` | `2` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
