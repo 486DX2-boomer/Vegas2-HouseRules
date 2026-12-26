@@ -31,6 +31,43 @@ namespace Vegas2::Rendering::DepthPass
 inline constexpr float DepthScale = 16.0f;  // view depth = alpha * DepthScale
 }  // namespace Vegas2::Rendering::DepthPass
 
+// The order of a frame, all of it but the bloom at the screen's size:
+//
+//   depth pass         see above
+//   depth only         the same meshes again, to fill the depth buffer
+//   shadows            shadow maps, then each multiplied into a buffer that lit materials read. It
+//                      dims the dynamic lights only, not ambient light or lightmaps
+//   lit scene          every opaque mesh, with its material's shader
+//   fog                a full-screen draw, if the level has fog
+//   translucency       glass, smoke, beams, reticles
+//   post-processing    see below
+//   HUD
+//
+// Called once for every view between its lit scene and its fog, whether there is fog or not. (It draws a
+// list of its own that is usually empty.) The function that calls it draws the lit scene, this, and the
+// fog, in that order; everything translucent comes after.
+//     void __thiscall DrawBeforeFog(void* list)
+namespace Vegas2::Rendering::BeforeFog
+{
+inline constexpr const char* DrawSig =
+    "55 8B EC 83 E4 F8 83 EC 38 53 55 56 57 8B F9 8B 5F 0C 85 DB 0F 8E ?? ?? ?? ?? A1 ?? ?? ?? ?? C7 80 88 08 00 00 "
+    "01 00 00 00";
+typedef void(__thiscall* Draw_t)(void* list);
+
+// Binds the scene's color target (multisampled, with anti-aliasing on) and depth buffer, with the view's
+// viewport and default render states.
+//     void __cdecl BindSceneColor()
+inline constexpr const char* BindSceneColorSig =
+    "A1 ?? ?? ?? ?? 83 B8 5C 0A 00 00 00 74 09 83 B8 60 0A 00 00 00 75 59 83 78 08 00 8D 48 08";
+typedef void(__cdecl* BindSceneColor_t)();
+
+// Code in the renderer that loads the current view: a pointer to it is at this
+// address (Rendering::MotionBlur::View has its layout).
+inline constexpr const char* CurrentViewSig =
+    "8B 0D ?? ?? ?? ?? 8B 91 D0 01 00 00 F3 0F 10 05 ?? ?? ?? ?? 0F 2F 42 7C";
+inline constexpr size_t CurrentViewAddr = 2;  // in CurrentViewSig
+}  // namespace Vegas2::Rendering::BeforeFog
+
 // Post-processing: one full-screen DrawPrimitiveUP after the lit scene, fog and translucency,
 // before the HUD. It reads the scene's color (A8R8G8B8, the size of the screen) and applies
 // motion blur, bloom, the edge blur while aimed, tone mapping and saturation, and the vision

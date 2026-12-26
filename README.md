@@ -61,6 +61,9 @@ get a fresh one.
 | `[RearSightBlur] Enabled` | `1` | While aiming, the eye focuses on the front sight, so everything nearer (the rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front sight, the target and scope reticles stay sharp. Off while in cover, where aiming is over the shoulder. |
 | `[RearSightBlur] Strength` | `2` | Blur radius in pixels at 1440p (scaled with the resolution) of a part half as far away as the front sight, 0 - 20. Nearer parts blur more: most rifles' rear sights about twice this, the AK47's (further forward) about as much. |
 | `[RearSightBlur] MaxRadius` | `8` | Largest blur radius in pixels at 1440p, 0 - 32, for the parts nearest the eye. |
+| `[AmbientOcclusion] Enabled` | `1` | Ambient occlusion: softly darkens corners, creases and the places where things touch. Drawn before fog, smoke, glass and the HUD, so those aren't darkened. Off in thermal vision. |
+| `[AmbientOcclusion] Strength` | `0.6` | How dark it gets, 0 - 4. 0 = not at all, higher = darker. |
+| `[AmbientOcclusion] Radius` | `80` | How far from a corner the darkening reaches, 5 - 300, in the game's units (a person is about 180 tall). |
 | `[OpticsRework] Enabled` | `1` | Clear glass and sharp, realistic reticles for the magnified scopes: a red chevron in the ACOG, a Duplex in the 6x, a mil-dot in the 6-12x and a fine milling reticle in the 12x. They also replace the crosshair of the scope view when aiming from cover. 0 = the original scopes. |
 | `[OpticsRework] GlassReflections` | `0` | Reflections on the glass while aiming, 0 - 1. 0 = clear, 1 = original. |
 | `[OpticsRework] Scale` | `1` | Size of every reticle, 0.5 - 3. |
@@ -152,6 +155,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py vsconstants PS [COUNT] [SKIP]` | At the next draw with pixel shader `PS` (after skipping SKIP of them), its vertex shader (size and hash; the bytecode is saved to `Binaries\Screenshotss_<hash>.bin`) and its vertex shader constants c0 .. c(COUNT-1) (default 32). |
 | `hr.py psconstants PS [COUNT] [SKIP]` | The same, with the pixel shader's constants instead. |
 | `hr.py motionblur` | The motion blur fix: how many frames of camera movement the last frame's blur covers, and the average frame time (ms). |
+| `hr.py ao [show 0\|1]` | Ambient occlusion: whether it was drawn, or why not. `show 1` shows the occlusion alone. |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |
@@ -221,6 +225,12 @@ still follow their hands every frame.
 screen since the previous frame, so the blur shrinks as the frame rate rises: the same turn blurs by
 6.4 pixels at 30 fps and by about half a pixel at 400. The fix gives the game the camera's position
 from 1/30 s ago as the previous one, and extends the movement of moving objects to match.
+
+**Ambient occlusion** (`src/Features/AmbientOcclusion.h`). Drawn between the lit scene and the fog, into
+the game's own scene target, from the depth pass the game already makes. It compares the directions from
+each point to pairs of points on opposite sides of it: 180 degrees apart on a flat surface, less in a
+corner. That takes no surface normals, which the game doesn't store. It costs about 0.9 ms a frame at
+2560x1440 on the development PC.
 
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45
 that their front sight sticks up through the bottom of its tube. The front sight is part of the gun's

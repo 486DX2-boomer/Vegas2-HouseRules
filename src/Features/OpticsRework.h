@@ -41,7 +41,7 @@
 #include "../Core/Memory.h"
 #include "../Shaders/ChevronReticle.ps.h"
 #include "../Shaders/CrosshairReticle.ps.h"
-#include "../Shaders/RearSightQuad.vs.h"
+#include "../Shaders/ScreenQuad.vs.h"
 #include "../Shaders/ScopeGlass.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "HeldScope.h"
@@ -387,7 +387,7 @@ inline bool CreateQuad(IDirect3DDevice9* device)
             { 0, 16, D3DDECLTYPE_FLOAT2, D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_TEXCOORD, 0 },
             D3DDECL_END(),
         };
-        g_quadFailed = FAILED(device->CreateVertexShader((const DWORD*)RearSightQuadVS, &g_quadShader)) ||
+        g_quadFailed = FAILED(device->CreateVertexShader((const DWORD*)ScreenQuadVS, &g_quadShader)) ||
                        FAILED(device->CreateVertexDeclaration(elements, &g_quadDeclaration));
         if (g_quadFailed)
             Warn("optics: couldn't create the shaders for aiming from cover, no reticle there");

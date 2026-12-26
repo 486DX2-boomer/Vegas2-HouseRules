@@ -14,6 +14,7 @@
 #include "Core/Hook.h"
 #include "Core/Log.h"
 #include "Core/Settings.h"
+#include "Features/AmbientOcclusion.h"
 #include "Features/AmmoPools.h"
 #include "Features/CrossMenu.h"
 #include "Features/Crosshair.h"
@@ -96,6 +97,7 @@ static LaserSight       g_laserSight;
 static ReflexSight      g_reflexSight;
 static RearSightBlur    g_rearSightBlur;
 static OpticsRework     g_opticsRework;
+static AmbientOcclusion g_ambientOcclusion;
 static ThermalFisheye   g_thermalFisheye;
 static CrossMenu        g_crossMenu;
 static Crosshair        g_crosshair;
@@ -121,7 +123,7 @@ static GamepadControl   g_gamepadControl;
 // Each listed once, RearSightBlur before OpticsRework (see OpticsRework.h). Features in HouseRules.ini order: player-facing ones, then (after the mod's
 // own settings) the debug ones.
 static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_headMotionFix, &g_ropeFix, &g_motionBlurFix,
-                                       &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework,
+                                       &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework, &g_ambientOcclusion,
                                        &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_fieldOfView,
                                        &g_weaponRecentering };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };

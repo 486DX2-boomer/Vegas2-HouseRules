@@ -1,8 +1,8 @@
-// Rear sight blur (see RearSightBlur.h): the full-screen quad every pass draws. The vertices are
+// The full-screen quad of a pass (see Core/ScreenPass.h). The vertices are
 // already in clip space; D3D9 puts pixel centers half a pixel off clip space's grid, so the quad
 // is moved by half a pixel to line texels up with pixels.
 //
-// Compile with tools/compile_shaders.py, which writes RearSightQuad.vs.h.
+// Compile with tools/compile_shaders.py, which writes ScreenQuad.vs.h.
 
 float4 HalfPixel : register(c0);  // xy = (-1 / width, 1 / height) of the target
 

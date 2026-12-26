@@ -28,11 +28,11 @@
 #pragma once
 #include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
+#include "../Core/ScreenPass.h"
 #include "../Shaders/RearSightComposite.ps.h"
 #include "../Shaders/RearSightFocus.ps.h"
 #include "../Shaders/RearSightGather.ps.h"
 #include "../Shaders/RearSightPrepare.ps.h"
-#include "../Shaders/RearSightQuad.vs.h"
 #include "../Vegas2/Vegas2.h"
 #include "MouseSensitivity.h"
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -41,6 +41,8 @@
 
 namespace RearSightBlurDetail
 {
+using namespace ScreenPass;
+
 // Auto-focus: anything nearer than this counts as the weapon (the farthest front sight measured,
 // the PSG1 scope's, is at 96 units; see Vegas2::Rendering::DepthPass).
 inline constexpr float WeaponDepth = 120.0f;
@@ -74,9 +76,7 @@ inline LONGLONG g_lastFrame;
 // Created on first use and kept: shaders and declarations survive device resets.
 struct Programs
 {
-    IDirect3DVertexShader9* quad;
     IDirect3DPixelShader9 *focus, *prepare, *gather, *composite;
-    IDirect3DVertexDeclaration9* declaration;
     bool failed;
 };
 inline Programs g_programs;
@@ -102,14 +102,6 @@ struct Targets
 };
 inline Targets g_targets;
 
-template <typename T>
-inline void SafeRelease(T*& p)
-{
-    if (p)
-        p->Release();
-    p = nullptr;
-}
-
 inline void ReleaseTargets()
 {
     Targets& t = g_targets;
@@ -130,13 +122,7 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
     Programs& p = g_programs;
     if (p.composite || p.failed)
         return !p.failed;
-    const D3DVERTEXELEMENT9 elements[] = {
-        { 0, 0, D3DDECLTYPE_FLOAT4, D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_POSITION, 0 },
-        { 0, 16, D3DDECLTYPE_FLOAT2, D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_TEXCOORD, 0 },
-        D3DDECL_END(),
-    };
-    p.failed = FAILED(d.device->CreateVertexDeclaration(elements, &p.declaration)) ||
-               FAILED(d.device->CreateVertexShader((const DWORD*)RearSightQuadVS, &p.quad)) ||
+    p.failed = !CreateQuad(d.device) ||
                FAILED(d.CreatePixelShader((const DWORD*)RearSightFocusPS, &p.focus)) ||
                FAILED(d.CreatePixelShader((const DWORD*)RearSightPreparePS, &p.prepare)) ||
                FAILED(d.CreatePixelShader((const DWORD*)RearSightGatherPS, &p.gather)) ||
@@ -144,11 +130,6 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
     if (p.failed)
         Warn("rear sight blur: couldn't create its shaders, the sights stay sharp");
     return !p.failed;
-}
-
-inline bool CreateTarget(IDirect3DDevice9* device, UINT w, UINT h, D3DFORMAT format, IDirect3DTexture9** out)
-{
-    return SUCCEEDED(device->CreateTexture(w, h, 1, D3DUSAGE_RENDERTARGET, format, D3DPOOL_DEFAULT, out, nullptr));
 }
 
 inline void Clear(IDirect3DDevice9* device, IDirect3DSurface9* surface)
@@ -192,60 +173,6 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
     t.height = h;
     Clear(device, t.mask);
     return true;
-}
-
-inline void SetSampler(IDirect3DDevice9* device, DWORD stage, IDirect3DTexture9* texture, bool linear)
-{
-    device->SetTexture(stage, texture);
-    device->SetSamplerState(stage, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
-    device->SetSamplerState(stage, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-    device->SetSamplerState(stage, D3DSAMP_MINFILTER, linear ? D3DTEXF_LINEAR : D3DTEXF_POINT);
-    device->SetSamplerState(stage, D3DSAMP_MAGFILTER, linear ? D3DTEXF_LINEAR : D3DTEXF_POINT);
-    device->SetSamplerState(stage, D3DSAMP_MIPFILTER, D3DTEXF_NONE);
-    device->SetSamplerState(stage, D3DSAMP_SRGBTEXTURE, FALSE);
-}
-
-inline void SetTarget(IDirect3DDevice9* device, DWORD index, IDirect3DTexture9* texture)
-{
-    IDirect3DSurface9* surface = nullptr;
-    if (texture)
-        texture->GetSurfaceLevel(0, &surface);
-    device->SetRenderTarget(index, surface);
-    if (surface)
-        surface->Release();
-}
-
-// One full-screen pass into a w x h target.
-inline void Pass(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader, UINT w, UINT h)
-{
-    struct Vertex
-    {
-        float x, y, z, w, u, v;
-    };
-    const Vertex quad[4] = {
-        { -1, 1, 0, 1, 0, 0 }, { 1, 1, 0, 1, 1, 0 }, { -1, -1, 0, 1, 0, 1 }, { 1, -1, 0, 1, 1, 1 }
-    };
-    const float halfPixel[4] = { -1.0f / w, 1.0f / h, 0, 0 };
-    d.device->SetVertexShaderConstantF(0, halfPixel, 1);
-    d.SetPixelShader(shader);
-    d.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, quad, sizeof(Vertex));
-}
-
-// The state every pass shares.
-inline void SetCommonState(IDirect3DDevice9* device)
-{
-    device->SetDepthStencilSurface(nullptr);
-    device->SetVertexDeclaration(g_programs.declaration);
-    device->SetVertexShader(g_programs.quad);
-    const D3DRENDERSTATETYPE off[] = { D3DRS_ZENABLE,         D3DRS_ZWRITEENABLE,     D3DRS_STENCILENABLE,
-                                       D3DRS_ALPHATESTENABLE, D3DRS_ALPHABLENDENABLE, D3DRS_SEPARATEALPHABLENDENABLE,
-                                       D3DRS_SCISSORTESTENABLE, D3DRS_SRGBWRITEENABLE, D3DRS_FOGENABLE,
-                                       D3DRS_CLIPPLANEENABLE };
-    for (D3DRENDERSTATETYPE s : off)
-        device->SetRenderState(s, 0);
-    device->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
-    device->SetRenderState(D3DRS_COLORWRITEENABLE, 0xF);
-    device->SetRenderState(D3DRS_COLORWRITEENABLE1, 0xF);
 }
 
 // Blurs the scene's color texture in place.
@@ -411,15 +338,10 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
 
     if (usable && (amount > 0 || g_targets.maskDrawn) && CreatePrograms(d))
     {
-        IDirect3DSurface9 *target0 = nullptr, *target1 = nullptr, *depthStencil = nullptr;
-        D3DVIEWPORT9 viewport;
-        d.device->GetViewport(&viewport);
-        d.device->GetRenderTarget(0, &target0);
-        d.device->GetRenderTarget(1, &target1);
-        d.device->GetDepthStencilSurface(&depthStencil);
+        SavedState saved(d.device);
         if (CreateTargets(d.device, scene.Width, scene.Height))
         {
-            g_targets.state->Capture();
+            saved.Capture(g_targets.state);
             if (g_targets.maskDrawn && g_targets.maskSamples)
             {
                 IDirect3DSurface9* mask = nullptr;
@@ -442,16 +364,8 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
                     Clear(d.device, g_targets.maskSamples);
                 g_targets.maskDrawn = false;
             }
-            d.device->SetRenderTarget(0, target0);
-            d.device->SetRenderTarget(1, target1);
-            d.device->SetDepthStencilSurface(depthStencil);
-            g_targets.state->Apply();
-            d.device->SetViewport(&viewport);  // after the targets: setting one resets the viewport
-            d.SetPixelShader(d.Shader());
+            saved.Restore(d);
         }
-        SafeRelease(target0);
-        SafeRelease(target1);
-        SafeRelease(depthStencil);
     }
     SafeRelease(sceneBase);
     SafeRelease(depthBase);
