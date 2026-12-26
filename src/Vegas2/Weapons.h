@@ -574,6 +574,12 @@ inline constexpr const char* FireInputSig =
     "56 8B F1 8B 0D ?? ?? ?? ?? 8B 01 8B 90 D4 00 00 00 FF D2 85 C0 74 2C 8B 86 F8 05 00 00 D9 80 E8 00 "
     "00 00 8B 0D ?? ?? ?? ?? D9 81 9C 02 00 00 D9 C9";
 typedef void(__thiscall* FireInput_t)(void* controller);
+// With a gamepad (Input::Joystick::GameManagerUseController), bFire = axis >= threshold.
+inline constexpr size_t FireInputGameManager = 0x05;  // address of the R6GameManager pointer
+inline constexpr size_t FireInputConfig = 0x25;       // address of the config pointer
+inline constexpr size_t ControllerInput = 0x5F8;      // the controller's input object
+inline constexpr size_t InputTriggerAxis = 0xE8;      // float, in that
+inline constexpr size_t ConfigTriggerThreshold = 0x29C;  // float
 
 inline constexpr const char* FireButtonOwnerClass = "Controller";
 inline constexpr const char* FireButtonProperty = "bFire";  // ByteProperty, the Fire button held

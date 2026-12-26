@@ -9,8 +9,8 @@
 //
 // Three hooks: the player controller's fire input catches the press, R6Weapon::GetSwitchAnimTime
 // shortens the two halves of that one switch (the animations stretch to fit the time), and
-// R6Weapon::GetScopeTransitionLength makes the long gun leave the scope at once if aimed in. The press is read before the game updates it from a gamepad trigger, so for
-// now this works with the mouse (or any button bound to Fire), not the trigger axis.
+// R6Weapon::GetScopeTransitionLength makes the long gun leave the scope at once if aimed in. With a gamepad the game only updates the button from the trigger inside its
+// fire input, so the trigger is read here first, the same way.
 #pragma once
 #include "../Core/Feature.h"
 #include "../Core/Hook.h"
@@ -185,6 +185,19 @@ private:
         return true;
     }
 
+    // Whether Fire is held, as the game is about to see it.
+    bool FireHeld(uint8_t* controller) const
+    {
+        using namespace Vegas2::Weapons::Switching;
+        namespace Joystick = Vegas2::Input::Joystick;
+        uint8_t* gameManager = ReadAt<uint8_t*>((uint8_t*)m_gameManager, 0);
+        if (!(ReadAt<uint32_t>(gameManager, Joystick::GameManagerFlags) & Joystick::GameManagerUseController))
+            return ReadAt<uint8_t>(controller, m_fireButton) != 0;
+        uint8_t* input = ReadAt<uint8_t*>(controller, ControllerInput);
+        uint8_t* config = ReadAt<uint8_t*>((uint8_t*)m_triggerConfig, 0);
+        return input && config && ReadAt<float>(input, InputTriggerAxis) >= ReadAt<float>(config, ConfigTriggerThreshold);
+    }
+
     // The game is about to handle the Fire button, every frame. True if a new press is taken for
     // an emergency draw; the game mustn't handle that press then.
     bool OnFireInput(uint8_t* controller)
@@ -208,7 +221,7 @@ private:
             }
         }
 
-        if (!ReadAt<uint8_t>(controller, m_fireButton))
+        if (!FireHeld(controller))
             return false;
         uint32_t flags = ReadAt<uint32_t>(controller, m_flags);
         if ((flags & m_lastFireMask) || !(flags & m_firingEnabledMask) || !weapon)
@@ -261,6 +274,9 @@ private:
     float m_drawSpeed = 2.0f;
     volatile float m_speed = 2.0f;  // read by the game thread
 
+    // Where the game keeps its R6GameManager and the trigger's threshold.
+    uint8_t **m_gameManager = nullptr, **m_triggerConfig = nullptr;
+
     // Offsets and the SelectPistol function, found by Tick; m_ready once all are.
     volatile bool m_ready = false;
     int m_pawn = -1, m_weapon = -1, m_manager = -1, m_slots = -1, m_item = -1;
@@ -292,6 +308,8 @@ inline bool QuickdrawPistolHooks::Create(const ModuleText& m, QuickdrawPistol& o
             !fireInput ? "fire input" : !switchAnimTime ? "GetSwitchAnimTime" : "GetScopeTransitionLength");
         return false;
     }
+    owner.m_gameManager = *(uint8_t***)(fireInput + FireInputGameManager);
+    owner.m_triggerConfig = *(uint8_t***)(fireInput + FireInputConfig);
     m_owner = &owner;
     s_active = this;
     if (!m_fireInput.Create(fireInput, (void*)&FireInput, "fire input"))
