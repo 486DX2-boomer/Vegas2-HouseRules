@@ -3,6 +3,7 @@
 #pragma once
 #include "Actors.h"
 #include "Animation.h"
+#include "Audio.h"
 #include "Camera.h"
 #include "Engine.h"
 #include "Hud.h"

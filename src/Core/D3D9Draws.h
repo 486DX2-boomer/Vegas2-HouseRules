@@ -20,6 +20,8 @@
 //   OnReset    at Install: a function called on the render thread before the device is reset,
 //              which must release the feature's D3DPOOL_DEFAULT resources (render targets,
 //              state blocks), or the reset fails.
+//   OnPresent  at Install: a function called on the render thread just before each finished frame is
+//              shown, in the order registered. It draws between its own BeginScene and EndScene.
 //
 // Handlers run on the render thread, inside the game's draw call. Debug tools can also watch
 // every draw with SetObserver.
@@ -68,6 +70,7 @@ typedef HRESULT(WINAPI* CreatePixelShader_t)(IDirect3DDevice9*, const DWORD*, ID
 typedef HRESULT(WINAPI* DrawIndexedPrimitive_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, INT, UINT, UINT, UINT, UINT);
 typedef HRESULT(WINAPI* DrawPrimitiveUP_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, UINT, const void*, UINT);
 typedef HRESULT(WINAPI* Reset_t)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
+typedef HRESULT(WINAPI* Present_t)(IDirect3DDevice9*, const RECT*, const RECT*, HWND, const RGNDATA*);
 
 struct Registration
 {
@@ -94,6 +97,9 @@ inline FunctionHook<DrawPrimitiveUP_t>      g_drawPrimitiveUP;
 inline FunctionHook<Reset_t>                g_reset;
 inline void (*g_resetHandlers[8])();
 inline volatile LONG g_resetCount;
+inline FunctionHook<Present_t>              g_present;
+inline void (*g_presentHandlers[8])(IDirect3DDevice9*);
+inline volatile LONG g_presentCount;
 inline Observer volatile g_observer;
 inline int  g_refs;
 inline bool g_hooked;
@@ -234,8 +240,17 @@ inline HRESULT WINAPI Reset(IDirect3DDevice9* device, D3DPRESENT_PARAMETERS* par
     return g_reset.Original()(device, parameters);
 }
 
+inline HRESULT WINAPI Present(IDirect3DDevice9* device, const RECT* src, const RECT* dst, HWND window,
+                              const RGNDATA* dirty)
+{
+    for (LONG i = 0; i < g_presentCount; i++)
+        g_presentHandlers[i](device);
+    return g_present.Original()(device, src, dst, window, dirty);
+}
+
 inline void RemoveHooks()
 {
+    g_present.Remove();
     g_reset.Remove();
     g_drawPrimitiveUP.Remove();
     g_drawIndexedPrimitive.Remove();
@@ -325,6 +340,21 @@ inline bool OnReset(void (*handler)())
     return true;
 }
 
+// False if the table is full.
+inline bool OnPresent(void (*handler)(IDirect3DDevice9*))
+{
+    using namespace Detail;
+    LONG i = g_presentCount;
+    if (i >= (LONG)(sizeof(g_presentHandlers) / sizeof(g_presentHandlers[0])))
+    {
+        Warn("d3d9: too many present handlers");
+        return false;
+    }
+    g_presentHandlers[i] = handler;
+    InterlockedExchange(&g_presentCount, i + 1);
+    return true;
+}
+
 // Debug tools: watch every draw (nullptr stops). Only one observer at a time.
 inline void SetObserver(Observer observer)
 {
@@ -347,9 +377,11 @@ inline bool Acquire()
                                                 (void*)&DrawIndexedPrimitive, "DrawIndexedPrimitive") &&
                   g_drawPrimitiveUP.Create(D3D9::Method(device, D3D9::DrawPrimitiveUP), (void*)&DrawPrimitiveUP,
                                            "DrawPrimitiveUP") &&
-                  g_reset.Create(D3D9::Method(device, D3D9::Reset), (void*)&Reset, "Reset");
+                  g_reset.Create(D3D9::Method(device, D3D9::Reset), (void*)&Reset, "Reset") &&
+                  (!g_presentCount ||
+                   g_present.Create(D3D9::Method(device, D3D9::Present), (void*)&Present, "Present"));
         if (!ok || !g_createPixelShader.Enable() || !g_setPixelShader.Enable() || !g_drawIndexedPrimitive.Enable() ||
-            !g_drawPrimitiveUP.Enable() || !g_reset.Enable())
+            !g_drawPrimitiveUP.Enable() || !g_reset.Enable() || (g_presentCount && !g_present.Enable()))
         {
             RemoveHooks();
             return false;

@@ -158,6 +158,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py psconstants PS [COUNT] [SKIP]` | The same, with the pixel shader's constants instead. |
 | `hr.py motionblur` | The motion blur fix: how many frames of camera movement the last frame's blur covers, and the average frame time (ms). |
 | `hr.py ao [show 0\|1]` | Ambient occlusion: whether it was drawn, or why not. `show 1` shows the occlusion alone. |
+| `hr.py voices [N]` / `hr.py voices show 0\|1` / `hr.py voices wordless 0\|1` | The last N voice lines (default 20): cue, speaker, when it started, how long it played / show the names of playing voice lines on the screen (on by default) / show crying, screams and dying too (off by default). |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |

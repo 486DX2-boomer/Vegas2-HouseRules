@@ -48,6 +48,7 @@
 #include "Features/SceneLaunch.h"
 #include "Features/Screenshot.h"
 #include "Features/Teleport.h"
+#include "Features/VoiceCaptions.h"
 #endif
 #include <unknwn.h>
 
@@ -116,6 +117,7 @@ static CommandListener  g_commandListener;
 static SceneLaunch      g_sceneLaunch;
 static InventoryControl g_inventoryControl;
 static Teleport         g_teleport;
+static VoiceCaptions    g_voiceCaptions;
 static Screenshot       g_screenshot;
 static DrawInspector    g_drawInspector;
 static CoverControl     g_coverControl;
@@ -130,8 +132,9 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
                                        &g_weaponRecentering };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
+// VoiceCaptions before Screenshot, so screenshots show the captions.
 static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
-                                           &g_screenshot, &g_drawInspector, &g_coverControl, &g_gamepadControl };
+                                           &g_voiceCaptions, &g_screenshot, &g_drawInspector, &g_coverControl, &g_gamepadControl };
 #endif
 
 template <typename F>

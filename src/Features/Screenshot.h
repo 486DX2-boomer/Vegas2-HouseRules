@@ -3,37 +3,19 @@
 //   screenshot [nohud] [PATH]   saves the next presented frame as a PNG and replies with its
 //                               path; default Binaries\Screenshots\HouseRules_<time>.png
 //
-// The back buffer is copied in a Present hook (render thread) just before the frame is shown,
+// The back buffer is copied in a D3D9Draws present handler (render thread) just before the frame is shown,
 // then encoded with WIC on a worker thread. With nohud the HUD is toggled off on the game
 // thread, a couple of frames are let through so it's really gone, and it's toggled back after.
 #pragma once
-#include "../Core/D3D9.h"
+#include "../Core/D3D9Draws.h"
 #include "CommandListener.h"
 #include <thread>
 #include <wincodec.h>
 
-// MinHook hook on IDirect3DDevice9::Present.
-class ScreenshotHooks
+// Copies requested frames out of the back buffer as they are presented.
+class ScreenshotCapture
 {
 public:
-    // Finds the device and hooks it. False until the device exists.
-    bool Create()
-    {
-        IDirect3DDevice9* device = D3D9::FindDevice();
-        if (!device)
-            return false;
-        s_active = this;
-        if (!m_present.Create(D3D9::Method(device, D3D9::Present), (void*)&Present, "Present") || !m_present.Enable())
-        {
-            m_present.Remove();
-            return false;
-        }
-        Log("screenshot: hooked Direct3D device %p", device);
-        return true;
-    }
-
-    void Remove() { m_present.Remove(); }
-
     // Captures the frame presented `skipFrames` frames from now, then calls done on the render
     // thread with the pixels (24-bit BGR, top row first) or an error.
     struct Capture
@@ -48,9 +30,34 @@ public:
         s_pending.push_back(std::move(capture));
     }
 
-private:
-    typedef HRESULT(WINAPI* Present_t)(IDirect3DDevice9*, const RECT*, const RECT*, HWND, const RGNDATA*);
+    // The present handler.
+    static void OnPresent(IDirect3DDevice9* device)
+    {
+        std::vector<Capture> ready;
+        {
+            std::lock_guard<std::mutex> lock(s_lock);
+            for (auto it = s_pending.begin(); it != s_pending.end();)
+            {
+                if (it->skipFrames-- > 0)
+                    ++it;
+                else
+                {
+                    ready.push_back(std::move(*it));
+                    it = s_pending.erase(it);
+                }
+            }
+        }
+        if (!ready.empty())
+        {
+            std::vector<uint8_t> bgr;
+            UINT width = 0, height = 0;
+            const char* error = Grab(device, bgr, width, height);
+            for (auto& c : ready)
+                c.done(bgr, width, height, error);
+        }
+    }
 
+private:
     static const char* Grab(IDirect3DDevice9* device, std::vector<uint8_t>& bgr, UINT& width, UINT& height)
     {
         IDirect3DSurface9 *back = nullptr, *resolved = nullptr, *copy = nullptr;
@@ -102,38 +109,8 @@ private:
         return error;
     }
 
-    static HRESULT WINAPI Present(IDirect3DDevice9* device, const RECT* src, const RECT* dst, HWND window,
-                                  const RGNDATA* dirty)
-    {
-        std::vector<Capture> ready;
-        {
-            std::lock_guard<std::mutex> lock(s_lock);
-            for (auto it = s_pending.begin(); it != s_pending.end();)
-            {
-                if (it->skipFrames-- > 0)
-                    ++it;
-                else
-                {
-                    ready.push_back(std::move(*it));
-                    it = s_pending.erase(it);
-                }
-            }
-        }
-        if (!ready.empty())
-        {
-            std::vector<uint8_t> bgr;
-            UINT width = 0, height = 0;
-            const char* error = Grab(device, bgr, width, height);
-            for (auto& c : ready)
-                c.done(bgr, width, height, error);
-        }
-        return s_active->m_present.Original()(device, src, dst, window, dirty);
-    }
-
-    static inline ScreenshotHooks* s_active;
     static inline std::mutex s_lock;
     static inline std::vector<Capture> s_pending;
-    FunctionHook<Present_t> m_present;
 };
 
 class Screenshot final : public DebugTool
@@ -143,19 +120,21 @@ public:
     {
         CommandPipe::Register("screenshot", "screenshot [nohud] [PATH]  (save the next frame as a PNG)",
                               [this](const CommandPipe::RequestPtr& r) { OnScreenshot(r); });
-        Tick();
+        if (!D3D9Draws::OnPresent(&ScreenshotCapture::OnPresent))
+            return false;
         return true;
     }
 
     void Tick() override
     {
         if (!m_hooked)
-            m_hooked = m_hooks.Create();
+            m_hooked = D3D9Draws::Acquire();
     }
 
     void Remove() override
     {
-        m_hooks.Remove();
+        if (m_hooked)
+            D3D9Draws::Release();
         m_hooked = false;
     }
 
@@ -239,7 +218,7 @@ private:
             path = DefaultPath();
         if (hideHud)
             ToggleHud();
-        ScreenshotHooks::Request({ hideHud ? HiddenHudFrames : 0,
+        ScreenshotCapture::Request({ hideHud ? HiddenHudFrames : 0,
                                    [r, path, hideHud](std::vector<uint8_t> bgr, UINT width, UINT height,
                                                       const char* error) {
                                        if (hideHud)
@@ -262,6 +241,5 @@ private:
                                    } });
     }
 
-    ScreenshotHooks m_hooks;
     bool m_hooked = false;
 };

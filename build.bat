@@ -7,7 +7,7 @@ set "DEFS="
 set "LIBS="
 if /i "%~1"=="debug" (
     set "DEFS=/DHOUSERULES_DEBUG_TOOLS"
-    set "LIBS=ole32.lib windowscodecs.lib"
+    set "LIBS=ole32.lib windowscodecs.lib gdi32.lib"
 )
 set "VCVARS=G:\Microsoft\VisualStudio\VC\Auxiliary\Build\vcvars32.bat"
 if exist "%VCVARS%" goto havevc
