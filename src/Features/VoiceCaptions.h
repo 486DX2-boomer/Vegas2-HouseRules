@@ -426,6 +426,32 @@ private:
     static inline LONG s_version = -1;
 };
 
+// Whether the mission has failed. The game stops for the Mission Failed screen, so a line playing then
+// never finishes.
+class MissionFailure
+{
+public:
+    static bool Check()
+    {
+        namespace Engine = Vegas2::Engine;
+        namespace Mission = Vegas2::Mission;
+        if (!s_class && Engine::FindBoolProperty(Mission::ManagerClass, Mission::FailedProperty, s_offset, s_mask))
+            s_class = Engine::FindObject("Class", Mission::ManagerOuter, Mission::ManagerClass);
+        bool failed = false;
+        if (s_class)
+            Engine::ForEachObjectOfClass(s_class, [&](uint8_t* manager) {
+                uint32_t flags;
+                failed |= SafeRead(manager + s_offset, flags) && (flags & s_mask);
+            });
+        return failed;
+    }
+
+private:
+    static inline uint8_t* s_class;
+    static inline int s_offset;
+    static inline uint32_t s_mask;
+};
+
 class VoiceCaptions final : public DebugTool
 {
 public:
@@ -450,6 +476,7 @@ public:
         if (!m_drawing)
             m_drawing = D3D9Draws::Acquire();
         VoiceLines::DropStale();
+        s_missionFailed = MissionFailure::Check();
     }
 
     void Remove() override
@@ -464,7 +491,7 @@ public:
 private:
     static void OnPresent(IDirect3DDevice9* device)
     {
-        if (s_show)
+        if (s_show && !s_missionFailed)
             CaptionDrawing::Draw(device);
     }
 
@@ -496,10 +523,11 @@ private:
             j.Num("seconds", ((l.end ? l.end : now) - l.start) / 1000.0);
             list += (list.empty() ? "" : ",") + j.Object();
         }
-        r->Reply(CommandPipe::Json().Bool("show", s_show).Raw("lines", "[" + list + "]"));
+        r->Reply(CommandPipe::Json().Bool("show", s_show).Bool("missionFailed", s_missionFailed).Raw("lines", "[" + list + "]"));
     }
 
     static inline volatile bool s_show = true;
+    static inline volatile bool s_missionFailed = false;
     VoiceCaptionsHooks m_hooks;
     bool m_listening = false, m_drawing = false;
 };

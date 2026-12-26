@@ -8,6 +8,7 @@
 #include "Engine.h"
 #include "Hud.h"
 #include "Input.h"
+#include "Mission.h"
 #include "Physics.h"
 #include "Rendering.h"
 #include "SoftBody.h"
