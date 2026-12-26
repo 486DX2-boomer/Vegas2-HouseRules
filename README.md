@@ -38,6 +38,8 @@ get a fresh one.
 | `[HeadMotionFix] Enabled` | `1` | Stops characters' heads and eyes from twitching at high frame rates. |
 | `[HeadMotionFix] Rate` | `30` | Head and eye movement steps per second, 15 - 120. 30 = as on the consoles, 60 = as in the original game at 60 fps. Always shown smoothly. |
 | `[RopeFix] Enabled` | `1` | Stops ropes, cables and strip curtains from jittering at high frame rates, and hanging ropes from bobbing up and down. |
+| `[MotionBlurFix] Enabled` | `1` | Makes the game's motion blur equally strong at any frame rate, instead of fading away as the frame rate rises. Needs motion blur switched on in the video options. |
+| `[MotionBlurFix] Strength` | `0.5` | Length of the blur, 0 - 5. 1 = the original game's at 30 FPS. |
 | `[ScopeClippingFix] Enabled` | `1` | Stops the front sight of the MP5 and UMP45 from sticking through the rifle scope while aiming. |
 | `[LaserSight] Enabled` | `1` | Laser sight overhaul. 0 = the original laser sight; the settings below are ignored. |
 | `[LaserSight] Thickness` | `2` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
@@ -148,6 +150,8 @@ without anyone at the keyboard. Single player only.
 | `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`up` marks the game's full-screen passes), blending, render target and count. |
 | `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format and size. |
 | `hr.py vsconstants PS [COUNT] [SKIP]` | At the next draw with pixel shader `PS` (after skipping SKIP of them), its vertex shader (size and hash; the bytecode is saved to `Binaries\Screenshotss_<hash>.bin`) and its vertex shader constants c0 .. c(COUNT-1) (default 32). |
+| `hr.py psconstants PS [COUNT] [SKIP]` | The same, with the pixel shader's constants instead. |
+| `hr.py motionblur` | The motion blur fix: how many frames of camera movement the last frame's blur covers, and the average frame time (ms). |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |
@@ -212,6 +216,11 @@ between steps on the frames in between.
 second and blends between them. It also damps hanging ropes, which otherwise never come to rest:
 they have an air resistance, but the game doesn't apply it. The points where someone holds a rope
 still follow their hands every frame.
+
+**Motion blur** (`src/Features/MotionBlurFix.h`). The game blurs by how far things moved on the
+screen since the previous frame, so the blur shrinks as the frame rate rises: the same turn blurs by
+6.4 pixels at 30 fps and by about half a pixel at 400. The fix gives the game the camera's position
+from 1/30 s ago as the previous one, and extends the movement of moving objects to match.
 
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45
 that their front sight sticks up through the bottom of its tube. The front sight is part of the gun's

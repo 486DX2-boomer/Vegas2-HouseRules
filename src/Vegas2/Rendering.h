@@ -46,11 +46,12 @@ struct Shader
 {
     unsigned size;
     uint64_t hash;  // FNV-1a 64 of the bytecode
+    unsigned motionBlurAmount;  // MotionBlurAmount's register, see MotionBlur below
 };
-inline constexpr Shader ThermalVision = { 3084, 0xbe2f62ad83ddd7cdull };
+inline constexpr Shader ThermalVision = { 3084, 0xbe2f62ad83ddd7cdull, 12 };
 inline constexpr Shader Shaders[] = {
-    { 3428, 0x014644db0cadd417ull },  // normal vision
-    { 3044, 0x8db798d9d4fa9075ull },  // night vision
+    { 3428, 0x014644db0cadd417ull, 13 },  // normal vision
+    { 3044, 0x8db798d9d4fa9075ull, 12 },  // night vision
     ThermalVision,
 };
 
@@ -58,6 +59,54 @@ inline constexpr Shader Shaders[] = {
 inline constexpr unsigned SceneColorSampler = 0;  // PreviousLightingTexture
 inline constexpr unsigned DepthSampler = 2;       // CurFramePixelVelSampler: the depth pass's target
 }  // namespace Vegas2::Rendering::PostProcess
+
+// Motion blur. The depth pass (above) draws each mesh with this frame's and the previous frame's
+// matrices, and writes how far each pixel moved on the screen:
+//
+//     velocity = clamp((position - previous position) / 2 * VelocityScale, -MaxVelocity, MaxVelocity)
+//
+// in texture coordinates. VelocityScale is 1 for the world, 0.25 for characters and 0.0005 for the
+// first-person weapon and arms, which so stay sharp. The post-processing then averages 6 samples
+// from the pixel to 5/6 of velocity * MotionBlurAmount away. The menu's motion blur option is the
+// shader's MOTIONBLUR; MaxVelocity and MotionBlurAmount are the R6PostProcessParam's
+// m_fMotionBlurMaxVelocity and m_fMotionBlurBlurAmount, which levels set per area: 0.15 - 0.25 and
+// 0.07 - 0.15.
+//
+// Nothing in it knows the frame rate. Turning at 170 degrees a second at 2560x1440, North Hall blurs
+// by 6.4 pixels at 30 FPS, 3.2 at 60 and 0.5 at 400.
+namespace Vegas2::Rendering::MotionBlur
+{
+inline constexpr double DesignFrameRate = 30;  // the Xbox 360 version's
+
+// Draws the depth pass for the current view. It starts by taking the previous frame's view-projection
+// matrices (the world's, and the first-person weapon's) from the view's state; a view without one
+// (its first frame) has its own matrices instead, so nothing blurs.
+//     void __thiscall DrawDepthPass(void* renderer)
+inline constexpr const char* DrawDepthPassSig =
+    "64 A1 00 00 00 00 6A FF 68 ?? ?? ?? ?? 50 64 89 25 00 00 00 00 81 EC A4 04 00 00 55 56 8B 35 ?? ?? ?? ?? "
+    "57 33 FF 39 BE F4 01 00 00 8B E9 6A 40 74 22 8B 86 F4 01 00 00 83 C0 50 50 68 ?? ?? ?? ?? E8";
+inline constexpr size_t DrawDepthPassViewAddr = 31;  // in DrawDepthPassSig: the address of the current view pointer
+typedef void(__thiscall* DrawDepthPass_t)(void* renderer);
+namespace View
+{
+inline constexpr size_t ViewProjection = 0x40;  // float[16]
+inline constexpr size_t State = 0x1F4;          // what is kept of the view between frames; may be null
+}  // namespace View
+namespace ViewState
+{
+inline constexpr size_t PreviousViewProjection = 0x50;  // float[16]
+}  // namespace ViewState
+
+// Set a mesh's matrices for a draw: vertex factories' methods, one for skinned meshes and two for the
+// others with the same code. previousLocalToWorld is null for a mesh that can't move.
+inline constexpr const char* SetSkinnedMeshSig =
+    "51 53 55 8B 6C 24 14 56 8B 74 24 14 8B 46 08 83 F8 FF 57 8B F9 89 7C 24 10 74 15";
+inline constexpr const char* SetMeshSig =
+    "83 EC 10 53 8B 5C 24 1C 56 8B 74 24 1C 8B 46 08 83 F8 FF 57 74 15 8B 0D ?? ?? ?? ?? 8B 11 6A 04 53 50";
+inline constexpr int SetMeshCount = 2;
+typedef void(__thiscall* SetMesh_t)(void* factory, void* parameters, const float* localToWorld,
+                                    const float* worldToLocal, void*, void*, const float* previousLocalToWorld);
+}  // namespace Vegas2::Rendering::MotionBlur
 
 // Reflection cube maps: shiny materials sample one along the reflected view direction. The Desert
 // Eagle's, KellerGenericCubeMaps.GenericCubeMapA (128x128, DXT1, 8 levels, also used by the Raging

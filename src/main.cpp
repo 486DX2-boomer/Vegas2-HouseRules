@@ -23,6 +23,7 @@
 #include "Features/HeadMotionFix.h"
 #include "Features/LaserSight.h"
 #include "Features/MagazineSizes.h"
+#include "Features/MotionBlurFix.h"
 #include "Features/MouseSensitivity.h"
 #include "Features/OpticsRework.h"
 #include "Features/QuickdrawPistol.h"
@@ -89,6 +90,7 @@ static StairFix         g_stairFix;
 static ReflectionFix    g_reflectionFix;
 static HeadMotionFix    g_headMotionFix;
 static RopeFix          g_ropeFix;
+static MotionBlurFix    g_motionBlurFix;
 static ScopeClippingFix g_scopeClippingFix;
 static LaserSight       g_laserSight;
 static ReflexSight      g_reflexSight;
@@ -118,7 +120,7 @@ static GamepadControl   g_gamepadControl;
 
 // Each listed once, RearSightBlur before OpticsRework (see OpticsRework.h). Features in HouseRules.ini order: player-facing ones, then (after the mod's
 // own settings) the debug ones.
-static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_headMotionFix, &g_ropeFix,
+static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_headMotionFix, &g_ropeFix, &g_motionBlurFix,
                                        &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework,
                                        &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_fieldOfView,
                                        &g_weaponRecentering };

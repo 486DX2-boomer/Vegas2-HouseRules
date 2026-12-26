@@ -145,6 +145,28 @@ inline uint8_t* FindUnique(const ModuleText& m, const char* pattern)
     return found;
 }
 
+// Every match of a pattern, for functions the compiler emitted more than once. False unless there are
+// exactly `count`.
+inline bool FindExactly(const ModuleText& m, const char* pattern, uint8_t** out, int count)
+{
+    uint8_t bytes[128];
+    bool mask[128];
+    size_t n = MemoryDetail::ParsePattern(pattern, bytes, mask, sizeof(bytes));
+    int found = 0;
+    for (size_t i = 0; i + n <= m.textSize; i++)
+    {
+        size_t j = 0;
+        while (j < n && (!mask[j] || m.text[i + j] == bytes[j]))
+            j++;
+        if (j < n)
+            continue;
+        if (found == count)
+            return false;
+        out[found++] = m.text + i;
+    }
+    return found == count;
+}
+
 inline bool MatchesAt(const uint8_t* at, const char* pattern)
 {
     uint8_t bytes[128];

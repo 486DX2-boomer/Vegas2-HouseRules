@@ -16,6 +16,8 @@
 //               replies with its vertex shader (bytecode size and FNV-1a 64 hash, saved as
 //               Binaries\Screenshots\vs_<hash>.bin) and vertex shader constants c0 .. c(COUNT-1)
 //               (default 32).
+//   psconstants PS [COUNT] [SKIP]
+//               the same, with the pixel shader's constants instead.
 //
 // Records through D3D9Draws' observer on the render thread, which also sends the reply.
 #pragma once
@@ -38,7 +40,10 @@ public:
         CommandPipe::Register("vsconstants", "vsconstants PS [COUNT] [SKIP]  (the vertex shader, saved, and its constants "
                                              "c0 .. c(COUNT-1), default 32, at the next draw with pixel shader PS "
                                              "after skipping SKIP)",
-                              [](const CommandPipe::RequestPtr& r) { StartConstants(r); });
+                              [](const CommandPipe::RequestPtr& r) { StartConstants(r, false); });
+        CommandPipe::Register("psconstants", "psconstants PS [COUNT] [SKIP]  (like vsconstants, with the pixel shader's "
+                                             "constants)",
+                              [](const CommandPipe::RequestPtr& r) { StartConstants(r, true); });
         return true;
     }
 
@@ -305,11 +310,11 @@ private:
     }
 
     // Game thread.
-    static void StartConstants(const CommandPipe::RequestPtr& r)
+    static void StartConstants(const CommandPipe::RequestPtr& r, bool pixel)
     {
         if (r->args.empty() || r->args.size() > 3)
         {
-            r->Fail("usage: vsconstants PS [COUNT] [SKIP]");
+            r->Fail("usage: vsconstants|psconstants PS [COUNT] [SKIP]");
             return;
         }
         long count = r->args.size() > 1 ? strtol(r->args[1].c_str(), nullptr, 10) : 32;
@@ -327,6 +332,7 @@ private:
         s_constShader = r->args[0];
         s_constCount = count;
         s_constSkip = skip;
+        s_constPixel = pixel;
         s_constRequest = r;
         D3D9Draws::SetObserver(&Observe);
     }
@@ -366,7 +372,8 @@ private:
         }
         std::vector<float> c(s_constCount * 4);
         std::string list;
-        if (SUCCEEDED(d.device->GetVertexShaderConstantF(0, c.data(), s_constCount)))
+        if (SUCCEEDED(s_constPixel ? d.device->GetPixelShaderConstantF(0, c.data(), s_constCount)
+                                   : d.device->GetVertexShaderConstantF(0, c.data(), s_constCount)))
             for (long i = 0; i < s_constCount; i++)
             {
                 char row[128];
@@ -381,6 +388,7 @@ private:
     static inline CommandPipe::RequestPtr s_constRequest;
     static inline std::string s_constShader;
     static inline long s_constCount, s_constSkip;
+    static inline bool s_constPixel;
     static inline CommandPipe::RequestPtr s_texRequest;
     static inline std::string s_texShader, s_texPrefix;
     static inline long s_texStages;
