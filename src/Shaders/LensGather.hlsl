@@ -7,7 +7,8 @@
 // covers, over the disc's area. For an even radius these shares add up to exactly 1.
 //
 //   COLOR0  color * coverage, coverage
-//   COLOR1  the average radius of what landed here, for LensSmooth.hlsl
+//   COLOR1  red: the average radius of what landed here, for the passes after this. Green: how close the
+//           nearest out-of-focus part is, 1 = here, 0 = its blur radius away or further
 //
 // Compile with tools/compile_shaders.py, which writes LensGather.ps.h.
 
@@ -55,6 +56,7 @@ Output main(float2 uv : TEXCOORD0)
         float share = Share(ownRadius, 0, edge * edge);
         float4 sum = own * share;
         float radiusSum = own.a * share * ownRadius;
+        float closeness = own.a;
         float sharp = (1 - own.a) * share;  // the part of this pixel's own disc that is in focus
 
         [loop] for (int ring = 1; ring <= Rings; ring++)
@@ -73,6 +75,7 @@ Output main(float2 uv : TEXCOORD0)
                 float w = Share(r, from, to) / PerRing;
                 sum += w * s;
                 radiusSum += w * s.a * r;
+                closeness = max(closeness, s.a * saturate(1 - middle / r));
                 sharp += Share(ownRadius, from, to) / PerRing * (1 - s.a);
             }
         }
@@ -81,7 +84,7 @@ Output main(float2 uv : TEXCOORD0)
         // the background shows only as far as this pixel's own disc reaches it.
         float coverage = saturate(lerp(sum.a, max(sum.a, 1 - sharp), own.a));
         o.layer = float4(sum.rgb / max(sum.a, 0.0001), 1) * coverage;
-        o.radius = radiusSum / max(sum.a, 0.0001);
+        o.radius = float4(radiusSum / max(sum.a, 0.0001), closeness, 0, 0);
     }
     return o;
 }

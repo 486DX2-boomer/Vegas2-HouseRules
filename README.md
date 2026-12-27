@@ -257,7 +257,8 @@ part of the gun below the screen center is taken as the front sight, and parts n
 difference between 1/distance and 1/focus distance, as in a camera. Focal length and aperture would only
 scale that same number, so there is one strength setting. The blurred parts are spread in a layer of their
 own over the sharp scene, so their edges are soft too. The game never draws what the gun hides, so the scene
-behind those edges is filled in from the colors around them. It costs about 0.8 ms a frame while aiming, at
+behind those edges is filled in from the colors around them, and the real background eases into
+that, except around the aiming point, so the gun's outline doesn't show in it. It costs about 0.9 ms a frame while aiming, at
 2560x1440 on the development PC.
 
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45

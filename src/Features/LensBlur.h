@@ -14,8 +14,9 @@
 //   reach
 //   gather      each out-of-focus pixel spread over a disc of its own radius
 //   smooth      evens out the gather's sample pattern
-//   composite   the layer over the scene, in the scene's own color target; the filled-in background
-//               replaces the parts' sharp originals
+//   backdrop    the filled-in background, softened, so that the parts' outlines don't show in it
+//   composite   the layer over the scene, in the scene's own color target; the backdrop replaces the
+//               parts' sharp originals, and the real background eases into it around them
 //
 // The blur radius is strength * RadiusScale * (1 / depth - 1 / focus), as a lens has it: depth and focus
 // in Unreal units, the radius in pixels at 1440 lines, scaled with the screen's height. A lens's focal
@@ -25,6 +26,7 @@
 // (ScreenPass::SavedState).
 #pragma once
 #include "../Core/ScreenPass.h"
+#include "../Shaders/LensBackdrop.ps.h"
 #include "../Shaders/LensComposite.ps.h"
 #include "../Shaders/LensFillDown.ps.h"
 #include "../Shaders/LensFillUp.ps.h"
@@ -46,13 +48,16 @@ inline constexpr float RadiusScale = 240.0f;  // at strength 1
 inline constexpr float MaxRadius = 40.0f;     // pixels at ReferenceHeight
 // The largest radius in half-size pixels, whatever the resolution: LensReach.hlsl's TileReach allows it.
 inline constexpr float MaxLensRadius = 32.0f;
+// Around the aiming point the background stays as it is, or the view through a small rear sight would blur:
+// fully up to the first distance from the screen's center, less up to the second (pixels at ReferenceHeight).
+inline constexpr float ClearRadius = 24.0f, ClearEnd = 56.0f;
 inline constexpr UINT TileSize = 8;  // LensReach.hlsl's
 inline constexpr int FillLevels = 6;  // half size and five smaller ones, down to 1/64
 
 // Created on first use and kept: they survive device resets.
 struct Programs
 {
-    IDirect3DPixelShader9 *near_, *sharp, *fillDown, *fillUp, *tiles, *reach, *gather, *smooth, *composite;
+    IDirect3DPixelShader9 *near_, *sharp, *fillDown, *fillUp, *tiles, *reach, *gather, *smooth, *backdrop, *composite;
     bool failed;
 };
 inline Programs g_programs;
@@ -64,7 +69,8 @@ struct Targets
     UINT width, height;
     IDirect3DTexture9 *layer, *layerRadius;    // near's
     IDirect3DTexture9 *spread, *spreadRadius;  // gather's
-    IDirect3DTexture9* smoothed;
+    IDirect3DTexture9 *smoothed, *smoothedRadius;
+    IDirect3DTexture9* backdrop;
     IDirect3DTexture9 *tiles, *reach;
     IDirect3DTexture9* fill[FillLevels];
 };
@@ -73,7 +79,8 @@ inline Targets g_targets;
 inline void ReleaseTargets()
 {
     Targets& t = g_targets;
-    for (IDirect3DTexture9** p : { &t.layer, &t.layerRadius, &t.spread, &t.spreadRadius, &t.smoothed, &t.tiles, &t.reach })
+    for (IDirect3DTexture9** p : { &t.layer, &t.layerRadius, &t.spread, &t.spreadRadius, &t.smoothed,
+                                   &t.smoothedRadius, &t.backdrop, &t.tiles, &t.reach })
         SafeRelease(*p);
     for (IDirect3DTexture9*& p : t.fill)
         SafeRelease(p);
@@ -92,7 +99,7 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
                !create(LensFillDownPS, &p.fillDown) || !create(LensFillUpPS, &p.fillUp) ||
                !create(LensTilesPS, &p.tiles) || !create(LensReachPS, &p.reach) ||
                !create(LensGatherPS, &p.gather) || !create(LensSmoothPS, &p.smooth) ||
-               !create(LensCompositePS, &p.composite);
+               !create(LensBackdropPS, &p.backdrop) || !create(LensCompositePS, &p.composite);
     if (p.failed)
         Warn("lens blur: couldn't create its shaders, nothing is blurred");
     return !p.failed;
@@ -112,7 +119,8 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
     const D3DFORMAT format = D3DFMT_A16B16G16R16F;  // for all: targets set together need the same depth
     UINT hw = Divided(w, 2), hh = Divided(h, 2);
     bool ok = true;
-    for (IDirect3DTexture9** p : { &t.layer, &t.layerRadius, &t.spread, &t.spreadRadius, &t.smoothed })
+    for (IDirect3DTexture9** p : { &t.layer, &t.layerRadius, &t.spread, &t.spreadRadius, &t.smoothed,
+                                   &t.smoothedRadius, &t.backdrop })
         ok = ok && CreateTarget(device, hw, hh, format, p);
     for (IDirect3DTexture9** p : { &t.tiles, &t.reach })
         ok = ok && CreateTarget(device, Divided(hw, TileSize), Divided(hh, TileSize), format, p);
@@ -204,11 +212,16 @@ inline void Draw(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     SetSampler(device, 1, t.layerRadius, true);
     SetSampler(device, 2, t.reach, true);
     Pass(d, p.gather, hw, hh);
-    SetTarget(device, 1, nullptr);
     SetTarget(device, 0, t.smoothed);
+    SetTarget(device, 1, t.smoothedRadius);
     SetSampler(device, 0, t.spread, true);
-    SetSampler(device, 1, t.spreadRadius, false);
+    SetSampler(device, 1, t.spreadRadius, true);
     Pass(d, p.smooth, hw, hh);
+    SetTarget(device, 1, nullptr);
+    SetTarget(device, 0, t.backdrop);
+    SetSampler(device, 0, t.fill[1], true);
+    SetSampler(device, 1, t.smoothedRadius, false);
+    Pass(d, p.backdrop, hw, hh);
 
     // Into the scene.
     texelOf(w, h);
@@ -217,7 +230,10 @@ inline void Draw(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     SetSampler(device, 1, mask, false);
     SetSampler(device, 2, focus, false);
     SetSampler(device, 3, depth, false);
-    SetSampler(device, 4, t.fill[0], true);
+    SetSampler(device, 4, t.backdrop, true);
+    SetSampler(device, 5, t.smoothedRadius, true);
+    const float aim[4] = { w * ReferenceHeight / h, ReferenceHeight, ClearRadius, ClearEnd };
+    device->SetPixelShaderConstantF(2, aim, 1);
     device->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
     device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
     device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
