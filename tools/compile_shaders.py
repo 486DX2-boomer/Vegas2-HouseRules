@@ -14,7 +14,7 @@ SHADERS = {"LaserBeam": "ps_3_0", "ReflexDot": "ps_3_0", "ScreenQuad": "vs_3_0",
            "RearSightPrepare": "ps_3_0", "RearSightGather": "ps_3_0", "RearSightComposite": "ps_3_0",
            "CrosshairReticle": "ps_3_0", "ChevronReticle": "ps_3_0", "ScopeGlass": "ps_3_0",
            "AmbientOcclusion": "ps_3_0", "AmbientOcclusionBlur": "ps_3_0", "AmbientOcclusionComposite": "ps_3_0",
-           "CaptionText": "ps_3_0"}
+           "CaptionText": "ps_3_0", "ShadowEdgeSpread": "ps_3_0"}
 
 
 class Blob:

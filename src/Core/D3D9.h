@@ -14,9 +14,12 @@ namespace D3D9
 // IDirect3DDevice9 vtable indices
 inline constexpr int Reset = 16;
 inline constexpr int Present = 17;
+inline constexpr int SetRenderTarget = 37;
 inline constexpr int SetTexture = 65;
+inline constexpr int DrawPrimitive = 81;
 inline constexpr int DrawIndexedPrimitive = 82;
 inline constexpr int DrawPrimitiveUP = 83;
+inline constexpr int DrawIndexedPrimitiveUP = 84;
 inline constexpr int CreatePixelShader = 106;
 inline constexpr int SetPixelShader = 107;
 inline constexpr int MethodCount = 119;

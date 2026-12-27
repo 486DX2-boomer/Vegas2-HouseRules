@@ -44,6 +44,10 @@ inline constexpr size_t PawnGuess = 0x5F0;
 
 inline constexpr const char* Class = "PlayerController";
 inline constexpr const char* HudProperty = "myHUD";                // ObjectProperty
+// Scenes the player only watches, like the prologue's opening, put the controller in its PlayerCinematic
+// state: walking and looking around work, but weapon, aiming and action buttons are ignored. The
+// controller's event R6PlayerController.ClientToggleCinematicMode(BOOL bEnable) starts and ends that.
+inline constexpr const char* ToggleCinematicFunction = "ClientToggleCinematicMode";
 // The cheat manager, which runs R6CheatManager's exec functions, is None in the shipped game.
 // Its class is CheatClass (R6CheatManager). The way to create one is stripped from this build:
 // there is no EnableCheats command, and AddCheats (`CheatManager = new(Self) CheatClass`) compiles

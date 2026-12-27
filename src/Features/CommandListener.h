@@ -9,6 +9,7 @@
 //   help           every command's usage
 //   exec COMMAND   a console command, exactly as typed at the game's console; replies with its output
 //   state          map, position, view rotation, weapon and ammo
+//   cinematic 0|1  end or start cinematic mode, which locks the player's weapon and action buttons
 #pragma once
 #include "../Core/CommandPipe.h"
 #include "../Core/Feature.h"
@@ -272,6 +273,22 @@ private:
                               });
         CommandPipe::Register("state", "state  (map, location, rotation, weapon, ammo)",
                               [](const CommandPipe::RequestPtr& r) { r->Reply(State()); });
+        CommandPipe::Register("cinematic", "cinematic 0|1  (end or start cinematic mode, which locks the player's "
+                                           "weapon and action buttons)",
+                              [](const CommandPipe::RequestPtr& r) {
+                                  using namespace Vegas2::Actors::PlayerController;
+                                  std::string error;
+                                  if (r->args.size() != 1 || (r->args[0] != "0" && r->args[0] != "1"))
+                                  {
+                                      r->Fail("usage: cinematic 0|1");
+                                      return;
+                                  }
+                                  uint32_t enable = r->args[0] == "1";
+                                  if (Call(LocalController(), Vegas2::Actors::R6PlayerController::Class, ToggleCinematicFunction, &enable, sizeof(enable), error))
+                                      r->Reply(CommandPipe::Json());
+                                  else
+                                      r->Fail("%s", error.c_str());
+                              });
     }
 
     // An FOutputDevice for StaticConstructObject's errors that discards them: every virtual is

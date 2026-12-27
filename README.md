@@ -35,6 +35,7 @@ get a fresh one.
 | `[Controller] SmoothAiming` | `1` | Keep the small stick movements the game rounds away, so slow aiming works through scopes. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
 | `[ReflectionFix] Enabled` | `1` | Removes the black, shimmering pixels along the Desert Eagle's edges. |
+| `[ShadowEdgeFix] Enabled` | `1` | Removes the dashed, bright lines along the outlines of characters and objects in shadow. |
 | `[HeadMotionFix] Enabled` | `1` | Stops characters' heads and eyes from twitching at high frame rates. |
 | `[HeadMotionFix] Rate` | `30` | Head and eye movement steps per second, 15 - 120. 30 = as on the consoles, 60 = as in the original game at 60 fps. Always shown smoothly. |
 | `[RopeFix] Enabled` | `1` | Stops ropes, cables and strip curtains from jittering at high frame rates, and hanging ropes from bobbing up and down. |
@@ -152,15 +153,17 @@ without anyone at the keyboard. Single player only.
 | `hr.py cover [take | leave | peek left|right|up [aim] | ready]` | Take cover (holds the take-cover button until `leave`, or until the real button is pressed), lean or peek out, go back behind cover, leave; replies with the cover state. Aim and fire from cover with `exec NextScope` and `exec StartFire` / `exec StopFire`. |
 | `hr.py pad [plug SLOT | unplug | real | hold BUTTONS [MS] | stick LX LY RX RY [MS] | option 0|1]` | The controller option, the slot in use and the vibration sent; simulate a controller in a slot, or none (`real` goes back to the real ones), press its buttons, move its sticks, or set the option. |
 | `hr.py rearsight` | The rear sight blur: how far it has faded in (0 at the hip, 1 aimed in), its focus distance (Unreal units), and whether a scope reticle was masked. |
-| `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`up` marks the game's full-screen passes), blending, render target and count. |
-| `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format and size. |
+| `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`call` is the draw method if it isn't DrawIndexedPrimitive: `up` marks the game's full-screen passes; `write` the color channels written, 1 2 4 8 = R G B A), blending, render target and count. |
+| `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format, size and filtering (`D3DTEXTUREFILTERTYPE` numbers). |
 | `hr.py vsconstants PS [COUNT] [SKIP]` | At the next draw with pixel shader `PS` (after skipping SKIP of them), its vertex shader (size and hash; the bytecode is saved to `Binaries\Screenshotss_<hash>.bin`) and its vertex shader constants c0 .. c(COUNT-1) (default 32). |
 | `hr.py psconstants PS [COUNT] [SKIP]` | The same, with the pixel shader's constants instead. |
+| `hr.py states PS [SKIP]` | Every render state and sampler state at the next draw with pixel shader `PS`, by their D3D9 numbers. |
 | `hr.py motionblur` | The motion blur fix: how many frames of camera movement the last frame's blur covers, and the average frame time (ms). |
 | `hr.py ao [show 0\|1]` | Ambient occlusion: whether it was drawn, or why not. `show 1` shows the occlusion alone. |
 | `hr.py voices [N]` / `hr.py voices show 0\|1` / `hr.py voices style hud\|debug` / `hr.py voices names 0\|1` / `hr.py voices wordless 0\|1` / `hr.py voices split 0\|1` / `hr.py voices say CUE SECONDS` | The last N voice lines (default 20): cue, speaker, when it started, how long it played / caption playing voice lines on the screen, from `subtitles/English.tsv`, or by cue name if not transcribed (on by default) / the captions' look: like the game's objective messages (`hud`, the default), or plain with cue names (`debug`) / show the cue name under each caption (on in the debug style) / show crying, screams and dying too (off by default) / show long captions in parts of at most two rows, in time with the voice (`subtitles/splits.tsv`; on by default) / caption a pretend line, to try the layout. |
 | `hr.py videos` | The videos opened so far: name, whether it has timed captions (`subtitles/videos.tsv`), whether it is still open, frame and time. |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
+| `hr.py cinematic 0\|1` | End or start cinematic mode, which locks the player's weapon and action buttons, e.g. after teleporting out of the prologue's opening. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |
 
@@ -213,6 +216,17 @@ behavior; stair speed is then 340 u/s at any frame rate.
 smallest level (1x1) is black, and the GPU samples that level wherever the gun's normal map changes
 sharply, which leaves hard black pixels that shimmer as the gun moves. The fix fills the 1x1 level
 of any cube map with this flaw with the average color of the level above it.
+
+**Shadow edges** (`src/Features/ShadowEdgeFix.h`). The game collects its shadows in a mask the size of
+the screen, looking up each pixel's place in a shadow map or in a picture projected by a light. The GPU
+picks how much of that texture to average by comparing neighboring pixels, and across an outline those
+are far apart, so the pixels there get light from somewhere else: dashed, bright lines around anything in
+shadow. The fix looks up single points instead. Anti-aliasing adds dots of its own, because the mask has one
+value for a pixel that shows two objects; with it on, a pass over the mask spreads the shadow of the nearer
+object by a pixel. It costs about 0.3 - 0.7 ms a frame at 2560x1440 on the development PC.
+With the fix on, some textures also look very slightly sharper. Changing the texture filter and putting it
+back is enough to cause that, although every setting reads the same afterwards; the graphics driver is the
+likely reason, but that isn't proven.
 
 **Head motion** (`src/Features/HeadMotionFix.h`). Characters' heads and eyes are moved by a
 simulation that advances one step per frame without looking at the time, so at 250 fps their eyes

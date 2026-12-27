@@ -18,6 +18,9 @@
 //               (default 32).
 //   psconstants PS [COUNT] [SKIP]
 //               the same, with the pixel shader's constants instead.
+//   states PS [SKIP]
+//               at the same draw, replies with every render state and the sampler states of stages
+//               0 - 15, as D3DRENDERSTATETYPE / D3DSAMPLERSTATETYPE number : value.
 //
 // Records through D3D9Draws' observer on the render thread, which also sends the reply.
 #pragma once
@@ -44,6 +47,9 @@ public:
         CommandPipe::Register("psconstants", "psconstants PS [COUNT] [SKIP]  (like vsconstants, with the pixel shader's "
                                              "constants)",
                               [](const CommandPipe::RequestPtr& r) { StartConstants(r, true); });
+        CommandPipe::Register("states", "states PS [SKIP]  (every render and sampler state at the next draw with pixel "
+                                        "shader PS, after skipping SKIP)",
+                              [](const CommandPipe::RequestPtr& r) { StartStates(r); });
         return true;
     }
 
@@ -66,7 +72,8 @@ private:
     {
         IDirect3DPixelShader9* shader;
         UINT  vertices, triangles;
-        bool  up;        // DrawPrimitiveUP
+        D3D9Draws::Call call;
+        DWORD write;     // color channels written, D3DCOLORWRITEENABLE_*
         DWORD src, dst;  // 0, 0 = no blending
         D3DFORMAT target;
         UINT  width, height;
@@ -122,16 +129,17 @@ private:
             target->GetDesc(&rt);
             target->Release();
         }
-        bool up = d.vertexData != nullptr;
+        DWORD write = 0;
+        d.device->GetRenderState(D3DRS_COLORWRITEENABLE, &write);
         Entry* found = nullptr;
         for (Entry& e : s_entries)
-            if (e.shader == shader && e.vertices == d.numVertices && e.triangles == d.primCount && e.up == up &&
+            if (e.shader == shader && e.vertices == d.numVertices && e.triangles == d.primCount && e.call == d.call && e.write == write &&
                 e.src == src && e.dst == dst && e.target == rt.Format && e.width == rt.Width && e.height == rt.Height)
                 found = &e;
         if (found)
             found->count++;
         else
-            s_entries.push_back({ shader, d.numVertices, d.primCount, up, src, dst, rt.Format, rt.Width, rt.Height, 1 });
+            s_entries.push_back({ shader, d.numVertices, d.primCount, d.call, write, src, dst, rt.Format, rt.Width, rt.Height, 1 });
         if (--s_remaining == 0)
             Finish();
     }
@@ -144,8 +152,10 @@ private:
         {
             CommandPipe::Json j;
             j.Str("ps", ShaderId(e.shader));
-            if (e.up)
-                j.Bool("up", true);
+            static const char* const Calls[] = { "", "plain", "up", "indexed up" };
+            if (e.call != D3D9Draws::Call::Indexed)
+                j.Str("call", Calls[(int)e.call]);
+            j.Int("write", e.write);
             j.Int("vertices", e.vertices)
                 .Int("triangles", e.triangles)
                 .Str("blend", e.src ? std::to_string(e.src) + "," + std::to_string(e.dst) : "")
@@ -301,6 +311,12 @@ private:
                 if (!error.empty())
                     j.Str("error", error);
                 texture->Release();
+                DWORD min = 0, mag = 0, mip = 0, anisotropy = 0;
+                d.device->GetSamplerState(stage, D3DSAMP_MINFILTER, &min);
+                d.device->GetSamplerState(stage, D3DSAMP_MAGFILTER, &mag);
+                d.device->GetSamplerState(stage, D3DSAMP_MIPFILTER, &mip);
+                d.device->GetSamplerState(stage, D3DSAMP_MAXANISOTROPY, &anisotropy);
+                j.Int("min", min).Int("mag", mag).Int("mip", mip).Int("anisotropy", anisotropy);
             }
             list += (list.empty() ? "" : ",") + j.Object();
         }
@@ -337,12 +353,64 @@ private:
         D3D9Draws::SetObserver(&Observe);
     }
 
+    // Game thread.
+    static void StartStates(const CommandPipe::RequestPtr& r)
+    {
+        long skip = r->args.size() > 1 ? strtol(r->args[1].c_str(), nullptr, 10) : 0;
+        if (r->args.empty() || r->args.size() > 2 || skip < 0)
+        {
+            r->Fail("usage: states PS [SKIP]");
+            return;
+        }
+        if (s_request || s_texRequest || s_constRequest)
+        {
+            r->Fail("already recording");
+            return;
+        }
+        s_constShader = r->args[0];
+        s_constCount = 0;  // states, not constants
+        s_constSkip = skip;
+        s_constRequest = r;
+        D3D9Draws::SetObserver(&Observe);
+    }
+
+    // Render thread.
+    static void ReplyStates(IDirect3DDevice9* device)
+    {
+        CommandPipe::Json render, samplers;
+        for (DWORD s = D3DRS_ZENABLE; s <= D3DRS_BLENDOPALPHA; s++)
+        {
+            DWORD value = 0;
+            if (SUCCEEDED(device->GetRenderState((D3DRENDERSTATETYPE)s, &value)))
+                render.Int(std::to_string(s).c_str(), value);
+        }
+        for (DWORD stage = 0; stage < 16; stage++)
+        {
+            CommandPipe::Json j;
+            for (DWORD s = D3DSAMP_ADDRESSU; s <= D3DSAMP_DMAPOFFSET; s++)
+            {
+                DWORD value = 0;
+                device->GetSamplerState(stage, (D3DSAMPLERSTATETYPE)s, &value);
+                j.Int(std::to_string(s).c_str(), value);
+            }
+            samplers.Raw(std::to_string(stage).c_str(), j.Object());
+        }
+        CommandPipe::RequestPtr r = s_constRequest;
+        s_constRequest = nullptr;
+        r->Reply(CommandPipe::Json().Raw("render", render.Object()).Raw("samplers", samplers.Object()));
+    }
+
     // Render thread.
     static void ObserveConstants(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
     {
         if (ShaderId(shader) != s_constShader || s_constSkip-- > 0)
             return;
         D3D9Draws::SetObserver(nullptr);
+        if (!s_constCount)
+        {
+            ReplyStates(d.device);
+            return;
+        }
         std::string vs = "none";
         IDirect3DVertexShader9* vertexShader = nullptr;
         if (SUCCEEDED(d.device->GetVertexShader(&vertexShader)) && vertexShader)

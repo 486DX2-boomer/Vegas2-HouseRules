@@ -202,3 +202,46 @@ inline constexpr float HeatDistortionStrength = 1.3f;
 inline constexpr float HeatDistortionScale = 1.8f;
 // Night vision's, for comparison: 0.5 and 1.12.
 }  // namespace Vegas2::Rendering::PostProcessParam
+
+// The shadow mask, the buffer the shadows are multiplied into (see the order of a frame): each color
+// channel belongs to one light. Two kinds of shaders draw into it, and both find a pixel's place in the
+// world from the depth pass, then look that place up in a texture:
+//
+//   shadow projection   compares the pixel with a shadow map, 1 to 16 times around its place. Listed are
+//                       the variants for shadow maps the graphics card compares itself
+//                       (HWShadowDepthTexture, a depth texture)
+//   light function      a picture projected from the light, like the shape of a window, for the light and
+//                       shade of fixed lights: a full-screen DrawIndexedPrimitiveUP for each light. Each
+//                       of these materials has its own shader (they have a ScreenToLight constant); listed
+//                       are all of those in the game's files
+//
+// The lookups leave the graphics card to work out the size of a pixel in the texture from the
+// neighbors in its 2x2 block. Where an outline runs through a block, that size is the distance from the
+// near object to the background, so mipmaps and the anisotropic filter average a large part of the
+// texture. The block's pixels then get light from somewhere else: a dashed, bright line along the outline.
+namespace Vegas2::Rendering::ShadowMask
+{
+struct Shader
+{
+    uint32_t size;
+    uint64_t hash;
+};
+inline constexpr Shader Shaders[] = {
+    // Shadow projection
+    { 1424, 0xf630f02285924ef2ull },  // 1 sample
+    { 1644, 0x099c780f7c7569a1ull },  // 4
+    { 1960, 0x7cf58f7121c72dfaull },  // 9
+    { 2424, 0x5ead81b4b9fde1a6ull },  // 16
+    // Light functions
+    { 668, 0x72c8d5f90ed182a6ull },
+    { 680, 0xa930da0aca5ad1e5ull },
+    { 684, 0x2954b203da4e1ed6ull },
+    { 684, 0x3f24d14d0fec16fcull },
+    { 716, 0x5d83187fa51c9ffeull },
+    { 716, 0xdf3d3733f67fae56ull },
+    { 748, 0x5656f7254b26c38eull },
+    { 768, 0xdbe026a7d43f3dafull },
+    { 868, 0x18241f647bd91decull },
+};
+inline constexpr uint32_t Samplers = 3;  // the most textures one of them reads, the depth pass included
+}  // namespace Vegas2::Rendering::ShadowMask

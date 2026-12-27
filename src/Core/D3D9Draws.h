@@ -1,11 +1,11 @@
 // Shared Direct3D draw hooks, for features that change how particular game draws are rendered.
 //
-// MinHook hooks a function only once, so the device's SetPixelShader, CreatePixelShader,
-// DrawIndexedPrimitive and DrawPrimitiveUP are hooked here, once, for every feature. A feature
+// MinHook hooks a function only once, so the device's SetPixelShader, CreatePixelShader and its four
+// draw methods are hooked here, once, for every feature. A feature
 // registers a handler for a game pixel shader, identified by its bytecode (size and FNV-1a 64
 // hash, see D3D9::ShaderHash), and the handler is called in place of every draw made with that
-// shader bound: the game's meshes are DrawIndexedPrimitive calls, its full-screen passes (bloom,
-// post-processing) DrawPrimitiveUP calls. Other draws pass straight through.
+// shader bound: most of the game's meshes are DrawIndexedPrimitive calls, its full-screen passes
+// (bloom, post-processing) DrawPrimitiveUP calls. Other draws pass straight through.
 //
 //   Register   at Install: the shader and its handler. Handlers stay registered; a feature that
 //              is switched off has its handler draw as the game would (Draw::Original).
@@ -23,6 +23,9 @@
 //   OnPresent  at Install: a function called on the render thread just before each finished frame is
 //              shown, in the order registered. It draws between its own BeginScene and EndScene.
 //
+//   OnTarget   at Install: a function called on the render thread before the first render target changes,
+//              with the surface it changes to. It may draw into the target that is still set.
+//
 // Handlers run on the render thread, inside the game's draw call. Debug tools can also watch
 // every draw with SetObserver.
 #pragma once
@@ -37,16 +40,27 @@ namespace Detail
 struct Registration;
 }
 
-// One DrawIndexedPrimitive, or one DrawPrimitiveUP (vertexData set), with the game's arguments.
+enum class Call
+{
+    Indexed,    // DrawIndexedPrimitive
+    Plain,      // DrawPrimitive: startIndex is the first vertex
+    UP,         // DrawPrimitiveUP
+    IndexedUP,  // DrawIndexedPrimitiveUP
+};
+
+// One draw call, with the game's arguments. Those its method doesn't take are 0.
 struct Draw
 {
     IDirect3DDevice9* device;
     D3DPRIMITIVETYPE  type;
     INT               baseVertex;
     UINT              minIndex, numVertices, startIndex, primCount;
-    const void*       vertexData;    // DrawPrimitiveUP only: the vertices
-    UINT              vertexStride;  // DrawPrimitiveUP only
+    const void*       vertexData;    // the UP methods only: the vertices
+    UINT              vertexStride;  // the UP methods only
     const Detail::Registration* next;  // the shader's next handler, or nullptr
+    Call              call;
+    const void*       indexData;    // DrawIndexedPrimitiveUP only
+    D3DFORMAT         indexFormat;  // DrawIndexedPrimitiveUP only
 
     // The draw as the game made it, or as the shader's next handler makes it.
     HRESULT Original() const;
@@ -69,6 +83,10 @@ typedef HRESULT(WINAPI* SetPixelShader_t)(IDirect3DDevice9*, IDirect3DPixelShade
 typedef HRESULT(WINAPI* CreatePixelShader_t)(IDirect3DDevice9*, const DWORD*, IDirect3DPixelShader9**);
 typedef HRESULT(WINAPI* DrawIndexedPrimitive_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, INT, UINT, UINT, UINT, UINT);
 typedef HRESULT(WINAPI* DrawPrimitiveUP_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, UINT, const void*, UINT);
+typedef HRESULT(WINAPI* DrawPrimitive_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, UINT, UINT);
+typedef HRESULT(WINAPI* DrawIndexedPrimitiveUP_t)(IDirect3DDevice9*, D3DPRIMITIVETYPE, UINT, UINT, UINT, const void*,
+                                                  D3DFORMAT, const void*, UINT);
+typedef HRESULT(WINAPI* SetRenderTarget_t)(IDirect3DDevice9*, DWORD, IDirect3DSurface9*);
 typedef HRESULT(WINAPI* Reset_t)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
 typedef HRESULT(WINAPI* Present_t)(IDirect3DDevice9*, const RECT*, const RECT*, HWND, const RGNDATA*);
 
@@ -86,7 +104,7 @@ struct MeshRegistration
 inline MeshRegistration g_meshes[8];
 inline volatile LONG g_meshCount;  // entries of g_meshes in use; written before it's raised
 
-inline Registration g_registered[24];
+inline Registration g_registered[64];
 inline volatile LONG g_count;       // entries of g_registered in use; written before it's raised
 inline volatile LONG g_generation;  // raised by Register: the render thread then forgets the cache
 
@@ -94,12 +112,17 @@ inline FunctionHook<SetPixelShader_t>       g_setPixelShader;
 inline FunctionHook<CreatePixelShader_t>    g_createPixelShader;
 inline FunctionHook<DrawIndexedPrimitive_t> g_drawIndexedPrimitive;
 inline FunctionHook<DrawPrimitiveUP_t>      g_drawPrimitiveUP;
+inline FunctionHook<DrawPrimitive_t>        g_drawPrimitive;
+inline FunctionHook<DrawIndexedPrimitiveUP_t> g_drawIndexedPrimitiveUP;
 inline FunctionHook<Reset_t>                g_reset;
 inline void (*g_resetHandlers[8])();
 inline volatile LONG g_resetCount;
 inline FunctionHook<Present_t>              g_present;
 inline void (*g_presentHandlers[8])(IDirect3DDevice9*);
 inline volatile LONG g_presentCount;
+inline FunctionHook<SetRenderTarget_t>      g_setRenderTarget;
+inline void (*g_targetHandlers[8])(IDirect3DDevice9*, IDirect3DSurface9*);
+inline volatile LONG g_targetCount;
 inline Observer volatile g_observer;
 inline int  g_refs;
 inline bool g_hooked;
@@ -227,10 +250,41 @@ inline HRESULT WINAPI DrawPrimitiveUP(IDirect3DDevice9* device, D3DPRIMITIVETYPE
                                       const void* vertexData, UINT vertexStride)
 {
     if (Observer observer = g_observer)
-        observer(Draw{ device, type, 0, 0, 0, 0, primCount, vertexData, vertexStride }, g_current);
+        observer(Draw{ device, type, 0, 0, 0, 0, primCount, vertexData, vertexStride, nullptr, Call::UP }, g_current);
     if (const Registration* r = g_currentHandler)
-        return r->handler(Draw{ device, type, 0, 0, 0, 0, primCount, vertexData, vertexStride, After(r) });
+        return r->handler(Draw{ device, type, 0, 0, 0, 0, primCount, vertexData, vertexStride, After(r), Call::UP });
     return g_drawPrimitiveUP.Original()(device, type, primCount, vertexData, vertexStride);
+}
+
+inline HRESULT WINAPI DrawPrimitive(IDirect3DDevice9* device, D3DPRIMITIVETYPE type, UINT startVertex,
+                                    UINT primCount)
+{
+    Draw d{ device, type, 0, 0, 0, startVertex, primCount, nullptr, 0, nullptr, Call::Plain };
+    if (Observer observer = g_observer)
+        observer(d, g_current);
+    if (const Registration* r = g_currentHandler)
+    {
+        d.next = After(r);
+        return r->handler(d);
+    }
+    return g_drawPrimitive.Original()(device, type, startVertex, primCount);
+}
+
+inline HRESULT WINAPI DrawIndexedPrimitiveUP(IDirect3DDevice9* device, D3DPRIMITIVETYPE type, UINT minIndex,
+                                             UINT numVertices, UINT primCount, const void* indexData,
+                                             D3DFORMAT indexFormat, const void* vertexData, UINT vertexStride)
+{
+    Draw d{ device, type, 0, minIndex, numVertices, 0, primCount, vertexData, vertexStride, nullptr,
+            Call::IndexedUP, indexData, indexFormat };
+    if (Observer observer = g_observer)
+        observer(d, g_current);
+    if (const Registration* r = g_currentHandler)
+    {
+        d.next = After(r);
+        return r->handler(d);
+    }
+    return g_drawIndexedPrimitiveUP.Original()(device, type, minIndex, numVertices, primCount, indexData,
+                                               indexFormat, vertexData, vertexStride);
 }
 
 inline HRESULT WINAPI Reset(IDirect3DDevice9* device, D3DPRESENT_PARAMETERS* parameters)
@@ -248,10 +302,21 @@ inline HRESULT WINAPI Present(IDirect3DDevice9* device, const RECT* src, const R
     return g_present.Original()(device, src, dst, window, dirty);
 }
 
+inline HRESULT WINAPI SetRenderTarget(IDirect3DDevice9* device, DWORD index, IDirect3DSurface9* surface)
+{
+    if (index == 0 && surface)
+        for (LONG i = 0; i < g_targetCount; i++)
+            g_targetHandlers[i](device, surface);
+    return g_setRenderTarget.Original()(device, index, surface);
+}
+
 inline void RemoveHooks()
 {
+    g_setRenderTarget.Remove();
     g_present.Remove();
     g_reset.Remove();
+    g_drawIndexedPrimitiveUP.Remove();
+    g_drawPrimitive.Remove();
     g_drawPrimitiveUP.Remove();
     g_drawIndexedPrimitive.Remove();
     g_setPixelShader.Remove();
@@ -268,10 +333,19 @@ inline HRESULT Draw::Original() const
         d.next = Detail::After(next);
         return next->handler(d);
     }
-    if (vertexData)
+    switch (call)
+    {
+    case Call::Plain:
+        return Detail::g_drawPrimitive.Original()(device, type, startIndex, primCount);
+    case Call::UP:
         return Detail::g_drawPrimitiveUP.Original()(device, type, primCount, vertexData, vertexStride);
-    return Detail::g_drawIndexedPrimitive.Original()(device, type, baseVertex, minIndex, numVertices, startIndex,
-                                                     primCount);
+    case Call::IndexedUP:
+        return Detail::g_drawIndexedPrimitiveUP.Original()(device, type, minIndex, numVertices, primCount, indexData,
+                                                           indexFormat, vertexData, vertexStride);
+    default:
+        return Detail::g_drawIndexedPrimitive.Original()(device, type, baseVertex, minIndex, numVertices, startIndex,
+                                                         primCount);
+    }
 }
 
 inline HRESULT Draw::DrawPrimitiveUP(D3DPRIMITIVETYPE t, UINT count, const void* data, UINT stride) const
@@ -341,6 +415,21 @@ inline bool OnReset(void (*handler)())
 }
 
 // False if the table is full.
+inline bool OnTarget(void (*handler)(IDirect3DDevice9*, IDirect3DSurface9*))
+{
+    using namespace Detail;
+    LONG i = g_targetCount;
+    if (i >= (LONG)(sizeof(g_targetHandlers) / sizeof(g_targetHandlers[0])))
+    {
+        Warn("d3d9: too many render target handlers");
+        return false;
+    }
+    g_targetHandlers[i] = handler;
+    InterlockedExchange(&g_targetCount, i + 1);
+    return true;
+}
+
+// False if the table is full.
 inline bool OnPresent(void (*handler)(IDirect3DDevice9*))
 {
     using namespace Detail;
@@ -377,11 +466,19 @@ inline bool Acquire()
                                                 (void*)&DrawIndexedPrimitive, "DrawIndexedPrimitive") &&
                   g_drawPrimitiveUP.Create(D3D9::Method(device, D3D9::DrawPrimitiveUP), (void*)&DrawPrimitiveUP,
                                            "DrawPrimitiveUP") &&
+                  g_drawPrimitive.Create(D3D9::Method(device, D3D9::DrawPrimitive), (void*)&DrawPrimitive,
+                                         "DrawPrimitive") &&
+                  g_drawIndexedPrimitiveUP.Create(D3D9::Method(device, D3D9::DrawIndexedPrimitiveUP),
+                                                  (void*)&DrawIndexedPrimitiveUP, "DrawIndexedPrimitiveUP") &&
                   g_reset.Create(D3D9::Method(device, D3D9::Reset), (void*)&Reset, "Reset") &&
+                  (!g_targetCount || g_setRenderTarget.Create(D3D9::Method(device, D3D9::SetRenderTarget),
+                                                              (void*)&SetRenderTarget, "SetRenderTarget")) &&
                   (!g_presentCount ||
                    g_present.Create(D3D9::Method(device, D3D9::Present), (void*)&Present, "Present"));
         if (!ok || !g_createPixelShader.Enable() || !g_setPixelShader.Enable() || !g_drawIndexedPrimitive.Enable() ||
-            !g_drawPrimitiveUP.Enable() || !g_reset.Enable() || (g_presentCount && !g_present.Enable()))
+            !g_drawPrimitiveUP.Enable() || !g_drawPrimitive.Enable() || !g_drawIndexedPrimitiveUP.Enable() ||
+            !g_reset.Enable() || (g_targetCount && !g_setRenderTarget.Enable()) ||
+            (g_presentCount && !g_present.Enable()))
         {
             RemoveHooks();
             return false;
