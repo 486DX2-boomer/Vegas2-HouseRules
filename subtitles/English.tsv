@@ -2293,6 +2293,519 @@ squad/VO_Jung_WoundedGunfire_3_Filtered	squad/VO_Jung_WoundedGunfire_3_Filtered	
 squad/VO_Jung_WoundedGunfire_15	squad/VO_Jung_WoundedGunfire_15	wordless	Jung		
 squad/VO_Jung_WoundedGunfire_23	squad/VO_Jung_WoundedGunfire_23	wordless	Jung		
 squad/VO_Jung_WoundedGunfire_31	squad/VO_Jung_WoundedGunfire_31	wordless	Jung		
+squad/VO_Logan_014x_FX	squad/VO_Logan_014x_FX	approved	Logan	Inbound.	
+squad/VO_Logan_205_FX	squad/VO_Logan_205_FX	approved	Logan	Frag out.	
+squad/VO_Logan_254_FX	squad/VO_Logan_254_FX	approved	Logan	Show them how it's done.	
+squad/VO_Logan_Advance_1_Filtered_p0	squad/VO_Logan_Advance_1_Filtered_p0	approved	Logan	Moving.	
+squad/VO_Logan_Advance_1_Filtered_p1	squad/VO_Logan_Advance_1_Filtered_p0	approved	Logan	Moving.	
+squad/VO_Logan_Ambush_1_Filtered_p0	squad/VO_Logan_Ambush_1_Filtered_p0	approved	Logan	Ambush!	
+squad/VO_Logan_Ambush_1_Filtered_p1	squad/VO_Logan_Ambush_1_Filtered_p0	approved	Logan	Ambush!	
+squad/VO_Logan_Ambush_2_Filtered_p0	squad/VO_Logan_Ambush_2_Filtered_p0	approved	Logan	Shit! Ambush!	
+squad/VO_Logan_Ambush_2_Filtered_p1	squad/VO_Logan_Ambush_2_Filtered_p0	approved	Logan	Shit! Ambush!	
+squad/VO_Logan_BishopHit_1_Filtered_p0	squad/VO_Logan_BishopHit_1_Filtered_p0	approved	Logan	You're in the line of fire!	
+squad/VO_Logan_BishopHit_1_Filtered_p1	squad/VO_Logan_BishopHit_1_Filtered_p0	approved	Logan	You're in the line of fire!	
+squad/VO_Logan_BishopHit_2_Filtered_p0	squad/VO_Logan_BishopHit_2_Filtered_p0	approved	Logan	Get down!	
+squad/VO_Logan_BishopHit_2_Filtered_p1	squad/VO_Logan_BishopHit_2_Filtered_p0	approved	Logan	Get down!	
+squad/VO_Logan_BishopIddling_1_Filtered_p0	squad/VO_Logan_BishopIddling_1_Filtered_p0	approved	Logan	Wake up, boss.	
+squad/VO_Logan_BishopIddling_1_Filtered_p1	squad/VO_Logan_BishopIddling_1_Filtered_p0	approved	Logan	Wake up, boss.	
+squad/VO_Logan_BishopIddling_2_Filtered_p0	squad/VO_Logan_BishopIddling_2_Filtered_p0	approved	Logan	What are we doing?	
+squad/VO_Logan_BishopIddling_2_Filtered_p1	squad/VO_Logan_BishopIddling_2_Filtered_p0	approved	Logan	What are we doing?	
+squad/VO_Logan_BishopInTheWay_1_Filtered_p0	squad/VO_Logan_BishopInTheWay_1_Filtered_p0	approved	Logan	You're in the way.	
+squad/VO_Logan_BishopInTheWay_1_Filtered_p1	squad/VO_Logan_BishopInTheWay_1_Filtered_p0	approved	Logan	You're in the way.	
+squad/VO_Logan_BishopInTheWay_2_Filtered_p0	squad/VO_Logan_BishopInTheWay_2_Filtered_p0	approved	Logan	Can't get past you.	
+squad/VO_Logan_BishopInTheWay_2_Filtered_p1	squad/VO_Logan_BishopInTheWay_2_Filtered_p0	approved	Logan	Can't get past you.	
+squad/VO_Logan_BishopInTheWay_3_Filtered_p0	squad/VO_Logan_BishopInTheWay_3_Filtered_p0	approved	Logan	About to abort order.	
+squad/VO_Logan_BishopInTheWay_3_Filtered_p1	squad/VO_Logan_BishopInTheWay_3_Filtered_p0	approved	Logan	About to abort order.	
+squad/VO_Logan_BishopInTheWay_4_Filtered_p0	squad/VO_Logan_BishopInTheWay_4_Filtered_p0	approved	Logan	Aborting order.	
+squad/VO_Logan_BishopInTheWay_4_Filtered_p1	squad/VO_Logan_BishopInTheWay_4_Filtered_p0	approved	Logan	Aborting order.	
+squad/VO_Logan_BishopShootsWall_1_Filtered_p0	squad/VO_Logan_BishopShootsWall_1_Filtered_p0	approved	Logan	What are you trying to hit?	
+squad/VO_Logan_BishopShootsWall_1_Filtered_p1	squad/VO_Logan_BishopShootsWall_1_Filtered_p0	approved	Logan	What are you trying to hit?	
+squad/VO_Logan_BishopShootsWall_2_Filtered_p0	squad/VO_Logan_BishopShootsWall_2_Filtered_p0	approved	Logan	Did you kill it, sir?	
+squad/VO_Logan_BishopShootsWall_2_Filtered_p1	squad/VO_Logan_BishopShootsWall_2_Filtered_p0	approved	Logan	Did you kill it, sir?	
+squad/VO_Logan_Blinded_1_Filtered	squad/VO_Logan_Blinded_1_Filtered	wordless	Logan		
+squad/VO_Logan_Blinded_2_Filtered	squad/VO_Logan_Blinded_2_Filtered	wordless	Logan		
+squad/VO_Logan_Blinded_3_Filtered	squad/VO_Logan_Blinded_3_Filtered	wordless	Logan		
+squad/VO_Logan_Blinded_4_Filtered	squad/VO_Logan_Blinded_4_Filtered	wordless	Logan		
+squad/VO_Logan_Blinded_5_Filtered	squad/VO_Logan_Blinded_5_Filtered	wordless	Logan		
+squad/VO_Logan_Blinded_6_Filtered	squad/VO_Logan_Blinded_6_Filtered	wordless	Logan		
+squad/VO_Logan_Blinded_15	squad/VO_Logan_Blinded_15	wordless	Logan		
+squad/VO_Logan_Blinded_23	squad/VO_Logan_Blinded_23	wordless	Logan		
+squad/VO_Logan_Blinded_31	squad/VO_Logan_Blinded_31	wordless	Logan		
+squad/VO_Logan_Blinded_39	squad/VO_Logan_Blinded_39	wordless	Logan		
+squad/VO_Logan_Blinded_47	squad/VO_Logan_Blinded_47	wordless	Logan		
+squad/VO_Logan_Blinded_55	squad/VO_Logan_Blinded_55	wordless	Logan		
+squad/VO_Logan_Burn_1_Filtered	squad/VO_Logan_Burn_1_Filtered	wordless	Logan		
+squad/VO_Logan_Burn_2_Filtered	squad/VO_Logan_Burn_2_Filtered	wordless	Logan		
+squad/VO_Logan_Burn_3_Filtered	squad/VO_Logan_Burn_3_Filtered	wordless	Logan		
+squad/VO_Logan_Burn_4_Filtered	squad/VO_Logan_Burn_4_Filtered	wordless	Logan		
+squad/VO_Logan_Burn_5_Filtered	squad/VO_Logan_Burn_5_Filtered	wordless	Logan		
+squad/VO_Logan_Burn_6_Filtered	squad/VO_Logan_Burn_6_Filtered	wordless	Logan		
+squad/VO_Logan_Burn_15	squad/VO_Logan_Burn_15	wordless	Logan		
+squad/VO_Logan_Burn_23	squad/VO_Logan_Burn_23	wordless	Logan		
+squad/VO_Logan_Burn_31	squad/VO_Logan_Burn_31	wordless	Logan		
+squad/VO_Logan_Burn_39	squad/VO_Logan_Burn_39	wordless	Logan		
+squad/VO_Logan_Burn_47	squad/VO_Logan_Burn_47	wordless	Logan		
+squad/VO_Logan_Burn_55	squad/VO_Logan_Burn_55	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_1_Filtered	squad/VO_Logan_CaughtInExplosion_1_Filtered	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_2_Filtered	squad/VO_Logan_CaughtInExplosion_2_Filtered	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_3_Filtered	squad/VO_Logan_CaughtInExplosion_3_Filtered	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_4_Filtered	squad/VO_Logan_CaughtInExplosion_4_Filtered	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_5_Filtered	squad/VO_Logan_CaughtInExplosion_5_Filtered	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_6_Filtered	squad/VO_Logan_CaughtInExplosion_6_Filtered	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_15	squad/VO_Logan_CaughtInExplosion_15	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_23	squad/VO_Logan_CaughtInExplosion_23	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_31	squad/VO_Logan_CaughtInExplosion_31	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_39	squad/VO_Logan_CaughtInExplosion_39	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_47	squad/VO_Logan_CaughtInExplosion_47	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_55	squad/VO_Logan_CaughtInExplosion_55	wordless	Logan		
+squad/VO_Logan_ChopperFastRope_1_Filtered_p0	squad/VO_Logan_ChopperFastRope_1_Filtered_p0	approved	Logan	Waiting on you.	
+squad/VO_Logan_ChopperFastRope_1_Filtered_p1	squad/VO_Logan_ChopperFastRope_1_Filtered_p0	approved	Logan	Waiting on you.	
+squad/VO_Logan_ChopperFastRope_2_Filtered_p0	squad/VO_Logan_ChopperFastRope_2_Filtered_p0	approved	Logan	Are we just gonna sit here?	
+squad/VO_Logan_ChopperFastRope_2_Filtered_p1	squad/VO_Logan_ChopperFastRope_2_Filtered_p0	approved	Logan	Are we just gonna sit here?	
+squad/VO_Logan_ChopperFastRope_3_Filtered_p0	squad/VO_Logan_ChopperFastRope_3_Filtered_p0	approved	Logan	Use the rope.	
+squad/VO_Logan_ChopperFastRope_3_Filtered_p1	squad/VO_Logan_ChopperFastRope_3_Filtered_p0	approved	Logan	Use the rope.	
+squad/VO_Logan_CivieShoot_Warning1_1_Filtered_p0	squad/VO_Logan_CivieShoot_Warning1_1_Filtered_p0	approved	Logan	You're hurting civvies.	
+squad/VO_Logan_CivieShoot_Warning1_1_Filtered_p1	squad/VO_Logan_CivieShoot_Warning1_1_Filtered_p0	approved	Logan	You're hurting civvies.	
+squad/VO_Logan_CivieShoot_Warning1_2_Filtered_p0	squad/VO_Logan_CivieShoot_Warning1_2_Filtered_p0	approved	Logan	Watch your fire.	
+squad/VO_Logan_CivieShoot_Warning1_2_Filtered_p1	squad/VO_Logan_CivieShoot_Warning1_2_Filtered_p0	approved	Logan	Watch your fire.	
+squad/VO_Logan_CivieShoot_Warning1_3_Filtered_p0	squad/VO_Logan_CivieShoot_Warning1_3_Filtered_p0	approved	Logan	Watch it, civilians!	
+squad/VO_Logan_CivieShoot_Warning1_3_Filtered_p1	squad/VO_Logan_CivieShoot_Warning1_3_Filtered_p0	approved	Logan	Watch it, civilians!	
+squad/VO_Logan_CivieShoot_Warning1_4_Filtered_p0	squad/VO_Logan_CivieShoot_Warning1_4_Filtered_p0	approved	Logan	You're hitting friendlies.	
+squad/VO_Logan_CivieShoot_Warning1_4_Filtered_p1	squad/VO_Logan_CivieShoot_Warning1_4_Filtered_p0	approved	Logan	You're hitting friendlies.	
+squad/VO_Logan_CivieShoot_Warning2_1_Filtered_p0	squad/VO_Logan_CivieShoot_Warning2_1_Filtered_p0	approved	Logan	I can't believe you did that!	
+squad/VO_Logan_CivieShoot_Warning2_1_Filtered_p1	squad/VO_Logan_CivieShoot_Warning2_1_Filtered_p0	approved	Logan	I can't believe you did that!	
+squad/VO_Logan_CivieShoot_Warning2_2_Filtered_p0	squad/VO_Logan_CivieShoot_Warning2_2_Filtered_p0	approved	Logan	Why are you shooting civilians?	
+squad/VO_Logan_CivieShoot_Warning2_2_Filtered_p1	squad/VO_Logan_CivieShoot_Warning2_2_Filtered_p0	approved	Logan	Why are you shooting civilians?	
+squad/VO_Logan_CivieShoot_Warning2_3_Filtered_p0	squad/VO_Logan_CivieShoot_Warning2_3_Filtered_p0	approved	Logan	Last chance.	
+squad/VO_Logan_CivieShoot_Warning2_3_Filtered_p1	squad/VO_Logan_CivieShoot_Warning2_3_Filtered_p0	approved	Logan	Last chance.	
+squad/VO_Logan_CivieShoot_Warning3_1_Filtered_p0	squad/VO_Logan_CivieShoot_Warning3_1_Filtered_p0	approved	Logan	You're not fit to lead.	
+squad/VO_Logan_CivieShoot_Warning3_1_Filtered_p1	squad/VO_Logan_CivieShoot_Warning3_1_Filtered_p0	approved	Logan	You're not fit to lead.	
+squad/VO_Logan_CivieShoot_Warning3_2_Filtered_p0	squad/VO_Logan_CivieShoot_Warning3_2_Filtered_p0	approved	Logan	This is a mess. You're not fit for duty.	
+squad/VO_Logan_CivieShoot_Warning3_2_Filtered_p1	squad/VO_Logan_CivieShoot_Warning3_2_Filtered_p0	approved	Logan	This is a mess. You're not fit for duty.	
+squad/VO_Logan_CivilianSpotted_1_Filtered_p0	squad/VO_Logan_CivilianSpotted_1_Filtered_p0	approved	Logan	Looks like civilians.	
+squad/VO_Logan_CivilianSpotted_1_Filtered_p1	squad/VO_Logan_CivilianSpotted_1_Filtered_p0	approved	Logan	Looks like civilians.	
+squad/VO_Logan_CivilianSpotted_2_Filtered_p0	squad/VO_Logan_CivilianSpotted_2_Filtered_p0	approved	Logan	We've got civilians.	
+squad/VO_Logan_CivilianSpotted_2_Filtered_p1	squad/VO_Logan_CivilianSpotted_2_Filtered_p0	approved	Logan	We've got civilians.	
+squad/VO_Logan_DoorBreachBlow_1_Filtered_p0	squad/VO_Logan_DoorBreachBlow_1_Filtered_p0	approved	Logan	Let's do it.	
+squad/VO_Logan_DoorBreachBlow_1_Filtered_p1	squad/VO_Logan_DoorBreachBlow_1_Filtered_p0	approved	Logan	Let's do it.	
+squad/VO_Logan_DoorBreachPlace_1_Filtered_p0	squad/VO_Logan_DoorBreachPlace_1_Filtered_p0	approved	Logan	Laying charge.	
+squad/VO_Logan_DoorBreachPlace_1_Filtered_p1	squad/VO_Logan_DoorBreachPlace_1_Filtered_p0	approved	Logan	Laying charge.	
+squad/VO_Logan_DoorFlashClear_1_Filtered_p0	squad/VO_Logan_DoorFlashClear_1_Filtered_p0	approved	Logan	Flash and clear.	
+squad/VO_Logan_DoorFlashClear_1_Filtered_p1	squad/VO_Logan_DoorFlashClear_1_Filtered_p0	approved	Logan	Flash and clear.	
+squad/VO_Logan_DoorFragClear_1_Filtered_p0	squad/VO_Logan_DoorFragClear_1_Filtered_p0	approved	Logan	Frag and clear.	
+squad/VO_Logan_DoorFragClear_1_Filtered_p1	squad/VO_Logan_DoorFragClear_1_Filtered_p0	approved	Logan	Frag and clear.	
+squad/VO_Logan_DoorGasClear_1_Filtered_p0	squad/VO_Logan_DoorGasClear_1_Filtered_p0	approved	Logan	Gas and clear. On it.	
+squad/VO_Logan_DoorGasClear_1_Filtered_p1	squad/VO_Logan_DoorGasClear_1_Filtered_p0	approved	Logan	Gas and clear. On it.	
+squad/VO_Logan_DoorGasClear_2_Filtered_p0	squad/VO_Logan_DoorGasClear_2_Filtered_p0	approved	Logan	Gas and clear, on it.	
+squad/VO_Logan_DoorGasClear_2_Filtered_p1	squad/VO_Logan_DoorGasClear_2_Filtered_p0	approved	Logan	Gas and clear, on it.	
+squad/VO_Logan_DoorOpenClear_1_Filtered_p0	squad/VO_Logan_DoorOpenClear_1_Filtered_p0	approved	Logan	Open and clear.	
+squad/VO_Logan_DoorOpenClear_1_Filtered_p1	squad/VO_Logan_DoorOpenClear_1_Filtered_p0	approved	Logan	Open and clear.	
+squad/VO_Logan_DoorOpenClearGo_1_Filtered_p0	squad/VO_Logan_DoorOpenClearGo_1_Filtered_p0	approved	Logan	Go, go.	
+squad/VO_Logan_DoorOpenClearGo_1_Filtered_p1	squad/VO_Logan_DoorOpenClearGo_1_Filtered_p0	approved	Logan	Go, go.	
+squad/VO_Logan_DoorSmokeClear_1_Filtered_p0	squad/VO_Logan_DoorSmokeClear_1_Filtered_p0	approved	Logan	Smoke and clear. On it.	
+squad/VO_Logan_DoorSmokeClear_1_Filtered_p1	squad/VO_Logan_DoorSmokeClear_1_Filtered_p0	approved	Logan	Smoke and clear. On it.	
+squad/VO_Logan_DoorSmokeClear_2_Filtered_p0	squad/VO_Logan_DoorSmokeClear_2_Filtered_p0	approved	Logan	Smoke and clear. On it.	
+squad/VO_Logan_DoorSmokeClear_2_Filtered_p1	squad/VO_Logan_DoorSmokeClear_2_Filtered_p0	approved	Logan	Smoke and clear. On it.	
+squad/VO_Logan_DoorStack_1_Filtered_p0	squad/VO_Logan_DoorStack_1_Filtered_p0	approved	Logan	Stacking.	
+squad/VO_Logan_DoorStack_1_Filtered_p1	squad/VO_Logan_DoorStack_1_Filtered_p0	approved	Logan	Stacking.	
+squad/VO_Logan_Dying_2_Filtered	squad/VO_Logan_Dying_2_Filtered	wordless	Logan		
+squad/VO_Logan_Dying_3_Filtered	squad/VO_Logan_Dying_3_Filtered	wordless	Logan		
+squad/VO_Logan_Dying_4_Filtered	squad/VO_Logan_Dying_4_Filtered	wordless	Logan		
+squad/VO_Logan_Dying_5_Filtered	squad/VO_Logan_Dying_5_Filtered	wordless	Logan		
+squad/VO_Logan_Dying_6_Filtered	squad/VO_Logan_Dying_6_Filtered	wordless	Logan		
+squad/VO_Logan_Dying_7_Filtered	squad/VO_Logan_Dying_7_Filtered	wordless	Logan		
+squad/VO_Logan_Dying_8_Filtered	squad/VO_Logan_Dying_8_Filtered	wordless	Logan		
+squad/VO_Logan_Dying_9_Filtered	squad/VO_Logan_Dying_9_Filtered	wordless	Logan		
+squad/VO_Logan_Dying_10_Filtered	squad/VO_Logan_Dying_10_Filtered	wordless	Logan		
+squad/VO_Logan_Dying_15	squad/VO_Logan_Dying_15	wordless	Logan		
+squad/VO_Logan_Dying_23	squad/VO_Logan_Dying_23	wordless	Logan		
+squad/VO_Logan_Dying_31	squad/VO_Logan_Dying_31	wordless	Logan		
+squad/VO_Logan_Dying_39	squad/VO_Logan_Dying_39	wordless	Logan		
+squad/VO_Logan_Dying_47	squad/VO_Logan_Dying_47	wordless	Logan		
+squad/VO_Logan_Dying_55	squad/VO_Logan_Dying_55	wordless	Logan		
+squad/VO_Logan_Dying_63	squad/VO_Logan_Dying_63	wordless	Logan		
+squad/VO_Logan_Dying_71	squad/VO_Logan_Dying_71	wordless	Logan		
+squad/VO_Logan_Dying_79	squad/VO_Logan_Dying_79	wordless	Logan		
+squad/VO_Logan_Dying_87	squad/VO_Logan_Dying_87	wordless	Logan		
+squad/VO_Logan_Dying_Filtered	squad/VO_Logan_Dying_Filtered	wordless	Logan		
+squad/VO_Logan_EnemyFireBomb_1_Filtered_p0	squad/VO_Logan_EnemyFireBomb_1_Filtered_p0	approved	Logan	Firebomb!	
+squad/VO_Logan_EnemyFireBomb_1_Filtered_p1	squad/VO_Logan_EnemyFireBomb_1_Filtered_p0	approved	Logan	Firebomb!	
+squad/VO_Logan_EnemyFlanked_2_Filtered_p0	squad/VO_Logan_EnemyFlanked_2_Filtered_p0	approved	Logan	They're flanking us!	
+squad/VO_Logan_EnemyFlanked_2_Filtered_p1	squad/VO_Logan_EnemyFlanked_2_Filtered_p0	approved	Logan	They're flanking us!	
+squad/VO_Logan_EnemyGas_1_Filtered_p0	squad/VO_Logan_EnemyGas_1_Filtered_p0	approved	Logan	Gas!	
+squad/VO_Logan_EnemyGas_1_Filtered_p1	squad/VO_Logan_EnemyGas_1_Filtered_p0	approved	Logan	Gas!	
+squad/VO_Logan_EnemyGrenade_2_Filtered_p0	squad/VO_Logan_EnemyGrenade_2_Filtered_p0	approved	Logan	Grenade!	
+squad/VO_Logan_EnemyGrenade_2_Filtered_p1	squad/VO_Logan_EnemyGrenade_2_Filtered_p0	approved	Logan	Grenade!	
+squad/VO_Logan_EngagedRear_1_Filtered_p0	squad/VO_Logan_EngagedRear_1_Filtered_p0	approved	Logan	Contact rear.	
+squad/VO_Logan_EngagedRear_1_Filtered_p1	squad/VO_Logan_EngagedRear_1_Filtered_p0	approved	Logan	Contact rear.	
+squad/VO_Logan_EngagedRear_2_Filtered_p0	squad/VO_Logan_EngagedRear_2_Filtered_p0	approved	Logan	Engaging rear!	
+squad/VO_Logan_EngagedRear_2_Filtered_p1	squad/VO_Logan_EngagedRear_2_Filtered_p0	approved	Logan	Engaging rear!	
+squad/VO_Logan_Flanked_1_Filtered_p0	squad/VO_Logan_Flanked_1_Filtered_p0	approved	Logan	We're being flanked.	
+squad/VO_Logan_Flanked_1_Filtered_p1	squad/VO_Logan_Flanked_1_Filtered_p0	approved	Logan	We're being flanked.	
+squad/VO_Logan_FlashAttack_1_Filtered_p0	squad/VO_Logan_FlashAttack_1_Filtered_p0	approved	Logan	Flash out!	
+squad/VO_Logan_FlashAttack_1_Filtered_p1	squad/VO_Logan_FlashAttack_1_Filtered_p0	approved	Logan	Flash out!	
+squad/VO_Logan_FlashOrder_1_Filtered_p0	squad/VO_Logan_FlashOrder_1_Filtered_p0	approved	Logan	Flash out!	
+squad/VO_Logan_FlashOrder_1_Filtered_p1	squad/VO_Logan_FlashOrder_1_Filtered_p0	approved	Logan	Flash out!	
+squad/VO_Logan_FragAmmoLow_1_Filtered_p0	squad/VO_Logan_FragAmmoLow_1_Filtered_p0	approved	Logan	I need more grenades.	
+squad/VO_Logan_FragAmmoLow_1_Filtered_p1	squad/VO_Logan_FragAmmoLow_1_Filtered_p0	approved	Logan	I need more grenades.	
+squad/VO_Logan_FragAmmoLow_2_Filtered_p0	squad/VO_Logan_FragAmmoLow_2_Filtered_p0	approved	Logan	Low on grenades.	
+squad/VO_Logan_FragAmmoLow_2_Filtered_p1	squad/VO_Logan_FragAmmoLow_2_Filtered_p0	approved	Logan	Low on grenades.	
+squad/VO_Logan_FragOrder_1_Filtered_p0	squad/VO_Logan_FragOrder_1_Filtered_p0	approved	Logan	Frag out!	
+squad/VO_Logan_FriendlyKill_1_Filtered_p0	squad/VO_Logan_FriendlyKill_1_Filtered_p0	approved	Logan	What the hell are you thinking?	
+squad/VO_Logan_FriendlyKill_1_Filtered_p1	squad/VO_Logan_FriendlyKill_1_Filtered_p0	approved	Logan	What the hell are you thinking?	
+squad/VO_Logan_FriendlyKill_2_Filtered_p0	squad/VO_Logan_FriendlyKill_2_Filtered_p0	approved	Logan	Damn it, you killed him!	
+squad/VO_Logan_FriendlyKill_2_Filtered_p1	squad/VO_Logan_FriendlyKill_2_Filtered_p0	approved	Logan	Damn it, you killed him!	
+squad/VO_Logan_GabrielKilled_1_Filtered_p0	squad/VO_Logan_GabrielKilled_1_Filtered_p0	approved	Logan	Man down!	
+squad/VO_Logan_GabrielKilled_1_Filtered_p1	squad/VO_Logan_GabrielKilled_1_Filtered_p0	approved	Logan	Man down!	
+squad/VO_Logan_GasChocking_1_Filtered	squad/VO_Logan_GasChocking_1_Filtered	wordless	Logan		
+squad/VO_Logan_GasChocking_2_Filtered	squad/VO_Logan_GasChocking_2_Filtered	wordless	Logan		
+squad/VO_Logan_GasChocking_3_Filtered	squad/VO_Logan_GasChocking_3_Filtered	wordless	Logan		
+squad/VO_Logan_GasChocking_4_Filtered	squad/VO_Logan_GasChocking_4_Filtered	wordless	Logan		
+squad/VO_Logan_GasChocking_5_Filtered	squad/VO_Logan_GasChocking_5_Filtered	wordless	Logan		
+squad/VO_Logan_GasChocking_6_Filtered	squad/VO_Logan_GasChocking_6_Filtered	wordless	Logan		
+squad/VO_Logan_GasChocking_15	squad/VO_Logan_GasChocking_15	wordless	Logan		
+squad/VO_Logan_GasChocking_23	squad/VO_Logan_GasChocking_23	wordless	Logan		
+squad/VO_Logan_GasChocking_31	squad/VO_Logan_GasChocking_31	wordless	Logan		
+squad/VO_Logan_GasChocking_39	squad/VO_Logan_GasChocking_39	wordless	Logan		
+squad/VO_Logan_GasChocking_47	squad/VO_Logan_GasChocking_47	wordless	Logan		
+squad/VO_Logan_GasChocking_55	squad/VO_Logan_GasChocking_55	wordless	Logan		
+squad/VO_Logan_GasOrder_1_Filtered_p0	squad/VO_Logan_GasOrder_1_Filtered_p0	approved	Logan	Gas out.	
+squad/VO_Logan_GasOrder_1_Filtered_p1	squad/VO_Logan_GasOrder_1_Filtered_p0	approved	Logan	Gas out.	
+squad/VO_Logan_GenAffirmative_1_Filtered_p0	squad/VO_Logan_GenAffirmative_1_Filtered_p0	approved	Logan	Copy that.	
+squad/VO_Logan_GenAffirmative_1_Filtered_p1	squad/VO_Logan_GenAffirmative_1_Filtered_p0	approved	Logan	Copy that.	
+squad/VO_Logan_GenAffirmative_2_Filtered_p0	squad/VO_Logan_GenAffirmative_2_Filtered_p0	approved	Logan	Will do.	
+squad/VO_Logan_GenAffirmative_2_Filtered_p1	squad/VO_Logan_GenAffirmative_2_Filtered_p0	approved	Logan	Will do.	
+squad/VO_Logan_GenAffirmative_3_Filtered_p0	squad/VO_Logan_GenAffirmative_3_Filtered_p0	approved	Logan	Acknowledged.	
+squad/VO_Logan_GenAffirmative_3_Filtered_p1	squad/VO_Logan_GenAffirmative_3_Filtered_p0	approved	Logan	Acknowledged.	
+squad/VO_Logan_GenAffirmative_4_Filtered_p0	squad/VO_Logan_GenAffirmative_4_Filtered_p0	approved	Logan	On it.	
+squad/VO_Logan_GenAffirmative_4_Filtered_p1	squad/VO_Logan_GenAffirmative_4_Filtered_p0	approved	Logan	On it.	
+squad/VO_Logan_GenAffirmative_5_Filtered_p0	squad/VO_Logan_GenAffirmative_5_Filtered_p0	approved	Logan	Understood.	
+squad/VO_Logan_GenAffirmative_5_Filtered_p1	squad/VO_Logan_GenAffirmative_5_Filtered_p0	approved	Logan	Understood.	
+squad/VO_Logan_GenAffirmative_6_Filtered_p0	squad/VO_Logan_GenAffirmative_6_Filtered_p0	approved	Logan	Affirmative.	
+squad/VO_Logan_GenAffirmative_6_Filtered_p1	squad/VO_Logan_GenAffirmative_6_Filtered_p0	approved	Logan	Affirmative.	
+squad/VO_Logan_GenAffirmative_7_Filtered_p0	squad/VO_Logan_GenAffirmative_7_Filtered_p0	approved	Logan	Got it.	
+squad/VO_Logan_GenAffirmative_7_Filtered_p1	squad/VO_Logan_GenAffirmative_7_Filtered_p0	approved	Logan	Got it.	
+squad/VO_Logan_GenAffirmative_8_Filtered_p0	squad/VO_Logan_GenAffirmative_8_Filtered_p0	approved	Logan	Roger.	
+squad/VO_Logan_GenAffirmative_8_Filtered_p1	squad/VO_Logan_GenAffirmative_8_Filtered_p0	approved	Logan	Roger.	
+squad/VO_Logan_GenAffirmative_9_Filtered_p0	squad/VO_Logan_GenAffirmative_9_Filtered_p0	approved	Logan	Sir.	
+squad/VO_Logan_GenAffirmative_9_Filtered_p1	squad/VO_Logan_GenAffirmative_9_Filtered_p0	approved	Logan	Sir.	
+squad/VO_Logan_GenAffirmative_10_Filtered_p0	squad/VO_Logan_GenAffirmative_10_Filtered_p0	approved	Logan	Confirmed.	
+squad/VO_Logan_GenAffirmative_10_Filtered_p1	squad/VO_Logan_GenAffirmative_10_Filtered_p0	approved	Logan	Confirmed.	
+squad/VO_Logan_GenAffirmative_11_Filtered_p0	squad/VO_Logan_GenAffirmative_11_Filtered_p0	approved	Logan	Right on.	
+squad/VO_Logan_GenAffirmative_11_Filtered_p1	squad/VO_Logan_GenAffirmative_11_Filtered_p0	approved	Logan	Right on.	
+squad/VO_Logan_GenAffirmative_12_Filtered_p0	squad/VO_Logan_GenAffirmative_12_Filtered_p0	approved	Logan	Copy.	
+squad/VO_Logan_GenAffirmative_12_Filtered_p1	squad/VO_Logan_GenAffirmative_12_Filtered_p0	approved	Logan	Copy.	
+squad/VO_Logan_GenAffirmative_13_Filtered_p0	squad/VO_Logan_GenAffirmative_13_Filtered_p0	approved	Logan	Roger that.	
+squad/VO_Logan_GenAffirmative_13_Filtered_p1	squad/VO_Logan_GenAffirmative_13_Filtered_p0	approved	Logan	Roger that.	
+squad/VO_Logan_GenAffirmative_14_Filtered_p0	squad/VO_Logan_GenAffirmative_14_Filtered_p0	approved	Logan	I can do that.	
+squad/VO_Logan_GenAffirmative_14_Filtered_p1	squad/VO_Logan_GenAffirmative_14_Filtered_p0	approved	Logan	I can do that.	
+squad/VO_Logan_GenAffirmative_15_Filtered_p0	squad/VO_Logan_GenAffirmative_15_Filtered_p0	approved	Logan	You got it.	
+squad/VO_Logan_GenAffirmative_15_Filtered_p1	squad/VO_Logan_GenAffirmative_15_Filtered_p0	approved	Logan	You got it.	
+squad/VO_Logan_GenAffirmative_16_Filtered_p0	squad/VO_Logan_GenAffirmative_16_Filtered_p0	approved	Logan	Yes, sir.	
+squad/VO_Logan_GenAffirmative_16_Filtered_p1	squad/VO_Logan_GenAffirmative_16_Filtered_p0	approved	Logan	Yes, sir.	
+squad/VO_Logan_GenAffirmative_17_Filtered_p0	squad/VO_Logan_GenAffirmative_17_Filtered_p0	approved	Logan	On it.	
+squad/VO_Logan_GenAffirmative_17_Filtered_p1	squad/VO_Logan_GenAffirmative_17_Filtered_p0	approved	Logan	On it.	
+squad/VO_Logan_GenAffirmative_18_Filtered_p0	squad/VO_Logan_GenAffirmative_18_Filtered_p0	approved	Logan	Alright.	
+squad/VO_Logan_GenAffirmative_18_Filtered_p1	squad/VO_Logan_GenAffirmative_18_Filtered_p0	approved	Logan	Alright.	
+squad/VO_Logan_GenAffirmative_19_Filtered_p0	squad/VO_Logan_GenAffirmative_19_Filtered_p0	approved	Logan	Okay.	
+squad/VO_Logan_GenAffirmative_19_Filtered_p1	squad/VO_Logan_GenAffirmative_19_Filtered_p0	approved	Logan	Okay.	
+squad/VO_Logan_GenAffirmative_20_Filtered_p0	squad/VO_Logan_GenAffirmative_20_Filtered_p0	approved	Logan	Whatever you say.	
+squad/VO_Logan_GenAffirmative_20_Filtered_p1	squad/VO_Logan_GenAffirmative_20_Filtered_p0	approved	Logan	Whatever you say.	
+squad/VO_Logan_GenAffirmative_21_Filtered_p0	squad/VO_Logan_GenAffirmative_21_Filtered_p0	approved	Logan	Sure thing.	
+squad/VO_Logan_GenAffirmative_21_Filtered_p1	squad/VO_Logan_GenAffirmative_21_Filtered_p0	approved	Logan	Sure thing.	
+squad/VO_Logan_GenAffirmative_22_Filtered_p0	squad/VO_Logan_GenAffirmative_22_Filtered_p0	approved	Logan	Got it.	
+squad/VO_Logan_GenAffirmative_22_Filtered_p1	squad/VO_Logan_GenAffirmative_22_Filtered_p0	approved	Logan	Got it.	
+squad/VO_Logan_GenDecline_1_Filtered_p0	squad/VO_Logan_GenDecline_1_Filtered_p0	approved	Logan	No can do.	
+squad/VO_Logan_GenDecline_1_Filtered_p1	squad/VO_Logan_GenDecline_1_Filtered_p0	approved	Logan	No can do.	
+squad/VO_Logan_GenDecline_2_Filtered_p0	squad/VO_Logan_GenDecline_2_Filtered_p0	approved	Logan	Can't do it.	
+squad/VO_Logan_GenDecline_2_Filtered_p1	squad/VO_Logan_GenDecline_2_Filtered_p0	approved	Logan	Can't do it.	
+squad/VO_Logan_GenDecline_3_Filtered_p0	squad/VO_Logan_GenDecline_3_Filtered_p0	approved	Logan	That's a negative.	
+squad/VO_Logan_GenDecline_3_Filtered_p1	squad/VO_Logan_GenDecline_3_Filtered_p0	approved	Logan	That's a negative.	
+squad/VO_Logan_GenDecline_4_Filtered_p0	squad/VO_Logan_GenDecline_4_Filtered_p0	approved	Logan	I can't do that.	
+squad/VO_Logan_GenDecline_4_Filtered_p1	squad/VO_Logan_GenDecline_4_Filtered_p0	approved	Logan	I can't do that.	
+squad/VO_Logan_GenDecline_5_Filtered_p0	squad/VO_Logan_GenDecline_5_Filtered_p0	approved	Logan	That's a no-go.	
+squad/VO_Logan_GenDecline_5_Filtered_p1	squad/VO_Logan_GenDecline_5_Filtered_p0	approved	Logan	That's a no-go.	
+squad/VO_Logan_GenInbound_1_Filtered_p0	squad/VO_Logan_GenInbound_1_Filtered_p0	approved	Logan	Inbound.	
+squad/VO_Logan_GenInbound_2_Filtered_p0	squad/VO_Logan_GenInbound_2_Filtered_p0	approved	Logan	On our way.	
+squad/VO_Logan_GenInbound_2_Filtered_p1	squad/VO_Logan_GenInbound_2_Filtered_p0	approved	Logan	On our way.	
+squad/VO_Logan_GenInbound_3_Filtered_p0	squad/VO_Logan_GenInbound_3_Filtered_p0	approved	Logan	Heading over.	
+squad/VO_Logan_GenInbound_3_Filtered_p1	squad/VO_Logan_GenInbound_3_Filtered_p0	approved	Logan	Heading over.	
+squad/VO_Logan_GenInbound_4_Filtered_p0	squad/VO_Logan_GenInbound_4_Filtered_p0	approved	Logan	Coming home.	
+squad/VO_Logan_GenInbound_4_Filtered_p1	squad/VO_Logan_GenInbound_4_Filtered_p0	approved	Logan	Coming home.	
+squad/VO_Logan_GoGoGo_1_Filtered_p0	squad/VO_Logan_GoGoGo_1_Filtered_p0	approved	Logan	Go.	
+squad/VO_Logan_GoGoGo_1_Filtered_p1	squad/VO_Logan_GoGoGo_1_Filtered_p0	approved	Logan	Go.	
+squad/VO_Logan_GoGoGo_2_Filtered_p0	squad/VO_Logan_GoGoGo_2_Filtered_p0	approved	Logan	Go, go, go!	
+squad/VO_Logan_GoGoGo_2_Filtered_p1	squad/VO_Logan_GoGoGo_2_Filtered_p0	approved	Logan	Go, go, go!	
+squad/VO_Logan_GoGoGo_3_Filtered_p0	squad/VO_Logan_GoGoGo_3_Filtered_p0	approved	Logan	Move it.	
+squad/VO_Logan_GoGoGo_3_Filtered_p1	squad/VO_Logan_GoGoGo_3_Filtered_p0	approved	Logan	Move it.	
+squad/VO_Logan_GoGoGo_4_Filtered_p0	squad/VO_Logan_GoGoGo_4_Filtered_p0	approved	Logan	Hustle.	
+squad/VO_Logan_GoGoGo_4_Filtered_p1	squad/VO_Logan_GoGoGo_4_Filtered_p0	approved	Logan	Hustle.	
+squad/VO_Logan_GoGoGo_5_Filtered_p0	squad/VO_Logan_GoGoGo_5_Filtered_p0	approved	Logan	Do it!	
+squad/VO_Logan_GoGoGo_5_Filtered_p1	squad/VO_Logan_GoGoGo_5_Filtered_p0	approved	Logan	Do it!	
+squad/VO_Logan_GoGoGo_6_Filtered_p0	squad/VO_Logan_GoGoGo_6_Filtered_p0	approved	Logan	Go, go.	
+squad/VO_Logan_GoGoGo_6_Filtered_p1	squad/VO_Logan_GoGoGo_6_Filtered_p0	approved	Logan	Go, go.	
+squad/VO_Logan_GoGoGo_7_Filtered_p0	squad/VO_Logan_GoGoGo_7_Filtered_p0	approved	Logan	Hit it!	
+squad/VO_Logan_GoGoGo_7_Filtered_p1	squad/VO_Logan_GoGoGo_7_Filtered_p0	approved	Logan	Hit it!	
+squad/VO_Logan_GoGoGo_8_Filtered_p0	squad/VO_Logan_GoGoGo_8_Filtered_p0	approved	Logan	Move your ass!	
+squad/VO_Logan_GoGoGo_8_Filtered_p1	squad/VO_Logan_GoGoGo_8_Filtered_p0	approved	Logan	Move your ass!	
+squad/VO_Logan_GoGoGo_9_Filtered_p0	squad/VO_Logan_GoGoGo_9_Filtered_p0	approved	Logan	Hustle, guys.	
+squad/VO_Logan_GoGoGo_9_Filtered_p1	squad/VO_Logan_GoGoGo_9_Filtered_p0	approved	Logan	Hustle, guys.	
+squad/VO_Logan_GoGoGo_10_Filtered_p0	squad/VO_Logan_GoGoGo_10_Filtered_p0	approved	Logan	Show'em how it's done.	
+squad/VO_Logan_GoGoGo_11_Filtered_p0	squad/VO_Logan_GoGoGo_11_Filtered_p0	approved	Logan	Let's do this.	
+squad/VO_Logan_GoGoGo_11_Filtered_p1	squad/VO_Logan_GoGoGo_11_Filtered_p0	approved	Logan	Let's do this.	
+squad/VO_Logan_GrenadeNegative_1_Filtered_p0	squad/VO_Logan_GrenadeNegative_1_Filtered_p0	approved	Logan	Negative, I can't do it.	
+squad/VO_Logan_GrenadeNegative_1_Filtered_p1	squad/VO_Logan_GrenadeNegative_1_Filtered_p0	approved	Logan	Negative, I can't do it.	
+squad/VO_Logan_GrenadeNegative_2_Filtered_p0	squad/VO_Logan_GrenadeNegative_2_Filtered_p0	approved	Logan	Sorry, no can do.	
+squad/VO_Logan_GrenadeNegative_2_Filtered_p1	squad/VO_Logan_GrenadeNegative_2_Filtered_p0	approved	Logan	Sorry, no can do.	
+squad/VO_Logan_HealRequest_1_Filtered_p0	squad/VO_Logan_HealRequest_1_Filtered_p0	approved	Logan	I'm hit! I'm hit!	
+squad/VO_Logan_HealRequest_1_Filtered_p1	squad/VO_Logan_HealRequest_1_Filtered_p0	approved	Logan	I'm hit! I'm hit!	
+squad/VO_Logan_HealRequest_2_Filtered_p0	squad/VO_Logan_HealRequest_2_Filtered_p0	approved	Logan	Shit! Help!	
+squad/VO_Logan_HealRequest_2_Filtered_p1	squad/VO_Logan_HealRequest_2_Filtered_p0	approved	Logan	Shit! Help!	
+squad/VO_Logan_HealRevive_1_Filtered_p0	squad/VO_Logan_HealRevive_1_Filtered_p0	approved	Logan	Thank you, sir.	
+squad/VO_Logan_HealRevive_1_Filtered_p1	squad/VO_Logan_HealRevive_1_Filtered_p0	approved	Logan	Thank you, sir.	
+squad/VO_Logan_HealRevive_2_Filtered_p0	squad/VO_Logan_HealRevive_2_Filtered_p0	approved	Logan	I'll be okay. Thanks.	
+squad/VO_Logan_HealRevive_2_Filtered_p1	squad/VO_Logan_HealRevive_2_Filtered_p0	approved	Logan	I'll be okay. Thanks.	
+squad/VO_Logan_Hold_1_Filtered_p0	squad/VO_Logan_Hold_1_Filtered_p0	approved	Logan	Holding.	
+squad/VO_Logan_Hold_1_Filtered_p1	squad/VO_Logan_Hold_1_Filtered_p0	approved	Logan	Holding.	
+squad/VO_Logan_HostageCover_1_Filtered_p0	squad/VO_Logan_HostageCover_1_Filtered_p0	approved	Logan	You, there.	
+squad/VO_Logan_HostageCover_1_Filtered_p1	squad/VO_Logan_HostageCover_1_Filtered_p0	approved	Logan	You, there.	
+squad/VO_Logan_HostageCover_2_Filtered_p0	squad/VO_Logan_HostageCover_2_Filtered_p0	approved	Logan	There, hustle!	
+squad/VO_Logan_HostageCover_2_Filtered_p1	squad/VO_Logan_HostageCover_2_Filtered_p0	approved	Logan	There, hustle!	
+squad/VO_Logan_HostageCover_3_Filtered_p0	squad/VO_Logan_HostageCover_3_Filtered_p0	approved	Logan	Find a place to hide.	
+squad/VO_Logan_HostageCover_3_Filtered_p1	squad/VO_Logan_HostageCover_3_Filtered_p0	approved	Logan	Find a place to hide.	
+squad/VO_Logan_HostageInBattle_1_Filtered_p0	squad/VO_Logan_HostageInBattle_1_Filtered_p0	approved	Logan	Duck.	
+squad/VO_Logan_HostageInBattle_1_Filtered_p1	squad/VO_Logan_HostageInBattle_1_Filtered_p0	approved	Logan	Duck.	
+squad/VO_Logan_HostageInBattle_2_Filtered_p0	squad/VO_Logan_HostageInBattle_2_Filtered_p0	approved	Logan	Get down!	
+squad/VO_Logan_HostageInBattle_2_Filtered_p1	squad/VO_Logan_HostageInBattle_2_Filtered_p0	approved	Logan	Get down!	
+squad/VO_Logan_HostageInBattle_3_Filtered_p0	squad/VO_Logan_HostageInBattle_3_Filtered_p0	approved	Logan	Hit the deck.	
+squad/VO_Logan_HostageInBattle_3_Filtered_p1	squad/VO_Logan_HostageInBattle_3_Filtered_p0	approved	Logan	Hit the deck.	
+squad/VO_Logan_HostageInTheWay_1_Filtered_p0	squad/VO_Logan_HostageInTheWay_1_Filtered_p0	approved	Logan	I need you to move.	
+squad/VO_Logan_HostageInTheWay_1_Filtered_p1	squad/VO_Logan_HostageInTheWay_1_Filtered_p0	approved	Logan	I need you to move.	
+squad/VO_Logan_HostageInTheWay_2_Filtered_p0	squad/VO_Logan_HostageInTheWay_2_Filtered_p0	approved	Logan	Out of the way!	
+squad/VO_Logan_HostageInTheWay_2_Filtered_p1	squad/VO_Logan_HostageInTheWay_2_Filtered_p0	approved	Logan	Out of the way!	
+squad/VO_Logan_HostageInTheWay_3_Filtered_p0	squad/VO_Logan_HostageInTheWay_3_Filtered_p0	approved	Logan	We can't work with you in the way.	
+squad/VO_Logan_HostageInTheWay_3_Filtered_p1	squad/VO_Logan_HostageInTheWay_3_Filtered_p0	approved	Logan	We can't work with you in the way.	
+squad/VO_Logan_HostageSeen_1_Filtered_p0	squad/VO_Logan_HostageSeen_1_Filtered_p0	approved	Logan	Out of the way.	
+squad/VO_Logan_HostageSeen_1_Filtered_p1	squad/VO_Logan_HostageSeen_1_Filtered_p0	approved	Logan	Out of the way.	
+squad/VO_Logan_HostageSeen_2_Filtered_p0	squad/VO_Logan_HostageSeen_2_Filtered_p0	approved	Logan	Down, down.	
+squad/VO_Logan_HostageSeen_2_Filtered_p1	squad/VO_Logan_HostageSeen_2_Filtered_p0	approved	Logan	Down, down.	
+squad/VO_Logan_HostageSeen_3_Filtered_p0	squad/VO_Logan_HostageSeen_3_Filtered_p0	approved	Logan	Get down.	
+squad/VO_Logan_HostageSeen_3_Filtered_p1	squad/VO_Logan_HostageSeen_3_Filtered_p0	approved	Logan	Get down.	
+squad/VO_Logan_HostageShot_1_Filtered_p0	squad/VO_Logan_HostageShot_1_Filtered_p0	approved	Logan	Watch your fire.	
+squad/VO_Logan_HostageShot_1_Filtered_p1	squad/VO_Logan_HostageShot_1_Filtered_p0	approved	Logan	Watch your fire.	
+squad/VO_Logan_HostageShot_2_Filtered_p0	squad/VO_Logan_HostageShot_2_Filtered_p0	approved	Logan	You're hitting hostages!	
+squad/VO_Logan_HostageShot_2_Filtered_p1	squad/VO_Logan_HostageShot_2_Filtered_p0	approved	Logan	You're hitting hostages!	
+squad/VO_Logan_HostSpottedMult_1_Filtered_p0	squad/VO_Logan_HostSpottedMult_1_Filtered_p0	approved	Logan	We have hostages.	
+squad/VO_Logan_HostSpottedMult_1_Filtered_p1	squad/VO_Logan_HostSpottedMult_1_Filtered_p0	approved	Logan	We have hostages.	
+squad/VO_Logan_HostSpottedMult_2_Filtered_p0	squad/VO_Logan_HostSpottedMult_2_Filtered_p0	approved	Logan	I see hostages.	
+squad/VO_Logan_HostSpottedMult_2_Filtered_p1	squad/VO_Logan_HostSpottedMult_2_Filtered_p0	approved	Logan	I see hostages.	
+squad/VO_Logan_HostSpottedOne_1_Filtered_p0	squad/VO_Logan_HostSpottedOne_1_Filtered_p0	approved	Logan	We've got a hostage.	
+squad/VO_Logan_HostSpottedOne_1_Filtered_p1	squad/VO_Logan_HostSpottedOne_1_Filtered_p0	approved	Logan	We've got a hostage.	
+squad/VO_Logan_HostSpottedOne_2_Filtered_p0	squad/VO_Logan_HostSpottedOne_2_Filtered_p0	approved	Logan	Spotted a hostage.	
+squad/VO_Logan_HostSpottedOne_2_Filtered_p1	squad/VO_Logan_HostSpottedOne_2_Filtered_p0	approved	Logan	Spotted a hostage.	
+squad/VO_Logan_LadderClimbedDow_1_Filtered_p0	squad/VO_Logan_LadderClimbedDow_1_Filtered_p0	approved	Logan	Ready.	
+squad/VO_Logan_LadderClimbedDow_1_Filtered_p1	squad/VO_Logan_LadderClimbedDow_1_Filtered_p0	approved	Logan	Ready.	
+squad/VO_Logan_LadderClimbedDow_2_Filtered_p0	squad/VO_Logan_LadderClimbedDow_2_Filtered_p0	approved	Logan	I'm down.	
+squad/VO_Logan_LadderClimbedDow_2_Filtered_p1	squad/VO_Logan_LadderClimbedDow_2_Filtered_p0	approved	Logan	I'm down.	
+squad/VO_Logan_LadderClimbedUp_1_Filtered_p0	squad/VO_Logan_LadderClimbedUp_1_Filtered_p0	approved	Logan	I'm up.	
+squad/VO_Logan_LadderClimbedUp_1_Filtered_p1	squad/VO_Logan_LadderClimbedUp_1_Filtered_p0	approved	Logan	I'm up.	
+squad/VO_Logan_LadderClimbedUp_2_Filtered_p0	squad/VO_Logan_LadderClimbedUp_2_Filtered_p0	approved	Logan	Ready.	
+squad/VO_Logan_LadderClimbedUp_2_Filtered_p1	squad/VO_Logan_LadderClimbedUp_2_Filtered_p0	approved	Logan	Ready.	
+squad/VO_Logan_LadderClimbReady_1_Filtered_p0	squad/VO_Logan_LadderClimbReady_1_Filtered_p0	approved	Logan	In position.	
+squad/VO_Logan_LadderClimbReady_1_Filtered_p1	squad/VO_Logan_LadderClimbReady_1_Filtered_p0	approved	Logan	In position.	
+squad/VO_Logan_LadderClimbReady_2_Filtered_p0	squad/VO_Logan_LadderClimbReady_2_Filtered_p0	approved	Logan	Got you covered.	
+squad/VO_Logan_LadderClimbReady_2_Filtered_p1	squad/VO_Logan_LadderClimbReady_2_Filtered_p0	approved	Logan	Got you covered.	
+squad/VO_Logan_Lockpiked_1_Filtered_p0	squad/VO_Logan_Lockpiked_1_Filtered_p0	approved	Logan	Got it open.	
+squad/VO_Logan_Lockpiked_1_Filtered_p1	squad/VO_Logan_Lockpiked_1_Filtered_p0	approved	Logan	Got it open.	
+squad/VO_Logan_Lockpiking_2_Filtered_p0	squad/VO_Logan_Lockpiking_2_Filtered_p0	approved	Logan	Pick the lock. On it.	
+squad/VO_Logan_Lockpiking_2_Filtered_p1	squad/VO_Logan_Lockpiking_2_Filtered_p0	approved	Logan	Pick the lock. On it.	
+squad/VO_Logan_LostContact_1_Filtered_p0	squad/VO_Logan_LostContact_1_Filtered_p0	approved	Logan	I don't see them.	
+squad/VO_Logan_LostContact_1_Filtered_p1	squad/VO_Logan_LostContact_1_Filtered_p0	approved	Logan	I don't see them.	
+squad/VO_Logan_LostContact_2_Filtered_p0	squad/VO_Logan_LostContact_2_Filtered_p0	approved	Logan	I lost him.	
+squad/VO_Logan_LostContact_2_Filtered_p1	squad/VO_Logan_LostContact_2_Filtered_p0	approved	Logan	I lost him.	
+squad/VO_Logan_MateWarning1_1_Filtered_p0	squad/VO_Logan_MateWarning1_1_Filtered_p0	approved	Logan	He's dying!	
+squad/VO_Logan_MateWarning1_1_Filtered_p1	squad/VO_Logan_MateWarning1_1_Filtered_p0	approved	Logan	He's dying!	
+squad/VO_Logan_MateWarning1_2_Filtered_p0	squad/VO_Logan_MateWarning1_2_Filtered_p0	approved	Logan	We have to help him.	
+squad/VO_Logan_MateWarning1_2_Filtered_p1	squad/VO_Logan_MateWarning1_2_Filtered_p0	approved	Logan	We have to help him.	
+squad/VO_Logan_MateWarning2_1_Filtered_p0	squad/VO_Logan_MateWarning2_1_Filtered_p0	approved	Logan	He needs assistance now!	
+squad/VO_Logan_MateWarning2_1_Filtered_p1	squad/VO_Logan_MateWarning2_1_Filtered_p0	approved	Logan	He needs assistance now!	
+squad/VO_Logan_MateWarning2_2_Filtered_p0	squad/VO_Logan_MateWarning2_2_Filtered_p0	approved	Logan	Do something. We're gonna lose him.	
+squad/VO_Logan_MateWarning2_2_Filtered_p1	squad/VO_Logan_MateWarning2_2_Filtered_p0	approved	Logan	Do something. We're gonna lose him.	
+squad/VO_Logan_MissionFail_1_Filtered_p0	squad/VO_Logan_MissionFail_1_Filtered_p0	approved	Logan	We lost him.	
+squad/VO_Logan_MissionFail_1_Filtered_p1	squad/VO_Logan_MissionFail_1_Filtered_p0	approved	Logan	We lost him.	
+squad/VO_Logan_MissionFail_2_Filtered_p0	squad/VO_Logan_MissionFail_2_Filtered_p0	approved	Logan	Christ. He didn't make it.	
+squad/VO_Logan_MissionFail_2_Filtered_p1	squad/VO_Logan_MissionFail_2_Filtered_p0	approved	Logan	Christ. He didn't make it.	
+squad/VO_Logan_Move_1_Filtered_p0	squad/VO_Logan_Move_1_Filtered_p0	approved	Logan	Moving.	
+squad/VO_Logan_Move_1_Filtered_p1	squad/VO_Logan_Move_1_Filtered_p0	approved	Logan	Moving.	
+squad/VO_Logan_Move_2_Filtered_p0	squad/VO_Logan_Move_2_Filtered_p0	approved	Logan	I'm there.	
+squad/VO_Logan_Move_2_Filtered_p1	squad/VO_Logan_Move_2_Filtered_p0	approved	Logan	I'm there.	
+squad/VO_Logan_MoveInPosition_1_Filtered_p0	squad/VO_Logan_MoveInPosition_1_Filtered_p0	approved	Logan	In position.	
+squad/VO_Logan_MoveInPosition_1_Filtered_p1	squad/VO_Logan_MoveInPosition_1_Filtered_p0	approved	Logan	In position.	
+squad/VO_Logan_PraiseGrenade_1_Filtered_p0	squad/VO_Logan_PraiseGrenade_1_Filtered_p0	approved	Logan	Shit.	
+squad/VO_Logan_PraiseGrenade_1_Filtered_p1	squad/VO_Logan_PraiseGrenade_1_Filtered_p0	approved	Logan	Shit.	
+squad/VO_Logan_PraiseShot1_1_Filtered_p0	squad/VO_Logan_PraiseShot1_1_Filtered_p0	approved	Logan	Nice.	
+squad/VO_Logan_PraiseShot1_1_Filtered_p1	squad/VO_Logan_PraiseShot1_1_Filtered_p0	approved	Logan	Nice.	
+squad/VO_Logan_PraiseShot2_1_Filtered_p0	squad/VO_Logan_PraiseShot2_1_Filtered_p0	approved	Logan	Whoa.	
+squad/VO_Logan_PraiseShot2_1_Filtered_p1	squad/VO_Logan_PraiseShot2_1_Filtered_p0	approved	Logan	Whoa.	
+squad/VO_Logan_PraiseShot2_2_Filtered_p0	squad/VO_Logan_PraiseShot2_2_Filtered_p0	approved	Logan	Jesus.	
+squad/VO_Logan_PraiseShot2_2_Filtered_p1	squad/VO_Logan_PraiseShot2_2_Filtered_p0	approved	Logan	Jesus.	
+squad/VO_Logan_RecieveFriendlyFire_1_Filtered_p0	squad/VO_Logan_RecieveFriendlyFire_1_Filtered_p0	approved	Logan	Cease fire, cease fire!	
+squad/VO_Logan_RecieveFriendlyFire_1_Filtered_p1	squad/VO_Logan_RecieveFriendlyFire_1_Filtered_p0	approved	Logan	Cease fire, cease fire!	
+squad/VO_Logan_RecieveFriendlyFire_2_Filtered_p0	squad/VO_Logan_RecieveFriendlyFire_2_Filtered_p0	approved	Logan	Murphy! Murphy!	
+squad/VO_Logan_RecieveFriendlyFire_2_Filtered_p1	squad/VO_Logan_RecieveFriendlyFire_2_Filtered_p0	approved	Logan	Murphy! Murphy!	
+squad/VO_Logan_RecieveFriendlyFire_3_Filtered_p0	squad/VO_Logan_RecieveFriendlyFire_3_Filtered_p0	approved	Logan	Friendly fire!	
+squad/VO_Logan_RecieveFriendlyFire_3_Filtered_p1	squad/VO_Logan_RecieveFriendlyFire_3_Filtered_p0	approved	Logan	Friendly fire!	
+squad/VO_Logan_Regroup_1_Filtered_p0	squad/VO_Logan_Regroup_1_Filtered_p0	approved	Logan	Regrouping.	
+squad/VO_Logan_Regroup_1_Filtered_p1	squad/VO_Logan_Regroup_1_Filtered_p0	approved	Logan	Regrouping.	
+squad/VO_Logan_Regroup_2_Filtered_p0	squad/VO_Logan_Regroup_2_Filtered_p0	approved	Logan	Inbound.	
+squad/VO_Logan_Regroup_2_Filtered_p1	squad/VO_Logan_Regroup_2_Filtered_p0	approved	Logan	Inbound.	
+squad/VO_Logan_Regrouped_1_Filtered_p0	squad/VO_Logan_Regrouped_1_Filtered_p0	approved	Logan	With you.	
+squad/VO_Logan_Regrouped_1_Filtered_p1	squad/VO_Logan_Regrouped_1_Filtered_p0	approved	Logan	With you.	
+squad/Play_VO_Logan_Regrouped_2_Filtered_p0	squad/Play_VO_Logan_Regrouped_2_Filtered_p0	approved	Logan	Got your back.	
+squad/Play_VO_Logan_Regrouped_2_Filtered_p1	squad/Play_VO_Logan_Regrouped_2_Filtered_p0	approved	Logan	Got your back.	
+squad/VO_Logan_RegroupFollow_1_Filtered_p0	squad/VO_Logan_RegroupFollow_1_Filtered_p0	approved	Logan	Following.	
+squad/VO_Logan_RegroupFollow_1_Filtered_p1	squad/VO_Logan_RegroupFollow_1_Filtered_p0	approved	Logan	Following.	
+squad/VO_Logan_Revived_1_Filtered_p0	squad/VO_Logan_Revived_1_Filtered_p0	approved	Logan	Okay. Thanks.	
+squad/VO_Logan_Revived_1_Filtered_p1	squad/VO_Logan_Revived_1_Filtered_p0	approved	Logan	Okay. Thanks.	
+squad/VO_Logan_Revived_2_Filtered_p0	squad/VO_Logan_Revived_2_Filtered_p0	approved	Logan	That was too close for comfort.	
+squad/VO_Logan_Revived_2_Filtered_p1	squad/VO_Logan_Revived_2_Filtered_p0	approved	Logan	That was too close for comfort.	
+squad/VO_Logan_ROE_Assault_1_Filtered_p0	squad/VO_Logan_ROE_Assault_1_Filtered_p0	approved	Logan	Going weapons free.	
+squad/VO_Logan_ROE_Assault_1_Filtered_p1	squad/VO_Logan_ROE_Assault_1_Filtered_p0	approved	Logan	Going weapons free.	
+squad/VO_Logan_ROE_Infiltration_1_Filtered_p0	squad/VO_Logan_ROE_Infiltration_1_Filtered_p0	approved	Logan	Roger, return fire only.	
+squad/VO_Logan_ROE_Infiltration_1_Filtered_p1	squad/VO_Logan_ROE_Infiltration_1_Filtered_p0	approved	Logan	Roger, return fire only.	
+squad/VO_Logan_RoomClear_1_Filtered_p0	squad/VO_Logan_RoomClear_1_Filtered_p0	approved	Logan	Clear.	
+squad/VO_Logan_RoomClear_1_Filtered_p1	squad/VO_Logan_RoomClear_1_Filtered_p0	approved	Logan	Clear.	
+squad/VO_Logan_RopeClimbDown_1_Filtered_p0	squad/VO_Logan_RopeClimbDown_1_Filtered_p0	approved	Logan	Heading down.	
+squad/VO_Logan_RopeClimbDown_1_Filtered_p1	squad/VO_Logan_RopeClimbDown_1_Filtered_p0	approved	Logan	Heading down.	
+squad/VO_Logan_RopeClimbUp_2_Filtered_p0	squad/VO_Logan_RopeClimbUp_2_Filtered_p0	approved	Logan	Climbing.	
+squad/VO_Logan_RopeClimbUp_2_Filtered_p1	squad/VO_Logan_RopeClimbUp_2_Filtered_p0	approved	Logan	Climbing.	
+squad/VO_Logan_RopeUsed_1_Filtered_p0	squad/VO_Logan_RopeUsed_1_Filtered_p0	approved	Logan	Ready.	
+squad/VO_Logan_RopeUsed_1_Filtered_p1	squad/VO_Logan_RopeUsed_1_Filtered_p0	approved	Logan	Ready.	
+squad/VO_Logan_RopeUseReady_1_Filtered_p0	squad/VO_Logan_RopeUseReady_1_Filtered_p0	approved	Logan	In position.	
+squad/VO_Logan_RopeUseReady_1_Filtered_p1	squad/VO_Logan_RopeUseReady_1_Filtered_p0	approved	Logan	In position.	
+squad/VO_Logan_RopeUseReady_2_Filtered_p0	squad/VO_Logan_RopeUseReady_2_Filtered_p0	approved	Logan	Got you covered.	
+squad/VO_Logan_RopeUseReady_2_Filtered_p1	squad/VO_Logan_RopeUseReady_2_Filtered_p0	approved	Logan	Got you covered.	
+squad/VO_Logan_SmokeAmmoLow_1_Filtered_p0	squad/VO_Logan_SmokeAmmoLow_1_Filtered_p0	approved	Logan	Almost dry here.	
+squad/VO_Logan_SmokeAmmoLow_1_Filtered_p1	squad/VO_Logan_SmokeAmmoLow_1_Filtered_p0	approved	Logan	Almost dry here.	
+squad/VO_Logan_SmokeAmmoLow_2_Filtered_p0	squad/VO_Logan_SmokeAmmoLow_2_Filtered_p0	approved	Logan	Need ammo soon.	
+squad/VO_Logan_SmokeAmmoLow_2_Filtered_p1	squad/VO_Logan_SmokeAmmoLow_2_Filtered_p0	approved	Logan	Need ammo soon.	
+squad/VO_Logan_SmokeAmmoLow_3_Filtered_p0	squad/VO_Logan_SmokeAmmoLow_3_Filtered_p0	approved	Logan	I'm almost out of rounds.	
+squad/VO_Logan_SmokeAmmoLow_3_Filtered_p1	squad/VO_Logan_SmokeAmmoLow_3_Filtered_p0	approved	Logan	I'm almost out of rounds.	
+squad/VO_Logan_SmokeAttack_1_Filtered_p0	squad/VO_Logan_SmokeAttack_1_Filtered_p0	approved	Logan	Smoke out.	
+squad/VO_Logan_SmokeAttack_1_Filtered_p1	squad/VO_Logan_SmokeAttack_1_Filtered_p0	approved	Logan	Smoke out.	
+squad/VO_Logan_SmokeOrder_1_Filtered_p0	squad/VO_Logan_SmokeOrder_1_Filtered_p0	approved	Logan	Smoke out.	
+squad/VO_Logan_SmokeOrder_1_Filtered_p1	squad/VO_Logan_SmokeOrder_1_Filtered_p0	approved	Logan	Smoke out.	
+squad/VO_Logan_SpotElite_1_Filtered_p0	squad/VO_Logan_SpotElite_1_Filtered_p0	approved	Logan	We've got spec ops.	
+squad/VO_Logan_SpotGrunt_1_Filtered_p0	squad/VO_Logan_SpotGrunt_1_Filtered_p0	approved	Logan	Tango sighted.	
+squad/VO_Logan_SpotGrunt_1_Filtered_p1	squad/VO_Logan_SpotGrunt_1_Filtered_p0	approved	Logan	Tango sighted.	
+squad/VO_Logan_SpotNorth_1_Filtered_p0	squad/VO_Logan_SpotNorth_1_Filtered_p0	approved	Logan	North of us.	
+squad/VO_Logan_SpotNorth_1_Filtered_p1	squad/VO_Logan_SpotNorth_1_Filtered_p0	approved	Logan	North of us.	
+squad/VO_Logan_SpotNorthEast_1_Filtered_p0	squad/VO_Logan_SpotNorthEast_1_Filtered_p0	approved	Logan	Due northeast.	
+squad/VO_Logan_SpotNorthEast_1_Filtered_p1	squad/VO_Logan_SpotNorthEast_1_Filtered_p0	approved	Logan	Due northeast.	
+squad/VO_Logan_SpotNorthWest_1_Filtered_p0	squad/VO_Logan_SpotNorthWest_1_Filtered_p0	approved	Logan	Due northwest.	
+squad/VO_Logan_SpotNorthWest_1_Filtered_p1	squad/VO_Logan_SpotNorthWest_1_Filtered_p0	approved	Logan	Due northwest.	
+squad/VO_Logan_SpotRabble_1_Filtered_p0	squad/VO_Logan_SpotRabble_1_Filtered_p0	approved	Logan	Tangos.	
+squad/VO_Logan_SpotRabble_1_Filtered_p1	squad/VO_Logan_SpotRabble_1_Filtered_p0	approved	Logan	Tangos.	
+squad/VO_Logan_SpotRear_1_Filtered_p0	squad/VO_Logan_SpotRear_1_Filtered_p0	approved	Logan	Tango, rear!	
+squad/VO_Logan_SpotRear_1_Filtered_p1	squad/VO_Logan_SpotRear_1_Filtered_p0	approved	Logan	Tango, rear!	
+squad/VO_Logan_SpotRear_2_Filtered_p0	squad/VO_Logan_SpotRear_2_Filtered_p0	approved	Logan	Behind us!	
+squad/VO_Logan_SpotRear_2_Filtered_p1	squad/VO_Logan_SpotRear_2_Filtered_p0	approved	Logan	Behind us!	
+squad/VO_Logan_SpotRPG_1_Filtered_p0	squad/VO_Logan_SpotRPG_1_Filtered_p0	approved	Logan	RPG.	
+squad/VO_Logan_SpotRPG_1_Filtered_p1	squad/VO_Logan_SpotRPG_1_Filtered_p0	approved	Logan	RPG.	
+squad/VO_Logan_SpotSniper_1_Filtered_p0	squad/VO_Logan_SpotSniper_1_Filtered_p0	approved	Logan	Sniper!	
+squad/VO_Logan_SpotSniper_1_Filtered_p1	squad/VO_Logan_SpotSniper_1_Filtered_p0	approved	Logan	Sniper!	
+squad/VO_Logan_SpotSouth_1_Filtered_p0	squad/VO_Logan_SpotSouth_1_Filtered_p0	approved	Logan	South of us.	
+squad/VO_Logan_SpotSouth_1_Filtered_p1	squad/VO_Logan_SpotSouth_1_Filtered_p0	approved	Logan	South of us.	
+squad/VO_Logan_SpotSouthEast_1_Filtered_p0	squad/VO_Logan_SpotSouthEast_1_Filtered_p0	approved	Logan	Due southeast.	
+squad/VO_Logan_SpotSouthEast_1_Filtered_p1	squad/VO_Logan_SpotSouthEast_1_Filtered_p0	approved	Logan	Due southeast.	
+squad/VO_Logan_SpotSouthWest_1_Filtered_p0	squad/VO_Logan_SpotSouthWest_1_Filtered_p0	approved	Logan	Due southwest.	
+squad/VO_Logan_SpotSouthWest_1_Filtered_p1	squad/VO_Logan_SpotSouthWest_1_Filtered_p0	approved	Logan	Due southwest.	
+squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	approved	Logan	Contact Tango!	
+squad/VO_Logan_SpotTangoEngaged_1_Filtered_p1	squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	approved	Logan	Contact Tango!	
+squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	approved	Logan	Engaging Tango.	
+squad/VO_Logan_SpotTangoEngaged_2_Filtered_p1	squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	approved	Logan	Engaging Tango.	
+squad/VO_Logan_Struggling_1_Filtered	squad/VO_Logan_Struggling_1_Filtered	wordless	Logan		
+squad/VO_Logan_Struggling_2_Filtered	squad/VO_Logan_Struggling_2_Filtered	wordless	Logan		
+squad/VO_Logan_Struggling_3_Filtered	squad/VO_Logan_Struggling_3_Filtered	wordless	Logan		
+squad/VO_Logan_Struggling_4_Filtered	squad/VO_Logan_Struggling_4_Filtered	wordless	Logan		
+squad/VO_Logan_Struggling_5_Filtered	squad/VO_Logan_Struggling_5_Filtered	wordless	Logan		
+squad/VO_Logan_Struggling_6_Filtered	squad/VO_Logan_Struggling_6_Filtered	wordless	Logan		
+squad/VO_Logan_Struggling_15	squad/VO_Logan_Struggling_15	wordless	Logan		
+squad/VO_Logan_Struggling_23	squad/VO_Logan_Struggling_23	wordless	Logan		
+squad/VO_Logan_Struggling_31	squad/VO_Logan_Struggling_31	wordless	Logan		
+squad/VO_Logan_Struggling_39	squad/VO_Logan_Struggling_39	wordless	Logan		
+squad/VO_Logan_Struggling_47	squad/VO_Logan_Struggling_47	wordless	Logan		
+squad/VO_Logan_Struggling_55	squad/VO_Logan_Struggling_55	wordless	Logan		
+squad/VO_Logan_TakeCover_1_Filtered_p0	squad/VO_Logan_TakeCover_1_Filtered_p0	approved	Logan	Taking cover.	
+squad/VO_Logan_TakeCover_1_Filtered_p1	squad/VO_Logan_TakeCover_1_Filtered_p0	approved	Logan	Taking cover.	
+squad/VO_Logan_TakingFire_1_Filtered_p0	squad/VO_Logan_TakingFire_1_Filtered_p0	approved	Logan	Under fire!	
+squad/VO_Logan_TakingFire_1_Filtered_p1	squad/VO_Logan_TakingFire_1_Filtered_p0	approved	Logan	Under fire!	
+squad/VO_Logan_TakingFire_2_Filtered_p0	squad/VO_Logan_TakingFire_2_Filtered_p0	approved	Logan	Taking fire!	
+squad/VO_Logan_TakingFire_2_Filtered_p1	squad/VO_Logan_TakingFire_2_Filtered_p0	approved	Logan	Taking fire!	
+squad/VO_Logan_TangoKilled_1_Filtered_p0	squad/VO_Logan_TangoKilled_1_Filtered_p0	approved	Logan	Tango down.	
+squad/VO_Logan_TangoKilled_1_Filtered_p1	squad/VO_Logan_TangoKilled_1_Filtered_p0	approved	Logan	Tango down.	
+squad/VO_Logan_TangoKilled_2_Filtered_p0	squad/VO_Logan_TangoKilled_2_Filtered_p0	approved	Logan	Threat neutralized.	
+squad/VO_Logan_TangoKilled_2_Filtered_p1	squad/VO_Logan_TangoKilled_2_Filtered_p0	approved	Logan	Threat neutralized.	
+squad/VO_Logan_TangoKilled_3_Filtered_p0	squad/VO_Logan_TangoKilled_3_Filtered_p0	approved	Logan	Tango neutralized.	
+squad/VO_Logan_TangoKilled_3_Filtered_p1	squad/VO_Logan_TangoKilled_3_Filtered_p0	approved	Logan	Tango neutralized.	
+squad/VO_Logan_TangoKilled_4_Filtered_p0	squad/VO_Logan_TangoKilled_4_Filtered_p0	approved	Logan	Hostile down.	
+squad/VO_Logan_TangoKilled_4_Filtered_p1	squad/VO_Logan_TangoKilled_4_Filtered_p0	approved	Logan	Hostile down.	
+squad/VO_Logan_TangoKilled_5_Filtered_p0	squad/VO_Logan_TangoKilled_5_Filtered_p0	approved	Logan	Hostile eliminated.	
+squad/VO_Logan_TangoKilled_5_Filtered_p1	squad/VO_Logan_TangoKilled_5_Filtered_p0	approved	Logan	Hostile eliminated.	
+squad/VO_Logan_TangoKilled_6_Filtered_p0	squad/VO_Logan_TangoKilled_6_Filtered_p0	approved	Logan	Threat eliminated.	
+squad/VO_Logan_TangoKilled_6_Filtered_p1	squad/VO_Logan_TangoKilled_6_Filtered_p0	approved	Logan	Threat eliminated.	
+squad/VO_Logan_TangoKilled_7_Filtered_p0	squad/VO_Logan_TangoKilled_7_Filtered_p0	approved	Logan	Got one.	
+squad/VO_Logan_TangoKilled_7_Filtered_p1	squad/VO_Logan_TangoKilled_7_Filtered_p0	approved	Logan	Got one.	
+squad/VO_Logan_TangoKilled_8_Filtered_p0	squad/VO_Logan_TangoKilled_8_Filtered_p0	approved	Logan	Target down.	
+squad/VO_Logan_TangoKilled_8_Filtered_p1	squad/VO_Logan_TangoKilled_8_Filtered_p0	approved	Logan	Target down.	
+squad/VO_Logan_TangoKilled_9_Filtered_p0	squad/VO_Logan_TangoKilled_9_Filtered_p0	approved	Logan	Enemy down.	
+squad/VO_Logan_TangoKilled_9_Filtered_p1	squad/VO_Logan_TangoKilled_9_Filtered_p0	approved	Logan	Enemy down.	
+squad/VO_Logan_TangoKilled_10_Filtered_p0	squad/VO_Logan_TangoKilled_10_Filtered_p0	approved	Logan	Clipped him.	
+squad/VO_Logan_TangoKilled_10_Filtered_p1	squad/VO_Logan_TangoKilled_10_Filtered_p0	approved	Logan	Clipped him.	
+squad/VO_Logan_TangoKilled_11_Filtered_p0	squad/VO_Logan_TangoKilled_11_Filtered_p0	approved	Logan	Another one down.	
+squad/VO_Logan_TangoKilled_11_Filtered_p1	squad/VO_Logan_TangoKilled_11_Filtered_p0	approved	Logan	Another one down.	
+squad/VO_Logan_WeaponNoAmmo_1_Filtered_p0	squad/VO_Logan_WeaponNoAmmo_1_Filtered_p0	approved	Logan	I'm empty.	
+squad/VO_Logan_WeaponNoAmmo_1_Filtered_p1	squad/VO_Logan_WeaponNoAmmo_1_Filtered_p0	approved	Logan	I'm empty.	
+squad/VO_Logan_WeaponNoAmmo_2_Filtered_p0	squad/VO_Logan_WeaponNoAmmo_2_Filtered_p0	approved	Logan	I need ammo.	
+squad/VO_Logan_WeaponNoAmmo_2_Filtered_p1	squad/VO_Logan_WeaponNoAmmo_2_Filtered_p0	approved	Logan	I need ammo.	
+squad/VO_Logan_WeaponNoAmmo_3_Filtered_p0	squad/VO_Logan_WeaponNoAmmo_3_Filtered_p0	approved	Logan	Weapons dry.	
+squad/VO_Logan_WeaponNoAmmo_3_Filtered_p1	squad/VO_Logan_WeaponNoAmmo_3_Filtered_p0	approved	Logan	Weapons dry.	
+squad/VO_Logan_WeaponNoAmmo_4_Filtered_p0	squad/VO_Logan_WeaponNoAmmo_4_Filtered_p0	approved	Logan	Bingo on ammo.	
+squad/VO_Logan_WeaponNoAmmo_4_Filtered_p1	squad/VO_Logan_WeaponNoAmmo_4_Filtered_p0	approved	Logan	Bingo on ammo.	
+squad/VO_Logan_WeaponNoBreach_1_Filtered_p0	squad/VO_Logan_WeaponNoBreach_1_Filtered_p0	approved	Logan	Out of charges!	
+squad/VO_Logan_WeaponNoBreach_1_Filtered_p1	squad/VO_Logan_WeaponNoBreach_1_Filtered_p0	approved	Logan	Out of charges!	
+squad/VO_Logan_WeaponNoBreach_2_Filtered_p0	squad/VO_Logan_WeaponNoBreach_2_Filtered_p0	approved	Logan	Bingo on charges.	
+squad/VO_Logan_WeaponNoBreach_2_Filtered_p1	squad/VO_Logan_WeaponNoBreach_2_Filtered_p0	approved	Logan	Bingo on charges.	
+squad/VO_Logan_WeaponNoFlash_1_Filtered_p0	squad/VO_Logan_WeaponNoFlash_1_Filtered_p0	approved	Logan	Out of flashes!	
+squad/VO_Logan_WeaponNoFlash_1_Filtered_p1	squad/VO_Logan_WeaponNoFlash_1_Filtered_p0	approved	Logan	Out of flashes!	
+squad/VO_Logan_WeaponNoFlash_2_Filtered_p0	squad/VO_Logan_WeaponNoFlash_2_Filtered_p0	approved	Logan	Bingo on flashes.	
+squad/VO_Logan_WeaponNoFlash_2_Filtered_p1	squad/VO_Logan_WeaponNoFlash_2_Filtered_p0	approved	Logan	Bingo on flashes.	
+squad/VO_Logan_WeaponNoFrag_1_Filtered_p0	squad/VO_Logan_WeaponNoFrag_1_Filtered_p0	approved	Logan	Out of frags.	
+squad/VO_Logan_WeaponNoFrag_1_Filtered_p1	squad/VO_Logan_WeaponNoFrag_1_Filtered_p0	approved	Logan	Out of frags.	
+squad/VO_Logan_WeaponNoFrag_2_Filtered_p0	squad/VO_Logan_WeaponNoFrag_2_Filtered_p0	approved	Logan	Bingo on frags.	
+squad/VO_Logan_WeaponNoFrag_2_Filtered_p1	squad/VO_Logan_WeaponNoFrag_2_Filtered_p0	approved	Logan	Bingo on frags.	
+squad/VO_Logan_WeaponReload_1_Filtered_p0	squad/VO_Logan_WeaponReload_1_Filtered_p0	approved	Logan	Reloading.	
+squad/VO_Logan_WeaponReload_1_Filtered_p1	squad/VO_Logan_WeaponReload_1_Filtered_p0	approved	Logan	Reloading.	
+squad/VO_Logan_Window_1_Filtered_p0	squad/VO_Logan_Window_1_Filtered_p0	approved	Logan	I'm right at the window.	
+squad/VO_Logan_Window_1_Filtered_p1	squad/VO_Logan_Window_1_Filtered_p0	approved	Logan	I'm right at the window.	
+squad/VO_Logan_WindowClimbed_1_Filtered_p0	squad/VO_Logan_WindowClimbed_1_Filtered_p0	approved	Logan	I'm right above the window.	
+squad/VO_Logan_WindowClimbed_1_Filtered_p1	squad/VO_Logan_WindowClimbed_1_Filtered_p0	approved	Logan	I'm right above the window.	
+squad/VO_Logan_WindowClimbUp_1_Filtered_p0	squad/VO_Logan_WindowClimbUp_1_Filtered_p0	approved	Logan	In position up top.	
+squad/VO_Logan_WindowClimbUp_1_Filtered_p1	squad/VO_Logan_WindowClimbUp_1_Filtered_p0	approved	Logan	In position up top.	
+squad/VO_Logan_WindowUnder_1_Filtered_p0	squad/VO_Logan_WindowUnder_1_Filtered_p0	approved	Logan	I'm right under the window.	
+squad/VO_Logan_WindowUnder_1_Filtered_p1	squad/VO_Logan_WindowUnder_1_Filtered_p0	approved	Logan	I'm right under the window.	
+squad/VO_Logan_WoundedGunfire_1_Filtered	squad/VO_Logan_WoundedGunfire_1_Filtered	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_2_Filtered	squad/VO_Logan_WoundedGunfire_2_Filtered	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_3_Filtered	squad/VO_Logan_WoundedGunfire_3_Filtered	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_4_Filtered	squad/VO_Logan_WoundedGunfire_4_Filtered	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_5_Filtered	squad/VO_Logan_WoundedGunfire_5_Filtered	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_6_Filtered	squad/VO_Logan_WoundedGunfire_6_Filtered	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_15	squad/VO_Logan_WoundedGunfire_15	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_23	squad/VO_Logan_WoundedGunfire_23	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_31	squad/VO_Logan_WoundedGunfire_31	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_39	squad/VO_Logan_WoundedGunfire_39	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_47	squad/VO_Logan_WoundedGunfire_47	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_55	squad/VO_Logan_WoundedGunfire_55	wordless	Logan		
 other/VO_Disp_RequestFromEliteLead_CH1_23	other/VO_Disp_RequestFromEliteLead_CH1_23	approved	Dispatcher	Incoming.	
 other/VO_Disp_RequestFromEliteLead_CH2_23	other/VO_Disp_RequestFromEliteLead_CH2_23	approved	Dispatcher	Hold on to your position. I'll send them in.	
 other/VO_Disp_RequestFromEliteLead_CH3_23	other/VO_Disp_RequestFromEliteLead_CH3_23	approved	Dispatcher	Archway.	
