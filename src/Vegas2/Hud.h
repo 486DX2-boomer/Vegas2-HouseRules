@@ -118,3 +118,22 @@ inline constexpr size_t ElementFlags = 0x18;  // uint8_t
 inline constexpr uint8_t ElementVisible = 1;
 inline constexpr uint32_t CrosshairName = 0xc12cde9c;  // CRC-32 of "A_Mire"
 }  // namespace Vegas2::Hud::ScopeOverlay
+
+// The objective messages at the top of the screen, measured in a 2560x1440 screenshot. Sizes are parts of
+// the screen's height. The rows are left-aligned on a rounded, half transparent black panel.
+namespace Vegas2::Hud::ObjectiveText
+{
+// The typeface: the game draws with a texture made from this file (R6_TXT_26.mft), in capitals. The
+// file has lower case too. The path is from the exe's folder.
+inline constexpr const char* FontFile = "..\\KellerGame\\Content\\Menus\\Fonts\\AnimusText.ttf";
+inline constexpr const wchar_t* FontName = L"AnimusText";
+inline constexpr float FontHeight = 33 / 1440.0f;    // the em; rows are the font's own height apart
+inline constexpr float LetterSpacing = 2.5f / 1440;  // added after every letter
+inline constexpr uint8_t Color[3] = { 185, 200, 216 };
+inline constexpr float ShadowOffset = 3 / 1440.0f;  // right and down
+inline constexpr float ShadowOpacity = 0.62f;       // black
+inline constexpr float PanelOpacity = 0.5f;         // black
+inline constexpr float PanelRadius = 26 / 1440.0f;
+inline constexpr float PanelEdge = 3 / 1440.0f;  // width of its soft rim
+inline constexpr float PadX = 31 / 1440.0f, PadTop = 9 / 1440.0f, PadBottom = 11 / 1440.0f;
+}  // namespace Vegas2::Hud::ObjectiveText

@@ -5,7 +5,9 @@
 //   voices [N]            the last N voice lines (default 20): cue, speaker, text, when it started and
 //                         how long it played
 //   voices show 0|1       captions on the screen (on by default)
-//   voices names 0|1      the cue name under each caption, to report a line by (on by default)
+//   voices style hud|debug  hud (the default): like the game's objective messages, without cue names;
+//                         debug: plain white text on a strip, with cue names
+//   voices names 0|1      the cue name under each caption, to report a line by (on in the debug style)
 //   voices wordless 0|1   captions for crying, screams and dying too (off by default)
 //   voices split 0|1      long captions in parts of two rows, in time with the voice (on by default)
 //   voices say CUE SECS   a pretend line without sound, to try the captions
@@ -23,7 +25,10 @@
 #include "../Vegas2/Vegas2.h"
 #include "CommandListener.h"
 #include <fstream>
+#include <sstream>
 #include <unordered_map>
+
+namespace HudLook = Vegas2::Hud::ObjectiveText;
 
 // The reviewed lines of subtitles/English.tsv, by cue name. Read once, before the hooks start.
 class Transcripts
@@ -33,6 +38,7 @@ public:
     {
         std::string speaker, text;  // UTF-8
         bool wordless;
+        std::string recording;  // the one the text is from
         struct Part
         {
             double start;  // seconds into the recording
@@ -74,15 +80,15 @@ public:
             if (cells.size() < 5)
                 continue;
             const bool wordless = cells[2] == "wordless";
-            if (wordless || !cells[4].empty())
-                s_entries[Key(cells[0].substr(cells[0].find('/') + 1))] = { cells[3], Plain(cells[4]), wordless };
+            if (wordless || !cells[4].empty())  // a cue's first recording counts
+                s_entries.insert({ CueOf(cells[0]), { cells[3], Plain(cells[4]), wordless, cells[0] } });
         }
         for (const std::vector<std::string>& cells : ReadTable("splits.tsv"))  // recording, start, text
         {
             if (cells.size() < 3)
                 continue;
-            const auto e = s_entries.find(Key(cells[0].substr(cells[0].find('/') + 1)));
-            if (e != s_entries.end())
+            const auto e = s_entries.find(CueOf(cells[0]));
+            if (e != s_entries.end() && e->second.recording == cells[0])
                 e->second.parts.push_back({ atof(cells[1].c_str()), cells[2] });
         }
         // Parts from before an edit of the text don't add up to it: show that line whole.
@@ -111,6 +117,21 @@ public:
     }
 
 private:
+    // The cue a recording belongs to, as Find gets it: squad/VO_Jung_Ambush_1_Filtered_p0 is one of the
+    // recordings of VO_Jung_Ambush_1, whose radio copy has the suffix.
+    static std::string CueOf(const std::string& recording)
+    {
+        std::string cue = recording.substr(recording.find('/') + 1);
+        const size_t part = cue.rfind("_p");
+        if (part != std::string::npos && part + 2 < cue.size() &&
+            cue.find_first_not_of("0123456789", part + 2) == std::string::npos)
+            cue.resize(part);
+        const size_t suffix = strlen(Vegas2::Audio::FilteredSuffix);
+        if (cue.size() > suffix && _stricmp(cue.c_str() + cue.size() - suffix, Vegas2::Audio::FilteredSuffix) == 0)
+            cue.resize(cue.size() - suffix);
+        return Key(cue);
+    }
+
     // Without the | that marks a split in the reviewed text.
     static std::string Plain(const std::string& text)
     {
@@ -219,7 +240,7 @@ public:
             return;
         const size_t suffix = strlen(Audio::FilteredSuffix);
         const bool filtered =
-            name.size() > suffix && name.compare(name.size() - suffix, suffix, Audio::FilteredSuffix) == 0;
+            name.size() > suffix && _stricmp(name.c_str() + name.size() - suffix, Audio::FilteredSuffix) == 0;
         if (filtered)
             name.resize(name.size() - suffix);
         const std::string ownerClass = owner ? Engine::ObjectNameOf(Engine::ClassOf(owner)) : "";
@@ -598,7 +619,28 @@ public:
     }
 
     static inline volatile bool s_wordless = false;
-    static inline volatile bool s_names = true;
+    static inline volatile bool s_names = false;
+    static inline volatile bool s_debugStyle = false;
+
+    // The game's own typeface, for this process only.
+    static void LoadFont()
+    {
+        char exe[MAX_PATH] = "";
+        GetModuleFileNameA(nullptr, exe, sizeof(exe));
+        s_fontFile = exe;
+        s_fontFile.erase(s_fontFile.find_last_of('\\') + 1);
+        s_fontFile += HudLook::FontFile;
+        s_hasFont = AddFontResourceExA(s_fontFile.c_str(), FR_PRIVATE, nullptr) > 0;
+        if (!s_hasFont)
+            Warn("voice captions: couldn't load %s, using Segoe UI", s_fontFile.c_str());
+    }
+
+    static void UnloadFont()
+    {
+        if (s_hasFont)
+            RemoveFontResourceExA(s_fontFile.c_str(), FR_PRIVATE, nullptr);
+        s_hasFont = false;
+    }
 
     static void OnReset()
     {
@@ -619,7 +661,8 @@ private:
     // All of the screen's height. The top caption grows up from the dividing line, the bottom one down.
     static constexpr float TextHeight = 0.026f, NameHeight = 0.016f, Divide = 0.86f, Gap = 0.006f;
     static constexpr float MaxWidth = 0.95f;  // about 70 characters
-    static constexpr int StripAlpha = 153;    // of 255
+    static constexpr int StripAlpha = 153;    // of 255, debug style
+    static constexpr int Scale = 2;           // the HUD style draws its text this much larger, then scales it down
 
     static HFONT Font(int height)
     {
@@ -635,6 +678,8 @@ private:
         caption.line = l.id;
         if (!l.id)
             return;
+        if (!s_debugStyle)
+            return RebuildHud(device, caption, l, screenWidth, screenHeight);
         std::wstring text = Wide(l.speaker);
         CharUpperW(&text[0]);
         text += L": " + Wide(l.text.empty() ? l.cue : l.Shown());
@@ -689,6 +734,146 @@ private:
         DeleteDC(dc);
     }
 
+    // The same in the look of the game's objective messages. Scaling the text down gives smooth edges
+    // and half pixels of letter spacing.
+    static void RebuildHud(IDirect3DDevice9* device, Caption& caption, const VoiceLines::Line& l, UINT screenWidth,
+                           UINT screenHeight)
+    {
+        const float screen = (float)screenHeight;
+        const std::wstring text = Wide(l.speaker) + L": " + Wide(l.text.empty() ? l.cue : l.Shown());
+        const std::wstring name = s_names && !l.text.empty() ? Wide(l.cue) : L"";
+        const int padX = Pixels(screen * HudLook::PadX), padTop = Pixels(screen * HudLook::PadTop),
+                  padBottom = Pixels(screen * HudLook::PadBottom);
+
+        HDC dc = CreateCompatibleDC(nullptr);
+        HFONT font = HudFont(Pixels(Scale * screen * HudLook::FontHeight)),
+              nameFont = HudFont(Pixels(Scale * screen * NameHeight));
+        HGDIOBJ oldFont = SelectObject(dc, font);
+        SetTextCharacterExtra(dc, Pixels(Scale * screen * HudLook::LetterSpacing));
+        const std::vector<std::wstring> rows =
+            Rows(dc, text, (int)(Scale * (std::min)(screenWidth * 0.9f, screen * MaxWidth)));
+        const int rowHeight = (int)Extent(dc, L"A").cy;
+        int textWidth = 0, textHeight = rowHeight * (int)rows.size();
+        for (const std::wstring& row : rows)
+            textWidth = (std::max)(textWidth, (int)Extent(dc, row).cx);
+        if (!name.empty())
+        {
+            SelectObject(dc, nameFont);
+            const SIZE size = Extent(dc, name);
+            textWidth = (std::max)(textWidth, (int)size.cx);
+            textHeight += size.cy;
+            SelectObject(dc, font);
+        }
+        const int w = (std::min)((int)screenWidth, (textWidth + Scale - 1) / Scale + 2 * padX),
+                  h = (textHeight + Scale - 1) / Scale + padTop + padBottom;
+
+        BITMAPINFO info = {};
+        info.bmiHeader.biSize = sizeof(info.bmiHeader);
+        info.bmiHeader.biWidth = w * Scale;
+        info.bmiHeader.biHeight = -h * Scale;  // top row first
+        info.bmiHeader.biPlanes = 1;
+        info.bmiHeader.biBitCount = 32;
+        uint8_t* pixels = nullptr;
+        HBITMAP bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, (void**)&pixels, nullptr, 0);
+        if (bitmap)
+        {
+            HGDIOBJ oldBitmap = SelectObject(dc, bitmap);
+            SetBkMode(dc, TRANSPARENT);
+            SetTextColor(dc, RGB(255, 255, 255));
+            int top = padTop * Scale;
+            for (const std::wstring& row : rows)
+            {
+                TextOutW(dc, padX * Scale, top, row.c_str(), (int)row.size());
+                top += rowHeight;
+            }
+            if (!name.empty())
+            {
+                SelectObject(dc, nameFont);
+                TextOutW(dc, padX * Scale, top, name.c_str(), (int)name.size());
+            }
+            GdiFlush();
+            std::vector<float> ink((size_t)w * h);  // how much of each pixel the text covers
+            for (int y = 0; y < h * Scale; y++)
+                for (int x = 0; x < w * Scale; x++)
+                    ink[(size_t)(y / Scale) * w + x / Scale] +=
+                        pixels[((size_t)y * w * Scale + x) * 4 + 1] / (255.0f * Scale * Scale);
+            UploadHud(device, caption, ink, w, h, screen);
+            SelectObject(dc, oldBitmap);
+            DeleteObject(bitmap);
+        }
+        SelectObject(dc, oldFont);
+        DeleteObject(font);
+        DeleteObject(nameFont);
+        DeleteDC(dc);
+    }
+
+    // The text over its shadow over the panel, as premultiplied alpha.
+    static void UploadHud(IDirect3DDevice9* device, Caption& caption, const std::vector<float>& ink, int w, int h,
+                          float screen)
+    {
+        D3DLOCKED_RECT locked;
+        if (!CreateLocked(device, caption, w, h, locked))
+            return;
+        const int shadow = (std::max)(1, Pixels(screen * HudLook::ShadowOffset));
+        const float edge = (std::max)(1.0f, screen * HudLook::PanelEdge),
+                    radius = (std::min)(screen * HudLook::PanelRadius, h * 0.5f);
+        for (int y = 0; y < h; y++)
+        {
+            uint32_t* out = (uint32_t*)((uint8_t*)locked.pBits + (size_t)y * locked.Pitch);
+            for (int x = 0; x < w; x++)
+            {
+                // How far this pixel is inside the rounded rectangle.
+                const float dx = (std::max)(radius - (std::min)(x + 0.5f, w - x - 0.5f), 0.0f),
+                            dy = (std::max)(radius - (std::min)(y + 0.5f, h - y - 0.5f), 0.0f),
+                            inside = radius - sqrtf(dx * dx + dy * dy);
+                const float panel = HudLook::PanelOpacity * (std::max)(0.0f, (std::min)(inside / edge, 1.0f)),
+                            t = (std::min)(ink[(size_t)y * w + x], 1.0f),
+                            s = x < shadow || y < shadow
+                                    ? 0.0f
+                                    : HudLook::ShadowOpacity *
+                                          (std::min)(ink[(size_t)(y - shadow) * w + x - shadow], 1.0f);
+                uint32_t color = (uint32_t)(255 * (1 - (1 - panel) * (1 - s) * (1 - t)) + 0.5f) << 24;
+                for (int c = 0; c < 3; c++)
+                    color |= (uint32_t)(HudLook::Color[c] * t + 0.5f) << (16 - 8 * c);
+                out[x] = color;
+            }
+        }
+        caption.texture->UnlockRect(0);
+    }
+
+    static SIZE Extent(HDC dc, const std::wstring& text)
+    {
+        SIZE size = {};
+        GetTextExtentPoint32W(dc, text.c_str(), (int)text.size(), &size);
+        return size;
+    }
+
+    // The text broken at spaces into rows of at most this width. DrawTextW can do that too, but it draws
+    // letters with extra spacing further apart than it measures them, which cut the rows' ends off.
+    static std::vector<std::wstring> Rows(HDC dc, const std::wstring& text, int width)
+    {
+        std::vector<std::wstring> rows;
+        std::wistringstream words(text);
+        for (std::wstring word; words >> word;)
+        {
+            if (!rows.empty() && Extent(dc, rows.back() + L" " + word).cx <= width)
+                rows.back() += L" " + word;
+            else
+                rows.push_back(word);
+        }
+        return rows;
+    }
+
+    static int Pixels(float size) { return (int)(size + 0.5f); }
+
+    // The game's font calls its only weight bold.
+    static HFONT HudFont(int height)
+    {
+        return CreateFontW(-height, 0, 0, 0, s_hasFont ? FW_BOLD : FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
+                           OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH,
+                           s_hasFont ? HudLook::FontName : L"Segoe UI");
+    }
+
     static std::wstring Wide(const std::string& utf8)
     {
         std::wstring wide(MultiByteToWideChar(CP_UTF8, 0, utf8.c_str(), (int)utf8.size(), nullptr, 0), L'\0');
@@ -696,20 +881,30 @@ private:
         return wide;
     }
 
-    // White text on a half transparent black strip, as premultiplied alpha.
-    static void Upload(IDirect3DDevice9* device, Caption& caption, const uint8_t* pixels, int w, int h)
+    // A new texture for the caption, locked for writing.
+    static bool CreateLocked(IDirect3DDevice9* device, Caption& caption, int w, int h, D3DLOCKED_RECT& locked)
     {
-        D3DLOCKED_RECT locked;
         if (FAILED(device->CreateTexture(w, h, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &caption.texture, nullptr)))
         {
             caption.texture = nullptr;
-            return;
+            return false;
         }
         if (FAILED(caption.texture->LockRect(0, &locked, nullptr, 0)))
         {
             ScreenPass::SafeRelease(caption.texture);
-            return;
+            return false;
         }
+        caption.width = w;
+        caption.height = h;
+        return true;
+    }
+
+    // White text on a half transparent black strip, as premultiplied alpha.
+    static void Upload(IDirect3DDevice9* device, Caption& caption, const uint8_t* pixels, int w, int h)
+    {
+        D3DLOCKED_RECT locked;
+        if (!CreateLocked(device, caption, w, h, locked))
+            return;
         for (int y = 0; y < h; y++)
         {
             uint32_t* out = (uint32_t*)((uint8_t*)locked.pBits + (size_t)y * locked.Pitch);
@@ -721,8 +916,6 @@ private:
             }
         }
         caption.texture->UnlockRect(0);
-        caption.width = w;
-        caption.height = h;
     }
 
     static void DrawCaption(IDirect3DDevice9* device, IDirect3DSurface9* back, const D3DSURFACE_DESC& screen,
@@ -752,6 +945,8 @@ private:
     }
 
     static inline Caption s_top, s_bottom;
+    static inline std::string s_fontFile;
+    static inline bool s_hasFont = false;
     static inline IDirect3DPixelShader9* s_shader;
     static inline IDirect3DStateBlock9* s_state;
     static inline UINT s_screenHeight;
@@ -797,7 +992,8 @@ public:
             m_hooks.Remove();
             return false;
         }
-        CommandPipe::Register("voices", "voices [N] | show 0|1 | names 0|1 | wordless 0|1 | split 0|1 | say CUE SECONDS  (the last voice lines; captions on the screen)",
+        CaptionDrawing::LoadFont();
+        CommandPipe::Register("voices", "voices [N] | show 0|1 | style hud|debug | names 0|1 | wordless 0|1 | split 0|1 | say CUE SECONDS  (the last voice lines; captions on the screen)",
                               [](const CommandPipe::RequestPtr& r) { OnVoices(r); });
         return true;
     }
@@ -819,6 +1015,7 @@ public:
         m_hooks.Remove();
         if (m_drawing)
             D3D9Draws::Release();
+        CaptionDrawing::UnloadFont();
         m_listening = m_drawing = false;
     }
 
@@ -845,6 +1042,14 @@ private:
             CaptionDrawing::s_wordless = r->args[1] != "0";
             VoiceLines::Touch();
             return r->Reply(CommandPipe::Json().Bool("wordless", CaptionDrawing::s_wordless));
+        }
+        if (!r->args.empty() && r->args[0] == "style")
+        {
+            if (r->args.size() != 2 || (r->args[1] != "hud" && r->args[1] != "debug"))
+                return r->Fail("usage: voices style hud|debug");
+            CaptionDrawing::s_names = CaptionDrawing::s_debugStyle = r->args[1] == "debug";
+            VoiceLines::Touch();
+            return r->Reply(CommandPipe::Json().Str("style", r->args[1]));
         }
         if (!r->args.empty() && r->args[0] == "names")
         {
