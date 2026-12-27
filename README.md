@@ -154,7 +154,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py optics` | The magnified scope in hand: its type, zoom, and the center and scale of the last reticle drawn. |
 | `hr.py cover [take | leave | peek left|right|up [aim] | ready]` | Take cover (holds the take-cover button until `leave`, or until the real button is pressed), lean or peek out, go back behind cover, leave; replies with the cover state. Aim and fire from cover with `exec NextScope` and `exec StartFire` / `exec StopFire`. |
 | `hr.py pad [plug SLOT | unplug | real | hold BUTTONS [MS] | stick LX LY RX RY [MS] | option 0|1]` | The controller option, the slot in use and the vibration sent; simulate a controller in a slot, or none (`real` goes back to the real ones), press its buttons, move its sticks, or set the option. |
-| `hr.py rearsight [trace]` | The rear sight blur: how much of it there is (0 at the hip, 1 aimed in), its focus distance (Unreal units), whether the blur ran before the scene's small copies were made, and whether a scope reticle was masked. `trace` lists the last 500 frames instead: milliseconds, how far the gun is raised to the eye, and how much blur there is. |
+| `hr.py rearsight [trace]` | The rear sight blur: how much of it there is (0 at the hip, 1 aimed in), its focus distance (Unreal units), how many draws were marked as the gun's, whether the blur ran before the scene's small copies were made, and whether a scope reticle was masked. `trace` lists the last 500 frames instead: milliseconds, how far the gun is raised to the eye, and how much blur there is. |
 | `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`call` is the draw method if it isn't DrawIndexedPrimitive: `up` marks the game's full-screen passes; `write` the color channels written, 1 2 4 8 = R G B A), blending, render target and count. |
 | `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format, size and filtering (`D3DTEXTUREFILTERTYPE` numbers). |
 | `hr.py vsconstants PS [COUNT] [SKIP]` | At the next draw with pixel shader `PS` (after skipping SKIP of them), its vertex shader (size and hash; the bytecode is saved to `Binaries\Screenshotss_<hash>.bin`) and its vertex shader constants c0 .. c(COUNT-1) (default 32). |
@@ -254,11 +254,12 @@ corner. That takes no surface normals, which the game doesn't store. It costs ab
 
 **Rear sight blur** (`src/Features/RearSightBlur.h`, `src/Features/LensBlur.h`). While aiming, the farthest
 part of the gun below the screen center is taken as the front sight, and parts nearer than it blur by the
-difference between 1/distance and 1/focus distance, as in a camera. Focal length and aperture would only
+difference between 1/distance and 1/focus distance, as in a camera. The gun's own pixels are marked in the
+depth pass (`src/Features/SceneDepth.h`), so a wall close by is never taken for the front sight. Focal length and aperture would only
 scale that same number, so there is one strength setting. The blurred parts are spread in a layer of their
 own over the sharp scene, so their edges are soft too. The game never draws what the gun hides, so the scene
 behind those edges is filled in from the colors around them, and the real background eases into
-that, except around the aiming point, so the gun's outline doesn't show in it. It costs about 0.9 ms a frame while aiming, at
+that, except around the aiming point, so the gun's outline doesn't show in it. It costs about 1 ms a frame while aiming, at
 2560x1440 on the development PC.
 
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45

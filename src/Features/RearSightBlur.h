@@ -32,8 +32,7 @@
 // It follows the aiming movement: it comes in over the last part of the way to the eye, and is gone again
 // soon after the gun leaves it. It stays off while in cover, where aiming is over the shoulder,
 // and in heat vision: that picture comes from a digital sensor with a small aperture, which has everything
-// in focus. (The game also leaves the gun out of the depth pass there, so close to a wall the wall would
-// be taken for the front sight.)
+// in focus. (The game also leaves the gun out of the depth pass there, so there is no front sight to find.)
 // All settings are read live.
 #pragma once
 #include "../Core/D3D9Draws.h"
@@ -56,8 +55,8 @@ namespace RearSightBlurDetail
 {
 using namespace ScreenPass;
 
-// Auto-focus: anything nearer than this counts as the weapon (the farthest front sight measured,
-// the PSG1 scope's, is at 96 units; see Vegas2::Rendering::DepthPass).
+// Auto-focus: the front sight is a part of the gun nearer than this (the farthest measured, the PSG1
+// scope's, is at 96 units; see Vegas2::Rendering::DepthPass).
 inline constexpr float WeaponDepth = 120.0f;
 // Where the front sight is looked for, in screen heights from the center: the center column down
 // to ColumnLength, and a box HalfWidth to either side, down to BoxDepth.
@@ -322,6 +321,7 @@ inline double Raised()
 inline double Fade(double seconds)
 {
     g_raised = Raised();
+    SceneDepth::MarkGun(g_raised > 0);  // for the next frame, well before the blur starts
     double x = (g_raised - BlurFrom) / (1 - BlurFrom);
     double wanted = x <= 0 ? 0 : x * x * (3 - 2 * x);
     uint8_t* controller = g_controller;
@@ -367,6 +367,7 @@ inline void Report(IDirect3DDevice9* device)
                  .Bool("enabled", g_enabled)
                  .Num("amount", g_amount)
                  .Num("focus", focus)
+                 .Num("gunDraws", SceneDepth::Detail::g_marked)
                  .Bool("beforeCopies", g_blurredEarly)
                  .Bool("reticleMasked", g_reticleMasked)
                  .Str("reticleSkipped", g_reticleSkipped)
@@ -474,6 +475,7 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat)
     if (!g_enabled)
     {
         g_amount = 0;
+        SceneDepth::MarkGun(false);
         if (g_targets.state)
             ReleaseTargets();
     }

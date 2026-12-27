@@ -34,6 +34,10 @@ inline constexpr float DepthScale = 16.0f;  // view depth = alpha * DepthScale
 // The pixel shader of the pass's first draw, a full-screen DrawPrimitiveUP into alpha only, once a frame.
 inline constexpr unsigned BeginSize = 160;
 inline constexpr uint64_t BeginHash = 0xa136fccac10d3974ull;  // FNV-1a 64 of the bytecode
+// The pixel shader of its solid meshes, the first-person weapon among them (meshes with cut-out textures
+// have others). It always writes 0 into blue, and nothing that reads the target uses blue.
+inline constexpr unsigned SolidSize = 388;
+inline constexpr uint64_t SolidHash = 0x0aef45c75cd80544ull;  // FNV-1a 64 of the bytecode
 }  // namespace Vegas2::Rendering::DepthPass
 
 // The order of a frame, all of it but the bloom at the screen's size:
