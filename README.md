@@ -62,8 +62,10 @@ get a fresh one.
 | `[ReflexSight] Color` | `Red` | `Red`, `Green`, `Amber`, `Blue`, or `Custom` to use `Hue`. |
 | `[ReflexSight] Hue` | `0` | Dot color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
 | `[RearSightBlur] Enabled` | `1` | While aiming, the eye focuses on the front sight, so everything nearer (the rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front sight, the target and scope reticles stay sharp. Off while in cover, where aiming is over the shoulder. |
-| `[RearSightBlur] Strength` | `2` | Blur radius in pixels at 1440p (scaled with the resolution) of a part half as far away as the front sight, 0 - 20. Nearer parts blur more: most rifles' rear sights about twice this, the AK47's (further forward) about as much. |
-| `[RearSightBlur] MaxRadius` | `8` | Largest blur radius in pixels at 1440p, 0 - 32, for the parts nearest the eye. |
+| `[RearSightBlur] Style` | `Lens` | `Lens` = blurred like a camera lens focused on the front sight, with soft edges. `Gentle` = the first version's lighter blur, which keeps hard edges. |
+| `[RearSightBlur] BlurStrength` | `1` | `Style=Lens` only: how strong the blur is, 0 - 4. 2 = twice as wide. The nearer a part is to the eye, the more it blurs, so the AK47's rear sight, far forward, blurs less than most. |
+| `[RearSightBlur] Strength` | `2` | `Style=Gentle` only: blur radius in pixels at 1440p (scaled with the resolution) of a part half as far away as the front sight, 0 - 20. Nearer parts blur more: most rifles' rear sights about twice this, the AK47's (further forward) about as much. |
+| `[RearSightBlur] MaxRadius` | `8` | `Style=Gentle` only: largest blur radius in pixels at 1440p, 0 - 32, for the parts nearest the eye. |
 | `[AmbientOcclusion] Enabled` | `1` | Ambient occlusion: softly darkens corners, creases and the places where things touch. Drawn before fog, smoke, glass and the HUD, so those aren't darkened. Off in thermal vision. |
 | `[AmbientOcclusion] Strength` | `0.6` | How dark it gets, 0 - 4. 0 = not at all, higher = darker. |
 | `[AmbientOcclusion] Radius` | `80` | How far from a corner the darkening reaches, 5 - 300, in the game's units (a person is about 180 tall). |
@@ -152,7 +154,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py optics` | The magnified scope in hand: its type, zoom, and the center and scale of the last reticle drawn. |
 | `hr.py cover [take | leave | peek left|right|up [aim] | ready]` | Take cover (holds the take-cover button until `leave`, or until the real button is pressed), lean or peek out, go back behind cover, leave; replies with the cover state. Aim and fire from cover with `exec NextScope` and `exec StartFire` / `exec StopFire`. |
 | `hr.py pad [plug SLOT | unplug | real | hold BUTTONS [MS] | stick LX LY RX RY [MS] | option 0|1]` | The controller option, the slot in use and the vibration sent; simulate a controller in a slot, or none (`real` goes back to the real ones), press its buttons, move its sticks, or set the option. |
-| `hr.py rearsight` | The rear sight blur: how far it has faded in (0 at the hip, 1 aimed in), its focus distance (Unreal units), and whether a scope reticle was masked. |
+| `hr.py rearsight` | The rear sight blur: how far it has faded in (0 at the hip, 1 aimed in), its focus distance (Unreal units), whether the blur ran before the scene's small copies were made, and whether a scope reticle was masked. |
 | `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`call` is the draw method if it isn't DrawIndexedPrimitive: `up` marks the game's full-screen passes; `write` the color channels written, 1 2 4 8 = R G B A), blending, render target and count. |
 | `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format, size and filtering (`D3DTEXTUREFILTERTYPE` numbers). |
 | `hr.py vsconstants PS [COUNT] [SKIP]` | At the next draw with pixel shader `PS` (after skipping SKIP of them), its vertex shader (size and hash; the bytecode is saved to `Binaries\Screenshotss_<hash>.bin`) and its vertex shader constants c0 .. c(COUNT-1) (default 32). |
@@ -248,6 +250,14 @@ from 1/30 s ago as the previous one, and extends the movement of moving objects 
 the game's own scene target, from the depth pass the game already makes. It compares the directions from
 each point to pairs of points on opposite sides of it: 180 degrees apart on a flat surface, less in a
 corner. That takes no surface normals, which the game doesn't store. It costs about 0.9 ms a frame at
+2560x1440 on the development PC.
+
+**Rear sight blur** (`src/Features/RearSightBlur.h`, `src/Features/LensBlur.h`). While aiming, the farthest
+part of the gun below the screen center is taken as the front sight, and parts nearer than it blur by the
+difference between 1/distance and 1/focus distance, as in a camera. Focal length and aperture would only
+scale that same number, so there is one strength setting. The blurred parts are spread in a layer of their
+own over the sharp scene, so their edges are soft too. The game never draws what the gun hides, so the scene
+behind those edges is filled in from the colors around them. It costs about 0.8 ms a frame while aiming, at
 2560x1440 on the development PC.
 
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45

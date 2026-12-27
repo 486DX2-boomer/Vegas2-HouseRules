@@ -40,8 +40,12 @@ inline constexpr float DepthScale = 16.0f;  // view depth = alpha * DepthScale
 //   lit scene          every opaque mesh, with its material's shader
 //   fog                a full-screen draw, if the level has fog
 //   translucency       glass, smoke, beams, reticles
+//   small copies       the scene at 1/2, 1/4 and 1/8 size, the smaller two blurred, for post-processing
 //   post-processing    see below
 //   HUD
+//
+// The first-person weapon is in every one of these passes together with the world, so whatever it hides
+// is never lit: there is no picture of the scene behind it.
 //
 // Called once for every view between its lit scene and its fog, whether there is fog or not. (It draws a
 // list of its own that is usually empty.) The function that calls it draws the lit scene, this, and the
@@ -95,6 +99,12 @@ inline constexpr Shader Shaders[] = {
 // Sampler registers, the same in every variant.
 inline constexpr unsigned SceneColorSampler = 0;  // PreviousLightingTexture
 inline constexpr unsigned DepthSampler = 2;       // CurFramePixelVelSampler: the depth pass's target
+
+// Makes each of the scene's small copies, the first from the scene's color itself (sampler 0). The
+// post-processing uses them for bloom, and for the soft edge of the picture while aimed, so a change to
+// the scene has to be made before the first copy to show there too.
+inline constexpr unsigned ShrinkSize = 876;
+inline constexpr uint64_t ShrinkHash = 0x37d452c223f8f4cdull;  // FNV-1a 64 of the bytecode
 }  // namespace Vegas2::Rendering::PostProcess
 
 // Motion blur. The depth pass (above) draws each mesh with this frame's and the previous frame's

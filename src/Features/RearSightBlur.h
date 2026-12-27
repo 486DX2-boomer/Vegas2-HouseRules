@@ -3,10 +3,16 @@
 // focus and blurred. The front sight and everything beyond it stay sharp, and so do scope
 // reticles.
 //
-// It runs just before the game's post-processing draw (see Vegas2::Rendering), with the game's
-// depth pass target, in a few passes (src/Shaders/RearSight*.hlsl):
+// It runs after the game has drawn the scene, just before the scene's small copies are made for the
+// post-processing (see Vegas2::Rendering), or before the post-processing itself if there are none. It
+// needs the game's depth pass target, which it remembers from the post-processing of the frame before.
+// RearSightFocus.hlsl first finds the focus: the farthest part of the weapon below the screen center,
+// which is the front sight. Then, by Style:
 //
-//   focus      the farthest part of the weapon below the screen center: the front sight
+// Lens, the second version: see LensBlur.h.
+//
+// Gentle, the first version, kept until Lens has proven itself (src/Shaders/RearSight*.hlsl):
+//
 //   prepare    the scene at half size, with each pixel's blur radius from its depth
 //   gather     the near blur, horizontally then vertically: a layer of out-of-focus parts that
 //              spills softly over the sharp background
@@ -18,7 +24,7 @@
 // target. The game draws the scene multisampled and resolves it into a texture, so the mask is
 // drawn into a multisampled surface like the scene's and resolved too.
 //
-// The blur radius is Strength * (focus / depth - 1) pixels (at 1440 lines; scaled with the
+// Gentle's blur radius is Strength * (focus / depth - 1) pixels (at 1440 lines; scaled with the
 // screen's height), up to MaxRadius: a part half as far as the front sight gets Strength. The
 // AK47's rear sight is far forward (about 0.4 - 0.5 of the front sight's distance), most rifles'
 // nearer the eye (about 0.3), so they blur more.
@@ -34,6 +40,8 @@
 #include "../Shaders/RearSightGather.ps.h"
 #include "../Shaders/RearSightPrepare.ps.h"
 #include "../Vegas2/Vegas2.h"
+#include "HeldScope.h"
+#include "LensBlur.h"
 #include "MouseSensitivity.h"
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "CommandListener.h"
@@ -52,14 +60,26 @@ inline constexpr float ColumnLength = 0.25f;
 inline constexpr float BoxHalfWidth = 0.2f, BoxDepth = 0.5f;
 inline constexpr double FocusSeconds = 0.1;  // how quickly the focus follows a change
 inline constexpr double FadeSeconds = 0.2;   // aiming in or out takes 0.2 s
+// A lens's blur grows with the magnification like everything else in the picture, so Lens blurs by
+// BlurStrength at the zoom of iron sights, and more through a scope, which magnifies the gun too: its
+// eyepiece is far away by its depth, and would stay sharp otherwise.
+inline constexpr float IronSightFov = 0.667f;
+inline constexpr float MinGunFov = 0.02f;  // half the sniper scopes' 0.04
 // Strength and MaxRadius are in pixels at this screen height.
 inline constexpr float ReferenceHeight = 1440.0f;
 // The largest blur radius in half-size pixels (RearSightGather.hlsl's reach).
 inline constexpr float MaxHalfRadius = 16.0f;
 
-// Set by Apply: whether to blur, Strength and MaxRadius.
+enum Style
+{
+    Lens,
+    Gentle
+};
+
+// Set by Apply: whether to blur, and the settings.
 inline volatile bool g_enabled;
-inline volatile float g_strength, g_maxRadius;
+inline volatile int g_style;
+inline volatile float g_blurStrength, g_strength, g_maxRadius;
 
 // The weapon in hand and its FOV modifier's offset, and the controller and its take-cover flag,
 // found by Tick and read on the render thread.
@@ -71,7 +91,10 @@ inline volatile uint32_t g_coverMask;
 
 // Render thread state.
 inline double g_amount;  // 0 at the hip, 1 aimed in
+inline float g_gunFov = 1;  // the zoom of the view of the gun: 1 at the hip, less when aimed in
 inline LONGLONG g_lastFrame;
+inline IDirect3DBaseTexture9* g_scene;  // the scene's color in the last post-processing, only to compare
+inline bool g_blurredEarly;             // this frame is done, before its small copies were made
 
 // Created on first use and kept: shaders and declarations survive device resets.
 struct Programs
@@ -99,6 +122,7 @@ struct Targets
     IDirect3DStateBlock9* state;
     int current;                     // which focus is this frame's
     bool maskDrawn, focusValid;
+    IDirect3DTexture9* sceneDepth;   // the game's depth pass target, from the last post-processing
 };
 inline Targets g_targets;
 
@@ -114,7 +138,9 @@ inline void ReleaseTargets()
     SafeRelease(t.mask);
     SafeRelease(t.maskSamples);
     SafeRelease(t.state);
+    SafeRelease(t.sceneDepth);
     t = {};
+    LensBlur::ReleaseTargets();
 }
 
 inline bool CreatePrograms(const D3D9Draws::Draw& d)
@@ -154,7 +180,10 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
     Targets& t = g_targets;
     if (t.state && t.width == w && t.height == h)
         return true;
+    IDirect3DTexture9* sceneDepth = t.sceneDepth;
+    t.sceneDepth = nullptr;
     ReleaseTargets();
+    t.sceneDepth = sceneDepth;
     UINT hw = (w + 1) / 2, hh = (h + 1) / 2;
     bool ok = CreateTarget(device, 1, 1, D3DFMT_R32F, &t.focus[0]) &&
               CreateTarget(device, 1, 1, D3DFMT_R32F, &t.focus[1]) &&
@@ -199,6 +228,13 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     device->SetPixelShaderConstantF(0, focus, 3);
     Pass(d, g_programs.focus, 1, 1);
     t.focusValid = true;
+
+    if (g_style == Lens)
+    {
+        LensBlur::Draw(d, scene, depth, t.focus[t.current], t.mask, w, h,
+                       (float)(g_blurStrength * g_amount) * IronSightFov / g_gunFov);
+        return;
+    }
 
     // Prepare: radii in half-size pixels.
     float scale = (float)h / ReferenceHeight / 2;
@@ -258,6 +294,8 @@ inline double Fade(double seconds)
     if (aimed && controller && coverOffset >= 0 && SafeRead(controller + coverOffset, coverBits) &&
         (coverBits & g_coverMask))
         aimed = false;
+    if (aimed)
+        g_gunFov = fov > MinGunFov ? fov : MinGunFov;
     double step = seconds / FadeSeconds;
     g_amount = aimed ? (g_amount + step < 1 ? g_amount + step : 1) : (g_amount - step > 0 ? g_amount - step : 0);
     return g_amount;
@@ -289,6 +327,7 @@ inline void Report(IDirect3DDevice9* device)
                  .Bool("enabled", g_enabled)
                  .Num("amount", g_amount)
                  .Num("focus", focus)
+                 .Bool("beforeCopies", g_blurredEarly)
                  .Bool("reticleMasked", g_reticleMasked)
                  .Str("reticleSkipped", g_reticleSkipped)
                  .Int("width", g_targets.width)
@@ -296,10 +335,9 @@ inline void Report(IDirect3DDevice9* device)
 }
 #endif
 
-// The game's post-processing draw.
-inline HRESULT PostDraw(const D3D9Draws::Draw& d)
+// Blurs the finished scene, once a frame.
+inline void BlurFrame(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase, IDirect3DBaseTexture9* depthBase)
 {
-    using namespace Vegas2::Rendering;
     LARGE_INTEGER now, freq;
     QueryPerformanceCounter(&now);
     QueryPerformanceFrequency(&freq);
@@ -307,17 +345,6 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
     g_lastFrame = now.QuadPart;
     if (seconds > 0.1)
         seconds = 0.1;
-    if (!g_enabled)
-    {
-        g_amount = 0;
-        if (g_targets.state)
-            ReleaseTargets();
-#ifdef HOUSERULES_DEBUG_TOOLS
-        if (g_request)
-            Report(d.device);
-#endif
-        return d.Original();
-    }
     double amount = Fade(seconds);
 #ifdef HOUSERULES_DEBUG_TOOLS
     g_reticleMasked = false;
@@ -325,9 +352,6 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
     if (amount <= 0)
         g_targets.focusValid = false;  // start from a fresh focus when aiming next
 
-    IDirect3DBaseTexture9 *sceneBase = nullptr, *depthBase = nullptr;
-    d.device->GetTexture(PostProcess::SceneColorSampler, &sceneBase);
-    d.device->GetTexture(PostProcess::DepthSampler, &depthBase);
     D3DSURFACE_DESC scene = {}, depth = {};
     bool usable = sceneBase && depthBase && sceneBase->GetType() == D3DRTYPE_TEXTURE &&
                   depthBase->GetType() == D3DRTYPE_TEXTURE &&
@@ -367,12 +391,63 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
             saved.Restore(d);
         }
     }
-    SafeRelease(sceneBase);
-    SafeRelease(depthBase);
+}
+
+// The game's draw that makes a small copy of the scene, or of a bigger copy.
+inline HRESULT ShrinkDraw(const D3D9Draws::Draw& d)
+{
+    if (g_enabled && !g_blurredEarly && g_targets.sceneDepth)
+    {
+        IDirect3DBaseTexture9* source = nullptr;
+        d.device->GetTexture(0, &source);
+        if (source && source == g_scene)
+        {
+            g_blurredEarly = true;
+            IDirect3DTexture9* depth = g_targets.sceneDepth;
+            depth->AddRef();  // BlurFrame may release the targets
+            BlurFrame(d, source, depth);
+            depth->Release();
+        }
+        SafeRelease(source);
+    }
+    return d.Original();
+}
+
+// The game's post-processing draw.
+inline HRESULT PostDraw(const D3D9Draws::Draw& d)
+{
+    using namespace Vegas2::Rendering;
+    if (!g_enabled)
+    {
+        g_amount = 0;
+        if (g_targets.state || g_targets.sceneDepth)
+            ReleaseTargets();
+    }
+    else
+    {
+        IDirect3DBaseTexture9 *scene = nullptr, *depth = nullptr;
+        d.device->GetTexture(PostProcess::SceneColorSampler, &scene);
+        d.device->GetTexture(PostProcess::DepthSampler, &depth);
+        if (!g_blurredEarly)
+            BlurFrame(d, scene, depth);
+        g_scene = scene;
+        if (depth != g_targets.sceneDepth)
+        {
+            SafeRelease(g_targets.sceneDepth);
+            if (depth && depth->GetType() == D3DRTYPE_TEXTURE)
+            {
+                g_targets.sceneDepth = (IDirect3DTexture9*)depth;
+                depth->AddRef();
+            }
+        }
+        SafeRelease(scene);
+        SafeRelease(depth);
+    }
 #ifdef HOUSERULES_DEBUG_TOOLS
     if (g_request)
         Report(d.device);
 #endif
+    g_blurredEarly = false;
     return d.Original();
 }
 
@@ -402,15 +477,16 @@ inline bool MaskSurface(IDirect3DDevice9* device, const D3DSURFACE_DESC& desc, I
     return true;
 }
 
-// A scope's reticle: drawn as the game does, then again into the mask, its coverage in alpha.
+// A scope's reticle: drawn as the game does, then again into the mask, its coverage in alpha. Only the
+// player's own: squadmates' scopes have the same reticles.
 inline HRESULT ReticleDraw(const D3D9Draws::Draw& d)
 {
     HRESULT hr = d.Original();
     Targets& t = g_targets;
 #ifdef HOUSERULES_DEBUG_TOOLS
-    g_reticleSkipped = !g_enabled ? "off" : g_amount <= 0 ? "not aimed" : !t.mask ? "no mask" : "target";
+    g_reticleSkipped = !g_enabled ? "off" : g_amount <= 0 ? "not aimed" : !t.mask ? "no mask" : "not the player's";
 #endif
-    if (!g_enabled || g_amount <= 0 || !t.mask)
+    if (!g_enabled || g_amount <= 0 || !t.mask || !HeldScope::IsFirstPersonDraw(d.device))
         return hr;
     IDirect3DSurface9 *target = nullptr, *mask = nullptr;
     D3DSURFACE_DESC desc = {};
@@ -473,6 +549,8 @@ public:
         using namespace Vegas2;
         for (const Rendering::PostProcess::Shader& s : Rendering::PostProcess::Shaders)
             D3D9Draws::Register(s.size, s.hash, &RearSightBlurDetail::PostDraw);
+        D3D9Draws::Register(Rendering::PostProcess::ShrinkSize, Rendering::PostProcess::ShrinkHash,
+                            &RearSightBlurDetail::ShrinkDraw);
         D3D9Draws::Register(Weapons::Gadgets::Scopes::ReticlePixelShader::Size,
                             Weapons::Gadgets::Scopes::ReticlePixelShader::Hash, &RearSightBlurDetail::ReticleDraw);
         D3D9Draws::OnReset(&RearSightBlurDetail::ReleaseTargets);
@@ -491,6 +569,8 @@ public:
 
     void Apply() override
     {
+        RearSightBlurDetail::g_style = m_style;
+        RearSightBlurDetail::g_blurStrength = m_blurStrength;
         RearSightBlurDetail::g_strength = m_strength;
         RearSightBlurDetail::g_maxRadius = m_maxRadius;
         RearSightBlurDetail::g_enabled = Enabled();
@@ -515,12 +595,19 @@ public:
 protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
+        static const char* const styles[] = { "Lens", "Gentle" };
+        v.Choice("Style", m_style, RearSightBlurDetail::Lens, styles, 2,
+                 "Lens = blurred like a camera lens focused on the front sight, with soft edges.\n"
+                 "Gentle = the first version's lighter blur, which keeps hard edges.");
+        v.Float("BlurStrength", m_blurStrength, 1.0f, 0.0f, 4.0f,
+                "Style=Lens only: how strong the blur is. 2 = twice as wide. The nearer a part is to the eye,\n"
+                "the more it blurs, so the AK47's rear sight, far forward, blurs less than most.");
         v.Float("Strength", m_strength, 2.0f, 0.0f, 20.0f,
-                "Blur radius in pixels (at 1440p; scaled with the resolution) of a part half as far away as\n"
-                "the front sight. Nearer parts blur more: most rifles' rear sights about twice this, the\n"
-                "AK47's, further forward, about as much.");
+                "Style=Gentle only: blur radius in pixels (at 1440p; scaled with the resolution) of a part half as\n"
+                "far away as the front sight. Nearer parts blur more: most rifles' rear sights about twice this,\n"
+                "the AK47's, further forward, about as much.");
         v.Float("MaxRadius", m_maxRadius, 8.0f, 0.0f, 32.0f,
-                "Largest blur radius, in pixels at 1440p, for the parts nearest the eye.");
+                "Style=Gentle only: largest blur radius, in pixels at 1440p, for the parts nearest the eye.");
     }
 
 private:
@@ -559,7 +646,8 @@ private:
         RearSightBlurDetail::g_weapon = weapon;
     }
 
-    float m_strength = 2, m_maxRadius = 8;
+    int m_style = RearSightBlurDetail::Lens;
+    float m_blurStrength = 1, m_strength = 2, m_maxRadius = 8;
 
     bool m_drawsAcquired = false;
     int m_pawnOffset = -1, m_weaponOffset = -1;
