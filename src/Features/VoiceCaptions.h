@@ -1,8 +1,9 @@
-// Debug builds only: shows the name of each voice line while it plays, as the proof of the method for
-// subtitles.
+// Debug builds only: captions each voice line while it plays, as the proof of the method for subtitles.
+// The text comes from this repository's subtitles/English.tsv (see tools/transcripts.py), read when the
+// game starts. A line that isn't transcribed yet shows its cue name instead.
 //
-//   voices [N]            the last N voice lines (default 20): cue, speaker, when it started and how
-//                         long it played
+//   voices [N]            the last N voice lines (default 20): cue, speaker, text, when it started and
+//                         how long it played
 //   voices show 0|1       captions on the screen (on by default)
 //   voices wordless 0|1   captions for crying, screams and dying too (off by default)
 //
@@ -15,6 +16,63 @@
 #include "../Shaders/CaptionText.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "CommandListener.h"
+#include <fstream>
+#include <unordered_map>
+
+// The reviewed lines of subtitles/English.tsv, by cue name. Read once, before the hooks start.
+class Transcripts
+{
+public:
+    struct Entry
+    {
+        std::string speaker, text;  // UTF-8
+        bool wordless;
+    };
+
+    static void Load()
+    {
+        // The debug build compiles with /FC, which makes __FILE__ this header's full path.
+        std::string path = __FILE__;
+        for (int up = 0; up < 3; up++)  // VoiceCaptions.h, Features, src
+            path.resize((std::min)(path.size(), path.find_last_of("\\/")));
+        path += "\\subtitles\\English.tsv";
+        std::ifstream file(path);
+        std::string row;
+        std::getline(file, row);  // recording, line, status, speaker, text, note
+        while (std::getline(file, row))
+        {
+            std::vector<std::string> cells(1);
+            for (char c : row)
+                if (c == '\t')
+                    cells.emplace_back();
+                else if (c != '\r')
+                    cells.back() += c;
+            if (cells.size() < 5)
+                continue;
+            const bool wordless = cells[2] == "wordless";
+            if (wordless || !cells[4].empty())
+                s_entries[Key(cells[0].substr(cells[0].find('/') + 1))] = { cells[3], cells[4], wordless };
+        }
+        Log("voice captions: %u transcribed recordings from %s", (unsigned)s_entries.size(), path.c_str());
+    }
+
+    static const Entry* Find(const std::string& cue)
+    {
+        const auto e = s_entries.find(Key(cue));
+        return e == s_entries.end() ? nullptr : &e->second;
+    }
+
+private:
+    // The engine's names ignore case.
+    static std::string Key(std::string cue)
+    {
+        for (char& c : cue)
+            c = (char)tolower((uint8_t)c);
+        return cue;
+    }
+
+    static inline std::unordered_map<std::string, Entry> s_entries;
+};
 
 class VoiceLines
 {
@@ -22,6 +80,7 @@ public:
     struct Line
     {
         std::string bank, cue, speaker, owner;
+        std::string text;  // UTF-8, empty if the line isn't transcribed
         ULONGLONG start = 0, end = 0;  // GetTickCount64; end 0 while it plays
         struct Source
         {
@@ -59,7 +118,8 @@ public:
                 l.sources.push_back({ source, component });
                 if (l.radioOnly && !filtered)
                 {
-                    l.speaker = speaker;
+                    if (l.text.empty())
+                        l.speaker = speaker;
                     l.owner = ownerClass;
                     l.radioOnly = false;
                     s_version++;
@@ -76,6 +136,13 @@ public:
         line.radioOnly = filtered;
         line.story = StoryMark(name) != std::string::npos;
         line.wordless = Wordless(name);
+        if (const Transcripts::Entry* e = Transcripts::Find(name))
+        {
+            line.text = e->text;
+            line.wordless = e->wordless;
+            if (!e->speaker.empty())
+                line.speaker = e->speaker;
+        }
         s_lines.push_back(line);
         // Drop the oldest finished ones.
         while (s_lines.size() > Kept && s_lines.front().end)
@@ -317,26 +384,31 @@ public:
 private:
     static constexpr size_t MaxLines = 2;
     static constexpr float TextHeight = 0.026f, Bottom = 0.86f;  // of the screen's height
+    static constexpr float MaxWidth = 0.95f;                     // of the screen's height, about 70 characters
     static constexpr int StripAlpha = 153;                       // of 255
 
     // Draws the current lines into a new texture, or leaves none if nothing is playing.
     static void Rebuild(IDirect3DDevice9* device, UINT screenWidth, UINT screenHeight)
     {
         ScreenPass::SafeRelease(s_texture);
-        std::string text;
+        std::wstring text;
         for (const VoiceLines::Line& l : VoiceLines::ToShow(MaxLines, s_wordless))
-            text += (text.empty() ? "" : "\n") + l.speaker + ": " + l.cue;
+        {
+            std::wstring speaker = Wide(l.speaker);
+            CharUpperW(&speaker[0]);
+            text += (text.empty() ? L"" : L"\n") + speaker + L": " + Wide(l.text.empty() ? l.cue : l.text);
+        }
         if (text.empty())
             return;
 
         const int height = (int)(screenHeight * TextHeight), pad = height / 2;
         HDC dc = CreateCompatibleDC(nullptr);
-        HFONT font = CreateFontA(-height, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
-                                 CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH, "Segoe UI");
+        HFONT font = CreateFontW(-height, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
+                                 CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH, L"Segoe UI");
         HGDIOBJ oldFont = SelectObject(dc, font);
-        const UINT format = DT_CENTER | DT_NOPREFIX;
-        RECT box = { 0, 0, (LONG)screenWidth, 0 };
-        DrawTextA(dc, text.c_str(), -1, &box, format | DT_CALCRECT);
+        const UINT format = DT_CENTER | DT_NOPREFIX | DT_WORDBREAK;
+        RECT box = { 0, 0, (LONG)(std::min)(screenWidth * 0.9f, screenHeight * MaxWidth), 0 };
+        DrawTextW(dc, text.c_str(), -1, &box, format | DT_CALCRECT);
         const int w = (std::min)((int)screenWidth, (int)box.right + 2 * pad), h = (int)box.bottom + pad;
 
         BITMAPINFO info = {};
@@ -352,8 +424,8 @@ private:
             HGDIOBJ oldBitmap = SelectObject(dc, bitmap);
             SetBkMode(dc, TRANSPARENT);
             SetTextColor(dc, RGB(255, 255, 255));
-            RECT area = { 0, pad / 2, w, h };
-            DrawTextA(dc, text.c_str(), -1, &area, format);
+            RECT area = { pad, pad / 2, w - pad, h };
+            DrawTextW(dc, text.c_str(), -1, &area, format);
             GdiFlush();
             Upload(device, pixels, w, h);
             SelectObject(dc, oldBitmap);
@@ -362,6 +434,13 @@ private:
         SelectObject(dc, oldFont);
         DeleteObject(font);
         DeleteDC(dc);
+    }
+
+    static std::wstring Wide(const std::string& utf8)
+    {
+        std::wstring wide(MultiByteToWideChar(CP_UTF8, 0, utf8.c_str(), (int)utf8.size(), nullptr, 0), L'\0');
+        MultiByteToWideChar(CP_UTF8, 0, utf8.c_str(), (int)utf8.size(), &wide[0], (int)wide.size());
+        return wide;
     }
 
     // White text on a half transparent black strip, as premultiplied alpha.
@@ -457,6 +536,7 @@ class VoiceCaptions final : public DebugTool
 public:
     bool Install(const ModuleText& m) override
     {
+        Transcripts::Load();
         if (!m_hooks.Create(m))
             return false;
         if (!D3D9Draws::OnPresent(&OnPresent) || !D3D9Draws::OnReset(&CaptionDrawing::OnReset))
@@ -518,7 +598,7 @@ private:
         for (const VoiceLines::Line& l : VoiceLines::Last(n > 0 ? n : 20))
         {
             CommandPipe::Json j;
-            j.Str("speaker", l.speaker).Str("cue", l.cue).Str("bank", l.bank).Str("owner", l.owner).Bool("story", l.story).Bool("wordless", l.wordless);
+            j.Str("speaker", l.speaker).Str("cue", l.cue).Str("text", l.text).Str("bank", l.bank).Str("owner", l.owner).Bool("story", l.story).Bool("wordless", l.wordless);
             j.Num("startedAgo", (now - l.start) / 1000.0).Bool("playing", !l.end);
             j.Num("seconds", ((l.end ? l.end : now) - l.start) / 1000.0);
             list += (list.empty() ? "" : ",") + j.Object();

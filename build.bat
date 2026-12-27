@@ -6,7 +6,7 @@ setlocal
 set "DEFS="
 set "LIBS="
 if /i "%~1"=="debug" (
-    set "DEFS=/DHOUSERULES_DEBUG_TOOLS"
+    set "DEFS=/DHOUSERULES_DEBUG_TOOLS /FC"
     set "LIBS=ole32.lib windowscodecs.lib gdi32.lib"
 )
 set "VCVARS=G:\Microsoft\VisualStudio\VC\Auxiliary\Build\vcvars32.bat"
