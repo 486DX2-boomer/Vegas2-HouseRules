@@ -45,3 +45,37 @@ story/Play_VO_BISH_L06_6-2_006_36SGN_GRV	3.84	You never let me deal with my own 
 story/Play_VO_BISH_L06_6-2_006_41SGN_GRV	0.00	Now it's all payback. What's the Rainbow body count? Sharon? Kan? Echo Team?
 story/Play_VO_BISH_L06_6-2_006_41SGN_GRV	8.56	Payback! Who's next? Your dog Logan? I'm better than he ever was and you promoted him!
 story/Play_VO_BISH_L06_6-2_006_41SGN_GRV	16.16	Your friends? Do you even have friends? Oh yeah, I know all about-
+radio/VO_MCRO_M0T_002_01SIX_RAD	0.00	There's a maintenance catwalk outside this room that leads beneath the blockade. Move to the catwalk.
+radio/VO_MCRO_M0T_002_01SIX_RAD	4.72	The negotiator will pass over you. Go alone, silently. I'm moving Alpha up to the roof.
+radio/VO_MCRO_M0T_004_02SLK_RAD	0.00	There's no point in being subtle now that they know we're here. We may as well be equipped for an intense firefight.
+radio/VO_MCRO_M0T_004_02SLK_RAD	5.44	Assault rifles and frag grenades will allow us to engage tangos at long range and easily take out any armored targets.
+radio/VO_MCRO_M01_002_01SSJ_HEL	0.00	Just a heads up, the blueprints show that the room ahead of you has two doors.
+radio/VO_MCRO_M01_002_01SSJ_HEL	4.24	However, if you go out the door to the right, you'll exit outside and be able to fire in through the windows.
+radio/VO_MCRO_M02_004_03SMW_RAD	0.00	They may try to ambush us up ahead. I'm expecting surprises, probably snipers.
+radio/VO_MCRO_M02_004_03SMW_RAD	5.20	We could counter them by bringing a sniper rifle as backup in case they've perched on any rooftops.
+radio/VO_MCRO_M02_004_03SMW_RAD	9.84	Smoke grenades would be useful to cover our approach in open spaces.
+radio/VO_MCRO_M02_004_04SMW_RAD	0.00	The coyotes are going to make a stand in the library.
+radio/VO_MCRO_M02_004_04SMW_RAD	2.64	I recommend we use assault rifles and frag grenades to efficiently clear them out.
+radio/VO_MCRO_M02_004_05SMW_RAD	0.00	There's still a lot of activity in the area, but the civilians seem to have cleared out.
+radio/VO_MCRO_M02_004_05SMW_RAD	4.32	It should be safe to use assault rifles and frag grenades.
+radio/VO_MCRO_M02_004_06SMW_RAD	0.00	If the fight spills into the neighborhood outside, we'll likely run into civilians.
+radio/VO_MCRO_M02_004_06SMW_RAD	4.16	I strongly recommend we switch to flashbangs and SMGs since accuracy will be crucial at close range.
+radio/VO_MCRO_M03_002_02SSJ_HEL	0.00	You're approaching the Convention Center's warehouse. I'm showing two floors, one overlooking the other.
+radio/VO_MCRO_M03_002_02SSJ_HEL	5.28	I suggest splitting up. You'll clear the space faster.
+radio/VO_MCRO_M03_002_03SSJ_HEL	0.00	You should see two doors. They lead to the food court, but it's pretty wide open in there.
+radio/VO_MCRO_M03_002_03SSJ_HEL	4.56	If you take the stairs at the end of the corridor and pass through the second floor bathrooms,
+radio/VO_MCRO_M03_002_03SSJ_HEL	8.40	you'll reach the balcony above with far less risk.
+radio/VO_MCRO_M03_003_05SMW_RAD	0.00	If they see us coming, it's over. Precision is key and silencers are a must.
+radio/VO_MCRO_M03_003_05SMW_RAD	5.12	We should keep our rate of fire tight and plan our shots.
+radio/VO_MCRO_M03_004_02SMW_RAD	0.00	Going with the intel on this one, we're expecting high resistance inside.
+radio/VO_MCRO_M03_004_02SMW_RAD	4.00	An LMG would provide us with the ammo capacity to sustain a long firefight.
+radio/VO_MCRO_M03_004_05SMW_RAD	0.00	It looks like close quarters ahead, possibly with civilians.
+radio/VO_MCRO_M03_004_05SMW_RAD	3.60	We might want to go with silencers and take our time clearing the rooms.
+radio/VO_MCRO_M03_004_09SMW_RAD	0.00	The tangos will have fortified that monorail station. It's going to be a rough fight ahead.
+radio/VO_MCRO_M03_004_09SMW_RAD	5.52	Long visibility in the area will make it a good spot for assault rifles. Take a sniper rifle as backup.
+radio/VO_MCRO_M04_003_07SMW_RAD	0.00	It's going to get noisy and confusing in these game rooms,
+radio/VO_MCRO_M04_003_07SMW_RAD	2.80	but if we use our thermal goggles, the tangos will light up like Christmas trees.
+radio/VO_MCRO_M04_004_01SMW_RAD	0.00	We can expect tight quarters and a lot of cover inside the penthouses.
+radio/VO_MCRO_M04_004_01SMW_RAD	3.76	Shotguns will tear through enemy cover if they're ducking behind furniture. It's a good time for heavy firepower.
+radio/VO_MCRO_M04_004_06SMW_RAD	0.00	We have to push through tough opposition and long ranges.
+radio/VO_MCRO_M04_004_06SMW_RAD	3.52	At this point, I go with an assault rifle or sniper rifle, but trust your own judgment on this one.

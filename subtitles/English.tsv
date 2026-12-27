@@ -651,7 +651,7 @@ story/Play_VO_BISH_L04_4-1_002_17SHR_RAD	story/Play_VO_BISH_L04_4-1_002_17SHR_RA
 story/Play_VO_BISH_L04_4-1_002_18SHB_GRV	story/Play_VO_BISH_L04_4-1_002_18SHB_GRV	approved	Bishop	Roger that. We'll definitely need your assist downstairs.	
 story/Play_VO_BISH_L04_4-1_002_18SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_18SHB_GRV	approved	Bishop	Roger that. We'll definitely need your assist downstairs.	
 story/Play_VO_BISH_L04_4-1_002_19SHR_RAD	story/Play_VO_BISH_L04_4-1_002_19SHR_RAD	approved	Echo Team Leader	You'll have it.	
-story/Play_VO_BISH_L04_4-1_002_20SHR_RAD	story/Play_VO_BISH_L04_4-1_002_20SHR_RAD	approved	Echo Team Leader	Bishop, we've met little resistance. Tangoes seem to have cleared out.	
+story/Play_VO_BISH_L04_4-1_002_20SHR_RAD	story/Play_VO_BISH_L04_4-1_002_20SHR_RAD	approved	Echo Team Leader	Bishop, we've met little resistance. Tangos seem to have cleared out.	
 story/Play_VO_BISH_L04_4-1_002_21SHB_GRV	story/Play_VO_BISH_L04_4-1_002_21SHB_GRV	approved	Bishop	Still heavy here.	
 story/Play_VO_BISH_L04_4-1_002_21SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_21SHB_GRV	approved	Bishop	Still heavy here.	
 story/Play_VO_BISH_L04_4-1_002_22SHR_RAD	story/Play_VO_BISH_L04_4-1_002_22SHR_RAD	approved	Echo Team Leader	We're moving upstairs.	
@@ -694,7 +694,7 @@ story/Play_VO_BISH_L04_4-2_002_09SHB_GRV	story/Play_VO_BISH_L04_4-2_002_09SHB_GR
 story/Play_VO_BISH_L04_4-2_002_09SHB_GRV_fem	story/Play_VO_BISH_L04_4-2_002_09SHB_GRV	approved	Bishop	Thanks for the info. We're going in.	
 story/Play_VO_BISH_L04_4-2_002_10SWA_GRV	story/Play_VO_BISH_L04_4-2_002_10SWA_GRV	approved	SWA	We've lost contact with some of our guys in there. Watch your fire. Officer down. I need medical help in the casino hall.	
 story/Play_VO_BISH_L04_4-3_005_01SJP_RAD	story/Play_VO_BISH_L04_4-3_005_01SJP_RAD	approved	Jung	I can access those camera feeds if you need me to.	
-story/Play_VO_BISH_L04_4-3_005_04SJP_RAD	story/Play_VO_BISH_L04_4-3_005_04SJP_RAD	approved	Jung	Tangoes incoming.	
+story/Play_VO_BISH_L04_4-3_005_04SJP_RAD	story/Play_VO_BISH_L04_4-3_005_04SJP_RAD	approved	Jung	Tangos incoming.	
 story/Play_VO_BISH_L04_4-3_005_05SHB_GRV	story/Play_VO_BISH_L04_4-3_005_05SHB_GRV	approved	Bishop	Status, Jung.	
 story/Play_VO_BISH_L04_4-3_005_05SHB_GRV_fem	story/Play_VO_BISH_L04_4-3_005_05SHB_GRV	approved	Bishop	Status, Jung.	
 story/Play_VO_BISH_L04_4-3_005_07SJP_RAD	story/Play_VO_BISH_L04_4-3_005_07SJP_RAD	approved	Jung	There! We've got hostages on the music stage!	
@@ -748,7 +748,7 @@ story/Play_VO_BISH_L05_5-1_001_05COY_GRV	story/Play_VO_BISH_L05_5-1_001_05COY_GR
 story/Play_VO_BISH_L05_5-1_001_06CO2_GRV	story/Play_VO_BISH_L05_5-1_001_06CO2_GRV	approved	Coyote	He'll call us when he's ready to leave. Bishop, drop near here. Stay on guard.	
 story/Play_VO_BISH_L05_5-1_001_07SHB_GRV	story/Play_VO_BISH_L05_5-1_001_07SHB_GRV	approved	Bishop	What the hell?	
 story/Play_VO_BISH_L05_5-1_001_07SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_001_07SHB_GRV	approved	Bishop	What the hell?	
-story/Play_VO_BISH_L05_5-1_001_08NSA_RAD	story/Play_VO_BISH_L05_5-1_001_08NSA_RAD	approved	NSA Agent	Bishop, looks like a large number of tangoes at the oil refinery. Alvarez might be with them.	
+story/Play_VO_BISH_L05_5-1_001_08NSA_RAD	story/Play_VO_BISH_L05_5-1_001_08NSA_RAD	approved	NSA Agent	Bishop, looks like a large number of tangos at the oil refinery. Alvarez might be with them.	
 story/Play_VO_BISH_L05_5-1_001_09SHB_GRV	story/Play_VO_BISH_L05_5-1_001_09SHB_GRV	approved	Bishop	Roger that.	
 story/Play_VO_BISH_L05_5-1_001_09SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_001_09SHB_GRV	approved	Bishop	Roger that.	
 story/Play_VO_BISH_L05_5-1_001_10NSA_RAD	story/Play_VO_BISH_L05_5-1_001_10NSA_RAD	approved	NSA Agent	I'll recon the airstrip and report back.	
@@ -1026,3 +1026,311 @@ video/COS-PIP-00_01	video/COS-PIP-00_01	approved	Six	Bishop, I never thought I'd
 video/COS-PIP-00_02	video/COS-PIP-00_02	approved	Six	As of now, your position at the academy is terminated.	
 video/COS-PIP-00_03	video/COS-PIP-00_03	approved	Six	I'm speaking. You will be joining me in Hereford as a deputy director.	
 video/COS-PIP-00_04	video/COS-PIP-00_04	approved	Six	And Bishop, good work tonight.	
+radio/VO_MCRO_Harlan_RequestSharon_r0	radio/VO_MCRO_Harlan_RequestSharon_r0	approved	Bishop	Sharon, I need thermals.	
+radio/VO_MCRO_Harlan_F_RequestSharon_r0	radio/VO_MCRO_Harlan_RequestSharon_r0	approved	Bishop	Sharon, I need thermals.	
+radio/VO_MCRO_Harlan_RequestSharon_r1	radio/VO_MCRO_Harlan_RequestSharon_r1	approved	Bishop	Sharon, run a thermal scan.	
+radio/VO_MCRO_Harlan_F_RequestSharon_r1	radio/VO_MCRO_Harlan_RequestSharon_r1	approved	Bishop	Sharon, run a thermal scan.	
+radio/VO_MCRO_Harlan_RequestSharon_r2	radio/VO_MCRO_Harlan_RequestSharon_r2	approved	Bishop	Send me a thermal scan, Sharon.	
+radio/VO_MCRO_Harlan_F_RequestSharon_r2	radio/VO_MCRO_Harlan_RequestSharon_r2	approved	Bishop	Send me a thermal scan, Sharon.	
+radio/VO_MCRO_Harlan_RequestThermalPic_r0	radio/VO_MCRO_Harlan_RequestThermalPic_r0	approved	Bishop	Control. I need thermals.	
+radio/VO_MCRO_Harlan_F_RequestThermalPic_r0	radio/VO_MCRO_Harlan_RequestThermalPic_r0	approved	Bishop	Control. I need thermals.	
+radio/VO_MCRO_Harlan_RequestThermalPic_r1	radio/VO_MCRO_Harlan_RequestThermalPic_r1	approved	Bishop	Control, run a thermal scan.	
+radio/VO_MCRO_Harlan_F_RequestThermalPic_r1	radio/VO_MCRO_Harlan_RequestThermalPic_r1	approved	Bishop	Control, run a thermal scan.	
+radio/VO_MCRO_Harlan_RequestThermalPic_r2	radio/VO_MCRO_Harlan_RequestThermalPic_r2	approved	Bishop	Send me a thermal scan, control.	
+radio/VO_MCRO_Harlan_F_RequestThermalPic_r2	radio/VO_MCRO_Harlan_RequestThermalPic_r2	approved	Bishop	Send me a thermal scan, control.	
+radio/VO_MCRO_M0T_002_01SIX_RAD	radio/VO_MCRO_M0T_002_01SIX_RAD	approved	Six	There's a maintenance catwalk outside this room that leads beneath the blockade. Move to the catwalk. The negotiator will pass over you. Go alone, silently. I'm moving Alpha up to the roof.	
+radio/VO_MCRO_M0T_002_02SIX_RAD	radio/VO_MCRO_M0T_002_02SIX_RAD	approved	Six	There's only one guard patrolling the catwalk. Hide, and then take him out when I give you the go order.	
+radio/VO_MCRO_M0T_003_01SLK_RAD	radio/VO_MCRO_M0T_003_01SLK_RAD	approved	Logan	These guys have decent equipment, but their lack of experience shows we could easily flank them if we split up.	
+radio/VO_MCRO_M0T_004_02SLK_RAD	radio/VO_MCRO_M0T_004_02SLK_RAD	approved	Logan	There's no point in being subtle now that they know we're here. We may as well be equipped for an intense firefight. Assault rifles and frag grenades will allow us to engage tangos at long range and easily take out any armored targets.	
+radio/VO_MCRO_M0T_006_01SGN_RAD	radio/VO_MCRO_M0T_006_01SGN_RAD	approved	Gabriel	We can take out tangos who hide behind thin cover like wood, plaster, or thin metal by shooting right through it.	
+radio/VO_MCRO_M01_002_01SSJ_HEL	radio/VO_MCRO_M01_002_01SSJ_HEL	approved	Sharon	Just a heads up, the blueprints show that the room ahead of you has two doors. However, if you go out the door to the right, you'll exit outside and be able to fire in through the windows.	
+radio/VO_MCRO_M01_003_05SJP_RAD	radio/VO_MCRO_M01_003_05SJP_RAD	approved	Jung	These rooftops are very dangerous if they have snipers out. Our best option is to move from cover to cover and stay alert.	
+radio/VO_MCRO_M01_003_07SJP_RAD	radio/VO_MCRO_M01_003_07SJP_RAD	approved	Jung	If you want us to operate under the infiltration rule of engagement, we will not fire unless fired upon or ordered to do so.	
+radio/VO_MCRO_M01_003_17SJP_RAD	radio/VO_MCRO_M01_003_17SJP_RAD	approved	Jung	We can storm the warehouses from both floors. Attacking two floors at the same time will allow us to flank easily.	
+radio/VO_MCRO_M02_002_01SSJ_HEL	radio/VO_MCRO_M02_002_01SSJ_HEL	approved	Sharon	Hurry!	
+radio/VO_MCRO_M02_002_02SSJ_HEL	radio/VO_MCRO_M02_002_02SSJ_HEL	approved	Sharon	He's not getting away from us!	
+radio/VO_MCRO_M02_002_03SSJ_HEL	radio/VO_MCRO_M02_002_03SSJ_HEL	approved	Sharon	Watch out, Bishop. This place is crawling with tangos.	
+radio/VO_MCRO_M02_003_02SJP_RAD	radio/VO_MCRO_M02_003_02SJP_RAD	approved	Jung	We're likely to encounter many entry points. They'll make clearing easier, but we'll have to be cautious of flanks.	
+radio/VO_MCRO_M02_003_05SMW_RAD	radio/VO_MCRO_M02_003_05SMW_RAD	approved	Michael	There's no time. We have to stop the bomb!	
+radio/VO_MCRO_M02_003_12SJP_RAD	radio/VO_MCRO_M02_003_12SJP_RAD	approved	Jung	Miguel's called in his remaining backup. We're going to have to push through them.	
+radio/VO_MCRO_M02_004_03SMW_RAD	radio/VO_MCRO_M02_004_03SMW_RAD	approved	Michael	They may try to ambush us up ahead. I'm expecting surprises, probably snipers. We could counter them by bringing a sniper rifle as backup in case they've perched on any rooftops. Smoke grenades would be useful to cover our approach in open spaces.	
+radio/VO_MCRO_M02_004_04SMW_RAD	radio/VO_MCRO_M02_004_04SMW_RAD	approved	Michael	The coyotes are going to make a stand in the library. I recommend we use assault rifles and frag grenades to efficiently clear them out.	
+radio/VO_MCRO_M02_004_05SMW_RAD	radio/VO_MCRO_M02_004_05SMW_RAD	approved	Michael	There's still a lot of activity in the area, but the civilians seem to have cleared out. It should be safe to use assault rifles and frag grenades.	
+radio/VO_MCRO_M02_004_06SMW_RAD	radio/VO_MCRO_M02_004_06SMW_RAD	approved	Michael	If the fight spills into the neighborhood outside, we'll likely run into civilians. I strongly recommend we switch to flashbangs and SMGs since accuracy will be crucial at close range.	
+radio/VO_MCRO_M03_002_01SSJ_HEL	radio/VO_MCRO_M03_002_01SSJ_HEL	approved	Sharon	You have two entry choices here. You can take the stairs or rappel down to the big windows below you.	
+radio/VO_MCRO_M03_002_02SSJ_HEL	radio/VO_MCRO_M03_002_02SSJ_HEL	approved	Sharon	You're approaching the Convention Center's warehouse. I'm showing two floors, one overlooking the other. I suggest splitting up. You'll clear the space faster.	
+radio/VO_MCRO_M03_002_03SSJ_HEL	radio/VO_MCRO_M03_002_03SSJ_HEL	approved	Sharon	You should see two doors. They lead to the food court, but it's pretty wide open in there. If you take the stairs at the end of the corridor and pass through the second floor bathrooms, you'll reach the balcony above with far less risk.	
+radio/VO_MCRO_M03_003_01SMW_RAD	radio/VO_MCRO_M03_003_01SMW_RAD	approved	Michael	This place is huge. They'll be running many patrols to cover it. We'll be able to get the drop on them if we're careful.	
+radio/VO_MCRO_M03_003_05SMW_RAD	radio/VO_MCRO_M03_003_05SMW_RAD	approved	Michael	If they see us coming, it's over. Precision is key and silencers are a must. We should keep our rate of fire tight and plan our shots.	
+radio/VO_MCRO_M03_003_08SJP_RAD	radio/VO_MCRO_M03_003_08SJP_RAD	approved	Jung	They're going to throw everything they have at us to keep us from that station. We'll need to be aggressive.	
+radio/VO_MCRO_M03_003_11SMW_RAD	radio/VO_MCRO_M03_003_11SMW_RAD	approved	Michael	Watch your grenades near the bomb. We don't want to make her angry.	
+radio/VO_MCRO_M03_004_02SMW_RAD	radio/VO_MCRO_M03_004_02SMW_RAD	approved	Michael	Going with the intel on this one, we're expecting high resistance inside. An LMG would provide us with the ammo capacity to sustain a long firefight.	
+radio/VO_MCRO_M03_004_03SMW_RAD	radio/VO_MCRO_M03_004_03SMW_RAD	approved	Michael	Looks like tighter quarters ahead with a lot of cover. A shotgun could help us punch through cover and take out armored tangos.	
+radio/VO_MCRO_M03_004_04SMW_RAD	radio/VO_MCRO_M03_004_04SMW_RAD	approved	Michael	We'll have some distance to cover ahead. An assault rifle will allow us to take out possible snipers or mounted weapons.	
+radio/VO_MCRO_M03_004_05SMW_RAD	radio/VO_MCRO_M03_004_05SMW_RAD	approved	Michael	It looks like close quarters ahead, possibly with civilians. We might want to go with silencers and take our time clearing the rooms.	
+radio/VO_MCRO_M03_004_06SMW_RAD	radio/VO_MCRO_M03_004_06SMW_RAD	approved	Michael	They know we're here now. With Cohen secured, accuracy can be sacrificed for firepower. We need to get the job done quickly.	
+radio/VO_MCRO_M03_004_07SMW_RAD	radio/VO_MCRO_M03_004_07SMW_RAD	approved	Michael	There's no better place for a shotgun. Add a side of frag grenades and we'll have the upper hand.	
+radio/VO_MCRO_M03_004_08SMW_RAD	radio/VO_MCRO_M03_004_08SMW_RAD	approved	Michael	This area is a bit more open. Assault rifles would give us better range to take on tangos.	
+radio/VO_MCRO_M03_004_09SMW_RAD	radio/VO_MCRO_M03_004_09SMW_RAD	approved	Michael	The tangos will have fortified that monorail station. It's going to be a rough fight ahead. Long visibility in the area will make it a good spot for assault rifles. Take a sniper rifle as backup.	
+radio/VO_MCRO_M04_003_04SJP_RAD	radio/VO_MCRO_M04_003_04SJP_RAD	approved	Jung	We'll need to work as a team at intersections. If you order us to take one side, we'll cover your six while you cover ours.	
+radio/VO_MCRO_M04_003_07SMW_RAD	radio/VO_MCRO_M04_003_07SMW_RAD	approved	Michael	It's going to get noisy and confusing in these game rooms, but if we use our thermal goggles, the tangos will light up like Christmas trees.	
+radio/VO_MCRO_M04_003_12SJP_RAD	radio/VO_MCRO_M04_003_12SJP_RAD	approved	Jung	We cannot let them set that bomb off early. I strongly recommend we go in silent.	
+radio/VO_MCRO_M04_003_13SMW_RAD	radio/VO_MCRO_M04_003_13SMW_RAD	approved	Michael	We can protect the hostages with a flash grenade. Once it's thrown, we need to act fast.	
+radio/VO_MCRO_M04_004_01SMW_RAD	radio/VO_MCRO_M04_004_01SMW_RAD	approved	Michael	We can expect tight quarters and a lot of cover inside the penthouses. Shotguns will tear through enemy cover if they're ducking behind furniture. It's a good time for heavy firepower.	
+radio/VO_MCRO_M04_004_02SMW_RAD	radio/VO_MCRO_M04_004_02SMW_RAD	approved	Michael	It's door to door clearing ahead. Close quarters and difficult angles. We should probably equip shotguns and flashbangs.	
+radio/VO_MCRO_M04_004_04SMW_RAD	radio/VO_MCRO_M04_004_04SMW_RAD	approved	Michael	An LMG is looking good here. With high ammo capacity and good sustained firepower, we can handle an extended firefight.	
+radio/VO_MCRO_M04_004_05SMW_RAD	radio/VO_MCRO_M04_004_05SMW_RAD	approved	Michael	Precision and stealth will be valuable assets here. SMGs, silencers and flash grenades will serve our purpose.	
+radio/VO_MCRO_M04_004_06SMW_RAD	radio/VO_MCRO_M04_004_06SMW_RAD	approved	Michael	We have to push through tough opposition and long ranges. At this point, I go with an assault rifle or sniper rifle, but trust your own judgment on this one.	
+radio/VO_MCRO_M04_004_07SMW_RAD	radio/VO_MCRO_M04_004_07SMW_RAD	approved	Michael	Smoke grenades could provide essential cover needed to progress here.	
+radio/VO_MCRO_M06_004_02SMW_RAD	radio/VO_MCRO_M06_004_02SMW_RAD	approved	Michael	Open area, no civilians. Collateral damage is not an issue. I know what I'd do, but this is your call.	
+radio/VO_MCRO_M06_004_03SMW_RAD	radio/VO_MCRO_M06_004_03SMW_RAD	approved	Michael	Close quarters up ahead. You know the full range of our capabilities. We trust you.	
+radio/Play_VO_MCRO_MBA_001_14SHB_GRV	radio/Play_VO_MCRO_MBA_001_14SHB_GRV	approved	Bishop	I need a threat assessment, Mike.	
+radio/Play_VO_MCRO_MBA_001_14SHB_GRV_fem	radio/Play_VO_MCRO_MBA_001_14SHB_GRV	approved	Bishop	I need a threat assessment, Mike.	
+radio/Play_VO_MCRO_MBA_001_15SHB_GRV	radio/Play_VO_MCRO_MBA_001_15SHB_GRV	approved	Bishop	Mike, what are we facing?	
+radio/Play_VO_MCRO_MBA_001_15SHB_GRV_fem	radio/Play_VO_MCRO_MBA_001_15SHB_GRV	approved	Bishop	Mike, what are we facing?	
+radio/Play_VO_MCRO_MBA_001_17SHB_GRV	radio/Play_VO_MCRO_MBA_001_17SHB_GRV	approved	Bishop	Mike, analyze our opposition.	
+radio/Play_VO_MCRO_MBA_001_17SHB_GRV_fem	radio/Play_VO_MCRO_MBA_001_17SHB_GRV	approved	Bishop	Mike, analyze our opposition.	
+radio/Play_VO_MCRO_MBA_001_21SHB_GRV	radio/Play_VO_MCRO_MBA_001_21SHB_GRV	approved	Bishop	Report, Jung.	
+radio/Play_VO_MCRO_MBA_001_21SHB_GRV_fem	radio/Play_VO_MCRO_MBA_001_21SHB_GRV	approved	Bishop	Report, Jung.	
+radio/Play_VO_MCRO_MBA_001_23SHB_GRV	radio/Play_VO_MCRO_MBA_001_23SHB_GRV	approved	Bishop	Keller, you're up. Give me a threat evaluation.	
+radio/Play_VO_MCRO_MBA_001_23SHB_GRV_fem	radio/Play_VO_MCRO_MBA_001_23SHB_GRV	approved	Bishop	Keller, you're up. Give me a threat evaluation.	
+radio/Play_VO_MCRO_MBA_001_32SHB_GRV	radio/Play_VO_MCRO_MBA_001_32SHB_GRV	approved	Bishop	Novak, impress me.	
+radio/Play_VO_MCRO_MBA_001_32SHB_GRV_fem	radio/Play_VO_MCRO_MBA_001_32SHB_GRV	approved	Bishop	Novak, impress me.	
+squad/VO_Gabriel_Advance_1_Filtered_p0	squad/VO_Gabriel_Advance_1_Filtered_p0	approved	Gabriel	Moving.	
+squad/VO_Gabriel_Advance_1_Filtered_p1	squad/VO_Gabriel_Advance_1_Filtered_p0	approved	Gabriel	Moving.	
+squad/VO_Gabriel_Ambush_1_Filtered_p0	squad/VO_Gabriel_Ambush_1_Filtered_p0	approved	Gabriel	Ambush!	
+squad/VO_Gabriel_Ambush_1_Filtered_p1	squad/VO_Gabriel_Ambush_1_Filtered_p0	approved	Gabriel	Ambush!	
+squad/VO_Gabriel_Ambush_2_Filtered_p0	squad/VO_Gabriel_Ambush_2_Filtered_p0	approved	Gabriel	Shit, ambush!	
+squad/VO_Gabriel_Ambush_2_Filtered_p1	squad/VO_Gabriel_Ambush_2_Filtered_p0	approved	Gabriel	Shit, ambush!	
+squad/VO_Gabriel_Blinded_1_Filtered	squad/VO_Gabriel_Blinded_1_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_2_Filtered	squad/VO_Gabriel_Blinded_2_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_3_Filtered	squad/VO_Gabriel_Blinded_3_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_15	squad/VO_Gabriel_Blinded_15	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_23	squad/VO_Gabriel_Blinded_23	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_31	squad/VO_Gabriel_Blinded_31	wordless	Gabriel		
+squad/VO_Gabriel_Burn_1_Filtered	squad/VO_Gabriel_Burn_1_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Burn_2_Filtered	squad/VO_Gabriel_Burn_2_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Burn_3_Filtered	squad/VO_Gabriel_Burn_3_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Burn_15	squad/VO_Gabriel_Burn_15	wordless	Gabriel		
+squad/VO_Gabriel_Burn_23	squad/VO_Gabriel_Burn_23	wordless	Gabriel		
+squad/VO_Gabriel_Burn_31	squad/VO_Gabriel_Burn_31	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_1_Filtered	squad/VO_Gabriel_CaughtInExplosion_1_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_2_Filtered	squad/VO_Gabriel_CaughtInExplosion_2_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_3_Filtered	squad/VO_Gabriel_CaughtInExplosion_3_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_15	squad/VO_Gabriel_CaughtInExplosion_15	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_23	squad/VO_Gabriel_CaughtInExplosion_23	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_31	squad/VO_Gabriel_CaughtInExplosion_31	wordless	Gabriel		
+squad/VO_Gabriel_ChopperFastRope_1_Filtered_p0	squad/VO_Gabriel_ChopperFastRope_1_Filtered_p0	approved	Gabriel	Forgot how to use the fast rope, huh?	Doesn't sound like Gabriel's voice actor (Elias Toufexis.) This is probably unused/placeholder
+squad/VO_Gabriel_ChopperFastRope_1_Filtered_p1	squad/VO_Gabriel_ChopperFastRope_1_Filtered_p0	approved	Gabriel	Forgot how to use the fast rope, huh?	Doesn't sound like Gabriel's voice actor (Elias Toufexis.) This is probably unused/placeholder
+squad/VO_Gabriel_ChopperFastRope_2_Filtered_p0	squad/VO_Gabriel_ChopperFastRope_2_Filtered_p0	approved	Gabriel	You fast-roping down, or not?	
+squad/VO_Gabriel_ChopperFastRope_2_Filtered_p1	squad/VO_Gabriel_ChopperFastRope_2_Filtered_p0	approved	Gabriel	You fast-roping down, or not?	
+squad/VO_Gabriel_ChopperFastRope_3_Filtered_p0	squad/VO_Gabriel_ChopperFastRope_3_Filtered_p0	approved	Gabriel	Use the fast rope.	
+squad/VO_Gabriel_ChopperFastRope_3_Filtered_p1	squad/VO_Gabriel_ChopperFastRope_3_Filtered_p0	approved	Gabriel	Use the fast rope.	
+squad/VO_Gabriel_CivieShoot_Warning1_1_Filtered_p0	squad/VO_Gabriel_CivieShoot_Warning1_1_Filtered_p0	approved	Gabriel	You're hurting civvies!	
+squad/VO_Gabriel_CivieShoot_Warning1_1_Filtered_p1	squad/VO_Gabriel_CivieShoot_Warning1_1_Filtered_p0	approved	Gabriel	You're hurting civvies!	
+squad/VO_Gabriel_CivieShoot_Warning1_2_Filtered_p0	squad/VO_Gabriel_CivieShoot_Warning1_2_Filtered_p0	approved	Gabriel	Watch your fire.	
+squad/VO_Gabriel_CivieShoot_Warning1_2_Filtered_p1	squad/VO_Gabriel_CivieShoot_Warning1_2_Filtered_p0	approved	Gabriel	Watch your fire.	
+squad/VO_Gabriel_CivieShoot_Warning1_3_Filtered_p0	squad/VO_Gabriel_CivieShoot_Warning1_3_Filtered_p0	approved	Gabriel	Hey, what the fuck?	
+squad/VO_Gabriel_CivieShoot_Warning1_3_Filtered_p1	squad/VO_Gabriel_CivieShoot_Warning1_3_Filtered_p0	approved	Gabriel	Hey, what the fuck?	
+squad/VO_Gabriel_CivieShoot_Warning1_4_Filtered_p0	squad/VO_Gabriel_CivieShoot_Warning1_4_Filtered_p0	approved	Gabriel	Sloppy. Real sloppy.	
+squad/VO_Gabriel_CivieShoot_Warning1_4_Filtered_p1	squad/VO_Gabriel_CivieShoot_Warning1_4_Filtered_p0	approved	Gabriel	Sloppy. Real sloppy.	
+squad/VO_Gabriel_CivieShoot_Warning2_1_Filtered_p0	squad/VO_Gabriel_CivieShoot_Warning2_1_Filtered_p0	approved	Gabriel	How you got promoted, I'll never know.	
+squad/VO_Gabriel_CivieShoot_Warning2_1_Filtered_p1	squad/VO_Gabriel_CivieShoot_Warning2_1_Filtered_p0	approved	Gabriel	How you got promoted, I'll never know.	
+squad/VO_Gabriel_CivieShoot_Warning2_2_Filtered_p0	squad/VO_Gabriel_CivieShoot_Warning2_2_Filtered_p0	approved	Gabriel	Fucking watch it!	
+squad/VO_Gabriel_CivieShoot_Warning2_2_Filtered_p1	squad/VO_Gabriel_CivieShoot_Warning2_2_Filtered_p0	approved	Gabriel	Fucking watch it!	
+squad/VO_Gabriel_CivieShoot_Warning2_3_Filtered_p0	squad/VO_Gabriel_CivieShoot_Warning2_3_Filtered_p0	approved	Gabriel	Last chance.	
+squad/VO_Gabriel_CivieShoot_Warning2_3_Filtered_p1	squad/VO_Gabriel_CivieShoot_Warning2_3_Filtered_p0	approved	Gabriel	Last chance.	
+squad/VO_Gabriel_CivieShoot_Warning3_1_Filtered_p0	squad/VO_Gabriel_CivieShoot_Warning3_1_Filtered_p0	approved	Gabriel	I knew they made a mistake promoting you. I'm taking over now.	
+squad/VO_Gabriel_CivieShoot_Warning3_1_Filtered_p1	squad/VO_Gabriel_CivieShoot_Warning3_1_Filtered_p0	approved	Gabriel	I knew they made a mistake promoting you. I'm taking over now.	
+squad/VO_Gabriel_CivieShoot_Warning3_2_Filtered_p0	squad/VO_Gabriel_CivieShoot_Warning3_2_Filtered_p0	approved	Gabriel	You fucked up for the last time. I'm in command now.	
+squad/VO_Gabriel_CivieShoot_Warning3_2_Filtered_p1	squad/VO_Gabriel_CivieShoot_Warning3_2_Filtered_p0	approved	Gabriel	You fucked up for the last time. I'm in command now.	
+squad/VO_Gabriel_CivilianSpotted_1_Filtered_p0	squad/VO_Gabriel_CivilianSpotted_1_Filtered_p0	approved	Gabriel	Looks like civilians.	
+squad/VO_Gabriel_CivilianSpotted_1_Filtered_p1	squad/VO_Gabriel_CivilianSpotted_1_Filtered_p0	approved	Gabriel	Looks like civilians.	
+squad/VO_Gabriel_CivilianSpotted_2_Filtered_p0	squad/VO_Gabriel_CivilianSpotted_2_Filtered_p0	approved	Gabriel	Christ, civilians.	
+squad/VO_Gabriel_CivilianSpotted_2_Filtered_p1	squad/VO_Gabriel_CivilianSpotted_2_Filtered_p0	approved	Gabriel	Christ, civilians.	
+squad/VO_Gabriel_DefensiveToOffensive_1_Filtered_p0	squad/VO_Gabriel_DefensiveToOffensive_1_Filtered_p0	approved	Gabriel	Oh you think I'm playing?	
+squad/VO_Gabriel_DefensiveToOffensive_1_Filtered_p1	squad/VO_Gabriel_DefensiveToOffensive_1_Filtered_p0	approved	Gabriel	Oh you think I'm playing?	
+squad/VO_Gabriel_DefensiveToOffensive_2_Filtered_p0	squad/VO_Gabriel_DefensiveToOffensive_2_Filtered_p0	approved	Gabriel	Suck this down.	
+squad/VO_Gabriel_DefensiveToOffensive_2_Filtered_p1	squad/VO_Gabriel_DefensiveToOffensive_2_Filtered_p0	approved	Gabriel	Suck this down.	
+squad/VO_Gabriel_DefensiveToOffensive_3_Filtered_p0	squad/VO_Gabriel_DefensiveToOffensive_3_Filtered_p0	approved	Gabriel	Get him!	
+squad/VO_Gabriel_DefensiveToOffensive_3_Filtered_p1	squad/VO_Gabriel_DefensiveToOffensive_3_Filtered_p0	approved	Gabriel	Get him!	
+squad/VO_Gabriel_DoorFlashClear_1_Filtered_p0	squad/VO_Gabriel_DoorFlashClear_1_Filtered_p0	approved	Gabriel	Flash and clear.	
+squad/VO_Gabriel_DoorFlashClear_1_Filtered_p1	squad/VO_Gabriel_DoorFlashClear_1_Filtered_p0	approved	Gabriel	Flash and clear.	
+squad/VO_Gabriel_DoorFragClear_1_Filtered_p0	squad/VO_Gabriel_DoorFragClear_1_Filtered_p0	approved	Gabriel	Frag and clear.	
+squad/VO_Gabriel_DoorFragClear_1_Filtered_p1	squad/VO_Gabriel_DoorFragClear_1_Filtered_p0	approved	Gabriel	Frag and clear.	
+squad/VO_Gabriel_DoorGasClear_1_Filtered_p0	squad/VO_Gabriel_DoorGasClear_1_Filtered_p0	approved	Gabriel	Gas and clear, on it.	
+squad/VO_Gabriel_DoorGasClear_1_Filtered_p1	squad/VO_Gabriel_DoorGasClear_1_Filtered_p0	approved	Gabriel	Gas and clear, on it.	
+squad/VO_Gabriel_DoorGasClear_2_Filtered_p0	squad/VO_Gabriel_DoorGasClear_2_Filtered_p0	approved	Gabriel	Gas and clear, on it.	
+squad/VO_Gabriel_DoorGasClear_2_Filtered_p1	squad/VO_Gabriel_DoorGasClear_2_Filtered_p0	approved	Gabriel	Gas and clear, on it.	
+squad/VO_Gabriel_DoorOpenClear_1_Filtered_p0	squad/VO_Gabriel_DoorOpenClear_1_Filtered_p0	approved	Gabriel	Open and clear.	
+squad/VO_Gabriel_DoorOpenClear_1_Filtered_p1	squad/VO_Gabriel_DoorOpenClear_1_Filtered_p0	approved	Gabriel	Open and clear.	
+squad/VO_Gabriel_DoorSmokeClear_1_Filtered_p0	squad/VO_Gabriel_DoorSmokeClear_1_Filtered_p0	approved	Gabriel	Smoke and clear. On it.	
+squad/VO_Gabriel_DoorSmokeClear_1_Filtered_p1	squad/VO_Gabriel_DoorSmokeClear_1_Filtered_p0	approved	Gabriel	Smoke and clear. On it.	
+squad/VO_Gabriel_DoorSmokeClear_2_Filtered_p0	squad/VO_Gabriel_DoorSmokeClear_2_Filtered_p0	approved	Gabriel	Smoke and clear. On it.	
+squad/VO_Gabriel_DoorSmokeClear_2_Filtered_p1	squad/VO_Gabriel_DoorSmokeClear_2_Filtered_p0	approved	Gabriel	Smoke and clear. On it.	
+squad/VO_Gabriel_DoorStack_1_Filtered_p0	squad/VO_Gabriel_DoorStack_1_Filtered_p0	approved	Gabriel	Stacking.	
+squad/VO_Gabriel_DoorStack_1_Filtered_p1	squad/VO_Gabriel_DoorStack_1_Filtered_p0	approved	Gabriel	Stacking.	
+squad/VO_Gabriel_Dying_6_Filtered	squad/VO_Gabriel_Dying_6_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Dying_7_Filtered	squad/VO_Gabriel_Dying_7_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Dying_8_Filtered	squad/VO_Gabriel_Dying_8_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Dying_9_Filtered	squad/VO_Gabriel_Dying_9_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Dying_10_Filtered	squad/VO_Gabriel_Dying_10_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Dying_55	squad/VO_Gabriel_Dying_55	wordless	Gabriel		
+squad/VO_Gabriel_Dying_63	squad/VO_Gabriel_Dying_63	wordless	Gabriel		
+squad/VO_Gabriel_Dying_71	squad/VO_Gabriel_Dying_71	wordless	Gabriel		
+squad/VO_Gabriel_Dying_79	squad/VO_Gabriel_Dying_79	wordless	Gabriel		
+squad/VO_Gabriel_Dying_87	squad/VO_Gabriel_Dying_87	wordless	Gabriel		
+squad/VO_Gabriel_EnemyFlanked_1_Filtered_p0	squad/VO_Gabriel_EnemyFlanked_1_Filtered_p0	approved	Gabriel	They're flanking us!	
+squad/VO_Gabriel_EnemyFlanked_1_Filtered_p1	squad/VO_Gabriel_EnemyFlanked_1_Filtered_p0	approved	Gabriel	They're flanking us!	
+squad/VO_Gabriel_EnemyFlanked_2_Filtered_p0	squad/VO_Gabriel_EnemyFlanked_2_Filtered_p0	approved	Gabriel	We're being flanked!	
+squad/VO_Gabriel_EnemyFlanked_2_Filtered_p1	squad/VO_Gabriel_EnemyFlanked_2_Filtered_p0	approved	Gabriel	We're being flanked!	
+squad/VO_Gabriel_EngageRear_1_Filtered_p0	squad/VO_Gabriel_EngageRear_1_Filtered_p0	approved	Gabriel	Contact rear.	
+squad/VO_Gabriel_EngageRear_1_Filtered_p1	squad/VO_Gabriel_EngageRear_1_Filtered_p0	approved	Gabriel	Contact rear.	
+squad/VO_Gabriel_EngageRear_2_Filtered_p0	squad/VO_Gabriel_EngageRear_2_Filtered_p0	approved	Gabriel	Engaging rear.	
+squad/VO_Gabriel_EngageRear_2_Filtered_p1	squad/VO_Gabriel_EngageRear_2_Filtered_p0	approved	Gabriel	Engaging rear.	
+squad/VO_Gabriel_FlashOrder_1_Filtered_p0	squad/VO_Gabriel_FlashOrder_1_Filtered_p0	approved	Gabriel	Flash out.	
+squad/VO_Gabriel_FlashOrder_1_Filtered_p1	squad/VO_Gabriel_FlashOrder_1_Filtered_p0	approved	Gabriel	Flash out.	
+squad/VO_Gabriel_FragAmmoLow_1_Filtered_p0	squad/VO_Gabriel_FragAmmoLow_1_Filtered_p0	approved	Gabriel	Running low on grenades.	
+squad/VO_Gabriel_FragAmmoLow_1_Filtered_p1	squad/VO_Gabriel_FragAmmoLow_1_Filtered_p0	approved	Gabriel	Running low on grenades.	
+squad/VO_Gabriel_FragAmmoLow_2_Filtered_p0	squad/VO_Gabriel_FragAmmoLow_2_Filtered_p0	approved	Gabriel	Almost dry on grenades.	
+squad/VO_Gabriel_FragAmmoLow_2_Filtered_p1	squad/VO_Gabriel_FragAmmoLow_2_Filtered_p0	approved	Gabriel	Almost dry on grenades.	
+squad/VO_Gabriel_FragOrder_1_Filtered_p0	squad/VO_Gabriel_FragOrder_1_Filtered_p0	approved	Gabriel	Frag out.	
+squad/VO_Gabriel_FragOrder_1_Filtered_p1	squad/VO_Gabriel_FragOrder_1_Filtered_p0	approved	Gabriel	Frag out.	
+squad/VO_Gabriel_FriendlyFire_1_Filtered_p0	squad/VO_Gabriel_FriendlyFire_1_Filtered_p0	approved	Gabriel	Cease fire, cease fire!	
+squad/VO_Gabriel_FriendlyFire_1_Filtered_p1	squad/VO_Gabriel_FriendlyFire_1_Filtered_p0	approved	Gabriel	Cease fire, cease fire!	
+squad/VO_Gabriel_FriendlyFire_2_Filtered_p0	squad/VO_Gabriel_FriendlyFire_2_Filtered_p0	approved	Gabriel	Murphy! Murphy!	
+squad/VO_Gabriel_FriendlyFire_2_Filtered_p1	squad/VO_Gabriel_FriendlyFire_2_Filtered_p0	approved	Gabriel	Murphy! Murphy!	
+squad/VO_Gabriel_FriendlyFire_3_Filtered_p0	squad/VO_Gabriel_FriendlyFire_3_Filtered_p0	approved	Gabriel	Friendly fire!	
+squad/VO_Gabriel_FriendlyFire_3_Filtered_p1	squad/VO_Gabriel_FriendlyFire_3_Filtered_p0	approved	Gabriel	Friendly fire!	
+squad/VO_Gabriel_FriendlyKill_1_Filtered_p0	squad/VO_Gabriel_FriendlyKill_1_Filtered_p0	approved	Gabriel	Jesus, he's dead.	
+squad/VO_Gabriel_FriendlyKill_1_Filtered_p1	squad/VO_Gabriel_FriendlyKill_1_Filtered_p0	approved	Gabriel	Jesus, he's dead.	
+squad/VO_Gabriel_FriendlyKill_2_Filtered_p0	squad/VO_Gabriel_FriendlyKill_2_Filtered_p0	approved	Gabriel	You murdered him.	
+squad/VO_Gabriel_FriendlyKill_2_Filtered_p1	squad/VO_Gabriel_FriendlyKill_2_Filtered_p0	approved	Gabriel	You murdered him.	
+squad/VO_Gabriel_GasChoking_4_Filtered	squad/VO_Gabriel_GasChoking_4_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_5_Filtered	squad/VO_Gabriel_GasChoking_5_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_6_Filtered	squad/VO_Gabriel_GasChoking_6_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_39	squad/VO_Gabriel_GasChoking_39	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_47	squad/VO_Gabriel_GasChoking_47	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_55	squad/VO_Gabriel_GasChoking_55	wordless	Gabriel		
+squad/VO_Gabriel_GasOrder_1_Filtered_p0	squad/VO_Gabriel_GasOrder_1_Filtered_p0	approved	Gabriel	Gas out.	Gas grenade? probably a cut feature
+squad/VO_Gabriel_GasOrder_1_Filtered_p1	squad/VO_Gabriel_GasOrder_1_Filtered_p0	approved	Gabriel	Gas out.	Gas grenade? probably a cut feature
+squad/VO_Gabriel_GenAffirmative_1_Filtered_p0	squad/VO_Gabriel_GenAffirmative_1_Filtered_p0	approved	Gabriel	Got it.	
+squad/VO_Gabriel_GenAffirmative_1_Filtered_p1	squad/VO_Gabriel_GenAffirmative_1_Filtered_p0	approved	Gabriel	Got it.	
+squad/VO_Gabriel_GenAffirmative_2_Filtered_p0	squad/VO_Gabriel_GenAffirmative_2_Filtered_p0	approved	Gabriel	Yes, sir.	
+squad/VO_Gabriel_GenAffirmative_2_Filtered_p1	squad/VO_Gabriel_GenAffirmative_2_Filtered_p0	approved	Gabriel	Yes, sir.	
+squad/VO_Gabriel_GenAffirmative_3_Filtered_p0	squad/VO_Gabriel_GenAffirmative_3_Filtered_p0	approved	Gabriel	Sure thing.	
+squad/VO_Gabriel_GenAffirmative_3_Filtered_p1	squad/VO_Gabriel_GenAffirmative_3_Filtered_p0	approved	Gabriel	Sure thing.	
+squad/VO_Gabriel_GenAffirmative_4_Filtered_p0	squad/VO_Gabriel_GenAffirmative_4_Filtered_p0	approved	Gabriel	On it.	
+squad/VO_Gabriel_GenAffirmative_4_Filtered_p1	squad/VO_Gabriel_GenAffirmative_4_Filtered_p0	approved	Gabriel	On it.	
+squad/VO_Gabriel_GenAffirmative_5_Filtered_p0	squad/VO_Gabriel_GenAffirmative_5_Filtered_p0	approved	Gabriel	Understood.	
+squad/VO_Gabriel_GenAffirmative_5_Filtered_p1	squad/VO_Gabriel_GenAffirmative_5_Filtered_p0	approved	Gabriel	Understood.	
+squad/VO_Gabriel_GenAffirmative_6_Filtered_p0	squad/VO_Gabriel_GenAffirmative_6_Filtered_p0	approved	Gabriel	Of course.	
+squad/VO_Gabriel_GenAffirmative_6_Filtered_p1	squad/VO_Gabriel_GenAffirmative_6_Filtered_p0	approved	Gabriel	Of course.	
+squad/VO_Gabriel_GenAffirmative_7_Filtered_p0	squad/VO_Gabriel_GenAffirmative_7_Filtered_p0	approved	Gabriel	Alright.	
+squad/VO_Gabriel_GenAffirmative_7_Filtered_p1	squad/VO_Gabriel_GenAffirmative_7_Filtered_p0	approved	Gabriel	Alright.	
+squad/VO_Gabriel_GenAffirmative_8_Filtered_p0	squad/VO_Gabriel_GenAffirmative_8_Filtered_p0	approved	Gabriel	Roger.	
+squad/VO_Gabriel_GenAffirmative_8_Filtered_p1	squad/VO_Gabriel_GenAffirmative_8_Filtered_p0	approved	Gabriel	Roger.	
+squad/VO_Gabriel_GenAffirmative_9_Filtered_p0	squad/VO_Gabriel_GenAffirmative_9_Filtered_p0	approved	Gabriel	Okay.	
+squad/VO_Gabriel_GenAffirmative_9_Filtered_p1	squad/VO_Gabriel_GenAffirmative_9_Filtered_p0	approved	Gabriel	Okay.	
+squad/VO_Gabriel_GenAffirmative_10_Filtered_p0	squad/VO_Gabriel_GenAffirmative_10_Filtered_p0	approved	Gabriel	Confirmed.	
+squad/VO_Gabriel_GenAffirmative_10_Filtered_p1	squad/VO_Gabriel_GenAffirmative_10_Filtered_p0	approved	Gabriel	Confirmed.	
+squad/VO_Gabriel_GenAffirmative_11_Filtered_p0	squad/VO_Gabriel_GenAffirmative_11_Filtered_p0	approved	Gabriel	Hooah.	
+squad/VO_Gabriel_GenAffirmative_11_Filtered_p1	squad/VO_Gabriel_GenAffirmative_11_Filtered_p0	approved	Gabriel	Hooah.	
+squad/VO_Gabriel_GenAffirmative_12_Filtered_p0	squad/VO_Gabriel_GenAffirmative_12_Filtered_p0	approved	Gabriel	Copy.	
+squad/VO_Gabriel_GenAffirmative_12_Filtered_p1	squad/VO_Gabriel_GenAffirmative_12_Filtered_p0	approved	Gabriel	Copy.	
+squad/VO_Gabriel_GenAffirmative_13_Filtered_p0	squad/VO_Gabriel_GenAffirmative_13_Filtered_p0	approved	Gabriel	Roger that.	
+squad/VO_Gabriel_GenAffirmative_13_Filtered_p1	squad/VO_Gabriel_GenAffirmative_13_Filtered_p0	approved	Gabriel	Roger that.	
+squad/VO_Gabriel_GenAffirmative_14_Filtered_p0	squad/VO_Gabriel_GenAffirmative_14_Filtered_p0	approved	Gabriel	I can do that.	
+squad/VO_Gabriel_GenAffirmative_14_Filtered_p1	squad/VO_Gabriel_GenAffirmative_14_Filtered_p0	approved	Gabriel	I can do that.	
+squad/VO_Gabriel_GenAffirmative_22_Filtered_p0	squad/VO_Gabriel_GenAffirmative_22_Filtered_p0	approved	Gabriel	Got it.	
+squad/VO_Gabriel_GenAffirmative_22_Filtered_p1	squad/VO_Gabriel_GenAffirmative_22_Filtered_p0	approved	Gabriel	Got it.	
+squad/VO_Gabriel_GenDecline_1_Filtered_p0	squad/VO_Gabriel_GenDecline_1_Filtered_p0	approved	Gabriel	No can do.	
+squad/VO_Gabriel_GenDecline_1_Filtered_p1	squad/VO_Gabriel_GenDecline_1_Filtered_p0	approved	Gabriel	No can do.	
+squad/VO_Gabriel_GenDecline_2_Filtered_p0	squad/VO_Gabriel_GenDecline_2_Filtered_p0	approved	Gabriel	Can't do it.	
+squad/VO_Gabriel_GenDecline_2_Filtered_p1	squad/VO_Gabriel_GenDecline_2_Filtered_p0	approved	Gabriel	Can't do it.	
+squad/VO_Gabriel_GenDecline_3_Filtered_p0	squad/VO_Gabriel_GenDecline_3_Filtered_p0	approved	Gabriel	That's a negative.	
+squad/VO_Gabriel_GenDecline_3_Filtered_p1	squad/VO_Gabriel_GenDecline_3_Filtered_p0	approved	Gabriel	That's a negative.	
+squad/VO_Gabriel_GenDecline_4_Filtered_p0	squad/VO_Gabriel_GenDecline_4_Filtered_p0	approved	Gabriel	I can't do that.	
+squad/VO_Gabriel_GenDecline_4_Filtered_p1	squad/VO_Gabriel_GenDecline_4_Filtered_p0	approved	Gabriel	I can't do that.	
+squad/VO_Gabriel_GenDecline_5_filtered_p0	squad/VO_Gabriel_GenDecline_5_filtered_p0	approved	Gabriel	That's a no-go.	
+squad/VO_Gabriel_GenDecline_5_filtered_p1	squad/VO_Gabriel_GenDecline_5_filtered_p0	approved	Gabriel	That's a no-go.	
+squad/VO_Gabriel_GenInbound_1_Filtered_p0	squad/VO_Gabriel_GenInbound_1_Filtered_p0	approved	Gabriel	Inbound.	
+squad/VO_Gabriel_GenInbound_1_Filtered_p1	squad/VO_Gabriel_GenInbound_1_Filtered_p0	approved	Gabriel	Inbound.	
+squad/VO_Gabriel_GenInbound_2_Filtered_p0	squad/VO_Gabriel_GenInbound_2_Filtered_p0	approved	Gabriel	On our way.	
+squad/VO_Gabriel_GenInbound_2_Filtered_p1	squad/VO_Gabriel_GenInbound_2_Filtered_p0	approved	Gabriel	On our way.	
+squad/VO_Gabriel_GenInbound_3_Filtered_p0	squad/VO_Gabriel_GenInbound_3_Filtered_p0	approved	Gabriel	Heading over.	
+squad/VO_Gabriel_GenInbound_3_Filtered_p1	squad/VO_Gabriel_GenInbound_3_Filtered_p0	approved	Gabriel	Heading over.	
+squad/VO_Gabriel_GenInbound_4_Filtered_p0	squad/VO_Gabriel_GenInbound_4_Filtered_p0	approved	Gabriel	We're coming.	
+squad/VO_Gabriel_GenInbound_4_Filtered_p1	squad/VO_Gabriel_GenInbound_4_Filtered_p0	approved	Gabriel	We're coming.	
+squad/VO_Gabriel_GrenadeNegative_1_Filtered_p0	squad/VO_Gabriel_GrenadeNegative_1_Filtered_p0	approved	Gabriel	That's a big negative on the grenade.	
+squad/VO_Gabriel_GrenadeNegative_1_Filtered_p1	squad/VO_Gabriel_GrenadeNegative_1_Filtered_p0	approved	Gabriel	That's a big negative on the grenade.	
+squad/VO_Gabriel_GrenadeNegative_2_Filtered_p0	squad/VO_Gabriel_GrenadeNegative_2_Filtered_p0	approved	Gabriel	Sorry. No can do.	
+squad/VO_Gabriel_GrenadeNegative_2_Filtered_p1	squad/VO_Gabriel_GrenadeNegative_2_Filtered_p0	approved	Gabriel	Sorry. No can do.	
+squad/VO_Gabriel_HealRequest_1_Filtered_p0	squad/VO_Gabriel_HealRequest_1_Filtered_p0	approved	Gabriel	Motherfucker!	
+squad/VO_Gabriel_HealRequest_1_Filtered_p1	squad/VO_Gabriel_HealRequest_1_Filtered_p0	approved	Gabriel	Motherfucker!	
+squad/VO_Gabriel_HealRequest_2_Filtered_p0	squad/VO_Gabriel_HealRequest_2_Filtered_p0	approved	Gabriel	I'm hit! Fuck!	
+squad/VO_Gabriel_HealRequest_2_Filtered_p1	squad/VO_Gabriel_HealRequest_2_Filtered_p0	approved	Gabriel	I'm hit! Fuck!	
+squad/VO_Gabriel_HealRevived_1_Filtered_p0	squad/VO_Gabriel_HealRevived_1_Filtered_p0	approved	Gabriel	Someone's gonna pay for that.	
+squad/VO_Gabriel_HealRevived_1_Filtered_p1	squad/VO_Gabriel_HealRevived_1_Filtered_p0	approved	Gabriel	Someone's gonna pay for that.	
+squad/VO_Gabriel_HealRevived_2_Filtered_p0	squad/VO_Gabriel_HealRevived_2_Filtered_p0	approved	Gabriel	I'm up.	
+squad/VO_Gabriel_HealRevived_2_Filtered_p1	squad/VO_Gabriel_HealRevived_2_Filtered_p0	approved	Gabriel	I'm up.	
+squad/VO_Gabriel_HealRevived_3_Filtered_p0	squad/VO_Gabriel_HealRevived_3_Filtered_p0	approved	Gabriel	Christ, you got more painkillers?	
+squad/VO_Gabriel_HealRevived_3_Filtered_p1	squad/VO_Gabriel_HealRevived_3_Filtered_p0	approved	Gabriel	Christ, you got more painkillers?	
+squad/VO_Gabriel_Hold_1_Filtered_p0	squad/VO_Gabriel_Hold_1_Filtered_p0	approved	Gabriel	Holding.	
+squad/VO_Gabriel_Hold_1_Filtered_p1	squad/VO_Gabriel_Hold_1_Filtered_p0	approved	Gabriel	Holding.	
+squad/VO_Gabriel_HostageCover_1_Filtered_p0	squad/VO_Gabriel_HostageCover_1_Filtered_p0	approved	Gabriel	You, there!	
+squad/VO_Gabriel_HostageCover_1_Filtered_p1	squad/VO_Gabriel_HostageCover_1_Filtered_p0	approved	Gabriel	You, there!	
+squad/VO_Gabriel_HostageCover_2_Filtered_p0	squad/VO_Gabriel_HostageCover_2_Filtered_p0	approved	Gabriel	Get your ass over there!	
+squad/VO_Gabriel_HostageCover_2_Filtered_p1	squad/VO_Gabriel_HostageCover_2_Filtered_p0	approved	Gabriel	Get your ass over there!	
+squad/VO_Gabriel_HostageCover_3_Filtered_p0	squad/VO_Gabriel_HostageCover_3_Filtered_p0	approved	Gabriel	Hide if you wanna live.	
+squad/VO_Gabriel_HostageCover_3_Filtered_p1	squad/VO_Gabriel_HostageCover_3_Filtered_p0	approved	Gabriel	Hide if you wanna live.	
+squad/VO_Gabriel_HostageInBattle_1_Filtered_p0	squad/VO_Gabriel_HostageInBattle_1_Filtered_p0	approved	Gabriel	Duck!	
+squad/VO_Gabriel_HostageInBattle_1_Filtered_p1	squad/VO_Gabriel_HostageInBattle_1_Filtered_p0	approved	Gabriel	Duck!	
+squad/VO_Gabriel_HostageInBattle_2_Filtered_p0	squad/VO_Gabriel_HostageInBattle_2_Filtered_p0	approved	Gabriel	Get down!	
+squad/VO_Gabriel_HostageInBattle_2_Filtered_p1	squad/VO_Gabriel_HostageInBattle_2_Filtered_p0	approved	Gabriel	Get down!	
+squad/VO_Gabriel_HostageInBattle_3_Filtered_p0	squad/VO_Gabriel_HostageInBattle_3_Filtered_p0	approved	Gabriel	Hit the floor! Hit the floor!	
+squad/VO_Gabriel_HostageInBattle_3_Filtered_p1	squad/VO_Gabriel_HostageInBattle_3_Filtered_p0	approved	Gabriel	Hit the floor! Hit the floor!	
+squad/VO_Gabriel_HostageInTheWay_1_Filtered_p0	squad/VO_Gabriel_HostageInTheWay_1_Filtered_p0	approved	Gabriel	God damn it, move!	
+squad/VO_Gabriel_HostageInTheWay_1_Filtered_p1	squad/VO_Gabriel_HostageInTheWay_1_Filtered_p0	approved	Gabriel	God damn it, move!	
+squad/VO_Gabriel_HostageInTheWay_2_Filtered_p0	squad/VO_Gabriel_HostageInTheWay_2_Filtered_p0	approved	Gabriel	Idiot, move!	
+squad/VO_Gabriel_HostageInTheWay_2_Filtered_p1	squad/VO_Gabriel_HostageInTheWay_2_Filtered_p0	approved	Gabriel	Idiot, move!	
+squad/VO_Gabriel_HostageInTheWay_3_Filtered_p0	squad/VO_Gabriel_HostageInTheWay_3_Filtered_p0	approved	Gabriel	You're trying to get killed? Move!	
+squad/VO_Gabriel_HostageInTheWay_3_Filtered_p1	squad/VO_Gabriel_HostageInTheWay_3_Filtered_p0	approved	Gabriel	You're trying to get killed? Move!	
+squad/VO_Gabriel_HostageSeen_1_Filtered_p0	squad/VO_Gabriel_HostageSeen_1_Filtered_p0	approved	Gabriel	Out of the way.	
+squad/VO_Gabriel_HostageSeen_1_Filtered_p1	squad/VO_Gabriel_HostageSeen_1_Filtered_p0	approved	Gabriel	Out of the way.	
+squad/VO_Gabriel_HostageSeen_2_Filtered_p0	squad/VO_Gabriel_HostageSeen_2_Filtered_p0	approved	Gabriel	Down, down.	
+squad/VO_Gabriel_HostageSeen_2_Filtered_p1	squad/VO_Gabriel_HostageSeen_2_Filtered_p0	approved	Gabriel	Down, down.	
+squad/VO_Gabriel_HostageSeen_3_Filtered_p0	squad/VO_Gabriel_HostageSeen_3_Filtered_p0	approved	Gabriel	Get down or get shot!	
+squad/VO_Gabriel_HostageSeen_3_Filtered_p1	squad/VO_Gabriel_HostageSeen_3_Filtered_p0	approved	Gabriel	Get down or get shot!	
+squad/VO_Gabriel_HostageShot_1_Filtered_p0	squad/VO_Gabriel_HostageShot_1_Filtered_p0	approved	Gabriel	Watch your fire!	
+squad/VO_Gabriel_HostageShot_1_Filtered_p1	squad/VO_Gabriel_HostageShot_1_Filtered_p0	approved	Gabriel	Watch your fire!	
+squad/VO_Gabriel_HostageShot_2_Filtered_p0	squad/VO_Gabriel_HostageShot_2_Filtered_p0	approved	Gabriel	You're hurting hostages!	
+squad/VO_Gabriel_HostageShot_2_Filtered_p1	squad/VO_Gabriel_HostageShot_2_Filtered_p0	approved	Gabriel	You're hurting hostages!	
+squad/VO_Gabriel_HostSpottedMult_1_Filtered_p0	squad/VO_Gabriel_HostSpottedMult_1_Filtered_p0	approved	Gabriel	We have hostages.	
+squad/VO_Gabriel_HostSpottedMult_1_Filtered_p1	squad/VO_Gabriel_HostSpottedMult_1_Filtered_p0	approved	Gabriel	We have hostages.	
+squad/VO_Gabriel_HostSpottedMult_2_Filtered_p0	squad/VO_Gabriel_HostSpottedMult_2_Filtered_p0	approved	Gabriel	I see hostages.	
+squad/VO_Gabriel_HostSpottedMult_2_Filtered_p1	squad/VO_Gabriel_HostSpottedMult_2_Filtered_p0	approved	Gabriel	I see hostages.	
+squad/VO_Gabriel_HostSpottedOne_1_Filtered_p0	squad/VO_Gabriel_HostSpottedOne_1_Filtered_p0	approved	Gabriel	We've got a hostage.	
+squad/VO_Gabriel_HostSpottedOne_1_Filtered_p1	squad/VO_Gabriel_HostSpottedOne_1_Filtered_p0	approved	Gabriel	We've got a hostage.	
+squad/VO_Gabriel_HostSpottedOne_2_Filtered_p0	squad/VO_Gabriel_HostSpottedOne_2_Filtered_p0	approved	Gabriel	Spotted a hostage.	
+squad/VO_Gabriel_HostSpottedOne_2_Filtered_p1	squad/VO_Gabriel_HostSpottedOne_2_Filtered_p0	approved	Gabriel	Spotted a hostage.	
+squad/VO_Gabriel_LadderClimbedDown_1_Filtered_p0	squad/VO_Gabriel_LadderClimbedDown_1_Filtered_p0	approved	Gabriel	I'm down.	
+squad/VO_Gabriel_LadderClimbedDown_1_Filtered_p1	squad/VO_Gabriel_LadderClimbedDown_1_Filtered_p0	approved	Gabriel	I'm down.	
+squad/VO_Gabriel_LadderClimbedDown_2_Filtered_p0	squad/VO_Gabriel_LadderClimbedDown_2_Filtered_p0	approved	Gabriel	Ready.	
+squad/VO_Gabriel_LadderClimbedDown_2_Filtered_p1	squad/VO_Gabriel_LadderClimbedDown_2_Filtered_p0	approved	Gabriel	Ready.	
+squad/VO_Gabriel_LadderClimbedUp_1_Filtered_p0	squad/VO_Gabriel_LadderClimbedUp_1_Filtered_p0	approved	Gabriel	I'm up.	
+squad/VO_Gabriel_LadderClimbedUp_1_Filtered_p1	squad/VO_Gabriel_LadderClimbedUp_1_Filtered_p0	approved	Gabriel	I'm up.	
+squad/VO_Gabriel_LadderClimbedUp_2_Filtered_p0	squad/VO_Gabriel_LadderClimbedUp_2_Filtered_p0	approved	Gabriel	Ready.	
+squad/VO_Gabriel_LadderClimbedUp_2_Filtered_p1	squad/VO_Gabriel_LadderClimbedUp_2_Filtered_p0	approved	Gabriel	Ready.	
+squad/VO_Gabriel_LadderClimbReady_1_Filtered_p0	squad/VO_Gabriel_LadderClimbReady_1_Filtered_p0	approved	Gabriel	In position.	
+squad/VO_Gabriel_LadderClimbReady_1_Filtered_p1	squad/VO_Gabriel_LadderClimbReady_1_Filtered_p0	approved	Gabriel	In position.	
+squad/VO_Gabriel_LadderClimbReady_2_Filtered_p0	squad/VO_Gabriel_LadderClimbReady_2_Filtered_p0	approved	Gabriel	Got you covered.	
+squad/VO_Gabriel_LadderClimbReady_2_Filtered_p1	squad/VO_Gabriel_LadderClimbReady_2_Filtered_p0	approved	Gabriel	Got you covered.	
+other/VO_Disp_RequestFromEliteLead_CH1_23	other/VO_Disp_RequestFromEliteLead_CH1_23	approved	Dispatcher	Incoming.	
+other/VO_Disp_RequestFromEliteLead_CH2_23	other/VO_Disp_RequestFromEliteLead_CH2_23	approved	Dispatcher	Hold on to your position. I'll send them in.	
+other/VO_Disp_RequestFromEliteLead_CH3_23	other/VO_Disp_RequestFromEliteLead_CH3_23	approved	Dispatcher	Archway.	
+other/VO_Disp_RequestFromEliteLead_CH4_23	other/VO_Disp_RequestFromEliteLead_CH4_23	approved	Dispatcher	They're inbound.	
+other/VO_Disp_RequestFromEliteLead_CH5_23	other/VO_Disp_RequestFromEliteLead_CH5_23	approved	Dispatcher	Sending them in.	
+other/Play_VO_M02_O02_S02_01_05MICH	other/Play_VO_M02_O02_S02_01_05MICH	approved	Michael	Fire in the hole!	
+other/Play_VO_M03_O05_S01_01_01MICH	other/Play_VO_M03_O05_S01_01_01MICH	approved	Michael	Looks like our van.	
+other/Play_VO_M03_O06_S01_01_09MICH	other/Play_VO_M03_O06_S01_01_09MICH	approved	Michael	On it! Now get back!	

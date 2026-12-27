@@ -91,6 +91,14 @@ def load_recordings(audio):
         for d in drafts:
             key = d["file"][len("voices/"):-len(".wav")]
             name = key.split("/")[-1]
+            if not d["speaker"] and "_Harlan_" in name:  # the game's own name for Bishop
+                d["speaker"], d["version"] = "Bishop", d["version"] or "male"
+            elif not d["speaker"] and name.endswith("MICH"):
+                d["speaker"] = "Michael"
+            elif not d["speaker"] and name.startswith("VO_Disp_"):  # answers the enemies' calls for backup
+                d["speaker"] = "Dispatcher"
+            elif not d["speaker"] and name.startswith(("VO_MPB_", "VO_MULT_")):  # multiplayer
+                d["speaker"] = "Announcer"
             recs.append(dict(
                 key=key, category=d["category"], speaker=NAMES.get(d["speaker"], d["speaker"]), version=d["version"],
                 mission=VIDEOS[name[:3]] if d["category"] == "video" else mission_of(name), seconds=float(d["seconds"]), v2=d["draft_v2"], v3=d["second_opinion_v3"],
