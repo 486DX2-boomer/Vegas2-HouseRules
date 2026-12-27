@@ -5,12 +5,15 @@
 //   voices [N]            the last N voice lines (default 20): cue, speaker, text, when it started and
 //                         how long it played
 //   voices show 0|1       captions on the screen (on by default)
+//   voices names 0|1      the cue name under each caption, to report a line by (on by default)
 //   voices wordless 0|1   captions for crying, screams and dying too (off by default)
+//   voices say CUE SECS   a pretend line without sound, to try the captions
 //
 // Hooks on the game's sound sources (Vegas2::Audio::SoundSource) say when a line starts and stops, on
 // the game's thread. A line and its radio copy count as one. The captions are drawn over the finished
-// frame, on the render thread, two lines at most: a story line keeps its place until it ends, and the
-// newest other line gets what is left. GDI draws the text into a texture whenever it changes.
+// frame, on the render thread. Each of the two has a fixed place, so one never moves when the other goes:
+// story lines on top, squad callouts and chatter below. GDI draws the text into a texture whenever it
+// changes.
 #pragma once
 #include "../Core/ScreenPass.h"
 #include "../Shaders/CaptionText.ps.h"
@@ -91,6 +94,8 @@ public:
         bool radioOnly = false;       // the speaker is only known from the radio copy so far
         bool story = false;
         bool wordless = false;
+        LONG id = 0;
+        ULONGLONG pretendEnd = 0;  // for "voices say", which has no source to stop
     };
 
     static void Started(uint8_t* source, uint8_t* component, uint8_t* cue, uint8_t* owner)
@@ -128,12 +133,30 @@ public:
             }
         Line line;
         line.bank = bank;
-        line.cue = name;
-        line.speaker = speaker;
         line.owner = ownerClass;
-        line.start = now;
         line.sources.push_back({ source, component });
         line.radioOnly = filtered;
+        Add(line, name, speaker, now);
+    }
+
+    static void Pretend(const std::string& cue, double seconds)
+    {
+        const ULONGLONG now = GetTickCount64();
+        Line line;
+        line.pretendEnd = now + (ULONGLONG)(seconds * 1000);
+        const std::string speaker = Speaker("", cue, "", false);
+        std::lock_guard<std::mutex> lock(s_lock);
+        Add(line, cue, speaker.empty() ? "Test" : speaker, now);
+    }
+
+private:
+    // Call with s_lock held.
+    static void Add(Line& line, const std::string& name, const std::string& speaker, ULONGLONG now)
+    {
+        line.id = ++s_lastId;
+        line.cue = name;
+        line.speaker = speaker;
+        line.start = now;
         line.story = StoryMark(name) != std::string::npos;
         line.wordless = Wordless(name);
         if (const Transcripts::Entry* e = Transcripts::Find(name))
@@ -149,6 +172,8 @@ public:
             s_lines.pop_front();
         s_version++;
     }
+
+public:
 
     static void Stopped(uint8_t* source)
     {
@@ -180,20 +205,51 @@ public:
         return { s_lines.end() - (std::min)(n, s_lines.size()), s_lines.end() };
     }
 
-    // The lines to show: the newest n playing, story lines before any other, in the order they started
-    // within each kind.
-    static std::vector<Line> ToShow(size_t n, bool wordless)
+    // The lines to show, a story line above and a callout or chatter below. A line keeps its place until
+    // it ends, and for long enough to be read; what comes up while the lower place is taken is skipped.
+    // Only a second story line at the same time goes below, before any chatter. Call once per frame.
+    struct Places
     {
+        Line top, bottom;  // id 0: empty
+    };
+    static Places ToShow(bool wordless)
+    {
+        const ULONGLONG now = GetTickCount64();
         std::lock_guard<std::mutex> lock(s_lock);
-        std::vector<Line> show;
-        for (bool story : { true, false })
+        const Line *top = nullptr, *bottom = nullptr, *story = nullptr, *secondStory = nullptr, *chatter = nullptr;
+        for (Line& l : s_lines)
         {
-            const size_t first = show.size();
-            for (auto l = s_lines.rbegin(); l != s_lines.rend() && show.size() < n; ++l)
-                if (!l->end && l->story == story && (wordless || !l->wordless))
-                    show.insert(show.begin() + first, *l);
+            if (l.pretendEnd && !l.end && now >= l.pretendEnd)
+                l.end = now;
+            if (l.wordless && !wordless)
+                continue;
+            if (l.id == s_top && Readable(l, now))
+                top = &l;
+            else if (l.id == s_bottom && Readable(l, now))
+                bottom = &l;
+            else if (!l.end && l.story)
+            {
+                secondStory = story;
+                story = &l;  // the newest
+            }
+            else if (!l.end && now - l.start < FreshMs)
+                chatter = &l;
         }
-        return show;
+        if (story && (!top || top->end))
+        {
+            top = story;
+            story = secondStory;
+        }
+        if (story && (!bottom || !bottom->story || bottom->end))
+            bottom = story;
+        else if (chatter && (!bottom || (!bottom->story && now - s_bottomSince >= ChatterMs)))
+            bottom = chatter;
+        const LONG bottomId = bottom ? bottom->id : 0;
+        if (bottomId != s_bottom)
+            s_bottomSince = now;
+        s_top = top ? top->id : 0;
+        s_bottom = bottomId;
+        return { top ? *top : Line(), bottom ? *bottom : Line() };
     }
 
     // Has the captions drawn again.
@@ -205,6 +261,17 @@ public:
 private:
     static constexpr ULONGLONG CopyWindowMs = 500;  // a radio copy starts this close to its line
     static constexpr size_t Kept = 200;
+    static constexpr ULONGLONG ReadMsPerLetter = 45, ReadMinMs = 1500;
+    static constexpr ULONGLONG LingerMs = 1200;   // the longest a caption outlasts its line
+    static constexpr ULONGLONG ChatterMs = 1500;  // chatter shows this long before newer chatter replaces it
+    static constexpr ULONGLONG FreshMs = 1000;    // chatter that has been going for longer doesn't come up any more
+
+    // Playing, or over but not on the screen for long enough to be read.
+    static bool Readable(const Line& l, ULONGLONG now)
+    {
+        const ULONGLONG read = (std::max)(ReadMinMs, l.text.size() * ReadMsPerLetter);
+        return !l.end || now < (std::min)(l.start + read, l.end + LingerMs);
+    }
 
     static bool StartsWith(const std::string& s, const char* prefix) { return s.compare(0, strlen(prefix), prefix) == 0; }
 
@@ -282,6 +349,9 @@ private:
     static inline std::mutex s_lock;
     static inline std::deque<Line> s_lines;
     static inline volatile LONG s_version;
+    static inline LONG s_lastId;
+    static inline LONG s_top, s_bottom;  // the lines shown, by id; render thread only, as is the next
+    static inline ULONGLONG s_bottomSince;
 };
 
 // Function hooks on FDareSoundSource::Play and Stop.
@@ -349,7 +419,7 @@ private:
     FunctionHook<Vegas2::Audio::SoundSource::Stop_t> m_stop;
 };
 
-// Draws the lines that are playing, at the bottom center of the finished frame. Render thread only.
+// Draws the lines to show in the lower part of the finished frame, centered. Render thread only.
 class CaptionDrawing
 {
 public:
@@ -359,57 +429,84 @@ public:
         D3DSURFACE_DESC desc;
         if (SUCCEEDED(device->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &back)) && SUCCEEDED(back->GetDesc(&desc)))
         {
+            const VoiceLines::Places places = VoiceLines::ToShow(s_wordless);
             const LONG version = VoiceLines::Version();
-            if (version != s_version || desc.Height != s_screenHeight)
+            const bool changed = version != s_version || desc.Height != s_screenHeight;
+            s_version = version;
+            s_screenHeight = desc.Height;
+            for (Caption* c : { &s_top, &s_bottom })
             {
-                s_version = version;
-                s_screenHeight = desc.Height;
-                Rebuild(device, desc.Width, desc.Height);
+                const VoiceLines::Line& line = c == &s_top ? places.top : places.bottom;
+                if (changed || line.id != c->line)
+                    Rebuild(device, *c, line, desc.Width, desc.Height);
             }
-            if (s_texture)
-                DrawTexture(device, back, desc);
+            const int divide = (int)(desc.Height * Divide), gap = (int)(desc.Height * Gap);
+            if (s_top.texture)
+                DrawCaption(device, back, desc, s_top, divide - gap - s_top.height);
+            if (s_bottom.texture)
+                DrawCaption(device, back, desc, s_bottom, divide);
         }
         ScreenPass::SafeRelease(back);
     }
 
     static inline volatile bool s_wordless = false;
+    static inline volatile bool s_names = true;
 
     static void OnReset()
     {
         ScreenPass::SafeRelease(s_state);
-        ScreenPass::SafeRelease(s_texture);
+        ScreenPass::SafeRelease(s_top.texture);
+        ScreenPass::SafeRelease(s_bottom.texture);
         s_version = -1;
     }
 
 private:
-    static constexpr size_t MaxLines = 2;
-    static constexpr float TextHeight = 0.026f, Bottom = 0.86f;  // of the screen's height
-    static constexpr float MaxWidth = 0.95f;                     // of the screen's height, about 70 characters
-    static constexpr int StripAlpha = 153;                       // of 255
-
-    // Draws the current lines into a new texture, or leaves none if nothing is playing.
-    static void Rebuild(IDirect3DDevice9* device, UINT screenWidth, UINT screenHeight)
+    struct Caption
     {
-        ScreenPass::SafeRelease(s_texture);
-        std::wstring text;
-        for (const VoiceLines::Line& l : VoiceLines::ToShow(MaxLines, s_wordless))
-        {
-            std::wstring speaker = Wide(l.speaker);
-            CharUpperW(&speaker[0]);
-            text += (text.empty() ? L"" : L"\n") + speaker + L": " + Wide(l.text.empty() ? l.cue : l.text);
-        }
-        if (text.empty())
+        IDirect3DTexture9* texture = nullptr;
+        int width = 0, height = 0;
+        LONG line = 0;  // what it shows
+    };
+
+    // All of the screen's height. The top caption grows up from the dividing line, the bottom one down.
+    static constexpr float TextHeight = 0.026f, NameHeight = 0.016f, Divide = 0.86f, Gap = 0.006f;
+    static constexpr float MaxWidth = 0.95f;  // about 70 characters
+    static constexpr int StripAlpha = 153;    // of 255
+
+    static HFONT Font(int height)
+    {
+        return CreateFontW(-height, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
+                           CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH, L"Segoe UI");
+    }
+
+    // Draws a line into a new texture, or leaves none if there is no line.
+    static void Rebuild(IDirect3DDevice9* device, Caption& caption, const VoiceLines::Line& l, UINT screenWidth,
+                        UINT screenHeight)
+    {
+        ScreenPass::SafeRelease(caption.texture);
+        caption.line = l.id;
+        if (!l.id)
             return;
+        std::wstring text = Wide(l.speaker);
+        CharUpperW(&text[0]);
+        text += L": " + Wide(l.text.empty() ? l.cue : l.text);
+        const std::wstring name = s_names && !l.text.empty() ? Wide(l.cue) : L"";
 
         const int height = (int)(screenHeight * TextHeight), pad = height / 2;
         HDC dc = CreateCompatibleDC(nullptr);
-        HFONT font = CreateFontW(-height, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
-                                 CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH, L"Segoe UI");
+        HFONT font = Font(height), nameFont = Font((int)(screenHeight * NameHeight));
         HGDIOBJ oldFont = SelectObject(dc, font);
-        const UINT format = DT_CENTER | DT_NOPREFIX | DT_WORDBREAK;
-        RECT box = { 0, 0, (LONG)(std::min)(screenWidth * 0.9f, screenHeight * MaxWidth), 0 };
+        const UINT format = DT_CENTER | DT_NOPREFIX | DT_WORDBREAK, nameFormat = DT_CENTER | DT_NOPREFIX | DT_SINGLELINE;
+        RECT box = { 0, 0, (LONG)(std::min)(screenWidth * 0.9f, screenHeight * MaxWidth), 0 }, nameBox = {};
         DrawTextW(dc, text.c_str(), -1, &box, format | DT_CALCRECT);
-        const int w = (std::min)((int)screenWidth, (int)box.right + 2 * pad), h = (int)box.bottom + pad;
+        if (!name.empty())
+        {
+            SelectObject(dc, nameFont);
+            DrawTextW(dc, name.c_str(), -1, &nameBox, nameFormat | DT_CALCRECT);
+            SelectObject(dc, font);
+        }
+        const int w = (std::min)((int)screenWidth, (int)(std::max)(box.right, nameBox.right) + 2 * pad),
+                  h = (int)(box.bottom + nameBox.bottom) + pad;
 
         BITMAPINFO info = {};
         info.bmiHeader.biSize = sizeof(info.bmiHeader);
@@ -426,13 +523,21 @@ private:
             SetTextColor(dc, RGB(255, 255, 255));
             RECT area = { pad, pad / 2, w - pad, h };
             DrawTextW(dc, text.c_str(), -1, &area, format);
+            if (!name.empty())
+            {
+                SelectObject(dc, nameFont);
+                SetTextColor(dc, RGB(170, 170, 170));
+                area.top += box.bottom;
+                DrawTextW(dc, name.c_str(), -1, &area, nameFormat);
+            }
             GdiFlush();
-            Upload(device, pixels, w, h);
+            Upload(device, caption, pixels, w, h);
             SelectObject(dc, oldBitmap);
             DeleteObject(bitmap);
         }
         SelectObject(dc, oldFont);
         DeleteObject(font);
+        DeleteObject(nameFont);
         DeleteDC(dc);
     }
 
@@ -444,17 +549,17 @@ private:
     }
 
     // White text on a half transparent black strip, as premultiplied alpha.
-    static void Upload(IDirect3DDevice9* device, const uint8_t* pixels, int w, int h)
+    static void Upload(IDirect3DDevice9* device, Caption& caption, const uint8_t* pixels, int w, int h)
     {
         D3DLOCKED_RECT locked;
-        if (FAILED(device->CreateTexture(w, h, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &s_texture, nullptr)))
+        if (FAILED(device->CreateTexture(w, h, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &caption.texture, nullptr)))
         {
-            s_texture = nullptr;
+            caption.texture = nullptr;
             return;
         }
-        if (FAILED(s_texture->LockRect(0, &locked, nullptr, 0)))
+        if (FAILED(caption.texture->LockRect(0, &locked, nullptr, 0)))
         {
-            ScreenPass::SafeRelease(s_texture);
+            ScreenPass::SafeRelease(caption.texture);
             return;
         }
         for (int y = 0; y < h; y++)
@@ -467,12 +572,13 @@ private:
                 out[x] = a << 24 | c << 16 | c << 8 | c;
             }
         }
-        s_texture->UnlockRect(0);
-        s_width = w;
-        s_height = h;
+        caption.texture->UnlockRect(0);
+        caption.width = w;
+        caption.height = h;
     }
 
-    static void DrawTexture(IDirect3DDevice9* device, IDirect3DSurface9* back, const D3DSURFACE_DESC& screen)
+    static void DrawCaption(IDirect3DDevice9* device, IDirect3DSurface9* back, const D3DSURFACE_DESC& screen,
+                            const Caption& caption, int y)
     {
         const D3D9Draws::Draw d{ device };
         if (!ScreenPass::CreateQuad(device) ||
@@ -488,19 +594,18 @@ private:
         device->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
         device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
         device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-        ScreenPass::SetSampler(device, 0, s_texture, false);
-        D3DVIEWPORT9 viewport = { ((DWORD)screen.Width - s_width) / 2, (DWORD)(screen.Height * Bottom) - s_height,
-                                  (DWORD)s_width, (DWORD)s_height, 0, 1 };
+        ScreenPass::SetSampler(device, 0, caption.texture, false);
+        D3DVIEWPORT9 viewport = { ((DWORD)screen.Width - caption.width) / 2, (DWORD)(std::max)(y, 0),
+                                  (DWORD)caption.width, (DWORD)caption.height, 0, 1 };
         device->SetViewport(&viewport);
-        ScreenPass::Pass(d, s_shader, s_width, s_height);
+        ScreenPass::Pass(d, s_shader, caption.width, caption.height);
         saved.Restore(d);
         device->EndScene();
     }
 
-    static inline IDirect3DTexture9* s_texture;
+    static inline Caption s_top, s_bottom;
     static inline IDirect3DPixelShader9* s_shader;
     static inline IDirect3DStateBlock9* s_state;
-    static inline int s_width, s_height;
     static inline UINT s_screenHeight;
     static inline LONG s_version = -1;
 };
@@ -544,7 +649,7 @@ public:
             m_hooks.Remove();
             return false;
         }
-        CommandPipe::Register("voices", "voices [N] | show 0|1 | wordless 0|1  (the last voice lines; captions on the screen)",
+        CommandPipe::Register("voices", "voices [N] | show 0|1 | names 0|1 | wordless 0|1 | say CUE SECONDS  (the last voice lines; captions on the screen)",
                               [](const CommandPipe::RequestPtr& r) { OnVoices(r); });
         return true;
     }
@@ -591,6 +696,21 @@ private:
             CaptionDrawing::s_wordless = r->args[1] != "0";
             VoiceLines::Touch();
             return r->Reply(CommandPipe::Json().Bool("wordless", CaptionDrawing::s_wordless));
+        }
+        if (!r->args.empty() && r->args[0] == "names")
+        {
+            if (r->args.size() != 2)
+                return r->Fail("usage: voices names 0|1");
+            CaptionDrawing::s_names = r->args[1] != "0";
+            VoiceLines::Touch();
+            return r->Reply(CommandPipe::Json().Bool("names", CaptionDrawing::s_names));
+        }
+        if (!r->args.empty() && r->args[0] == "say")
+        {
+            if (r->args.size() != 3)
+                return r->Fail("usage: voices say CUE SECONDS");
+            VoiceLines::Pretend(r->args[1], atof(r->args[2].c_str()));
+            return r->Reply(CommandPipe::Json().Str("cue", r->args[1]));
         }
         const int n = r->args.empty() ? 20 : atoi(r->args[0].c_str());
         const ULONGLONG now = GetTickCount64();
