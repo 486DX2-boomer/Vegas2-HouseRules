@@ -399,3 +399,77 @@ story/Play_VO_BISH_L02_2-3_001_11COY_GSN	story/Play_VO_BISH_L02_2-3_001_11COY_GS
 story/Play_VO_BISH_L02_2-3_001_12CO2_GSN	story/Play_VO_BISH_L02_2-3_001_12CO2_GSN	approved	Coyote	It's good advice.	
 story/Play_VO_BISH_L02_2-3_001_13COY_GSN	story/Play_VO_BISH_L02_2-3_001_13COY_GSN	approved	Coyote	I guess they could easily get rid of us, huh?	
 story/Play_VO_BISH_L02_2-3_001_14CO2_GSN	story/Play_VO_BISH_L02_2-3_001_14CO2_GSN	approved	Coyote	Nah, the Cabreros know we're good soldiers. They have our backs.	
+video/PIC_macroop-1_final_01	video/PIC_macroop-1_final_01	approved	Six	Bishop, the control room's sending you the schematics on the radio tower.	
+video/PIC_macroop-1_final_02	video/PIC_macroop-1_final_02	approved	Six	Ahead, you should see two entrances. The tangos have set up barricades across the plaza in front.	
+video/PIC_macroop-1_final_03	video/PIC_macroop-1_final_03	approved	Six	Our team circled around and we're currently securing the rear exits.	
+video/PIC_macroop-1_final_04	video/PIC_macroop-1_final_04	approved	Six	These guys are cornered. We've got them if you keep a cool head.	
+video/OVG_PIP_00_01	video/OVG_PIP_00_01	approved	Six	Bishop.	
+video/OVG_PIP_00_02	video/OVG_PIP_00_02	approved	Six	I know, but this is big. The NSA suspects we may already have chemical weapons sitting in the heart of Vegas.	
+video/OVG_PIP_00_03	video/OVG_PIP_00_03	approved	Six	Logan's team is operating in Mexico. Something is brewing down there, and it could be moving north soon.	
+video/OVG_PIP_00_04	video/OVG_PIP_00_04	approved	Six	Deputy Director Lawrence from the NSA will be overseeing this mission, but remember, Rainbow's priority is to protect civilians.	
+video/OVG_PIP_00_05	video/OVG_PIP_00_05	approved	Lawrence	Gentlemen, we've got a delicate situation here.	
+video/OVG_PIP_00_06	video/OVG_PIP_00_06	approved	Lawrence	We've been tracking weapon components, some of them chemical, across the Mexican border.	
+video/OVG_PIP_00_07	video/OVG_PIP_00_07	approved	Lawrence	I'll continue once you hit the ground.	
+video/OVG_PIP_00_part2_01	video/OVG_PIP_00_part2_01	approved	Lawrence	Miguel and Alvarez Cabrero. Coyotes. People smugglers.	
+video/OVG_PIP_00_part2_02	video/OVG_PIP_00_part2_02	approved	Lawrence	We don't know why they're after chemical weapons. The Cabreros are driven by greed, not politics.	
+video/OVG_PIP_00_part2_03	video/OVG_PIP_00_part2_03	approved	Lawrence	Our first agent has gone dark. But we have another undercover on scene.	
+video/OVG_PIP_00_part2_04	video/OVG_PIP_00_part2_04	approved	Lawrence	His objective is to confirm that there are weapons in the Cabrero warehouse. Yours is to move on it when he does.	
+video/OVG_PIP_01_01	video/OVG_PIP_01_01	approved	Neville	Miguel.	
+video/OVG_PIP_01_02	video/OVG_PIP_01_02	approved	Miguel	Come on, let's walk.	
+video/OVG_PIP_02_01	video/OVG_PIP_02_01	wordless			
+video/OVG_PIP_03_01	video/OVG_PIP_03_01	wordless			
+video/OVG_macroop-1_final_01	video/OVG_macroop-1_final_01	approved	Sharon	Bishop, the street up ahead is blocked by construction. You're going to need to pass through a parking garage to circumvent it.	
+video/OVG_macroop-1_final_02	video/OVG_macroop-1_final_02	approved	Sharon	I've scanned the garage. A group of tangos inside have stopped moving. I think they're waiting for you. Be ready.	
+video/OVG_macroop-1_final_03	video/OVG_macroop-1_final_03	approved	Sharon	When you get out to the street again, be prepared for another heavy firefight here.	
+video/OVG_macroop-1_final_04	video/OVG_macroop-1_final_04	approved	Sharon	There's a small office on the right that you should be able to duck inside for cover.	
+video/OVG_macroop-2_final_01	video/OVG_macroop-2_final_01	approved	Sharon	Bishop, I'm pulling up the warehouse blueprint for you.	
+video/OVG_macroop-2_final_02	video/OVG_macroop-2_final_02	approved	Sharon	It has a large loading bay in front which isn't easy to guard, so I'm guessing the hostages are in the back room, here.	
+video/OVG_macroop-2_final_03	video/OVG_macroop-2_final_03	approved	Sharon	There are two doors which lead into the room, but it might be advantageous to breach in through this set of windows in the back.	
+video/LVU-PIP-00_01	video/LVU-PIP-00_01	wordless			
+video/LVU_macroop-1_final_01	video/LVU_macroop-1_final_01	approved	Sharon	Yo, Bishop, new potential point of entry.	
+video/LVU_macroop-1_final_02	video/LVU_macroop-1_final_02	approved	Sharon	If you turn left at the top of the stairs and run along the side of the building, you can storm the windows.	
+video/LVU_PIP_01_01	video/LVU_PIP_01_01	wordless			
+video/LVU-PIP-02_01	video/LVU-PIP-02_01	unsure	Gary	Bishop! I'm patching through a visual.	Mislabelled: This isn't Sharon speaking. need to determine who this character is
+video/LVU-PIP-02_02	video/LVU-PIP-02_02	unsure	Gary	Miguel's moving slow. You should be able to catch up to us.	Not Sharon speaking
+video/LVU-PIP-02_03	video/LVU-PIP-02_03	unsure	Gary	He's got to burn out soon. We'll stay on him.	Not Sharon speaking
+video/LVU_macroop-2_final_01	video/LVU_macroop-2_final_01	approved	Sharon	Hang on a second. Okay, I'm looking at the building plans for the public library.	
+video/LVU_macroop-2_final_02	video/LVU_macroop-2_final_02	approved	Sharon	You're about to enter a central atrium with lots of cover for terrorists to hide.	
+video/LVU_macroop-2_final_03	video/LVU_macroop-2_final_03	approved	Sharon	You might want to head for the roof and enter through the skylight. I'm sure there will be some excellent sniping opportunities.	
+video/LVU_macroop-2_final_04	video/LVU_macroop-2_final_04	approved	Sharon	In fact, you could send Mike and Jung to breach from one of the doors below while you take the skylight.	
+video/LVU_macroop-2_final_05	video/LVU_macroop-2_final_05	approved	Sharon	The stairwell to the roof is on the second floor, here.	
+video/CVC_PIP-00_01	video/CVC_PIP-00_01	approved	Lawrence	Bishop! How could you let a major terrorist attack on US soil slip right through your fingers?	
+video/CVC_PIP-00_02	video/CVC_PIP-00_02	approved	Lawrence	My call? You better stop that second bomb!	
+video/CVC_macroop-1_final_01	video/CVC_macroop-1_final_01	approved	Sharon	Bishop, I've matched the security camera footage with the convention floor layout. Cohen's being held here.	
+video/CVC_macroop-1_final_02	video/CVC_macroop-1_final_02	approved	Sharon	There are four doors into the room, two here on the second floor, and two below.	
+video/CVC_macroop-1_final_03	video/CVC_macroop-1_final_03	approved	Sharon	The second floor entrances offer a better view of Cohen.	
+video/CVC-PIP-01_01	video/CVC-PIP-01_01	approved	Cohen	Don't do this! I lived up to my side of the deal. You can take the money back.	
+video/CVC-PIP-01_02	video/CVC-PIP-01_02	approved	Alvarez	We need to get rid of all evidence. And you are evidence.	
+video/CVC-PIP-01_03	video/CVC-PIP-01_03	approved	Alvarez	I want all this equipment destroyed. Meet us at the rally point when you're done.	
+video/CVC-PIP-01_04	video/CVC-PIP-01_04	approved	Coyote	Are you sure we have a ride home, Alvarez?	
+video/CVC-PIP-01_05	video/CVC-PIP-01_05	approved	Alvarez	If Irena is true to her word, yes.	"Irena" is Irena Morales, a character from Rainbow Six Vegas 1 confirmed.
+video/CVC_macroop-2_final_01	video/CVC_macroop-2_final_01	approved	Sharon	Bishop, I have the monorail station plans for you. From what I can see, it's pretty heavily guarded.	
+video/CVC_macroop-2_final_02	video/CVC_macroop-2_final_02	approved	Sharon	You might want to take the side stairs here, or here, instead of the main entrance, since there's supposed to be roof access.	
+video/CVC_macroop-2_final_03	video/CVC_macroop-2_final_03	approved	Sharon	Once inside, you want to head for the entrance to the locker room, here. Check out the scenery before breaching.	
+video/CVC_macroop-2_final_04	video/CVC_macroop-2_final_04	approved	Sharon	You're on your own for the main hall. Over and out.	
+video/CVC-PIP-02_01	video/CVC-PIP-02_01	approved	NSA Agent	Are you Bishop?	
+video/CVC-PIP-02_02	video/CVC-PIP-02_02	approved	NSA Agent	I've infiltrated the Vaughn Penthouses. Cabrero's mercenaries are setting up an attack here.	
+video/CVC-PIP-02_03	video/CVC-PIP-02_03	approved	NSA Agent	Negative. It looks clear.	
+video/CVC-PIP-02_04	video/CVC-PIP-02_04	approved	NSA Agent	I'll be in touch.	
+video/THE_PIP_00_01	video/THE_PIP_00_01	approved	Six	Bishop, check in.	
+video/THE_PIP_00_02	video/THE_PIP_00_02	approved	Six	She's stable. Several hours ago, Logan's team was ambushed in Mexico.	
+video/THE_PIP_00_03	video/THE_PIP_00_03	approved	Six	He made it out, but Gabe and Kan were both captured by Irena.	
+video/THE_PIP_00_04	video/THE_PIP_00_04	approved	Six	Mike, Jung, I need you to replace them. We've got chaos on the Strip, and Logan needs your help.	
+video/THE_PIP_00_05	video/THE_PIP_00_05	approved	Six	Bishop, you're regrouping back at base. Hang in there, team. We'll get through this.	
+video/THE-PIP-01_01	video/THE-PIP-01_01	approved	Six	Bishop.	
+video/THE-PIP-01_02	video/THE-PIP-01_02	approved	Six	Alvarez is their problem now.	
+video/THE-PIP-01_03	video/THE-PIP-01_03	approved	Six	I hear him.	
+video/THE-PIP-01_04	video/THE-PIP-01_04	approved	Six	I can't provide you with any support. If it looks tricky, you get out of there.	
+video/DES-PIP-00_01	video/DES-PIP-00_01	approved	Six	Bishop, I'm calling you back to Pendleton for a medical checkup.	
+video/DES-PIP-00_02	video/DES-PIP-00_02	approved	Six	We're tracking him. The team is exhausted.	
+video/DES-PIP-00_03	video/DES-PIP-00_03	approved	Six	We've been operating without rest for the past day, and we've lost good friends. The mission is over for today.	
+video/DES-PIP-00_04	video/DES-PIP-00_04	approved	Six	Gabriel's actions burn me as much as the rest of you. We will deal with him when we're better prepared.	
+video/DES-PIP-00_05	video/DES-PIP-00_05	approved	Six	That's the last I'm going to say on this.	
+video/COS-PIP-00_01	video/COS-PIP-00_01	approved	Six	Bishop, I never thought I'd see the day you'd completely throw the rulebook out the window.	
+video/COS-PIP-00_02	video/COS-PIP-00_02	approved	Six	As of now, your position at the academy is terminated.	
+video/COS-PIP-00_03	video/COS-PIP-00_03	approved	Six	I'm speaking. You will be joining me in Hereford as a deputy director.	
+video/COS-PIP-00_04	video/COS-PIP-00_04	approved	Six	And Bishop, good work tonight.	

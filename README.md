@@ -158,7 +158,8 @@ without anyone at the keyboard. Single player only.
 | `hr.py psconstants PS [COUNT] [SKIP]` | The same, with the pixel shader's constants instead. |
 | `hr.py motionblur` | The motion blur fix: how many frames of camera movement the last frame's blur covers, and the average frame time (ms). |
 | `hr.py ao [show 0\|1]` | Ambient occlusion: whether it was drawn, or why not. `show 1` shows the occlusion alone. |
-| `hr.py voices [N]` / `hr.py voices show 0\|1` / `hr.py voices names 0\|1` / `hr.py voices wordless 0\|1` / `hr.py voices say CUE SECONDS` | The last N voice lines (default 20): cue, speaker, when it started, how long it played / caption playing voice lines on the screen, from `subtitles/English.tsv`, or by cue name if not transcribed (on by default) / show the cue name under each caption (on by default) / show crying, screams and dying too (off by default) / caption a pretend line, to try the layout. |
+| `hr.py voices [N]` / `hr.py voices show 0\|1` / `hr.py voices names 0\|1` / `hr.py voices wordless 0\|1` / `hr.py voices split 0\|1` / `hr.py voices say CUE SECONDS` | The last N voice lines (default 20): cue, speaker, when it started, how long it played / caption playing voice lines on the screen, from `subtitles/English.tsv`, or by cue name if not transcribed (on by default) / show the cue name under each caption (on by default) / show crying, screams and dying too (off by default) / show long captions in parts of at most two rows, in time with the voice (`subtitles/splits.tsv`; on by default) / caption a pretend line, to try the layout. |
+| `hr.py videos` | The videos opened so far: name, whether it has timed captions (`subtitles/videos.tsv`), whether it is still open, frame and time. |
 | `hr.py screenshot [nohud] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
 | `hr.py help` | Every command the running game accepts. |
@@ -249,6 +250,7 @@ mesh, so while you aim through that scope, the fix draws your gun without the fr
 - `tools/hr.py` - client for the debugging tools of a debug build
 - `tools/transcripts.py` - review page for the drafted voice lines (`python tools\transcripts.py`; needs the
   extracted audio, which isn't in the repository); saves to `subtitles/English.tsv`
+- `tools/caption_splits.py` - splits long captions into timed parts (`subtitles/splits.tsv`); the review page runs it on every save
 - `tools/frida` - Frida scripts for inspecting the running game (`ue3.js` browses UE3 objects)
 - `tools/` - Python helpers used for the reverse engineering: `pe.py` / `disx.py` (PE reading and
   disassembly, needs `capstone`), `upk.py` (reads the game's UE3 `.u` script packages),

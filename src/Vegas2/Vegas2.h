@@ -9,6 +9,7 @@
 #include "Hud.h"
 #include "Input.h"
 #include "Mission.h"
+#include "Movies.h"
 #include "Physics.h"
 #include "Rendering.h"
 #include "SoftBody.h"

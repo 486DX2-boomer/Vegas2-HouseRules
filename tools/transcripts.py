@@ -4,20 +4,22 @@
     python tools/transcripts.py --no-browser    only start it, and print the address
     python tools/transcripts.py --audio FOLDER  where the extracted audio is (default G:\\Vegas2Audio)
 
-The page (transcripts.html) runs on this PC only. It reads drafts.csv and the voices folder from
-the audio folder, and saves every decision straight away to subtitles/English.tsv, one row per
+The page (transcripts.html) runs on this PC only. It reads drafts.csv, videos.csv (lines from the
+story videos' soundtracks) and the voices folder from the audio folder, and saves every decision straight away to subtitles/English.tsv, one row per
 recording: recording, line, status (approved, unsure, wordless or open), speaker, text, note.
 Recordings with the same "line" are the same words and were reviewed together. "open" rows were
 changed (new text, a note, or split off from their group) but not approved yet. Recordings without
-a row haven't been touched. Close the console window, or press Ctrl+C in it, to stop.
+a row haven't been touched. A | in the text splits a long caption there. Every save also rewrites
+subtitles/splits.tsv (see caption_splits.py). Close the console window, or press Ctrl+C in it, to stop.
 """
 import argparse, collections, csv, difflib, json, os, re, threading, time, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import caption_splits
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIELDS = ["recording", "line", "status", "speaker", "text", "note"]
 STATUSES = {"approved", "unsure", "wordless", "open"}
-CATEGORIES = ["story", "radio", "squad", "player", "enemy", "hostage", "other"]
+CATEGORIES = ["story", "video", "radio", "squad", "player", "enemy", "hostage", "other"]
 # Speaker codes in the cue names, and the names captions show: what the other characters call them.
 NAMES = {
     "NEG": "Monroe",   # Lieutenant Monroe, the negotiator
@@ -40,6 +42,9 @@ NAMES = {
     "SSG": "Hostage",  # asks Bishop to save the family in Mission 1
     "NSA": "NSA Agent",  # really Gabriel, but captions must not give that away
 }
+# Story videos start with their mission's code; the lines in their soundtracks are never sound cues.
+VIDEOS = {"PIC": "Prologue", "OVG": "Mission 1", "LVU": "Mission 2", "CVC": "Mission 3", "THE": "Mission 4",
+          "DES": "Mission 5", "COS": "Mission 6"}
 SAME = 0.75  # drafts at least this alike count as the same words
 
 
@@ -77,15 +82,19 @@ def mission_of(name):
 def load_recordings(audio):
     """Every recording in review order, with its default group and proposed text."""
     recs = []
-    with open(os.path.join(audio, "drafts.csv"), encoding="utf-8-sig", newline="") as h:
-        for d in csv.DictReader(h):
+    for source in ("drafts.csv", "videos.csv"):
+        if not os.path.exists(os.path.join(audio, source)):
+            continue
+        with open(os.path.join(audio, source), encoding="utf-8-sig", newline="") as h:
+            drafts = list(csv.DictReader(h))
+        for d in drafts:
             key = d["file"][len("voices/"):-len(".wav")]
             name = key.split("/")[-1]
             recs.append(dict(
                 key=key, category=d["category"], speaker=NAMES.get(d["speaker"], d["speaker"]), version=d["version"],
-                mission=mission_of(name), seconds=float(d["seconds"]), v2=d["draft_v2"], v3=d["second_opinion_v3"],
+                mission=VIDEOS[name[:3]] if d["category"] == "video" else mission_of(name), seconds=float(d["seconds"]), v2=d["draft_v2"], v3=d["second_opinion_v3"],
                 spanish="Spanish" in name, maybe_wordless=bool(d["wordless"]), short="little text" in d["flags"],
-                line=d["shared_line"], pair=d["pair"]))
+                line=d["shared_line"], pair=d["pair"], suggested=d.get("suggested", ""), position=len(recs)))
     by_key = {r["key"]: r for r in recs}
 
     for r in recs:
@@ -109,11 +118,14 @@ def load_recordings(audio):
             if len(members) > 1 else next(iter(every), "")
         for r in members:
             own = drafts_of(r)
-            r["proposed"], r["own"] = tidy(best), tidy(own[0]) if own else ""
+            r["proposed"] = r["suggested"] or tidy(best)
+            r["own"] = r["suggested"] or (tidy(own[0]) if own else "")
             r["odd"] = len(members) > 1 and max([alike(best, d) for d in own] or [0]) < SAME
 
     def order(members):
         r = members[0]
+        if r["category"] == "video":  # listed in the order they play
+            return CATEGORIES.index("video"), [(1, r["position"], "")]
         name = r["key"].split("/")[-1]
         scene = re.sub(r"^(Play_)?VO_", "", name).replace("L0T", "L00").replace("M0T", "M00").replace("_T-", "_0-").replace("_T_", "_0-")
         return CATEGORIES.index(r["category"]), natural(scene)
@@ -121,7 +133,7 @@ def load_recordings(audio):
     out = []
     for members in sorted(groups.values(), key=order):
         for r in members:
-            del r["pair"]
+            del r["pair"], r["suggested"], r["position"]
             out.append(r)
     return out
 
@@ -129,7 +141,8 @@ def load_recordings(audio):
 class Transcripts:
     """The saved rows. The file is read again before each write, so edits made elsewhere survive."""
 
-    def __init__(self, path, recordings):
+    def __init__(self, path, recordings, splitter):
+        self.splitter, self.splits = splitter, os.path.join(os.path.dirname(path), "splits.tsv")
         self.path, self.lock = path, threading.Lock()
         self.order = {r["key"]: i for i, r in enumerate(recordings)}
         self.speakers = {r["key"]: r["speaker"] for r in recordings}
@@ -176,11 +189,20 @@ class Transcripts:
                     h.write("\t".join(rows[k][f] for f in FIELDS) + "\n")
             for wait in (0.1, 0.3, 1, None):  # an antivirus or editor can hold the file for a moment
                 try:
-                    return os.replace(self.path + ".tmp", self.path)
+                    os.replace(self.path + ".tmp", self.path)
+                    break
                 except PermissionError:
                     if wait is None:
                         raise
                     time.sleep(wait)
+            self.write_splits([rows[k] for k in sorted(rows, key=lambda k: (self.order.get(k, len(self.order)), k))])
+
+    def write_splits(self, table):
+        """The review is saved by now, so a failure here isn't one of the save: the next save repairs it."""
+        try:
+            self.splitter.write(self.splits, table)
+        except OSError as e:
+            print("Couldn't write %s: %s" % (self.splits, e), flush=True)
 
 
 def handler(audio, recordings, transcripts, port):
@@ -243,10 +265,15 @@ def handler(audio, recordings, transcripts, port):
             self.reply(206, "audio/wav", data[first:last + 1], extra)
 
         def do_POST(self):
-            if not self.local() or self.path != "/save" or self.headers.get("Content-Type") != "application/json":
+            if not self.local() or self.path not in ("/save", "/split") or self.headers.get("Content-Type") != "application/json":
                 return self.fail(403, "not allowed")
             try:
-                transcripts.save(json.loads(self.rfile.read(int(self.headers["Content-Length"])).decode("utf-8")))
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])).decode("utf-8"))
+                if self.path == "/split":  # how a text would be shown
+                    parts = caption_splits.split(body["text"], body["speaker"], transcripts.splitter.words.get(body["recording"], ()),
+                                                 transcripts.splitter.seconds.get(body["recording"], 0))
+                    return self.reply(200, "application/json", json.dumps(parts).encode("utf-8"))
+                transcripts.save(body)
             except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
                 return self.fail(500, str(e))
             self.reply(200, "application/json", b"{}")
@@ -273,7 +300,8 @@ def main():
         p.exit(1, "Port %d is in use; the review page may already be running at %s\n" % (a.port, url))
     print("Reading the drafts...", flush=True)
     recordings = load_recordings(a.audio)
-    transcripts = Transcripts(os.path.abspath(a.out), recordings)
+    splitter = caption_splits.Splitter(a.audio, {r["key"]: r["seconds"] for r in recordings})
+    transcripts = Transcripts(os.path.abspath(a.out), recordings, splitter)
     try:
         transcripts.update_speakers()
     except (OSError, ValueError) as e:

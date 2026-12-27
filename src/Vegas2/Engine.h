@@ -308,4 +308,11 @@ inline constexpr const char* GamePlayersProperty = "GamePlayers";  // ArrayPrope
 inline constexpr const char* PlayerClass = "Player";
 inline constexpr const char* PlayerActorProperty = "Actor";  // ObjectProperty
 }  // namespace GameEngine
+
+// Each loaded level has one; the main level's keeps the time.
+namespace WorldInfo
+{
+inline constexpr const char* Class = "WorldInfo";
+inline constexpr const char* TimeProperty = "TimeSeconds";  // FloatProperty, stands still while paused
+}  // namespace WorldInfo
 }  // namespace Vegas2::Engine

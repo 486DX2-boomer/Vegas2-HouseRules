@@ -7,6 +7,7 @@
 //   voices show 0|1       captions on the screen (on by default)
 //   voices names 0|1      the cue name under each caption, to report a line by (on by default)
 //   voices wordless 0|1   captions for crying, screams and dying too (off by default)
+//   voices split 0|1      long captions in parts of two rows, in time with the voice (on by default)
 //   voices say CUE SECS   a pretend line without sound, to try the captions
 //
 // Hooks on the game's sound sources (Vegas2::Audio::SoundSource) say when a line starts and stops, on
@@ -14,6 +15,8 @@
 // frame, on the render thread. Each of the two has a fixed place, so one never moves when the other goes:
 // story lines on top, squad callouts and chatter below. GDI draws the text into a texture whenever it
 // changes.
+//
+// The parts of long captions and their times come from subtitles/splits.tsv (tools/caption_splits.py).
 #pragma once
 #include "../Core/ScreenPass.h"
 #include "../Shaders/CaptionText.ps.h"
@@ -30,18 +33,26 @@ public:
     {
         std::string speaker, text;  // UTF-8
         bool wordless;
+        struct Part
+        {
+            double start;  // seconds into the recording
+            std::string text;
+        };
+        std::vector<Part> parts;  // of a long caption, else empty
     };
 
-    static void Load()
+    // The rows of a tab-separated file in the repository's subtitles folder, without its column names.
+    static std::vector<std::vector<std::string>> ReadTable(const char* name)
     {
         // The debug build compiles with /FC, which makes __FILE__ this header's full path.
         std::string path = __FILE__;
         for (int up = 0; up < 3; up++)  // VoiceCaptions.h, Features, src
             path.resize((std::min)(path.size(), path.find_last_of("\\/")));
-        path += "\\subtitles\\English.tsv";
+        path = path + "\\subtitles\\" + name;
         std::ifstream file(path);
         std::string row;
-        std::getline(file, row);  // recording, line, status, speaker, text, note
+        std::getline(file, row);
+        std::vector<std::vector<std::string>> rows;
         while (std::getline(file, row))
         {
             std::vector<std::string> cells(1);
@@ -50,13 +61,39 @@ public:
                     cells.emplace_back();
                 else if (c != '\r')
                     cells.back() += c;
+            rows.push_back(cells);
+        }
+        Log("voice captions: %u rows in %s", (unsigned)rows.size(), path.c_str());
+        return rows;
+    }
+
+    static void Load()
+    {
+        for (const std::vector<std::string>& cells : ReadTable("English.tsv"))  // recording, line, status, speaker, text, note
+        {
             if (cells.size() < 5)
                 continue;
             const bool wordless = cells[2] == "wordless";
             if (wordless || !cells[4].empty())
-                s_entries[Key(cells[0].substr(cells[0].find('/') + 1))] = { cells[3], cells[4], wordless };
+                s_entries[Key(cells[0].substr(cells[0].find('/') + 1))] = { cells[3], Plain(cells[4]), wordless };
         }
-        Log("voice captions: %u transcribed recordings from %s", (unsigned)s_entries.size(), path.c_str());
+        for (const std::vector<std::string>& cells : ReadTable("splits.tsv"))  // recording, start, text
+        {
+            if (cells.size() < 3)
+                continue;
+            const auto e = s_entries.find(Key(cells[0].substr(cells[0].find('/') + 1)));
+            if (e != s_entries.end())
+                e->second.parts.push_back({ atof(cells[1].c_str()), cells[2] });
+        }
+        // Parts from before an edit of the text don't add up to it: show that line whole.
+        for (auto& e : s_entries)
+        {
+            std::string sum;
+            for (const Entry::Part& p : e.second.parts)
+                sum += (sum.empty() ? "" : " ") + p.text;
+            if (sum != e.second.text)
+                e.second.parts.clear();
+        }
     }
 
     static const Entry* Find(const std::string& cue)
@@ -65,7 +102,6 @@ public:
         return e == s_entries.end() ? nullptr : &e->second;
     }
 
-private:
     // The engine's names ignore case.
     static std::string Key(std::string cue)
     {
@@ -74,7 +110,74 @@ private:
         return cue;
     }
 
+private:
+    // Without the | that marks a split in the reviewed text.
+    static std::string Plain(const std::string& text)
+    {
+        std::string plain;
+        for (char c : text)
+            if (c != '|' && c != ' ')
+                plain += c;
+            else if (!plain.empty() && plain.back() != ' ')
+                plain += ' ';
+        if (!plain.empty() && plain.back() == ' ')
+            plain.pop_back();
+        return plain;
+    }
+
     static inline std::unordered_map<std::string, Entry> s_entries;
+};
+
+// Whether the game's time stands still, as in the pause menu, where voices wait too.
+class GamePause
+{
+public:
+    // Finds the levels' WorldInfo objects. Not every frame: it goes through all objects.
+    static void Update()
+    {
+        namespace WorldInfo = Vegas2::Engine::WorldInfo;
+        if (!s_class && s_time.Get() >= 0)
+            s_class = Vegas2::Engine::FindObject("Class", "Engine", WorldInfo::Class);
+        if (!s_class)
+            return;
+        std::vector<Clock> found;
+        Vegas2::Engine::ForEachObjectOfClass(s_class, [&](uint8_t* world) { found.push_back({ world, 0 }); });
+        std::lock_guard<std::mutex> lock(s_lock);
+        for (Clock& c : found)
+            for (const Clock& known : s_clocks)
+                if (known.world == c.world)
+                    c.time = known.time;
+        s_clocks = found;
+    }
+
+    // Whether no level's time has moved since the last call. Once per frame.
+    static bool Check()
+    {
+        std::lock_guard<std::mutex> lock(s_lock);
+        bool moved = s_clocks.empty();
+        for (Clock& c : s_clocks)
+        {
+            float time;
+            if (SafeRead(c.world + s_time.offset, time) && time != c.time)
+            {
+                moved = true;
+                c.time = time;
+            }
+        }
+        return !moved;
+    }
+
+private:
+    struct Clock
+    {
+        uint8_t* world;
+        float time;
+    };
+    static inline std::mutex s_lock;
+    static inline std::vector<Clock> s_clocks;
+    static inline uint8_t* s_class;
+    static inline Vegas2::Engine::CachedProperty s_time{ Vegas2::Engine::WorldInfo::Class,
+                                                         Vegas2::Engine::WorldInfo::TimeProperty, "FloatProperty" };
 };
 
 class VoiceLines
@@ -96,7 +199,15 @@ public:
         bool wordless = false;
         LONG id = 0;
         ULONGLONG pretendEnd = 0;  // for "voices say", which has no source to stop
+        std::vector<Transcripts::Entry::Part> parts;  // of a long caption, else empty
+        size_t part = 0;                              // the one being spoken
+        ULONGLONG partSince = 0;                      // GetTickCount64
+        ULONGLONG played = 0;                         // ms, without pauses
+
+        const std::string& Shown() const { return s_split && !parts.empty() ? parts[part].text : text; }
     };
+
+    static inline volatile bool s_split = true;  // long captions in parts
 
     static void Started(uint8_t* source, uint8_t* component, uint8_t* cue, uint8_t* owner)
     {
@@ -149,6 +260,27 @@ public:
         Add(line, cue, speaker.empty() ? "Test" : speaker, now);
     }
 
+    // A story line without a sound source, such as one in a video. End() ends it.
+    static LONG Begin(const std::string& cue, const char* speaker)
+    {
+        std::lock_guard<std::mutex> lock(s_lock);
+        Line line;
+        line.story = true;
+        Add(line, cue, speaker, GetTickCount64());
+        return s_lastId;
+    }
+
+    static void End(LONG id)
+    {
+        std::lock_guard<std::mutex> lock(s_lock);
+        for (Line& l : s_lines)
+            if (l.id == id && !l.end)
+            {
+                l.end = GetTickCount64();
+                s_version++;
+            }
+    }
+
 private:
     // Call with s_lock held.
     static void Add(Line& line, const std::string& name, const std::string& speaker, ULONGLONG now)
@@ -156,13 +288,14 @@ private:
         line.id = ++s_lastId;
         line.cue = name;
         line.speaker = speaker;
-        line.start = now;
-        line.story = StoryMark(name) != std::string::npos;
+        line.start = line.partSince = now;
+        line.story |= StoryMark(name) != std::string::npos;
         line.wordless = Wordless(name);
         if (const Transcripts::Entry* e = Transcripts::Find(name))
         {
             line.text = e->text;
             line.wordless = e->wordless;
+            line.parts = e->parts;
             if (!e->speaker.empty())
                 line.speaker = e->speaker;
         }
@@ -214,13 +347,16 @@ public:
     };
     static Places ToShow(bool wordless)
     {
-        const ULONGLONG now = GetTickCount64();
+        const ULONGLONG now = GetTickCount64(), frame = GamePause::Check() ? 0 : now - s_lastFrame;
+        s_lastFrame = now;
         std::lock_guard<std::mutex> lock(s_lock);
         const Line *top = nullptr, *bottom = nullptr, *story = nullptr, *secondStory = nullptr, *chatter = nullptr;
         for (Line& l : s_lines)
         {
             if (l.pretendEnd && !l.end && now >= l.pretendEnd)
                 l.end = now;
+            if (!l.end)
+                Advance(l, now, frame);
             if (l.wordless && !wordless)
                 continue;
             if (l.id == s_top && Readable(l, now))
@@ -266,11 +402,23 @@ private:
     static constexpr ULONGLONG ChatterMs = 1500;  // chatter shows this long before newer chatter replaces it
     static constexpr ULONGLONG FreshMs = 1000;    // chatter that has been going for longer doesn't come up any more
 
+    // Moves on to the part being spoken.
+    static void Advance(Line& l, ULONGLONG now, ULONGLONG frame)
+    {
+        l.played += (std::min)(frame, now - l.start);
+        while (l.part + 1 < l.parts.size() && l.played >= l.parts[l.part + 1].start * 1000)
+        {
+            l.part++;
+            l.partSince = now;
+            s_version++;
+        }
+    }
+
     // Playing, or over but not on the screen for long enough to be read.
     static bool Readable(const Line& l, ULONGLONG now)
     {
-        const ULONGLONG read = (std::max)(ReadMinMs, l.text.size() * ReadMsPerLetter);
-        return !l.end || now < (std::min)(l.start + read, l.end + LingerMs);
+        const ULONGLONG read = (std::max)(ReadMinMs, l.Shown().size() * ReadMsPerLetter);
+        return !l.end || now < (std::min)((s_split ? l.partSince : l.start) + read, l.end + LingerMs);
     }
 
     static bool StartsWith(const std::string& s, const char* prefix) { return s.compare(0, strlen(prefix), prefix) == 0; }
@@ -351,7 +499,7 @@ private:
     static inline volatile LONG s_version;
     static inline LONG s_lastId;
     static inline LONG s_top, s_bottom;  // the lines shown, by id; render thread only, as is the next
-    static inline ULONGLONG s_bottomSince;
+    static inline ULONGLONG s_bottomSince, s_lastFrame;
 };
 
 // Function hooks on FDareSoundSource::Play and Stop.
@@ -489,7 +637,7 @@ private:
             return;
         std::wstring text = Wide(l.speaker);
         CharUpperW(&text[0]);
-        text += L": " + Wide(l.text.empty() ? l.cue : l.text);
+        text += L": " + Wide(l.text.empty() ? l.cue : l.Shown());
         const std::wstring name = s_names && !l.text.empty() ? Wide(l.cue) : L"";
 
         const int height = (int)(screenHeight * TextHeight), pad = height / 2;
@@ -649,7 +797,7 @@ public:
             m_hooks.Remove();
             return false;
         }
-        CommandPipe::Register("voices", "voices [N] | show 0|1 | names 0|1 | wordless 0|1 | say CUE SECONDS  (the last voice lines; captions on the screen)",
+        CommandPipe::Register("voices", "voices [N] | show 0|1 | names 0|1 | wordless 0|1 | split 0|1 | say CUE SECONDS  (the last voice lines; captions on the screen)",
                               [](const CommandPipe::RequestPtr& r) { OnVoices(r); });
         return true;
     }
@@ -662,6 +810,7 @@ public:
             m_drawing = D3D9Draws::Acquire();
         VoiceLines::DropStale();
         s_missionFailed = MissionFailure::Check();
+        GamePause::Update();
     }
 
     void Remove() override
@@ -705,6 +854,14 @@ private:
             VoiceLines::Touch();
             return r->Reply(CommandPipe::Json().Bool("names", CaptionDrawing::s_names));
         }
+        if (!r->args.empty() && r->args[0] == "split")
+        {
+            if (r->args.size() != 2)
+                return r->Fail("usage: voices split 0|1");
+            VoiceLines::s_split = r->args[1] != "0";
+            VoiceLines::Touch();
+            return r->Reply(CommandPipe::Json().Bool("split", VoiceLines::s_split));
+        }
         if (!r->args.empty() && r->args[0] == "say")
         {
             if (r->args.size() != 3)
@@ -718,7 +875,7 @@ private:
         for (const VoiceLines::Line& l : VoiceLines::Last(n > 0 ? n : 20))
         {
             CommandPipe::Json j;
-            j.Str("speaker", l.speaker).Str("cue", l.cue).Str("text", l.text).Str("bank", l.bank).Str("owner", l.owner).Bool("story", l.story).Bool("wordless", l.wordless);
+            j.Str("speaker", l.speaker).Str("cue", l.cue).Str("text", l.text).Str("shown", l.Shown()).Num("played", l.played / 1000.0).Str("bank", l.bank).Str("owner", l.owner).Bool("story", l.story).Bool("wordless", l.wordless);
             j.Num("startedAgo", (now - l.start) / 1000.0).Bool("playing", !l.end);
             j.Num("seconds", ((l.end ? l.end : now) - l.start) / 1000.0);
             list += (list.empty() ? "" : ",") + j.Object();
