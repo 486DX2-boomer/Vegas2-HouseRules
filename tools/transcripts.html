@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Vegas 2 transcripts</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: dark; --bg: #131312; --panel: #1d1c1b; --line: #35322f; --text: #ece8e2; --dim: #a29b92; --red: #d8503f; --amber: #e5a83b; --green: #7db46c; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 15px/1.45 "Segoe UI", sans-serif; }
+button, select, input { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 4px 9px; }
+button { cursor: pointer; } button:hover { border-color: var(--dim); }
+header { padding: 12px 24px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+#cats { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+#cats button { text-align: left; font-size: 13px; padding: 4px 10px 6px; min-width: 104px; }
+#cats button.on { border-color: var(--red); }
+#cats small { color: var(--dim); font-size: 12px; } #cats i { display: block; height: 3px; margin-top: 3px; background: var(--line); }
+#cats i b { display: block; height: 100%; background: var(--green); }
+#where { margin-left: auto; color: var(--dim); font-variant-numeric: tabular-nums; }
+main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 18px 24px 24px; }
+.ctx { display: grid; grid-template-columns: 150px 1fr; gap: 12px; width: 100%; padding: 4px 18px; border: 0; background: none; text-align: left; color: var(--dim); }
+.ctx:hover { color: var(--text); } .ctx span:first-child { text-align: right; } .ctx .todo { font-style: italic; }
+#card { margin: 12px 0; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 4px; padding: 16px 18px; }
+#top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+#speaker { font-size: 18px; font-weight: 600; } #name { color: var(--dim); font-size: 13px; overflow-wrap: anywhere; }
+.tag { font-size: 12px; padding: 1px 7px; border-radius: 3px; border: 1px solid var(--line); color: var(--dim); }
+.tag.warn { color: var(--amber); border-color: var(--amber); } .tag.approved, .tag.wordless { color: var(--green); border-color: var(--green); } .tag.unsure { color: var(--amber); border-color: var(--amber); }
+#text { display: block; width: 100%; margin: 12px 0 4px; padding: 10px 12px; resize: none; overflow: hidden; font: 24px/1.4 "Segoe UI", sans-serif; color: var(--text); background: transparent; border: 2px solid transparent; border-radius: 4px; outline: 0; cursor: text; }
+body.edit #text { background: #33270f; border-color: var(--amber); }
+#mode { font-size: 13px; color: var(--dim); min-height: 20px; margin-bottom: 10px; } body.edit #mode { color: var(--amber); }
+.draft { display: flex; gap: 10px; width: 100%; margin-top: 6px; text-align: left; background: none; } .draft.on { border-color: var(--dim); }
+kbd { font: 600 12px/18px "Segoe UI", sans-serif; padding: 0 6px; border: 1px solid var(--dim); border-radius: 3px; white-space: nowrap; align-self: center; }
+#note { width: 100%; margin-top: 12px; }
+#recs { margin-top: 14px; } #recs h2 { font-size: 13px; font-weight: 600; color: var(--dim); margin: 0 0 4px; }
+.rec { display: grid; grid-template-columns: 190px 1fr auto; gap: 10px; align-items: center; padding: 3px 0; font-size: 14px; border-top: 1px solid var(--line); }
+.rec button { font-size: 13px; padding: 2px 8px; } .rec .play { text-align: left; } .rec.odd > span { color: var(--amber); } .rec.playing .play { border-color: var(--green); color: var(--green); }
+footer { position: sticky; bottom: 0; padding: 9px 24px; background: var(--panel); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: 13px; color: var(--dim); }
+footer kbd { color: var(--text); margin-right: 4px; } body.edit .review, body:not(.edit) .editing { display: none; }
+#error { background: #6b1d14; padding: 9px 24px; } [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="error" role="alert" hidden></div>
+<header>
+  <div id="cats"></div>
+  <select id="fMission" aria-label="Mission"></select>
+  <select id="fSpeaker" aria-label="Speaker"></select>
+  <select id="fShow" aria-label="Show">
+    <option value="all">All lines</option><option value="todo">To do</option><option value="unsure">Unsure</option>
+    <option value="approved">Approved</option><option value="wordless">Marked wordless</option>
+    <option value="maybe">Possibly wordless</option><option value="differ">Drafts differ</option><option value="note">With a note</option>
+  </select>
+  <span id="where"></span>
+</header>
+<main>
+  <p id="empty">Loading…</p>
+  <div id="view" hidden>
+    <div id="before"></div>
+    <section id="card">
+      <div id="top"><span id="speaker"></span><span id="tags"></span><span id="name"></span></div>
+      <textarea id="text" rows="1" spellcheck="true" readonly aria-label="Caption text"></textarea>
+      <div id="mode" aria-live="polite"></div>
+      <div id="drafts"></div>
+      <input id="note" placeholder="Note (C)" aria-label="Note" spellcheck="true">
+      <div id="recs"></div>
+    </section>
+    <div id="after"></div>
+  </div>
+</main>
+<footer>
+  <span class="review"><kbd>Space</kbd>Replay</span><span class="review"><kbd>S</kbd>Slow</span><span class="review"><kbd>Enter</kbd>Approve</span>
+  <span class="review"><kbd>N</kbd><kbd>P</kbd>Next / previous</span><span class="review"><kbd>E</kbd>Edit</span><span class="review"><kbd>1</kbd><kbd>2</kbd>Use draft</span>
+  <span class="review"><kbd>W</kbd>Wordless</span><span class="review"><kbd>U</kbd>Unsure</span><span class="review"><kbd>A</kbd>Play all</span><span class="review"><kbd>C</kbd>Note</span>
+  <span class="editing"><kbd>Enter</kbd>Save and approve</span><span class="editing"><kbd>Tab</kbd>Replay</span><span class="editing"><kbd>Shift+Tab</kbd>Slow</span><span class="editing"><kbd>Esc</kbd>Discard changes</span>
+</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DONE = ["approved", "wordless"], CATS = ["story", "radio", "squad", "player", "enemy", "hostage", "other"];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const button = (cls, text, fn) => { const b = el("button", cls, text); b.tabIndex = -1; b.onclick = fn; return b; };
+let recs = [], rows = new Map(), lines = new Map(), order = [];
+let list = [];               // the ids the filters picked; kept as it was until a filter changes
+let cat = "", cur = null;    // cur: the open line {id, text, note} as shown, saved or not
+
+// ---- lines: recordings reviewed together ----
+function speakerOf(r) {
+  if (r.category === "enemy") return "Terrorist (" + (r.speaker.includes("SpaAcc") ? "Spanish accent" : "English") + ")";
+  if (r.category === "hostage") return r.speaker.replace("Hostage_", "Hostage, ").replace(/([a-z])([A-Z])/g, "$1 $2") + (r.spanish ? ", in Spanish" : "");
+  return r.speaker || "Unknown speaker";
+}
+function build() {
+  lines = new Map();
+  for (const r of recs) {
+    const id = rows.get(r.key)?.line || r.line;
+    if (!lines.has(id)) lines.set(id, { id, members: [] });
+    lines.get(id).members.push(r);
+  }
+  for (const l of lines.values()) {
+    l.main = l.members.find(r => !r.odd) || l.members[0];
+    l.split = l.id.endsWith("#");
+    l.speaker = speakerOf(l.main);
+    refresh(l);
+  }
+  order = [...lines.keys()];
+}
+function refresh(l) {
+  const saved = l.members.map(r => rows.get(r.key)), first = saved.find(Boolean);
+  l.status = !first ? "" : saved.every(s => s && s.status === first.status) ? first.status : "open";
+  l.text = first ? first.text : l.split ? l.main.own : l.main.proposed;
+  l.note = first ? first.note : "";
+}
+const same = (a, b) => a.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, " ").trim() === b.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, " ").trim();
+const done = l => DONE.includes(l.status);
+const line = () => cur && lines.get(cur.id);
+
+// ---- saving ----
+function fail(text) { $("error").textContent = text; $("error").hidden = !text; }
+async function send(changes) {
+  try {
+    const a = await fetch("/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(changes) });
+    if (!a.ok) throw Error(await a.text());
+  } catch (e) {
+    fail("Not saved: " + (e instanceof TypeError ? "the tool isn't running. Start tools\\transcripts.py again, then repeat this step." : e.message));
+    return false;
+  }
+  fail("");
+  for (const c of changes) c.status ? rows.set(c.recording, c) : rows.delete(c.recording);
+  return true;
+}
+const rowFor = (r, id, status, text, note) => ({ recording: r.key, line: id, status, speaker: r.speaker, text, note });
+async function save(status, text) {
+  const l = line(), note = $("note").value.trim();
+  text = text.replace(/\s+/g, " ").trim();
+  if (!await send(l.members.map(r => rowFor(r, l.id, status, text, note)))) return false;
+  refresh(l); cur.text = l.text; cur.note = l.note; $("note").value = l.note; progress();
+  return true;
+}
+const changed = () => cur && (cur.text !== line().text || $("note").value.trim() !== line().note);
+// Leaving a line keeps what was changed on it, without approving it.
+async function keep() {
+  if (!changed()) return true;
+  const l = line();
+  return save(cur.text === l.text || l.status === "unsure" ? l.status || "open" : "open", cur.text);
+}
+
+// ---- sound ----
+const player = new Audio(); let queue = [], rate = 1;
+function play(members, slow) { queue = [...members]; rate = slow ? 0.65 : 1; step(); }
+function step() {
+  const r = queue.shift();
+  document.querySelectorAll(".rec").forEach(e => e.classList.toggle("playing", !!r && e.dataset.key === r.key));
+  if (!r) return;
+  player.src = "/audio/" + r.key; player.defaultPlaybackRate = player.playbackRate = rate;
+  player.play().catch(e => { if (e.name === "NotAllowedError") say("Press Space to hear the line."); else if (e.name !== "AbortError") fail("Can't play " + r.key + ": " + e.message); });
+}
+player.onended = step;
+function stop() { queue = []; player.pause(); }
+const usual = l => [l.main, ...l.members.filter(r => r.odd && r !== l.main)];   // one recording, plus any that may say something else
+
+// ---- moving ----
+function open(id) {
+  const l = lines.get(id);
+  cur = { id, text: l.text, note: l.note }; editing(false); show(); play(usual(l));
+  window.scrollTo(0, 0);
+}
+async function go(id) { if (id && id !== cur?.id && await keep()) open(id); }
+async function move(by) {
+  const id = list[list.indexOf(cur.id) + by];
+  if (id) await go(id); else say(by > 0 ? "This is the last line in this list." : "This is the first line in this list.");
+}
+function advance() {
+  const f = $("fShow").value, any = f === "approved" || f === "wordless";
+  const next = list.slice(list.indexOf(cur.id) + 1).find(id => { const l = lines.get(id); return any || !done(l) && (f === "unsure" || l.status !== "unsure"); });
+  if (next) return open(next);
+  stop(); show(); say("Saved. No more lines to review after this one in this list.");
+}
+
+// ---- drawing ----
+function say(text) { $("mode").textContent = text; }
+function editing(on) {
+  document.body.classList.toggle("edit", on); $("text").readOnly = !on;
+  if (on) { $("text").focus(); $("text").setSelectionRange(cur.text.length, cur.text.length); } else $("text").blur();
+  say(on ? "Editing" : "");
+}
+const isEditing = () => document.body.classList.contains("edit");
+function fit() { const t = $("text"); t.style.height = "0"; t.style.height = t.scrollHeight + 4 + "px"; }
+function showText() {
+  const l = line(); $("text").value = cur.text; fit();
+  $("text").placeholder = l.status === "wordless" ? "(wordless, no caption)" : "(no text)";
+  document.querySelectorAll(".draft").forEach(b => b.classList.toggle("on", b.dataset.text === cur.text));
+}
+function context(box, ids) {
+  box.replaceChildren(...ids.map(id => {
+    const l = lines.get(id), b = button("ctx", null, () => act(() => go(id)));
+    b.append(el("span", "", l.speaker), el("span", l.status ? "" : "todo", l.status === "wordless" ? "(wordless)" : l.text || "(no text)"));
+    return b;
+  }));
+}
+function show() {
+  const l = line(), m = l.main;
+  $("empty").hidden = true; $("view").hidden = false;
+  $("speaker").textContent = l.speaker; $("name").textContent = m.key.split("/")[1] + ", " + m.seconds.toFixed(1) + " s";
+  const tags = [];
+  if (l.status) tags.push([{ approved: "Approved", wordless: "Wordless", unsure: "Unsure", open: "Not approved yet" }[l.status], l.status]);
+  if (m.maybe_wordless) tags.push(["Possibly wordless", "warn"]);
+  if (!m.v2 && !m.v3) tags.push(["Both drafts empty", "warn"]); else if (!same(m.v2, m.v3)) tags.push(["Drafts differ", "warn"]);
+  if (m.short) tags.push(["Little text for its length", "warn"]);
+  if (l.members.some(r => r.odd)) tags.push(["A recording may say something else", "warn"]);
+  $("tags").replaceChildren(...tags.flatMap(([t, c]) => [el("span", "tag " + c, t), " "]));
+  $("text").lang = m.spanish ? "es" : "en"; $("note").value = cur.note;
+  $("drafts").replaceChildren(...["v2", "v3"].map((v, i) => {
+    const b = button("draft", null, () => useDraft(v)); b.dataset.text = tidy(m[v]);
+    b.append(el("kbd", "", i + 1), el("span", "", m[v] || "(empty)")); return b;
+  }));
+  const box = $("recs"); box.replaceChildren();
+  if (l.members.length > 1 || l.split) box.append(el("h2", "", l.split ? "Split off from its group" : l.members.length + " recordings of this line"));
+  if (l.members.length > 1 || l.split) for (const r of l.members) {
+    const d = el("div", "rec" + (r.odd ? " odd" : "")), v = [r.v2, r.v3].filter(Boolean); d.dataset.key = r.key;
+    const who = r.category === "enemy" ? "Actor " + r.speaker.match(/\d+/) : r.version ? r.version[0].toUpperCase() + r.version.slice(1) : "Take " + (+(r.key.match(/_p(\d)/)?.[1] ?? l.members.indexOf(r)) + 1);
+    d.append(button("play", "▶ " + who, () => play([r])), el("span", "", (v.length === 2 && same(v[0], v[1]) ? [v[0]] : v).join("  /  ") || "(both drafts empty)"),
+      l.split ? button("", "Rejoin group", () => act(() => rejoin(r))) : button("", "Split off", () => act(() => split(r))));
+    box.append(d);
+  }
+  showText();
+  const near = order.filter(id => lines.get(id).main.category === m.category), i = near.indexOf(l.id);
+  context($("before"), near.slice(Math.max(0, i - 3), i)); context($("after"), near.slice(i + 1, i + 3));
+  progress();
+}
+function progress() {
+  const n = {}; for (const l of lines.values()) for (const c of ["", l.main.category]) { n[c] = n[c] || [0, 0]; n[c][0] += done(l); n[c][1]++; }
+  $("cats").replaceChildren(...["", ...CATS].filter(c => n[c]).map(c => {
+    const b = button(c === cat ? "on" : "", (c ? c[0].toUpperCase() + c.slice(1) : "All") + " ", () => act(() => refilter(c)));
+    b.append(el("small", "", n[c][0].toLocaleString() + " / " + n[c][1].toLocaleString()));
+    const bar = el("i"), fill = el("b"); fill.style.width = 100 * n[c][0] / n[c][1] + "%"; bar.append(fill); b.append(bar); return b;
+  }));
+  const left = list.filter(id => !done(lines.get(id))).length;
+  $("where").textContent = list.length ? "Line " + (list.indexOf(cur?.id) + 1).toLocaleString() + " of " + list.length.toLocaleString() + ", " + left.toLocaleString() + " to do" : "";
+}
+
+// ---- filters ----
+function options(sel, first, values) {
+  const was = sel.value; sel.replaceChildren(new Option(first, ""), ...values.map(v => new Option(v, v)));
+  sel.value = values.includes(was) ? was : "";
+}
+const SHOW = {
+  all: () => true, todo: l => !done(l) && l.status !== "unsure", unsure: l => l.status === "unsure", approved: l => l.status === "approved",
+  wordless: l => l.status === "wordless", maybe: l => l.main.maybe_wordless, differ: l => !same(l.main.v2, l.main.v3), note: l => !!l.note
+};
+async function refilter(c) {
+  if (cur && !await keep()) return;
+  cat = c;
+  const inCat = [...lines.values()].filter(l => !cat || l.main.category === cat);
+  options($("fMission"), "All missions", [...new Set(inCat.map(l => l.main.mission).filter(Boolean))].sort((a, b) => (b === "Prologue") - (a === "Prologue") || a.localeCompare(b)));
+  options($("fSpeaker"), "All speakers", [...new Set(inCat.map(l => l.speaker))].sort());
+  const mission = $("fMission").value, speaker = $("fSpeaker").value, f = SHOW[$("fShow").value];
+  list = inCat.filter(l => (!mission || l.main.mission === mission) && (!speaker || l.speaker === speaker) && f(l)).map(l => l.id);
+  try { localStorage.transcripts = JSON.stringify([cat, mission, speaker, $("fShow").value]); } catch {}
+  if (!list.length) { stop(); cur = null; editing(false); $("view").hidden = true; $("empty").hidden = false; $("empty").textContent = "No lines match these filters."; return progress(); }
+  open(list.find(id => !done(lines.get(id)) && lines.get(id).status !== "unsure") || list[0]);
+}
+
+// ---- actions ----
+const tidy = s => s.length > 4 && s === s.toUpperCase() && s !== s.toLowerCase() ? s[0] + s.slice(1).toLowerCase() : s;
+function useDraft(v) {
+  const t = tidy(line().main[v]);
+  if (!t) return say("That draft is empty.");
+  if (isEditing()) editing(false);
+  cur.text = t; showText(); say("Draft chosen. Press Enter to approve it.");
+}
+async function approve() {
+  if (!cur.text.trim()) return say("There's no text to approve. Press E to type it, or W if the sound has no words.");
+  if (await save("approved", cur.text)) advance(); else showText();
+}
+async function split(r) {
+  const l = line();
+  if (!await send([rowFor(r, r.key + "#", "open", r.own, "")])) return;
+  const at = list.indexOf(l.id); build(); list.splice(at + 1, 0, r.key + "#");
+  const { text } = cur; show(); cur.text = text; showText(); say("Split off. It's the next line in this list.");
+}
+async function rejoin(r) {
+  const g = lines.get(r.line), saved = g && rows.get(g.members[0].key);
+  if (!await send([saved ? { ...saved, recording: r.key, speaker: r.speaker } : { recording: r.key }])) return;
+  const old = cur.id; build();
+  if (!list.includes(r.line)) list.splice(list.indexOf(old), 0, r.line);
+  list = list.filter(id => id !== old); open(r.line);
+}
+const KEYS = {
+  " ": () => play(usual(line())), s: () => play(usual(line()), true), a: () => play(line().members),
+  enter: approve, n: () => move(1), p: () => move(-1), e: () => editing(true), c: () => $("note").focus(),
+  1: () => useDraft("v2"), 2: () => useDraft("v3"),
+  w: async () => { if (await save("wordless", "")) advance(); },
+  u: async () => { if (await save("unsure", cur.text)) advance(); }
+};
+// One action at a time, so a fast key press waits for the save before it.
+let last = Promise.resolve();
+const act = fn => last = last.then(fn).catch(e => fail("Something went wrong: " + e.message));
+
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !cur) return;
+  const k = e.key.toLowerCase(), on = e.target;
+  if (on === $("note")) {
+    if (k === "escape") $("note").value = cur.note;
+    if (k === "escape" || k === "enter") { e.preventDefault(); if (!e.repeat) { cur.note = $("note").value.trim(); $("note").blur(); } }
+    return;
+  }
+  if (on.tagName === "SELECT") return;
+  if (isEditing()) {
+    if (k === "enter") { e.preventDefault(); if (!e.repeat) { editing(false); act(approve); } }
+    else if (k === "tab") { e.preventDefault(); if (!e.repeat) play(usual(line()), e.shiftKey); }
+    else if (k === "escape") { e.preventDefault(); cur.text = cur.before; editing(false); showText(); say("Changes discarded."); }
+    return;
+  }
+  if (!KEYS[k]) return;
+  e.preventDefault();
+  if (!e.repeat) act(() => cur && KEYS[k]());
+});
+$("text").addEventListener("focus", () => { cur.before = cur.text; });
+$("text").addEventListener("mousedown", () => { if (!isEditing()) { editing(true); } });
+$("text").addEventListener("input", () => { cur.text = $("text").value.replace(/\n/g, " "); fit(); });
+// Clicking elsewhere ends editing and keeps the text; switching windows doesn't end it.
+$("text").addEventListener("blur", () => { if (isEditing() && document.activeElement !== $("text")) { editing(false); showText(); say("Text kept, not approved yet. Press Enter to approve it."); } });
+for (const id of ["fMission", "fSpeaker", "fShow"]) $(id).onchange = e => { e.target.blur(); act(() => refilter(cat)); };
+window.addEventListener("beforeunload", e => { if (changed()) e.preventDefault(); });
+window.addEventListener("resize", () => cur && fit());
+
+(async () => {
+  try {
+    const a = await fetch("/data"); if (!a.ok) throw Error(await a.text());
+    const d = await a.json(); recs = d.recordings; rows = new Map(d.rows.map(r => [r.recording, r]));
+    build();
+    let f = []; try { f = JSON.parse(localStorage.transcripts || "[]"); } catch {}
+    cat = CATS.includes(f[0]) ? f[0] : "";
+    for (const [id, v] of [["fMission", f[1]], ["fSpeaker", f[2]]]) if (v) { $(id).add(new Option(v, v)); $(id).value = v; }
+    $("fShow").value = SHOW[f[3]] ? f[3] : "all";
+    await refilter(cat);
+  } catch (e) { $("empty").textContent = "Couldn't load the lines: " + e.message; }
+})();
+</script>
+</body>
+</html>
