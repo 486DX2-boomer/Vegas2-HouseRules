@@ -282,6 +282,10 @@ enum ScopeType  // EScopeType
     SniperScopeB = 6,  // 12x
     SniperScopeC = 7,  // 6x and 12x
 };
+// m_fCurrentScopeFOVModifierFP when aimed in, by the sight. It changes evenly on the way there.
+inline constexpr float IronSightFov = 0.667f;  // reflex sights too
+inline constexpr float AcogFov = 0.333f;       // rifle scopes too
+inline constexpr float SniperScopeFov = 0.04f;
 }  // namespace Vegas2::Weapons::Aiming
 
 // Magnified optics (the ACOG and the sniper scopes) are meshes on the gun, all with the same two

@@ -29,7 +29,8 @@
 // AK47's rear sight is far forward (about 0.4 - 0.5 of the front sight's distance), most rifles'
 // nearer the eye (about 0.3), so they blur more.
 //
-// It fades in and out with aiming, and stays off while in cover, where aiming is over the shoulder.
+// It follows the aiming movement: it comes in over the last part of the way to the eye, and is gone again
+// soon after the gun leaves it. It stays off while in cover, where aiming is over the shoulder.
 // All settings are read live.
 #pragma once
 #include "../Core/D3D9Draws.h"
@@ -59,11 +60,15 @@ inline constexpr float WeaponDepth = 120.0f;
 inline constexpr float ColumnLength = 0.25f;
 inline constexpr float BoxHalfWidth = 0.2f, BoxDepth = 0.5f;
 inline constexpr double FocusSeconds = 0.1;  // how quickly the focus follows a change
-inline constexpr double FadeSeconds = 0.2;   // aiming in or out takes 0.2 s
+inline constexpr double MovingFocusSeconds = 0.02;  // the same while the gun moves to or from the eye
+// The blur's share of the aiming movement (0.2 s): none before the gun is this far on its way to the eye,
+// and all of it at the eye.
+inline constexpr double BlurFrom = 0.6;
+// At least this long to appear or vanish when something else than aiming switches it, such as cover.
+inline constexpr double ShortestFade = 0.05;
 // A lens's blur grows with the magnification like everything else in the picture, so Lens blurs by
 // BlurStrength at the zoom of iron sights, and more through a scope, which magnifies the gun too: its
 // eyepiece is far away by its depth, and would stay sharp otherwise.
-inline constexpr float IronSightFov = 0.667f;
 inline constexpr float MinGunFov = 0.02f;  // half the sniper scopes' 0.04
 // Strength and MaxRadius are in pixels at this screen height.
 inline constexpr float ReferenceHeight = 1440.0f;
@@ -81,16 +86,14 @@ inline volatile bool g_enabled;
 inline volatile int g_style;
 inline volatile float g_blurStrength, g_strength, g_maxRadius;
 
-// The weapon in hand and its FOV modifier's offset, and the controller and its take-cover flag,
-// found by Tick and read on the render thread.
-inline uint8_t* volatile g_weapon;
-inline volatile int g_fovOffset = -1;
+// The controller and its take-cover flag, found by Tick and read on the render thread.
 inline uint8_t* volatile g_controller;
 inline volatile int g_coverOffset = -1;
 inline volatile uint32_t g_coverMask;
 
 // Render thread state.
-inline double g_amount;  // 0 at the hip, 1 aimed in
+inline double g_amount;  // how much of the blur there is: 0 at the hip, 1 aimed in
+inline double g_raised;  // how far the gun is on its way from the hip (0) to the eye (1)
 inline float g_gunFov = 1;  // the zoom of the view of the gun: 1 at the hip, less when aimed in
 inline LONGLONG g_lastFrame;
 inline IDirect3DBaseTexture9* g_scene;  // the scene's color in the last post-processing, only to compare
@@ -232,7 +235,7 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     if (g_style == Lens)
     {
         LensBlur::Draw(d, scene, depth, t.focus[t.current], t.mask, w, h,
-                       (float)(g_blurStrength * g_amount) * IronSightFov / g_gunFov);
+                       (float)(g_blurStrength * g_amount) * Vegas2::Weapons::Aiming::IronSightFov / g_gunFov);
         return;
     }
 
@@ -280,24 +283,59 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     Pass(d, g_programs.composite, w, h);
 }
 
-// Render thread, once a frame: eases the fade towards aimed in or not. Aiming from cover is over
-// the shoulder, with no sights near the eye, so it doesn't count.
+#ifdef HOUSERULES_DEBUG_TOOLS
+struct TracedFrame
+{
+    double ms, raised, amount;
+};
+inline TracedFrame g_trace[512];  // a ring, for `rearsight trace`
+inline unsigned g_traced;
+#endif
+
+// How far the gun is on its way from the hip to the eye, by its zoom, which changes evenly with it.
+inline double Raised()
+{
+    using namespace Vegas2::Weapons::Aiming;
+    static uint8_t* weaponClass;
+    static int type;
+    static float aimedFov;
+    HeldScope::Scope s = {};
+    s.fov = 1;
+    HeldScope::Read(s);  // fills s in for guns without a magnified scope too
+    g_gunFov = s.fov > MinGunFov ? s.fov : MinGunFov;
+    if (s.fov >= 0.999f)
+        return 0;
+    if (s.weaponClass != weaponClass || s.type != type)
+    {
+        weaponClass = s.weaponClass;
+        type = s.type;
+        aimedFov = type >= SniperScopeA ? SniperScopeFov : type >= RifleScope ? AcogFov : IronSightFov;
+    }
+    if (s.settled)
+        aimedFov = s.fov;  // the gun's own, in case it differs
+    double raised = (1 - s.fov) / (1 - aimedFov);
+    return raised < 1 ? raised : 1;
+}
+
+// Render thread, once a frame: how much of the blur to show. Aiming from cover is over the shoulder, with
+// no sights near the eye, so there is none.
 inline double Fade(double seconds)
 {
-    float fov = 1;
-    uint8_t* weapon = g_weapon;
-    int offset = g_fovOffset;
-    bool aimed = weapon && offset >= 0 && SafeRead(weapon + offset, fov) && fov < 0.999f;
+    g_raised = Raised();
+    double x = (g_raised - BlurFrom) / (1 - BlurFrom);
+    double wanted = x <= 0 ? 0 : x * x * (3 - 2 * x);
     uint8_t* controller = g_controller;
     int coverOffset = g_coverOffset;
     uint32_t coverBits;
-    if (aimed && controller && coverOffset >= 0 && SafeRead(controller + coverOffset, coverBits) &&
-        (coverBits & g_coverMask))
-        aimed = false;
-    if (aimed)
-        g_gunFov = fov > MinGunFov ? fov : MinGunFov;
-    double step = seconds / FadeSeconds;
-    g_amount = aimed ? (g_amount + step < 1 ? g_amount + step : 1) : (g_amount - step > 0 ? g_amount - step : 0);
+    if (controller && coverOffset >= 0 && SafeRead(controller + coverOffset, coverBits) && (coverBits & g_coverMask))
+        wanted = 0;
+    double step = seconds / ShortestFade;
+    g_amount = wanted > g_amount + step ? g_amount + step : wanted < g_amount - step ? g_amount - step : wanted;
+#ifdef HOUSERULES_DEBUG_TOOLS
+    static double ms;
+    ms += seconds * 1000;
+    g_trace[g_traced++ % 512] = { ms, g_raised, g_amount };
+#endif
     return g_amount;
 }
 
@@ -332,6 +370,22 @@ inline void Report(IDirect3DDevice9* device)
                  .Str("reticleSkipped", g_reticleSkipped)
                  .Int("width", g_targets.width)
                  .Int("height", g_targets.height));
+}
+#endif
+
+#ifdef HOUSERULES_DEBUG_TOOLS
+inline void ReplyTrace(CommandPipe::Request& r)
+{
+    std::string frames = "[";
+    unsigned end = g_traced, count = end < 500 ? end : 500;
+    for (unsigned i = end - count; i != end; i++)
+    {
+        const TracedFrame f = g_trace[i % 512];
+        char text[64];
+        sprintf_s(text, "%s[%.1f,%.3f,%.3f]", i == end - count ? "" : ",", f.ms, f.raised, f.amount);
+        frames += text;
+    }
+    r.Reply(CommandPipe::Json().Raw("frames", frames + "]"));
 }
 #endif
 
@@ -377,7 +431,7 @@ inline void BlurFrame(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase
             }
             if (amount > 0)
                 Blur(d, (IDirect3DTexture9*)sceneBase, (IDirect3DTexture9*)depthBase, scene.Width, scene.Height,
-                     seconds > 0 ? 1 - exp(-seconds / FocusSeconds) : 1);
+                     seconds > 0 ? 1 - exp(-seconds / (g_raised < 1 ? MovingFocusSeconds : FocusSeconds)) : 1);
 #ifdef HOUSERULES_DEBUG_TOOLS
             g_reticleMasked = g_targets.maskDrawn;
 #endif
@@ -556,9 +610,12 @@ public:
         D3D9Draws::OnReset(&RearSightBlurDetail::ReleaseTargets);
 #ifdef HOUSERULES_DEBUG_TOOLS
         CommandPipe::Register("rearsight",
-                              "rearsight  (the rear sight blur's fade, 0 - 1, and its focus distance; -1 = none yet)",
+                              "rearsight [trace]  (the rear sight blur's fade, 0 - 1, and its focus distance, -1 =\n"
+                              "none yet; or the last frames: ms, how far the gun is raised, the blur's fade)",
                               [](const CommandPipe::RequestPtr& r) {
-                                  if (RearSightBlurDetail::g_request)
+                                  if (r->args.size() == 1 && r->args[0] == "trace")
+                                      RearSightBlurDetail::ReplyTrace(*r);
+                                  else if (RearSightBlurDetail::g_request)
                                       r->Fail("already waiting for a frame");
                                   else
                                       RearSightBlurDetail::g_request = r;
@@ -582,7 +639,7 @@ public:
     {
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
-        FindWeapon();
+        FindPlayer();
     }
 
     void Remove() override
@@ -611,21 +668,11 @@ protected:
     }
 
 private:
-    // The weapon in hand: PlayerController -> Pawn -> Weapon.
-    void FindWeapon()
+    void FindPlayer()
     {
+        HeldScope::Find();
         namespace Engine = Vegas2::Engine;
         namespace Actors = Vegas2::Actors;
-        using namespace Vegas2::Weapons;
-        if (m_pawnOffset < 0)
-            m_pawnOffset = Engine::FindPropertyOffset(Actors::Controller::Class, Actors::Controller::PawnProperty,
-                                                      "ObjectProperty");
-        if (m_weaponOffset < 0)
-            m_weaponOffset = Engine::FindPropertyOffset(Actors::Pawn::Class, Actors::Pawn::WeaponProperty,
-                                                        "ObjectProperty");
-        if (RearSightBlurDetail::g_fovOffset < 0)
-            RearSightBlurDetail::g_fovOffset =
-                Engine::FindPropertyOffset(Inventory::WeaponClass, Aiming::FovModifierProperty, "FloatProperty");
         if (RearSightBlurDetail::g_coverOffset < 0)
         {
             int offset;
@@ -637,18 +684,11 @@ private:
                 RearSightBlurDetail::g_coverOffset = offset;
             }
         }
-        uint8_t* controller = MouseSensitivity::LocalController();
-        RearSightBlurDetail::g_controller = controller;
-        uint8_t *pawn = nullptr, *weapon = nullptr;
-        if (!controller || m_pawnOffset < 0 || m_weaponOffset < 0 || !SafeRead(controller + m_pawnOffset, pawn) ||
-            !Engine::IsAlive(pawn) || !SafeRead(pawn + m_weaponOffset, weapon) || !Engine::IsAlive(weapon))
-            weapon = nullptr;
-        RearSightBlurDetail::g_weapon = weapon;
+        RearSightBlurDetail::g_controller = MouseSensitivity::LocalController();
     }
 
     int m_style = RearSightBlurDetail::Lens;
     float m_blurStrength = 1, m_strength = 2, m_maxRadius = 8;
 
     bool m_drawsAcquired = false;
-    int m_pawnOffset = -1, m_weaponOffset = -1;
 };
