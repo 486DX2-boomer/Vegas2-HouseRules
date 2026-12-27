@@ -52,6 +52,7 @@ footer kbd { color: var(--text); margin-right: 4px; } body.edit .review, body:no
     <option value="approved">Approved</option><option value="wordless">Marked wordless</option>
     <option value="maybe">Possibly wordless</option><option value="differ">Drafts differ</option><option value="note">With a note</option>
   </select>
+  <input id="find" placeholder="Search cue or text (/)" title="Enter searches within the filters. Esc clears the search and goes back to where you were." aria-label="Search cue names and text" spellcheck="false" autocomplete="off">
   <span id="where"></span>
 </header>
 <main>
@@ -73,7 +74,7 @@ footer kbd { color: var(--text); margin-right: 4px; } body.edit .review, body:no
 <footer>
   <span class="review"><kbd>Space</kbd>Replay</span><span class="review"><kbd>S</kbd>Slow</span><span class="review"><kbd>Enter</kbd>Approve</span>
   <span class="review"><kbd>N</kbd><kbd>P</kbd>Next / previous</span><span class="review"><kbd>E</kbd>Edit</span><span class="review"><kbd>1</kbd><kbd>2</kbd>Use draft</span>
-  <span class="review"><kbd>W</kbd>Wordless</span><span class="review"><kbd>U</kbd>Unsure</span><span class="review"><kbd>A</kbd>Play all</span><span class="review"><kbd>C</kbd>Note</span>
+  <span class="review"><kbd>W</kbd>Wordless</span><span class="review"><kbd>U</kbd>Unsure</span><span class="review"><kbd>A</kbd>Play all</span><span class="review"><kbd>C</kbd>Note</span><span class="review"><kbd>/</kbd>Search</span>
   <span class="editing"><kbd>Enter</kbd>Save and approve</span><span class="editing"><kbd>Tab</kbd>Replay</span><span class="editing"><kbd>Shift+Tab</kbd>Slow</span><span class="editing"><kbd>Esc</kbd>Discard changes</span>
 </footer>
 <script>
@@ -262,17 +263,28 @@ const SHOW = {
   all: () => true, todo: l => !done(l) && l.status !== "unsure", unsure: l => l.status === "unsure", approved: l => l.status === "approved",
   wordless: l => l.status === "wordless", maybe: l => l.main.maybe_wordless, differ: l => !same(l.main.v2, l.main.v3), note: l => !!l.note
 };
-async function refilter(c) {
+let find = [], back = null;   // the words searched for, and the line that was open before the search
+const found = l => { const s = (l.members.map(r => r.key).join(" ") + " " + l.text).toLowerCase(); return find.every(w => s.includes(w)); };
+async function search() {
+  const words = $("find").value.toLowerCase().split(/\s+/).filter(Boolean), was = back;
+  if (!words.length && !find.length) return;
+  if (cur && !await keep()) return;
+  if (!find.length) back = cur?.id; else if (!words.length) back = null;
+  find = words;
+  await refilter(cat, words.length ? null : was);
+}
+async function refilter(c, to) {
   if (cur && !await keep()) return;
   cat = c;
   const inCat = [...lines.values()].filter(l => !cat || l.main.category === cat);
   options($("fMission"), "All missions", [...new Set(inCat.map(l => l.main.mission).filter(Boolean))].sort((a, b) => (b === "Prologue") - (a === "Prologue") || a.localeCompare(b)));
   options($("fSpeaker"), "All speakers", [...new Set(inCat.map(l => l.speaker))].sort());
   const mission = $("fMission").value, speaker = $("fSpeaker").value, f = SHOW[$("fShow").value];
-  list = inCat.filter(l => (!mission || l.main.mission === mission) && (!speaker || l.speaker === speaker) && f(l)).map(l => l.id);
+  list = inCat.filter(l => (!mission || l.main.mission === mission) && (!speaker || l.speaker === speaker) && f(l) && found(l)).map(l => l.id);
   try { localStorage.transcripts = JSON.stringify([cat, mission, speaker, $("fShow").value]); } catch {}
-  if (!list.length) { stop(); cur = null; editing(false); $("view").hidden = true; $("empty").hidden = false; $("empty").textContent = "No lines match these filters."; return progress(); }
-  open(list.find(id => !done(lines.get(id)) && lines.get(id).status !== "unsure") || list[0]);
+  if (!list.length) { stop(); cur = null; editing(false); $("view").hidden = true; $("empty").hidden = false; $("empty").textContent = find.length ? "No lines match this search within these filters. Press / to change the search." : "No lines match these filters."; return progress(); }
+  if (list.includes(to)) return open(to);
+  open(!find.length && list.find(id => !done(lines.get(id)) && lines.get(id).status !== "unsure") || list[0]);
 }
 
 // ---- actions ----
@@ -312,8 +324,15 @@ let last = Promise.resolve();
 const act = fn => last = last.then(fn).catch(e => fail("Something went wrong: " + e.message));
 
 document.addEventListener("keydown", e => {
-  if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !cur) return;
+  if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
   const k = e.key.toLowerCase(), on = e.target;
+  if (on === $("find")) {
+    if (k === "escape") $("find").value = "";
+    if (k === "escape" || k === "enter") { e.preventDefault(); if (!e.repeat) { $("find").blur(); act(search); } }
+    return;
+  }
+  if (k === "/" && on !== $("note") && !isEditing()) { e.preventDefault(); $("find").focus(); $("find").select(); return; }
+  if (!cur) return;
   if (on === $("note")) {
     if (k === "escape") $("note").value = cur.note;
     if (k === "escape" || k === "enter") { e.preventDefault(); if (!e.repeat) { cur.note = $("note").value.trim(); $("note").blur(); } }
