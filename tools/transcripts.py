@@ -24,6 +24,12 @@ NAMES = {
     "SGK": "Gary",     # Gary Kenyon, the helicopter pilot
     "TMC": "Miguel",   # Miguel Cabrero
     "NSN": "Neville",  # Scott Neville
+    "NAL": "Lawrence",  # Aaron Lawrence, of the NSA
+    "CDC": "Cohen",    # Dennis Cohen, at the convention center
+    "TAC": "Alvarez",  # Alvarez Cabrero
+    "JOE": "Joanna",   # gives her own name in Mission 6
+    "DTR": "Terrorist",  # the hostage taker in the prologue; never named
+    "NSA": "NSA Agent",  # really Gabriel, but captions must not give that away
 }
 SAME = 0.75  # drafts at least this alike count as the same words
 

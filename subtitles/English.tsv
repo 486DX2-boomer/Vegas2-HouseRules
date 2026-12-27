@@ -100,13 +100,13 @@ story/Play_VO_BISH_L0T_T-3_001_16SGN_RAD	story/Play_VO_BISH_L0T_T-3_001_16SGN_RA
 story/Play_VO_BISH_L0T_T-3_001_17SHB_GRV	story/Play_VO_BISH_L0T_T-3_001_17SHB_GRV	approved	Bishop	Negative. Wait for Alpha.	
 story/Play_VO_BISH_L0T_T-3_001_17SHB_GRV_fem	story/Play_VO_BISH_L0T_T-3_001_17SHB_GRV	approved	Bishop	Negative. Wait for Alpha.	
 story/Play_VO_BISH_L0T_T-3_001_18NEG_GRV	story/Play_VO_BISH_L0T_T-3_001_18NEG_GRV	approved	Monroe	I'm glad we understand each other.	
-story/Play_VO_BISH_L0T_T-3_001_19DTR_GRV	story/Play_VO_BISH_L0T_T-3_001_19DTR_GRV	approved	DTR	Do we?	DTR may be the terrorist leader, we do not know if he has a name yet.
+story/Play_VO_BISH_L0T_T-3_001_19DTR_GRV	story/Play_VO_BISH_L0T_T-3_001_19DTR_GRV	approved	Terrorist	Do we?	DTR may be the terrorist leader, we do not know if he has a name yet.
 story/Play_VO_BISH_L0T_T-3_001_20NEG_GRV	story/Play_VO_BISH_L0T_T-3_001_20NEG_GRV	approved	Monroe	I understand that you're trying to make a point. You understand that I can't let you hurt these people. But you know what?	
-story/Play_VO_BISH_L0T_T-3_001_21DTR_GRV	story/Play_VO_BISH_L0T_T-3_001_21DTR_GRV	approved	DTR	What?	
+story/Play_VO_BISH_L0T_T-3_001_21DTR_GRV	story/Play_VO_BISH_L0T_T-3_001_21DTR_GRV	approved	Terrorist	What?	
 story/Play_VO_BISH_L0T_T-3_001_22NEG_GRV	story/Play_VO_BISH_L0T_T-3_001_22NEG_GRV	approved	Monroe	I think you've already made your point. The EU knows you're here and now they know what you can accomplish. This problem isn't going to go away. You're forcing them to make changes. That's why you're here, right?	
-story/Play_VO_BISH_L0T_T-3_001_23DTR_GRV	story/Play_VO_BISH_L0T_T-3_001_23DTR_GRV	approved	DTR	Yes!	
+story/Play_VO_BISH_L0T_T-3_001_23DTR_GRV	story/Play_VO_BISH_L0T_T-3_001_23DTR_GRV	approved	Terrorist	Yes!	
 story/Play_VO_BISH_L0T_T-3_001_24NEG_GRV	story/Play_VO_BISH_L0T_T-3_001_24NEG_GRV	approved	Monroe	So right now, you've got the upper hand. You've got a valid reason to be angry. You can still be seen as the good guys here. I want you to be the good guys.	
-story/Play_VO_BISH_L0T_T-3_001_25DTR_GRV	story/Play_VO_BISH_L0T_T-3_001_25DTR_GRV	approved	DTR	We are!	
+story/Play_VO_BISH_L0T_T-3_001_25DTR_GRV	story/Play_VO_BISH_L0T_T-3_001_25DTR_GRV	approved	Terrorist	We are!	
 story/Play_VO_BISH_L0T_T-3_001_26NEG_GRV	story/Play_VO_BISH_L0T_T-3_001_26NEG_GRV	approved	Monroe	Exactly. If you hurt these people, all that changes. We can work this- Wait! No!	
 story/Play_VO_BISH_L0T_T-3_001_27SGN_RAD	story/Play_VO_BISH_L0T_T-3_001_27SGN_RAD	approved	Gabriel	Fuck it.	
 story/Play_VO_BISH_L0T_T-3_001_28SHB_GRV	story/Play_VO_BISH_L0T_T-3_001_28SHB_GRV	approved	Bishop	I said no shots!	
@@ -178,12 +178,12 @@ story/Play_VO_BISH_L01_1-1_001_12SHB_GRV_fem	story/Play_VO_BISH_L01_1-1_001_12SH
 story/Play_VO_BISH_L01_1-1_001_14SGK_IHE	story/Play_VO_BISH_L01_1-1_001_14SGK_IHE	approved	Gary	Sorry to interrupt, but this is as close as we get. We don't wanna spook him!	Character's name is probably Gary Kenyon, Rainbow's helicopter pilot (source: https://rainbowsix.fandom.com/wiki/Gary_Kenyon)
 story/Play_VO_BISH_L01_1-1_001_17SHB_GRV	story/Play_VO_BISH_L01_1-1_001_17SHB_GRV	approved	Bishop	Why can't the NSA deal with this?	
 story/Play_VO_BISH_L01_1-1_001_17SHB_GRV_fem	story/Play_VO_BISH_L01_1-1_001_17SHB_GRV	approved	Bishop	Why can't the NSA deal with this?	
-story/Play_VO_BISH_L01_1-1_002_01SSJ_HEL	story/Play_VO_BISH_L01_1-1_002_01SSJ_HEL	approved	Sharon	Neville has arrived. I'm patching through a street-level security feed in the audio from his wire.	
+story/Play_VO_BISH_L01_1-1_002_01SSJ_HEL	story/Play_VO_BISH_L01_1-1_002_01SSJ_HEL	approved	Sharon	Neville has arrived. I'm patching through a street-level security feed and the audio from his wire.	
 story/Play_VO_BISH_L01_1-1_002_04TMC_MWR	story/Play_VO_BISH_L01_1-1_002_04TMC_MWR	approved	Miguel	Please tell me this isn't what it looks like, mi amigo. We pay you good money and you show up without the goods?	Character is probably Miguel Cabrero (TMC = Terrorist Miguel Cabrero)
 story/Play_VO_BISH_L01_1-1_002_05NSN_NWR	story/Play_VO_BISH_L01_1-1_002_05NSN_NWR	approved	Neville	That's not the kind of shit you just carry out onto the street, Miguel. I got what you wanted, but you gotta give me a place to deliver it.	Character = Scott Neville
 story/Play_VO_BISH_L01_1-1_002_06TMC_MWR	story/Play_VO_BISH_L01_1-1_002_06TMC_MWR	approved	Miguel	How much of it?	
 story/Play_VO_BISH_L01_1-1_002_07NSN_NWR	story/Play_VO_BISH_L01_1-1_002_07NSN_NWR	approved	Neville	All. I told you I had connections.	
-story/Play_VO_BISH_L01_1-1_002_08TMC_MWR	story/Play_VO_BISH_L01_1-1_002_08TMC_MWR	approved	Miguel	Connections. Si, I bet you do.	
+story/Play_VO_BISH_L01_1-1_002_08TMC_MWR	story/Play_VO_BISH_L01_1-1_002_08TMC_MWR	approved	Miguel	Connections. Sí, I bet you do.	
 story/Play_VO_BISH_L01_1-1_003_02TMC_MWR	story/Play_VO_BISH_L01_1-1_003_02TMC_MWR	approved	Miguel	Here we are.	
 story/Play_VO_BISH_L01_1-1_003_03NSN_NWR	story/Play_VO_BISH_L01_1-1_003_03NSN_NWR	approved	Neville	What, stopping for a drink?	
 story/Play_VO_BISH_L01_1-1_003_04TMC_MWR	story/Play_VO_BISH_L01_1-1_003_04TMC_MWR	approved	Miguel	Sure, you want one?	
