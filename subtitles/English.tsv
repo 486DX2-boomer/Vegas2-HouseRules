@@ -982,9 +982,9 @@ video/LVU-PIP-00_01	video/LVU-PIP-00_01	wordless
 video/LVU_macroop-1_final_01	video/LVU_macroop-1_final_01	approved	Sharon	Yo, Bishop, new potential point of entry.	
 video/LVU_macroop-1_final_02	video/LVU_macroop-1_final_02	approved	Sharon	If you turn left at the top of the stairs and run along the side of the building, you can storm the windows.	
 video/LVU_PIP_01_01	video/LVU_PIP_01_01	wordless			
-video/LVU-PIP-02_01	video/LVU-PIP-02_01	unsure	Gary	Bishop! I'm patching through a visual.	Mislabelled: This isn't Sharon speaking. need to determine who this character is
-video/LVU-PIP-02_02	video/LVU-PIP-02_02	unsure	Gary	Miguel's moving slow. You should be able to catch up to us.	Not Sharon speaking
-video/LVU-PIP-02_03	video/LVU-PIP-02_03	unsure	Gary	He's got to burn out soon. We'll stay on him.	Not Sharon speaking
+video/LVU-PIP-02_01	video/LVU-PIP-02_01	approved	Gary	Bishop! I'm patching through a visual.	Placeholder, not Gary's voice actor; this line is unused
+video/LVU-PIP-02_02	video/LVU-PIP-02_02	approved	Gary	Miguel's moving slow. You should be able to catch up to us.	Placeholder, not Gary's actor, unused
+video/LVU-PIP-02_03	video/LVU-PIP-02_03	approved	Gary	He's got to burn out soon. We'll stay on him.	Unused, but this sounds more like Gary
 video/LVU_macroop-2_final_01	video/LVU_macroop-2_final_01	approved	Sharon	Hang on a second. Okay, I'm looking at the building plans for the public library.	
 video/LVU_macroop-2_final_02	video/LVU_macroop-2_final_02	approved	Sharon	You're about to enter a central atrium with lots of cover for terrorists to hide.	
 video/LVU_macroop-2_final_03	video/LVU_macroop-2_final_03	approved	Sharon	You might want to head for the roof and enter through the skylight. I'm sure there will be some excellent sniping opportunities.	
@@ -1326,6 +1326,973 @@ squad/VO_Gabriel_LadderClimbReady_1_Filtered_p0	squad/VO_Gabriel_LadderClimbRead
 squad/VO_Gabriel_LadderClimbReady_1_Filtered_p1	squad/VO_Gabriel_LadderClimbReady_1_Filtered_p0	approved	Gabriel	In position.	
 squad/VO_Gabriel_LadderClimbReady_2_Filtered_p0	squad/VO_Gabriel_LadderClimbReady_2_Filtered_p0	approved	Gabriel	Got you covered.	
 squad/VO_Gabriel_LadderClimbReady_2_Filtered_p1	squad/VO_Gabriel_LadderClimbReady_2_Filtered_p0	approved	Gabriel	Got you covered.	
+squad/VO_Gabriel_LoganHit_1_Filtered_p0	squad/VO_Gabriel_LoganHit_1_Filtered_p0	approved	Gabriel	You're taking hits.	
+squad/VO_Gabriel_LoganHit_1_Filtered_p1	squad/VO_Gabriel_LoganHit_1_Filtered_p0	approved	Gabriel	You're taking hits.	
+squad/VO_Gabriel_LoganHit__2_Filtered_p0	squad/VO_Gabriel_LoganHit__2_Filtered_p0	approved	Gabriel	Get down!	
+squad/VO_Gabriel_LoganHit__2_Filtered_p1	squad/VO_Gabriel_LoganHit__2_Filtered_p0	approved	Gabriel	Get down!	
+squad/VO_Gabriel_LoganIddling_1_Filtered_p0	squad/VO_Gabriel_LoganIddling_1_Filtered_p0	approved	Gabriel	You asleep or something?	
+squad/VO_Gabriel_LoganIddling_1_Filtered_p1	squad/VO_Gabriel_LoganIddling_1_Filtered_p0	approved	Gabriel	You asleep or something?	
+squad/VO_Gabriel_LoganIddling_2_Filtered_p0	squad/VO_Gabriel_LoganIddling_2_Filtered_p0	approved	Gabriel	Hello?	
+squad/VO_Gabriel_LoganIddling_2_Filtered_p1	squad/VO_Gabriel_LoganIddling_2_Filtered_p0	approved	Gabriel	Hello?	
+squad/VO_Gabriel_LoganInTheWay_1_Filtered_p0	squad/VO_Gabriel_LoganInTheWay_1_Filtered_p0	approved	Gabriel	You're in the way.	
+squad/VO_Gabriel_LoganInTheWay_1_Filtered_p1	squad/VO_Gabriel_LoganInTheWay_1_Filtered_p0	approved	Gabriel	You're in the way.	
+squad/VO_Gabriel_LoganInTheWay_2_Filtered_p0	squad/VO_Gabriel_LoganInTheWay_2_Filtered_p0	approved	Gabriel	Sir, let me by.	
+squad/VO_Gabriel_LoganInTheWay_2_Filtered_p1	squad/VO_Gabriel_LoganInTheWay_2_Filtered_p0	approved	Gabriel	Sir, let me by.	
+squad/VO_Gabriel_LoganInTheWay_3_Filtered_p0	squad/VO_Gabriel_LoganInTheWay_3_Filtered_p0	approved	Gabriel	About to abort order.	
+squad/VO_Gabriel_LoganInTheWay_3_Filtered_p1	squad/VO_Gabriel_LoganInTheWay_3_Filtered_p0	approved	Gabriel	About to abort order.	
+squad/VO_Gabriel_LoganShootsWall_1_Filtered_p0	squad/VO_Gabriel_LoganShootsWall_1_Filtered_p0	approved	Gabriel	What the hell?	
+squad/VO_Gabriel_LoganShootsWall_1_Filtered_p1	squad/VO_Gabriel_LoganShootsWall_1_Filtered_p0	approved	Gabriel	What the hell?	
+squad/VO_Gabriel_LoganShootsWall_2_Filtered_p0	squad/VO_Gabriel_LoganShootsWall_2_Filtered_p0	approved	Gabriel	Wow. That wall won't bother you again.	
+squad/VO_Gabriel_LoganShootsWall_2_Filtered_p1	squad/VO_Gabriel_LoganShootsWall_2_Filtered_p0	approved	Gabriel	Wow. That wall won't bother you again.	
+squad/VO_Gabriel_LostContact_1_Filtered_p0	squad/VO_Gabriel_LostContact_1_Filtered_p0	approved	Gabriel	Lost contact.	
+squad/VO_Gabriel_LostContact_1_Filtered_p1	squad/VO_Gabriel_LostContact_1_Filtered_p0	approved	Gabriel	Lost contact.	
+squad/VO_Gabriel_LostContact_2_Filtered_p0	squad/VO_Gabriel_LostContact_2_Filtered_p0	approved	Gabriel	No contact, no contact.	
+squad/VO_Gabriel_LostContact_2_Filtered_p1	squad/VO_Gabriel_LostContact_2_Filtered_p0	approved	Gabriel	No contact, no contact.	
+squad/VO_Gabriel_MateWarning1_1_Filtered_p0	squad/VO_Gabriel_MateWarning1_1_Filtered_p0	approved	Gabriel	So you're just gonna let him die?	
+squad/VO_Gabriel_MateWarning1_1_Filtered_p1	squad/VO_Gabriel_MateWarning1_1_Filtered_p0	approved	Gabriel	So you're just gonna let him die?	
+squad/VO_Gabriel_MateWarning1_2_Filtered_p0	squad/VO_Gabriel_MateWarning1_2_Filtered_p0	approved	Gabriel	He's bleeding something fierce. Help him!	
+squad/VO_Gabriel_MateWarning1_2_Filtered_p1	squad/VO_Gabriel_MateWarning1_2_Filtered_p0	approved	Gabriel	He's bleeding something fierce. Help him!	
+squad/VO_Gabriel_MateWarning2_1_Filtered_p0	squad/VO_Gabriel_MateWarning2_1_Filtered_p0	approved	Gabriel	Hey, you gonna help him or what?	
+squad/VO_Gabriel_MateWarning2_1_Filtered_p1	squad/VO_Gabriel_MateWarning2_1_Filtered_p0	approved	Gabriel	Hey, you gonna help him or what?	
+squad/VO_Gabriel_MateWarning2_2_Filtered_p0	squad/VO_Gabriel_MateWarning2_2_Filtered_p0	approved	Gabriel	Christ, save him. Do something.	
+squad/VO_Gabriel_MateWarning2_2_Filtered_p1	squad/VO_Gabriel_MateWarning2_2_Filtered_p0	approved	Gabriel	Christ, save him. Do something.	
+squad/VO_Gabriel_MissionFail_1_Filtered_p0	squad/VO_Gabriel_MissionFail_1_Filtered_p0	approved	Gabriel	He's gone!	
+squad/VO_Gabriel_MissionFail_1_Filtered_p1	squad/VO_Gabriel_MissionFail_1_Filtered_p0	approved	Gabriel	He's gone!	
+squad/VO_Gabriel_MissionFail_2_Filtered_p0	squad/VO_Gabriel_MissionFail_2_Filtered_p0	approved	Gabriel	What the fuck? He's dead!	
+squad/VO_Gabriel_MissionFail_2_Filtered_p1	squad/VO_Gabriel_MissionFail_2_Filtered_p0	approved	Gabriel	What the fuck? He's dead!	
+squad/VO_Gabriel_Move_1_Filtered_p0	squad/VO_Gabriel_Move_1_Filtered_p0	approved	Gabriel	Moving.	
+squad/VO_Gabriel_Move_1_Filtered_p1	squad/VO_Gabriel_Move_1_Filtered_p0	approved	Gabriel	Moving.	
+squad/VO_Gabriel_Move_2_Filtered_p0	squad/VO_Gabriel_Move_2_Filtered_p0	approved	Gabriel	Going.	
+squad/VO_Gabriel_Move_2_Filtered_p1	squad/VO_Gabriel_Move_2_Filtered_p0	approved	Gabriel	Going.	
+squad/VO_Gabriel_MoveInPosition_1_Filtered_p0	squad/VO_Gabriel_MoveInPosition_1_Filtered_p0	approved	Gabriel	In position.	
+squad/VO_Gabriel_MoveInPosition_1_Filtered_p1	squad/VO_Gabriel_MoveInPosition_1_Filtered_p0	approved	Gabriel	In position.	
+squad/VO_Gabriel_PraiseGrenade_1_Filtered_p0	squad/VO_Gabriel_PraiseGrenade_1_Filtered_p0	approved	Gabriel	That was ugly.	
+squad/VO_Gabriel_PraiseGrenade_1_Filtered_p1	squad/VO_Gabriel_PraiseGrenade_1_Filtered_p0	approved	Gabriel	That was ugly.	
+squad/VO_Gabriel_PraiseGrenade_2_Filtered_p0	squad/VO_Gabriel_PraiseGrenade_2_Filtered_p0	approved	Gabriel	Christ, what a mess.	
+squad/VO_Gabriel_PraiseGrenade_2_Filtered_p1	squad/VO_Gabriel_PraiseGrenade_2_Filtered_p0	approved	Gabriel	Christ, what a mess.	
+squad/VO_Gabriel_PraiseShot1_1_Filtered_p0	squad/VO_Gabriel_PraiseShot1_1_Filtered_p0	approved	Gabriel	Booyah!	
+squad/VO_Gabriel_PraiseShot1_1_Filtered_p1	squad/VO_Gabriel_PraiseShot1_1_Filtered_p0	approved	Gabriel	Booyah!	
+squad/VO_Gabriel_PraiseShot2_1_Filtered_p0	squad/VO_Gabriel_PraiseShot2_1_Filtered_p0	approved	Gabriel	Good shooting.	
+squad/VO_Gabriel_PraiseShot2_1_Filtered_p1	squad/VO_Gabriel_PraiseShot2_1_Filtered_p0	approved	Gabriel	Good shooting.	
+squad/VO_Gabriel_Regroup_2_Filtered_p0	squad/VO_Gabriel_Regroup_2_Filtered_p0	approved	Gabriel	Regrouping.	
+squad/VO_Gabriel_Regroup_2_Filtered_p1	squad/VO_Gabriel_Regroup_2_Filtered_p0	approved	Gabriel	Regrouping.	
+squad/VO_Gabriel_Regroup_4_Filtered_p0	squad/VO_Gabriel_Regroup_4_Filtered_p0	approved	Gabriel	Inbound.	
+squad/VO_Gabriel_Regroup_4_Filtered_p1	squad/VO_Gabriel_Regroup_4_Filtered_p0	approved	Gabriel	Inbound.	
+squad/VO_Gabriel_Regrouped_1_Filtered_p0	squad/VO_Gabriel_Regrouped_1_Filtered_p0	approved	Gabriel	With you.	
+squad/VO_Gabriel_Regrouped_1_Filtered_p1	squad/VO_Gabriel_Regrouped_1_Filtered_p0	approved	Gabriel	With you.	
+squad/VO_Gabriel_Regrouped_2_Filtered_p0	squad/VO_Gabriel_Regrouped_2_Filtered_p0	approved	Gabriel	On you.	
+squad/VO_Gabriel_Regrouped_2_Filtered_p1	squad/VO_Gabriel_Regrouped_2_Filtered_p0	approved	Gabriel	On you.	
+squad/VO_Gabriel_RegroupFollow_1_Filtered_p0	squad/VO_Gabriel_RegroupFollow_1_Filtered_p0	approved	Gabriel	Following.	
+squad/VO_Gabriel_RegroupFollow_1_Filtered_p1	squad/VO_Gabriel_RegroupFollow_1_Filtered_p0	approved	Gabriel	Following.	
+squad/VO_Gabriel_RoomClear_1_Filtered_p0	squad/VO_Gabriel_RoomClear_1_Filtered_p0	approved	Gabriel	Clear.	
+squad/VO_Gabriel_RoomClear_1_Filtered_p1	squad/VO_Gabriel_RoomClear_1_Filtered_p0	approved	Gabriel	Clear.	
+squad/VO_Gabriel_RopeClimbDown_1_Filtered_p0	squad/VO_Gabriel_RopeClimbDown_1_Filtered_p0	approved	Gabriel	Heading down.	
+squad/VO_Gabriel_RopeClimbDown_1_Filtered_p1	squad/VO_Gabriel_RopeClimbDown_1_Filtered_p0	approved	Gabriel	Heading down.	
+squad/VO_Gabriel_RopeClimbUp_1_Filtered_p0	squad/VO_Gabriel_RopeClimbUp_1_Filtered_p0	approved	Gabriel	Climbing.	
+squad/VO_Gabriel_RopeClimbUp_1_Filtered_p1	squad/VO_Gabriel_RopeClimbUp_1_Filtered_p0	approved	Gabriel	Climbing.	
+squad/VO_Gabriel_RopeUseReady_1_Filtered_p0	squad/VO_Gabriel_RopeUseReady_1_Filtered_p0	approved	Gabriel	In position.	
+squad/VO_Gabriel_RopeUseReady_1_Filtered_p1	squad/VO_Gabriel_RopeUseReady_1_Filtered_p0	approved	Gabriel	In position.	
+squad/VO_Gabriel_RopeUseReady_2_Filtered_p0	squad/VO_Gabriel_RopeUseReady_2_Filtered_p0	approved	Gabriel	Got you covered.	
+squad/VO_Gabriel_RopeUseReady_2_Filtered_p1	squad/VO_Gabriel_RopeUseReady_2_Filtered_p0	approved	Gabriel	Got you covered.	
+squad/VO_Gabriel_SmokeAmmoLow_1_Filtered_p0	squad/VO_Gabriel_SmokeAmmoLow_1_Filtered_p0	approved	Gabriel	Almost dry here.	
+squad/VO_Gabriel_SmokeAmmoLow_1_Filtered_p1	squad/VO_Gabriel_SmokeAmmoLow_1_Filtered_p0	approved	Gabriel	Almost dry here.	
+squad/VO_Gabriel_SmokeAmmoLow_2_Filtered_p0	squad/VO_Gabriel_SmokeAmmoLow_2_Filtered_p0	approved	Gabriel	Need ammo soon.	
+squad/VO_Gabriel_SmokeAmmoLow_2_Filtered_p1	squad/VO_Gabriel_SmokeAmmoLow_2_Filtered_p0	approved	Gabriel	Need ammo soon.	
+squad/VO_Gabriel_SmokeAmmoLow_3_Filtered_p0	squad/VO_Gabriel_SmokeAmmoLow_3_Filtered_p0	approved	Gabriel	Shit! Almost out of rounds.	
+squad/VO_Gabriel_SmokeAmmoLow_3_Filtered_p1	squad/VO_Gabriel_SmokeAmmoLow_3_Filtered_p0	approved	Gabriel	Shit! Almost out of rounds.	
+squad/VO_Gabriel_SmokeOrder_1_Filtered_p0	squad/VO_Gabriel_SmokeOrder_1_Filtered_p0	approved	Gabriel	Smoke out.	
+squad/VO_Gabriel_SmokeOrder_1_Filtered_p1	squad/VO_Gabriel_SmokeOrder_1_Filtered_p0	approved	Gabriel	Smoke out.	
+squad/VO_Gabriel_SpotElite_1_Filtered_p0	squad/VO_Gabriel_SpotElite_1_Filtered_p0	approved	Gabriel	We got spec ops!	
+squad/VO_Gabriel_SpotElite_1_Filtered_p1	squad/VO_Gabriel_SpotElite_1_Filtered_p0	approved	Gabriel	We got spec ops!	
+squad/VO_Gabriel_SpotGrunt_1_Filtered_p0	squad/VO_Gabriel_SpotGrunt_1_Filtered_p0	approved	Gabriel	Tango spotted.	
+squad/VO_Gabriel_SpotGrunt_1_Filtered_p1	squad/VO_Gabriel_SpotGrunt_1_Filtered_p0	approved	Gabriel	Tango spotted.	
+squad/VO_Gabriel_SpotRabble_1_Filtered_p0	squad/VO_Gabriel_SpotRabble_1_Filtered_p0	approved	Gabriel	Tangos.	
+squad/VO_Gabriel_SpotRabble_1_Filtered_p1	squad/VO_Gabriel_SpotRabble_1_Filtered_p0	approved	Gabriel	Tangos.	
+squad/VO_Gabriel_SpotRear_1_Filtered_p0	squad/VO_Gabriel_SpotRear_1_Filtered_p0	approved	Gabriel	Tango rear.	
+squad/VO_Gabriel_SpotRear_1_Filtered_p1	squad/VO_Gabriel_SpotRear_1_Filtered_p0	approved	Gabriel	Tango rear.	
+squad/VO_Gabriel_SpotRear_2_Filtered_p0	squad/VO_Gabriel_SpotRear_2_Filtered_p0	approved	Gabriel	Behind us.	
+squad/VO_Gabriel_SpotRear_2_Filtered_p1	squad/VO_Gabriel_SpotRear_2_Filtered_p0	approved	Gabriel	Behind us.	
+squad/VO_Gabriel_SpotSniper_1_Filtered_p0	squad/VO_Gabriel_SpotSniper_1_Filtered_p0	approved	Gabriel	Sniper.	
+squad/VO_Gabriel_SpotSniper_1_Filtered_p1	squad/VO_Gabriel_SpotSniper_1_Filtered_p0	approved	Gabriel	Sniper.	
+squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	approved	Gabriel	Contact Tango.	
+squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p1	squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	approved	Gabriel	Contact Tango.	
+squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	approved	Gabriel	Engaging Tango.	
+squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p1	squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	approved	Gabriel	Engaging Tango.	
+squad/VO_Gabriel_Struggling_5_Filtered	squad/VO_Gabriel_Struggling_5_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Struggling_6_Filtered	squad/VO_Gabriel_Struggling_6_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Struggling_47	squad/VO_Gabriel_Struggling_47	wordless	Gabriel		
+squad/VO_Gabriel_Struggling_55	squad/VO_Gabriel_Struggling_55	wordless	Gabriel		
+squad/VO_Gabriel_TakeCover_1_Filtered_p0	squad/VO_Gabriel_TakeCover_1_Filtered_p0	approved	Gabriel	Taking cover.	
+squad/VO_Gabriel_TakeCover_1_Filtered_p1	squad/VO_Gabriel_TakeCover_1_Filtered_p0	approved	Gabriel	Taking cover.	
+squad/VO_Gabriel_TakingFire_1_Filtered_p0	squad/VO_Gabriel_TakingFire_1_Filtered_p0	approved	Gabriel	Under fire.	
+squad/VO_Gabriel_TakingFire_1_Filtered_p1	squad/VO_Gabriel_TakingFire_1_Filtered_p0	approved	Gabriel	Under fire.	
+squad/VO_Gabriel_TakingFire_2_Filtered_p0	squad/VO_Gabriel_TakingFire_2_Filtered_p0	approved	Gabriel	Taking fire!	
+squad/VO_Gabriel_TakingFire_2_Filtered_p1	squad/VO_Gabriel_TakingFire_2_Filtered_p0	approved	Gabriel	Taking fire!	
+squad/VO_Gabriel_TangoKilled_1_Filtered_p0	squad/VO_Gabriel_TangoKilled_1_Filtered_p0	approved	Gabriel	Tango down.	
+squad/VO_Gabriel_TangoKilled_1_Filtered_p1	squad/VO_Gabriel_TangoKilled_1_Filtered_p0	approved	Gabriel	Tango down.	
+squad/VO_Gabriel_TangoKilled_2_Filtered_p0	squad/VO_Gabriel_TangoKilled_2_Filtered_p0	approved	Gabriel	Threat neutralized.	
+squad/VO_Gabriel_TangoKilled_2_Filtered_p1	squad/VO_Gabriel_TangoKilled_2_Filtered_p0	approved	Gabriel	Threat neutralized.	
+squad/VO_Gabriel_TangoKilled_3_Filtered_p0	squad/VO_Gabriel_TangoKilled_3_Filtered_p0	approved	Gabriel	Tango neutralized.	
+squad/VO_Gabriel_TangoKilled_3_Filtered_p1	squad/VO_Gabriel_TangoKilled_3_Filtered_p0	approved	Gabriel	Tango neutralized.	
+squad/VO_Gabriel_TangoKilled_4_Filtered_p0	squad/VO_Gabriel_TangoKilled_4_Filtered_p0	approved	Gabriel	Hostile down.	
+squad/VO_Gabriel_TangoKilled_4_Filtered_p1	squad/VO_Gabriel_TangoKilled_4_Filtered_p0	approved	Gabriel	Hostile down.	
+squad/VO_Gabriel_TangoKilled_5_Filtered_p0	squad/VO_Gabriel_TangoKilled_5_Filtered_p0	approved	Gabriel	Hostile eliminated.	
+squad/VO_Gabriel_TangoKilled_5_Filtered_p1	squad/VO_Gabriel_TangoKilled_5_Filtered_p0	approved	Gabriel	Hostile eliminated.	
+squad/VO_Gabriel_TangoKilled_6_Filtered_p0	squad/VO_Gabriel_TangoKilled_6_Filtered_p0	approved	Gabriel	Threat eliminated.	
+squad/VO_Gabriel_TangoKilled_6_Filtered_p1	squad/VO_Gabriel_TangoKilled_6_Filtered_p0	approved	Gabriel	Threat eliminated.	
+squad/VO_Gabriel_TangoKilled_7_Filtered_p0	squad/VO_Gabriel_TangoKilled_7_Filtered_p0	approved	Gabriel	Got him.	
+squad/VO_Gabriel_TangoKilled_7_Filtered_p1	squad/VO_Gabriel_TangoKilled_7_Filtered_p0	approved	Gabriel	Got him.	
+squad/VO_Gabriel_TangoKilled_8_Filtered_p0	squad/VO_Gabriel_TangoKilled_8_Filtered_p0	approved	Gabriel	That must have hurt.	
+squad/VO_Gabriel_TangoKilled_8_Filtered_p1	squad/VO_Gabriel_TangoKilled_8_Filtered_p0	approved	Gabriel	That must have hurt.	
+squad/VO_Gabriel_TangoKilled_9_Filtered_p0	squad/VO_Gabriel_TangoKilled_9_Filtered_p0	approved	Gabriel	Enemy down.	
+squad/VO_Gabriel_TangoKilled_9_Filtered_p1	squad/VO_Gabriel_TangoKilled_9_Filtered_p0	approved	Gabriel	Enemy down.	
+squad/VO_Gabriel_TangoKilled_10_Filtered_p0	squad/VO_Gabriel_TangoKilled_10_Filtered_p0	approved	Gabriel	Who's the man?	
+squad/VO_Gabriel_TangoKilled_10_Filtered_p1	squad/VO_Gabriel_TangoKilled_10_Filtered_p0	approved	Gabriel	Who's the man?	
+squad/VO_Gabriel_TangoKilled_11_Filtered_p0	squad/VO_Gabriel_TangoKilled_11_Filtered_p0	approved	Gabriel	Booyah, baby.	
+squad/VO_Gabriel_TangoKilled_11_Filtered_p1	squad/VO_Gabriel_TangoKilled_11_Filtered_p0	approved	Gabriel	Booyah, baby.	
+squad/VO_Gabriel_WeaponNoAmmo_1_Filtered_p0	squad/VO_Gabriel_WeaponNoAmmo_1_Filtered_p0	approved	Gabriel	I'm empty.	Not Gabriel's actor, this may be a placeholder line.
+squad/VO_Gabriel_WeaponNoAmmo_1_Filtered_p1	squad/VO_Gabriel_WeaponNoAmmo_1_Filtered_p0	approved	Gabriel	I'm empty.	Not Gabriel's actor, this may be a placeholder line.
+squad/VO_Gabriel_WeaponNoAmmo_2_Filtered_p0	squad/VO_Gabriel_WeaponNoAmmo_2_Filtered_p0	approved	Gabriel	I need ammo.	
+squad/VO_Gabriel_WeaponNoAmmo_2_Filtered_p1	squad/VO_Gabriel_WeaponNoAmmo_2_Filtered_p0	approved	Gabriel	I need ammo.	
+squad/VO_Gabriel_WeaponNoAmmo_3_Filtered_p0	squad/VO_Gabriel_WeaponNoAmmo_3_Filtered_p0	approved	Gabriel	Weapons dry!	
+squad/VO_Gabriel_WeaponNoAmmo_3_Filtered_p1	squad/VO_Gabriel_WeaponNoAmmo_3_Filtered_p0	approved	Gabriel	Weapons dry!	
+squad/VO_Gabriel_WeaponNoBreach_1_Filtered_p0	squad/VO_Gabriel_WeaponNoBreach_1_Filtered_p0	approved	Gabriel	Out of charges.	
+squad/VO_Gabriel_WeaponNoBreach_1_Filtered_p1	squad/VO_Gabriel_WeaponNoBreach_1_Filtered_p0	approved	Gabriel	Out of charges.	
+squad/VO_Gabriel_WeaponNoBreach_2_Filtered_p0	squad/VO_Gabriel_WeaponNoBreach_2_Filtered_p0	approved	Gabriel	Bingo on charges.	
+squad/VO_Gabriel_WeaponNoBreach_2_Filtered_p1	squad/VO_Gabriel_WeaponNoBreach_2_Filtered_p0	approved	Gabriel	Bingo on charges.	
+squad/VO_Gabriel_WeaponNoFlash_1_Filtered_p0	squad/VO_Gabriel_WeaponNoFlash_1_Filtered_p0	approved	Gabriel	Out of flashes.	
+squad/VO_Gabriel_WeaponNoFlash_1_Filtered_p1	squad/VO_Gabriel_WeaponNoFlash_1_Filtered_p0	approved	Gabriel	Out of flashes.	
+squad/VO_Gabriel_WeaponNoFlash_2_Filtered_p0	squad/VO_Gabriel_WeaponNoFlash_2_Filtered_p0	approved	Gabriel	Bingo on flashes.	
+squad/VO_Gabriel_WeaponNoFlash_2_Filtered_p1	squad/VO_Gabriel_WeaponNoFlash_2_Filtered_p0	approved	Gabriel	Bingo on flashes.	
+squad/VO_Gabriel_WeaponNoFrag_1_Filtered_p0	squad/VO_Gabriel_WeaponNoFrag_1_Filtered_p0	approved	Gabriel	Out of frags.	
+squad/VO_Gabriel_WeaponNoFrag_1_Filtered_p1	squad/VO_Gabriel_WeaponNoFrag_1_Filtered_p0	approved	Gabriel	Out of frags.	
+squad/VO_Gabriel_WeaponNoFrag_2_Filtered_p0	squad/VO_Gabriel_WeaponNoFrag_2_Filtered_p0	approved	Gabriel	Bingo on frags.	
+squad/VO_Gabriel_WeaponNoFrag_2_Filtered_p1	squad/VO_Gabriel_WeaponNoFrag_2_Filtered_p0	approved	Gabriel	Bingo on frags.	
+squad/VO_Gabriel_Window_1_Filtered_p0	squad/VO_Gabriel_Window_1_Filtered_p0	approved	Gabriel	I'm right at the window.	
+squad/VO_Gabriel_Window_1_Filtered_p1	squad/VO_Gabriel_Window_1_Filtered_p0	approved	Gabriel	I'm right at the window.	
+squad/VO_Gabriel_WindowClimbed_1_Filtered_p0	squad/VO_Gabriel_WindowClimbed_1_Filtered_p0	approved	Gabriel	I'm right above the window.	
+squad/VO_Gabriel_WindowClimbed_1_Filtered_p1	squad/VO_Gabriel_WindowClimbed_1_Filtered_p0	approved	Gabriel	I'm right above the window.	
+squad/VO_Gabriel_WindowClimbUp_1_Filtered_p0	squad/VO_Gabriel_WindowClimbUp_1_Filtered_p0	approved	Gabriel	In position up top.	
+squad/VO_Gabriel_WindowClimbUp_1_Filtered_p1	squad/VO_Gabriel_WindowClimbUp_1_Filtered_p0	approved	Gabriel	In position up top.	
+squad/VO_Gabriel_WindowUnder_1_Filtered_p0	squad/VO_Gabriel_WindowUnder_1_Filtered_p0	approved	Gabriel	I'm right under the window.	
+squad/VO_Gabriel_WindowUnder_1_Filtered_p1	squad/VO_Gabriel_WindowUnder_1_Filtered_p0	approved	Gabriel	I'm right under the window.	
+squad/VO_Gabriel_WoundedGunfire_1_Filtered	squad/VO_Gabriel_WoundedGunfire_1_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_2_Filtered	squad/VO_Gabriel_WoundedGunfire_2_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_3_Filtered	squad/VO_Gabriel_WoundedGunfire_3_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_15	squad/VO_Gabriel_WoundedGunfire_15	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_23	squad/VO_Gabriel_WoundedGunfire_23	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_31	squad/VO_Gabriel_WoundedGunfire_31	wordless	Gabriel		
+squad/VO_Jung_Advance_1_Filtered_p0	squad/VO_Jung_Advance_1_Filtered_p0	approved	Jung	Moving.	
+squad/VO_Jung_Advance_1_Filtered_p1	squad/VO_Jung_Advance_1_Filtered_p0	approved	Jung	Moving.	
+squad/VO_Jung_Ambush_1_Filtered_p0	squad/VO_Jung_Ambush_1_Filtered_p0	approved	Jung	It's an ambush!	
+squad/VO_Jung_Ambush_1_Filtered_p1	squad/VO_Jung_Ambush_1_Filtered_p0	approved	Jung	It's an ambush!	
+squad/VO_Jung_Ambush_2_Filtered_p0	squad/VO_Jung_Ambush_2_Filtered_p0	approved	Jung	Ambush!	
+squad/VO_Jung_Ambush_2_Filtered_p1	squad/VO_Jung_Ambush_2_Filtered_p0	approved	Jung	Ambush!	
+squad/VO_Jung_Blinded_1_Filtered	squad/VO_Jung_Blinded_1_Filtered	wordless	Jung		
+squad/VO_Jung_Blinded_2_Filtered	squad/VO_Jung_Blinded_2_Filtered	wordless	Jung		
+squad/VO_Jung_Blinded_3_Filtered	squad/VO_Jung_Blinded_3_Filtered	wordless	Jung		
+squad/VO_Jung_Blinded_15	squad/VO_Jung_Blinded_15	wordless	Jung		
+squad/VO_Jung_Blinded_23	squad/VO_Jung_Blinded_23	wordless	Jung		
+squad/VO_Jung_Blinded_31	squad/VO_Jung_Blinded_31	wordless	Jung		
+squad/VO_Jung_Burn_1_Filtered	squad/VO_Jung_Burn_1_Filtered	wordless	Jung		
+squad/VO_Jung_Burn_2_Filtered	squad/VO_Jung_Burn_2_Filtered	wordless	Jung		
+squad/VO_Jung_Burn_3_Filtered	squad/VO_Jung_Burn_3_Filtered	wordless	Jung		
+squad/VO_Jung_Burn_15	squad/VO_Jung_Burn_15	wordless	Jung		
+squad/VO_Jung_Burn_23	squad/VO_Jung_Burn_23	wordless	Jung		
+squad/VO_Jung_Burn_31	squad/VO_Jung_Burn_31	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_1_Filtered	squad/VO_Jung_CaughtInExplosion_1_Filtered	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_2_Filtered	squad/VO_Jung_CaughtInExplosion_2_Filtered	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_3_Filtered	squad/VO_Jung_CaughtInExplosion_3_Filtered	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_15	squad/VO_Jung_CaughtInExplosion_15	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_23	squad/VO_Jung_CaughtInExplosion_23	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_31	squad/VO_Jung_CaughtInExplosion_31	wordless	Jung		
+squad/VO_Jung_ChopperFastRope_1_Filtered_p0	squad/VO_Jung_ChopperFastRope_1_Filtered_p0	approved	Jung	This is it, Bishop. Back in action.	Doesn't sound like Jung, may be placeholder
+squad/VO_Jung_ChopperFastRope_2_Filtered_p0	squad/VO_Jung_ChopperFastRope_2_Filtered_p0	approved	Jung	Right behind you, Bishop!	
+squad/VO_Jung_ChopperFastRope_3_Filtered_p0	squad/VO_Jung_ChopperFastRope_3_Filtered_p0	approved	Jung	Down the rope, Bishop. We're waiting.	
+squad/VO_Jung_CivieShoot_Warning1_1_Filtered_p0	squad/VO_Jung_CivieShoot_Warning1_1_Filtered_p0	approved	Jung	Watch your fire!	
+squad/VO_Jung_CivieShoot_Warning1_1_Filtered_p1	squad/VO_Jung_CivieShoot_Warning1_1_Filtered_p0	approved	Jung	Watch your fire!	
+squad/VO_Jung_CivieShoot_Warning1_2_Filtered_p0	squad/VO_Jung_CivieShoot_Warning1_2_Filtered_p0	approved	Jung	Friendlies! Friendlies!	
+squad/VO_Jung_CivieShoot_Warning1_2_Filtered_p1	squad/VO_Jung_CivieShoot_Warning1_2_Filtered_p0	approved	Jung	Friendlies! Friendlies!	
+squad/VO_Jung_CivieShoot_Warning1_3_Filtered_p0	squad/VO_Jung_CivieShoot_Warning1_3_Filtered_p0	approved	Jung	You are hitting civilians!	
+squad/VO_Jung_CivieShoot_Warning1_3_Filtered_p1	squad/VO_Jung_CivieShoot_Warning1_3_Filtered_p0	approved	Jung	You are hitting civilians!	
+squad/VO_Jung_CivieShoot_Warning2_1_Filtered_p0	squad/VO_Jung_CivieShoot_Warning2_1_Filtered_p0	approved	Jung	You have one more chance.	
+squad/VO_Jung_CivieShoot_Warning2_1_Filtered_p1	squad/VO_Jung_CivieShoot_Warning2_1_Filtered_p0	approved	Jung	You have one more chance.	
+squad/VO_Jung_CivieShoot_Warning2_2_Filtered_p0	squad/VO_Jung_CivieShoot_Warning2_2_Filtered_p0	approved	Jung	You just killed another civilian!	
+squad/VO_Jung_CivieShoot_Warning2_2_Filtered_p1	squad/VO_Jung_CivieShoot_Warning2_2_Filtered_p0	approved	Jung	You just killed another civilian!	
+squad/VO_Jung_CivieShoot_Warning2_3_Filtered_p0	squad/VO_Jung_CivieShoot_Warning2_3_Filtered_p0	approved	Jung	This is your last chance.	
+squad/VO_Jung_CivieShoot_Warning2_3_Filtered_p1	squad/VO_Jung_CivieShoot_Warning2_3_Filtered_p0	approved	Jung	This is your last chance.	
+squad/VO_Jung_CivieShoot_Warning3_1_Filtered_p0	squad/VO_Jung_CivieShoot_Warning3_1_Filtered_p0	approved	Jung	You are relieved of command.	
+squad/VO_Jung_CivieShoot_Warning3_1_Filtered_p1	squad/VO_Jung_CivieShoot_Warning3_1_Filtered_p0	approved	Jung	You are relieved of command.	
+squad/VO_Jung_CivieShoot_Warning3_2_Filtered_p0	squad/VO_Jung_CivieShoot_Warning3_2_Filtered_p0	approved	Jung	Sharon, Bishop is no longer fit to command.	
+squad/VO_Jung_CivilianSpotted_1_Filtered_p0	squad/VO_Jung_CivilianSpotted_1_Filtered_p0	approved	Jung	I see civilians.	
+squad/VO_Jung_CivilianSpotted_1_Filtered_p1	squad/VO_Jung_CivilianSpotted_1_Filtered_p0	approved	Jung	I see civilians.	
+squad/VO_Jung_CivilianSpotted_2_Filtered_p0	squad/VO_Jung_CivilianSpotted_2_Filtered_p0	approved	Jung	We have civilians.	
+squad/VO_Jung_CivilianSpotted_2_Filtered_p1	squad/VO_Jung_CivilianSpotted_2_Filtered_p0	approved	Jung	We have civilians.	
+squad/VO_Jung_DefensiveToOffensive_1_Filtered_p0	squad/VO_Jung_DefensiveToOffensive_1_Filtered_p0	approved	Jung	Go, go!	
+squad/VO_Jung_DefensiveToOffensive_1_Filtered_p1	squad/VO_Jung_DefensiveToOffensive_1_Filtered_p0	approved	Jung	Go, go!	
+squad/VO_Jung_DefensiveToOffensive_2_Filtered_p0	squad/VO_Jung_DefensiveToOffensive_2_Filtered_p0	approved	Jung	Take them down!	
+squad/VO_Jung_DefensiveToOffensive_2_Filtered_p1	squad/VO_Jung_DefensiveToOffensive_2_Filtered_p0	approved	Jung	Take them down!	
+squad/VO_Jung_DefensiveToOffensive_3_Filtered_p0	squad/VO_Jung_DefensiveToOffensive_3_Filtered_p0	approved	Jung	We have them.	
+squad/VO_Jung_DefensiveToOffensive_3_Filtered_p1	squad/VO_Jung_DefensiveToOffensive_3_Filtered_p0	approved	Jung	We have them.	
+squad/VO_Jung_DoorFlashClear_1_Filtered_p0	squad/VO_Jung_DoorFlashClear_1_Filtered_p0	approved	Jung	Flash and clear. Understood.	
+squad/VO_Jung_DoorFlashClear_1_Filtered_p1	squad/VO_Jung_DoorFlashClear_1_Filtered_p0	approved	Jung	Flash and clear. Understood.	
+squad/VO_Jung_DoorFragClear_1_Filtered_p0	squad/VO_Jung_DoorFragClear_1_Filtered_p0	approved	Jung	Frag and clear. Understood.	
+squad/VO_Jung_DoorFragClear_1_Filtered_p1	squad/VO_Jung_DoorFragClear_1_Filtered_p0	approved	Jung	Frag and clear. Understood.	
+squad/VO_Jung_DoorGasClear_1_Filtered_p0	squad/VO_Jung_DoorGasClear_1_Filtered_p0	approved	Jung	Gas and clear. Understood.	gas grenade again; probably a cut weapon
+squad/VO_Jung_DoorGasClear_1_Filtered_p1	squad/VO_Jung_DoorGasClear_1_Filtered_p0	approved	Jung	Gas and clear. Understood.	gas grenade again; probably a cut weapon
+squad/VO_Jung_DoorOpenClear_1_Filtered_p0	squad/VO_Jung_DoorOpenClear_1_Filtered_p0	approved	Jung	Open and clear. Understood.	
+squad/VO_Jung_DoorOpenClear_1_Filtered_p1	squad/VO_Jung_DoorOpenClear_1_Filtered_p0	approved	Jung	Open and clear. Understood.	
+squad/VO_Jung_DoorSmokeClear_1_Filtered_p0	squad/VO_Jung_DoorSmokeClear_1_Filtered_p0	approved	Jung	Smoke and clear. Understood.	
+squad/VO_Jung_DoorSmokeClear_1_Filtered_p1	squad/VO_Jung_DoorSmokeClear_1_Filtered_p0	approved	Jung	Smoke and clear. Understood.	
+squad/VO_Jung_DoorStack_1_Filtered_p0	squad/VO_Jung_DoorStack_1_Filtered_p0	approved	Jung	Stacking.	
+squad/VO_Jung_DoorStack_1_Filtered_p1	squad/VO_Jung_DoorStack_1_Filtered_p0	approved	Jung	Stacking.	
+squad/VO_Jung_Dying_6_Filtered	squad/VO_Jung_Dying_6_Filtered	wordless	Jung		
+squad/VO_Jung_Dying_7_Filtered	squad/VO_Jung_Dying_7_Filtered	wordless	Jung		
+squad/VO_Jung_Dying_8_Filtered	squad/VO_Jung_Dying_8_Filtered	wordless	Jung		
+squad/VO_Jung_Dying_9_Filtered	squad/VO_Jung_Dying_9_Filtered	wordless	Jung		
+squad/VO_Jung_Dying_10_Filtered	squad/VO_Jung_Dying_10_Filtered	wordless	Jung		
+squad/VO_Jung_Dying_55	squad/VO_Jung_Dying_55	wordless	Jung		
+squad/VO_Jung_Dying_63	squad/VO_Jung_Dying_63	wordless	Jung		
+squad/VO_Jung_Dying_71	squad/VO_Jung_Dying_71	wordless	Jung		
+squad/VO_Jung_Dying_79	squad/VO_Jung_Dying_79	wordless	Jung		
+squad/VO_Jung_Dying_87	squad/VO_Jung_Dying_87	wordless	Jung		
+squad/VO_Jung_EnemyFlanked_1_Filtered_p0	squad/VO_Jung_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us!	
+squad/VO_Jung_EnemyFlanked_1_Filtered_p1	squad/VO_Jung_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us!	
+squad/VO_Jung_EnemyFlanked_2_Filtered_p0	squad/VO_Jung_EnemyFlanked_2_Filtered_p0	approved	Jung	We're being flanked.	
+squad/VO_Jung_EnemyFlanked_2_Filtered_p1	squad/VO_Jung_EnemyFlanked_2_Filtered_p0	approved	Jung	We're being flanked.	
+squad/VO_Jung_EnemyGas_1_Filtered_p0	squad/VO_Jung_EnemyGas_1_Filtered_p0	approved	Jung	Gas, gas, gas!	
+squad/VO_Jung_EnemyGas_1_Filtered_p1	squad/VO_Jung_EnemyGas_1_Filtered_p0	approved	Jung	Gas, gas, gas!	
+squad/VO_Jung_EnemyGrenade_1_Filtered_p0	squad/VO_Jung_EnemyGrenade_1_Filtered_p0	approved	Jung	Grenade!	
+squad/VO_Jung_EnemyGrenade_1_Filtered_p1	squad/VO_Jung_EnemyGrenade_1_Filtered_p0	approved	Jung	Grenade!	
+squad/VO_Jung_EngageRear_1_Filtered_p0	squad/VO_Jung_EngageRear_1_Filtered_p0	approved	Jung	Contact! Rear!	
+squad/VO_Jung_EngageRear_1_Filtered_p1	squad/VO_Jung_EngageRear_1_Filtered_p0	approved	Jung	Contact! Rear!	
+squad/VO_Jung_EngageRear_2_Filtered_p0	squad/VO_Jung_EngageRear_2_Filtered_p0	approved	Jung	Engaging rear!	
+squad/VO_Jung_EngageRear_2_Filtered_p1	squad/VO_Jung_EngageRear_2_Filtered_p0	approved	Jung	Engaging rear!	
+squad/VO_Jung_FlashAttack_1_Filtered_p0	squad/VO_Jung_FlashAttack_1_Filtered_p0	approved	Jung	Flash!	
+squad/VO_Jung_FlashAttack_1_Filtered_p1	squad/VO_Jung_FlashAttack_1_Filtered_p0	approved	Jung	Flash!	
+squad/VO_Jung_FlashOrder_1_Filtered_p0	squad/VO_Jung_FlashOrder_1_Filtered_p0	approved	Jung	Flash out.	
+squad/VO_Jung_FlashOrder_1_Filtered_p1	squad/VO_Jung_FlashOrder_1_Filtered_p0	approved	Jung	Flash out.	
+squad/VO_Jung_FragAmmoLow_1_Filtered_p0	squad/VO_Jung_FragAmmoLow_1_Filtered_p0	approved	Jung	Low on grenades.	
+squad/VO_Jung_FragAmmoLow_1_Filtered_p1	squad/VO_Jung_FragAmmoLow_1_Filtered_p0	approved	Jung	Low on grenades.	
+squad/VO_Jung_FragAmmoLow_2_Filtered_p0	squad/VO_Jung_FragAmmoLow_2_Filtered_p0	approved	Jung	Almost out of grenades.	
+squad/VO_Jung_FragAmmoLow_2_Filtered_p1	squad/VO_Jung_FragAmmoLow_2_Filtered_p0	approved	Jung	Almost out of grenades.	
+squad/VO_Jung_FragOrder_1_Filtered_p0	squad/VO_Jung_FragOrder_1_Filtered_p0	approved	Jung	Frag out.	
+squad/VO_Jung_FragOrder_1_Filtered_p1	squad/VO_Jung_FragOrder_1_Filtered_p0	approved	Jung	Frag out.	
+squad/VO_Jung_FriendlyFire_1_Filtered_p0	squad/VO_Jung_FriendlyFire_1_Filtered_p0	approved	Jung	Watch it.	
+squad/VO_Jung_FriendlyFire_1_Filtered_p1	squad/VO_Jung_FriendlyFire_1_Filtered_p0	approved	Jung	Watch it.	
+squad/VO_Jung_FriendlyFire_2_Filtered_p0	squad/VO_Jung_FriendlyFire_2_Filtered_p0	approved	Jung	Cease fire! Cease fire!	
+squad/VO_Jung_FriendlyFire_2_Filtered_p1	squad/VO_Jung_FriendlyFire_2_Filtered_p0	approved	Jung	Cease fire! Cease fire!	
+squad/VO_Jung_FriendlyFire_3_Filtered_p0	squad/VO_Jung_FriendlyFire_3_Filtered_p0	approved	Jung	Murphy, Murphy.	
+squad/VO_Jung_FriendlyFire_3_Filtered_p1	squad/VO_Jung_FriendlyFire_3_Filtered_p0	approved	Jung	Murphy, Murphy.	
+squad/VO_Jung_FriendlyKill_1_Filtered_p0	squad/VO_Jung_FriendlyKill_1_Filtered_p0	approved	Jung	Surrender your weapon.	
+squad/VO_Jung_FriendlyKill_1_Filtered_p1	squad/VO_Jung_FriendlyKill_1_Filtered_p0	approved	Jung	Surrender your weapon.	
+squad/VO_Jung_FriendlyKill_2_Filtered_p0	squad/VO_Jung_FriendlyKill_2_Filtered_p0	approved	Jung	Stand down! Stand down!	
+squad/VO_Jung_FriendlyKill_2_Filtered_p1	squad/VO_Jung_FriendlyKill_2_Filtered_p0	approved	Jung	Stand down! Stand down!	
+squad/VO_Jung_G_Advance_1_Filtered_p0	squad/VO_Jung_G_Advance_1_Filtered_p0	approved	Jung	Moving.	
+squad/VO_Jung_G_Advance_1_Filtered_p1	squad/VO_Jung_G_Advance_1_Filtered_p0	approved	Jung	Moving.	
+squad/VO_Jung_G_Ambush_1_Filtered_p0	squad/VO_Jung_G_Ambush_1_Filtered_p0	approved	Jung	It's an ambush!	
+squad/VO_Jung_G_Ambush_1_Filtered_p1	squad/VO_Jung_G_Ambush_1_Filtered_p0	approved	Jung	It's an ambush!	
+squad/VO_Jung_G_Ambush_2_Filtered_p0	squad/VO_Jung_G_Ambush_2_Filtered_p0	approved	Jung	Ambush!	
+squad/VO_Jung_G_Ambush_2_Filtered_p1	squad/VO_Jung_G_Ambush_2_Filtered_p0	approved	Jung	Ambush!	
+squad/VO_Jung_G_Blinded_1_Filtered	squad/VO_Jung_G_Blinded_1_Filtered	wordless	Jung		
+squad/VO_Jung_G_Blinded_2_Filtered	squad/VO_Jung_G_Blinded_2_Filtered	wordless	Jung		
+squad/VO_Jung_G_Blinded_3_Filtered	squad/VO_Jung_G_Blinded_3_Filtered	wordless	Jung		
+squad/VO_Jung_G_Blinded_15	squad/VO_Jung_G_Blinded_15	wordless	Jung		
+squad/VO_Jung_G_Blinded_23	squad/VO_Jung_G_Blinded_23	wordless	Jung		
+squad/VO_Jung_G_Blinded_31	squad/VO_Jung_G_Blinded_31	wordless	Jung		
+squad/VO_Jung_G_Burn_1_Filtered	squad/VO_Jung_G_Burn_1_Filtered	wordless	Jung		
+squad/VO_Jung_G_Burn_2_Filtered	squad/VO_Jung_G_Burn_2_Filtered	wordless	Jung		
+squad/VO_Jung_G_Burn_3_Filtered	squad/VO_Jung_G_Burn_3_Filtered	wordless	Jung		
+squad/VO_Jung_G_Burn_15	squad/VO_Jung_G_Burn_15	wordless	Jung		
+squad/VO_Jung_G_Burn_23	squad/VO_Jung_G_Burn_23	wordless	Jung		
+squad/VO_Jung_G_Burn_31	squad/VO_Jung_G_Burn_31	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_1_Filtered	squad/VO_Jung_G_CaughtInExplosion_1_Filtered	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_2_Filtered	squad/VO_Jung_G_CaughtInExplosion_2_Filtered	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_3_Filtered	squad/VO_Jung_G_CaughtInExplosion_3_Filtered	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_15	squad/VO_Jung_G_CaughtInExplosion_15	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_23	squad/VO_Jung_G_CaughtInExplosion_23	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_31	squad/VO_Jung_G_CaughtInExplosion_31	wordless	Jung		
+squad/VO_Jung_G_ChopperFastRope_1_Filtered_p0	squad/VO_Jung_G_ChopperFastRope_1_Filtered_p0	approved	Jung	This is it, Bishop. Back in action!	
+squad/VO_Jung_G_ChopperFastRope_2_Filtered_p0	squad/VO_Jung_G_ChopperFastRope_2_Filtered_p0	approved	Jung	Right behind you, Bishop.	
+squad/VO_Jung_G_ChopperFastRope_3_Filtered_p0	squad/VO_Jung_G_ChopperFastRope_3_Filtered_p0	approved	Jung	Down the rope, Bishop. We're waiting.	
+squad/VO_Jung_G_CivieShoot_Warning1_1_Filtered_p0	squad/VO_Jung_G_CivieShoot_Warning1_1_Filtered_p0	approved	Jung	Watch your fire!	
+squad/VO_Jung_G_CivieShoot_Warning1_1_Filtered_p1	squad/VO_Jung_G_CivieShoot_Warning1_1_Filtered_p0	approved	Jung	Watch your fire!	
+squad/VO_Jung_G_CivieShoot_Warning1_2_Filtered_p0	squad/VO_Jung_G_CivieShoot_Warning1_2_Filtered_p0	approved	Jung	Friendlies! Friendlies!	
+squad/VO_Jung_G_CivieShoot_Warning1_2_Filtered_p1	squad/VO_Jung_G_CivieShoot_Warning1_2_Filtered_p0	approved	Jung	Friendlies! Friendlies!	
+squad/VO_Jung_G_CivieShoot_Warning1_3_Filtered_p0	squad/VO_Jung_G_CivieShoot_Warning1_3_Filtered_p0	approved	Jung	You're hitting civilians!	
+squad/VO_Jung_G_CivieShoot_Warning1_3_Filtered_p1	squad/VO_Jung_G_CivieShoot_Warning1_3_Filtered_p0	approved	Jung	You're hitting civilians!	
+squad/VO_Jung_G_CivieShoot_Warning2_1_Filtered_p0	squad/VO_Jung_G_CivieShoot_Warning2_1_Filtered_p0	approved	Jung	You have one more chance.	
+squad/VO_Jung_G_CivieShoot_Warning2_1_Filtered_p1	squad/VO_Jung_G_CivieShoot_Warning2_1_Filtered_p0	approved	Jung	You have one more chance.	
+squad/VO_Jung_G_CivieShoot_Warning2_2_Filtered_p0	squad/VO_Jung_G_CivieShoot_Warning2_2_Filtered_p0	approved	Jung	You just killed another civilian!	
+squad/VO_Jung_G_CivieShoot_Warning2_2_Filtered_p1	squad/VO_Jung_G_CivieShoot_Warning2_2_Filtered_p0	approved	Jung	You just killed another civilian!	
+squad/VO_Jung_G_CivieShoot_Warning2_3_Filtered_p0	squad/VO_Jung_G_CivieShoot_Warning2_3_Filtered_p0	approved	Jung	This is your last chance.	
+squad/VO_Jung_G_CivieShoot_Warning2_3_Filtered_p1	squad/VO_Jung_G_CivieShoot_Warning2_3_Filtered_p0	approved	Jung	This is your last chance.	
+squad/VO_Jung_G_CivieShoot_Warning3_1_Filtered_p0	squad/VO_Jung_G_CivieShoot_Warning3_1_Filtered_p0	approved	Jung	You are relieved of command!	
+squad/VO_Jung_G_CivieShoot_Warning3_1_Filtered_p1	squad/VO_Jung_G_CivieShoot_Warning3_1_Filtered_p0	approved	Jung	You are relieved of command!	
+squad/VO_Jung_G_CivieShoot_Warning3_2_Filtered_p0	squad/VO_Jung_G_CivieShoot_Warning3_2_Filtered_p0	approved	Jung	Sharon, Bishop is no longer fit to command.	not Jung's voice, probably unused
+squad/VO_Jung_G_CivilianSpotted_1_Filtered_p0	squad/VO_Jung_G_CivilianSpotted_1_Filtered_p0	approved	Jung	I see civilians.	
+squad/VO_Jung_G_CivilianSpotted_1_Filtered_p1	squad/VO_Jung_G_CivilianSpotted_1_Filtered_p0	approved	Jung	I see civilians.	
+squad/VO_Jung_G_CivilianSpotted_2_Filtered_p0	squad/VO_Jung_G_CivilianSpotted_2_Filtered_p0	approved	Jung	We have civilians.	
+squad/VO_Jung_G_CivilianSpotted_2_Filtered_p1	squad/VO_Jung_G_CivilianSpotted_2_Filtered_p0	approved	Jung	We have civilians.	
+squad/VO_Jung_G_DefensiveToOffensive_1_Filtered_p0	squad/VO_Jung_G_DefensiveToOffensive_1_Filtered_p0	approved	Jung	Go, go.	
+squad/VO_Jung_G_DefensiveToOffensive_1_Filtered_p1	squad/VO_Jung_G_DefensiveToOffensive_1_Filtered_p0	approved	Jung	Go, go.	
+squad/VO_Jung_G_DefensiveToOffensive_2_Filtered_p0	squad/VO_Jung_G_DefensiveToOffensive_2_Filtered_p0	approved	Jung	Take them down!	
+squad/VO_Jung_G_DefensiveToOffensive_2_Filtered_p1	squad/VO_Jung_G_DefensiveToOffensive_2_Filtered_p0	approved	Jung	Take them down!	
+squad/VO_Jung_G_DefensiveToOffensive_3_Filtered_p0	squad/VO_Jung_G_DefensiveToOffensive_3_Filtered_p0	approved	Jung	We have them!	
+squad/VO_Jung_G_DefensiveToOffensive_3_Filtered_p1	squad/VO_Jung_G_DefensiveToOffensive_3_Filtered_p0	approved	Jung	We have them!	
+squad/VO_Jung_G_DoorFlashClear_1_Filtered_p0	squad/VO_Jung_G_DoorFlashClear_1_Filtered_p0	approved	Jung	Flash and clear. Understood.	
+squad/VO_Jung_G_DoorFlashClear_1_Filtered_p1	squad/VO_Jung_G_DoorFlashClear_1_Filtered_p0	approved	Jung	Flash and clear. Understood.	
+squad/VO_Jung_G_DoorFragClear_1_Filtered_p0	squad/VO_Jung_G_DoorFragClear_1_Filtered_p0	approved	Jung	Frag and clear. Understood.	
+squad/VO_Jung_G_DoorFragClear_1_Filtered_p1	squad/VO_Jung_G_DoorFragClear_1_Filtered_p0	approved	Jung	Frag and clear. Understood.	
+squad/VO_Jung_G_DoorGasClear_1_Filtered_p0	squad/VO_Jung_G_DoorGasClear_1_Filtered_p0	approved	Jung	Gas and clear! Understood!	
+squad/VO_Jung_G_DoorGasClear_1_Filtered_p1	squad/VO_Jung_G_DoorGasClear_1_Filtered_p0	approved	Jung	Gas and clear! Understood!	
+squad/VO_Jung_G_DoorOpenClear_1_Filtered_p0	squad/VO_Jung_G_DoorOpenClear_1_Filtered_p0	approved	Jung	Open and clear. Understood.	
+squad/VO_Jung_G_DoorOpenClear_1_Filtered_p1	squad/VO_Jung_G_DoorOpenClear_1_Filtered_p0	approved	Jung	Open and clear. Understood.	
+squad/VO_Jung_G_DoorSmokeClear_1_Filtered_p0	squad/VO_Jung_G_DoorSmokeClear_1_Filtered_p0	approved	Jung	Smoke and clear. Understood.	
+squad/VO_Jung_G_DoorSmokeClear_1_Filtered_p1	squad/VO_Jung_G_DoorSmokeClear_1_Filtered_p0	approved	Jung	Smoke and clear. Understood.	
+squad/VO_Jung_G_DoorStack_1_Filtered_p0	squad/VO_Jung_G_DoorStack_1_Filtered_p0	approved	Jung	Stacking.	
+squad/VO_Jung_G_DoorStack_1_Filtered_p1	squad/VO_Jung_G_DoorStack_1_Filtered_p0	approved	Jung	Stacking.	
+squad/VO_Jung_G_Dying_6_Filtered	squad/VO_Jung_G_Dying_6_Filtered	wordless	Jung		
+squad/VO_Jung_G_Dying_7_Filtered	squad/VO_Jung_G_Dying_7_Filtered	wordless	Jung		
+squad/VO_Jung_G_Dying_8_Filtered	squad/VO_Jung_G_Dying_8_Filtered	wordless	Jung		
+squad/VO_Jung_G_Dying_9_Filtered	squad/VO_Jung_G_Dying_9_Filtered	wordless	Jung		
+squad/VO_Jung_G_Dying_10_Filtered	squad/VO_Jung_G_Dying_10_Filtered	wordless	Jung		
+squad/VO_Jung_G_Dying_55	squad/VO_Jung_G_Dying_55	wordless	Jung		
+squad/VO_Jung_G_Dying_63	squad/VO_Jung_G_Dying_63	wordless	Jung		
+squad/VO_Jung_G_Dying_71	squad/VO_Jung_G_Dying_71	wordless	Jung		
+squad/VO_Jung_G_Dying_79	squad/VO_Jung_G_Dying_79	wordless	Jung		
+squad/VO_Jung_G_Dying_87	squad/VO_Jung_G_Dying_87	wordless	Jung		
+squad/VO_Jung_G_EnemyFlanked_1_Filtered_p0	squad/VO_Jung_G_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us.	
+squad/VO_Jung_G_EnemyFlanked_1_Filtered_p1	squad/VO_Jung_G_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us.	
+squad/VO_Jung_G_EnemyFlanked_2_Filtered_p0	squad/VO_Jung_G_EnemyFlanked_2_Filtered_p0	approved	Jung	We're being flanked.	
+squad/VO_Jung_G_EnemyFlanked_2_Filtered_p1	squad/VO_Jung_G_EnemyFlanked_2_Filtered_p0	approved	Jung	We're being flanked.	
+squad/VO_Jung_G_EnemyGas_1_Filtered_p0	squad/VO_Jung_G_EnemyGas_1_Filtered_p0	approved	Jung	Gas, gas, gas!	
+squad/VO_Jung_G_EnemyGas_1_Filtered_p1	squad/VO_Jung_G_EnemyGas_1_Filtered_p0	approved	Jung	Gas, gas, gas!	
+squad/VO_Jung_G_EnemyGrenade_1_Filtered_p0	squad/VO_Jung_G_EnemyGrenade_1_Filtered_p0	approved	Jung	Grenade!	
+squad/VO_Jung_G_EnemyGrenade_1_Filtered_p1	squad/VO_Jung_G_EnemyGrenade_1_Filtered_p0	approved	Jung	Grenade!	
+squad/VO_Jung_G_EngageRear_1_Filtered_p0	squad/VO_Jung_G_EngageRear_1_Filtered_p0	approved	Jung	Contact! Rear!	
+squad/VO_Jung_G_EngageRear_1_Filtered_p1	squad/VO_Jung_G_EngageRear_1_Filtered_p0	approved	Jung	Contact! Rear!	
+squad/VO_Jung_G_EngageRear_2_Filtered_p0	squad/VO_Jung_G_EngageRear_2_Filtered_p0	approved	Jung	Engaging rear!	
+squad/VO_Jung_G_EngageRear_2_Filtered_p1	squad/VO_Jung_G_EngageRear_2_Filtered_p0	approved	Jung	Engaging rear!	
+squad/VO_Jung_G_FlashAttack_1_Filtered_p0	squad/VO_Jung_G_FlashAttack_1_Filtered_p0	approved	Jung	Flash!	
+squad/VO_Jung_G_FlashAttack_1_Filtered_p1	squad/VO_Jung_G_FlashAttack_1_Filtered_p0	approved	Jung	Flash!	
+squad/VO_Jung_G_FlashOrder_1_Filtered_p0	squad/VO_Jung_G_FlashOrder_1_Filtered_p0	approved	Jung	Flash out.	
+squad/VO_Jung_G_FlashOrder_1_Filtered_p1	squad/VO_Jung_G_FlashOrder_1_Filtered_p0	approved	Jung	Flash out.	
+squad/VO_Jung_G_FragAmmoLow_1_Filtered_p0	squad/VO_Jung_G_FragAmmoLow_1_Filtered_p0	approved	Jung	Low on grenades.	
+squad/VO_Jung_G_FragAmmoLow_1_Filtered_p1	squad/VO_Jung_G_FragAmmoLow_1_Filtered_p0	approved	Jung	Low on grenades.	
+squad/VO_Jung_G_FragAmmoLow_2_Filtered_p0	squad/VO_Jung_G_FragAmmoLow_2_Filtered_p0	approved	Jung	Almost out of grenades.	
+squad/VO_Jung_G_FragAmmoLow_2_Filtered_p1	squad/VO_Jung_G_FragAmmoLow_2_Filtered_p0	approved	Jung	Almost out of grenades.	
+squad/VO_Jung_G_FragOrder_1_Filtered_p0	squad/VO_Jung_G_FragOrder_1_Filtered_p0	approved	Jung	Frag out.	
+squad/VO_Jung_G_FragOrder_1_Filtered_p1	squad/VO_Jung_G_FragOrder_1_Filtered_p0	approved	Jung	Frag out.	
+squad/VO_Jung_G_FriendlyFire_1_Filtered_p0	squad/VO_Jung_G_FriendlyFire_1_Filtered_p0	approved	Jung	Watch it!	
+squad/VO_Jung_G_FriendlyFire_1_Filtered_p1	squad/VO_Jung_G_FriendlyFire_1_Filtered_p0	approved	Jung	Watch it!	
+squad/VO_Jung_G_FriendlyFire_2_Filtered_p0	squad/VO_Jung_G_FriendlyFire_2_Filtered_p0	approved	Jung	Cease fire! Cease fire!	
+squad/VO_Jung_G_FriendlyFire_2_Filtered_p1	squad/VO_Jung_G_FriendlyFire_2_Filtered_p0	approved	Jung	Cease fire! Cease fire!	
+squad/VO_Jung_G_FriendlyFire_3_Filtered_p0	squad/VO_Jung_G_FriendlyFire_3_Filtered_p0	approved	Jung	Murphy! Murphy!	
+squad/VO_Jung_G_FriendlyFire_3_Filtered_p1	squad/VO_Jung_G_FriendlyFire_3_Filtered_p0	approved	Jung	Murphy! Murphy!	
+squad/VO_Jung_G_FriendlyKill_1_Filtered_p0	squad/VO_Jung_G_FriendlyKill_1_Filtered_p0	approved	Jung	Surrender your weapon.	
+squad/VO_Jung_G_FriendlyKill_1_Filtered_p1	squad/VO_Jung_G_FriendlyKill_1_Filtered_p0	approved	Jung	Surrender your weapon.	
+squad/VO_Jung_G_FriendlyKill_2_Filtered_p0	squad/VO_Jung_G_FriendlyKill_2_Filtered_p0	approved	Jung	Stand down! Stand down!	
+squad/VO_Jung_G_FriendlyKill_2_Filtered_p1	squad/VO_Jung_G_FriendlyKill_2_Filtered_p0	approved	Jung	Stand down! Stand down!	
+squad/VO_Jung_G_GabrielKilled_1_Filtered_p0	squad/VO_Jung_G_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
+squad/VO_Jung_G_GabrielKilled_1_Filtered_p1	squad/VO_Jung_G_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
+squad/VO_Jung_G_GasChoking_1_Filtered	squad/VO_Jung_G_GasChoking_1_Filtered	wordless	Jung		
+squad/VO_Jung_G_GasChoking_2_Filtered	squad/VO_Jung_G_GasChoking_2_Filtered	wordless	Jung		
+squad/VO_Jung_G_GasChoking_3_Filtered	squad/VO_Jung_G_GasChoking_3_Filtered	wordless	Jung		
+squad/VO_Jung_G_GasChoking_15	squad/VO_Jung_G_GasChoking_15	wordless	Jung		
+squad/VO_Jung_G_GasChoking_23	squad/VO_Jung_G_GasChoking_23	wordless	Jung		
+squad/VO_Jung_G_GasChoking_31	squad/VO_Jung_G_GasChoking_31	wordless	Jung		
+squad/VO_Jung_G_GasOrder_1_Filtered_p0	squad/VO_Jung_G_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
+squad/VO_Jung_G_GasOrder_1_Filtered_p1	squad/VO_Jung_G_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
+squad/VO_Jung_G_GenAffirmative_1_Filtered_p0	squad/VO_Jung_G_GenAffirmative_1_Filtered_p0	approved	Jung	Copy that.	
+squad/VO_Jung_G_GenAffirmative_1_Filtered_p1	squad/VO_Jung_G_GenAffirmative_1_Filtered_p0	approved	Jung	Copy that.	
+squad/VO_Jung_G_GenAffirmative_2_Filtered_p0	squad/VO_Jung_G_GenAffirmative_2_Filtered_p0	approved	Jung	Will do.	
+squad/VO_Jung_G_GenAffirmative_2_Filtered_p1	squad/VO_Jung_G_GenAffirmative_2_Filtered_p0	approved	Jung	Will do.	
+squad/VO_Jung_G_GenAffirmative_3_Filtered_p0	squad/VO_Jung_G_GenAffirmative_3_Filtered_p0	approved	Jung	Right.	
+squad/VO_Jung_G_GenAffirmative_3_Filtered_p1	squad/VO_Jung_G_GenAffirmative_3_Filtered_p0	approved	Jung	Right.	
+squad/VO_Jung_G_GenAffirmative_4_Filtered_p0	squad/VO_Jung_G_GenAffirmative_4_Filtered_p0	approved	Jung	On it.	
+squad/VO_Jung_G_GenAffirmative_4_Filtered_p1	squad/VO_Jung_G_GenAffirmative_4_Filtered_p0	approved	Jung	On it.	
+squad/VO_Jung_G_GenAffirmative_5_Filtered_p0	squad/VO_Jung_G_GenAffirmative_5_Filtered_p0	approved	Jung	Understood.	
+squad/VO_Jung_G_GenAffirmative_5_Filtered_p1	squad/VO_Jung_G_GenAffirmative_5_Filtered_p0	approved	Jung	Understood.	
+squad/VO_Jung_G_GenAffirmative_6_Filtered_p0	squad/VO_Jung_G_GenAffirmative_6_Filtered_p0	approved	Jung	Immediately.	
+squad/VO_Jung_G_GenAffirmative_6_Filtered_p1	squad/VO_Jung_G_GenAffirmative_6_Filtered_p0	approved	Jung	Immediately.	
+squad/VO_Jung_G_GenAffirmative_7_Filtered_p0	squad/VO_Jung_G_GenAffirmative_7_Filtered_p0	approved	Jung	Yes.	
+squad/VO_Jung_G_GenAffirmative_7_Filtered_p1	squad/VO_Jung_G_GenAffirmative_7_Filtered_p0	approved	Jung	Yes.	
+squad/VO_Jung_G_GenAffirmative_8_Filtered_p0	squad/VO_Jung_G_GenAffirmative_8_Filtered_p0	approved	Jung	Roger.	
+squad/VO_Jung_G_GenAffirmative_8_Filtered_p1	squad/VO_Jung_G_GenAffirmative_8_Filtered_p0	approved	Jung	Roger.	
+squad/VO_Jung_G_GenAffirmative_9_Filtered_p0	squad/VO_Jung_G_GenAffirmative_9_Filtered_p0	approved	Jung	Sir.	
+squad/VO_Jung_G_GenAffirmative_9_Filtered_p1	squad/VO_Jung_G_GenAffirmative_9_Filtered_p0	approved	Jung	Sir.	
+squad/VO_Jung_G_GenAffirmative_10_Filtered_p0	squad/VO_Jung_G_GenAffirmative_10_Filtered_p0	approved	Jung	Confirmed.	
+squad/VO_Jung_G_GenAffirmative_10_Filtered_p1	squad/VO_Jung_G_GenAffirmative_10_Filtered_p0	approved	Jung	Confirmed.	
+squad/VO_Jung_G_GenAffirmative_11_Filtered_p0	squad/VO_Jung_G_GenAffirmative_11_Filtered_p0	approved	Jung	Got it.	
+squad/VO_Jung_G_GenAffirmative_11_Filtered_p1	squad/VO_Jung_G_GenAffirmative_11_Filtered_p0	approved	Jung	Got it.	
+squad/VO_Jung_G_GenAffirmative_12_Filtered_p0	squad/VO_Jung_G_GenAffirmative_12_Filtered_p0	approved	Jung	Copy.	
+squad/VO_Jung_G_GenAffirmative_12_Filtered_p1	squad/VO_Jung_G_GenAffirmative_12_Filtered_p0	approved	Jung	Copy.	
+squad/VO_Jung_G_GenAffirmative_13_Filtered_p0	squad/VO_Jung_G_GenAffirmative_13_Filtered_p0	approved	Jung	Roger that.	
+squad/VO_Jung_G_GenAffirmative_13_Filtered_p1	squad/VO_Jung_G_GenAffirmative_13_Filtered_p0	approved	Jung	Roger that.	
+squad/VO_Jung_G_GenDecline_1_Filtered_p0	squad/VO_Jung_G_GenDecline_1_Filtered_p0	approved	Jung	I cannot do that.	
+squad/VO_Jung_G_GenDecline_1_Filtered_p1	squad/VO_Jung_G_GenDecline_1_Filtered_p0	approved	Jung	I cannot do that.	
+squad/VO_Jung_G_GenDecline_2_Filtered_p0	squad/VO_Jung_G_GenDecline_2_Filtered_p0	approved	Jung	I cannot comply.	
+squad/VO_Jung_G_GenDecline_2_Filtered_p1	squad/VO_Jung_G_GenDecline_2_Filtered_p0	approved	Jung	I cannot comply.	
+squad/VO_Jung_G_GenDecline_3_Filtered_p0	squad/VO_Jung_G_GenDecline_3_Filtered_p0	approved	Jung	I cannot complete that order.	
+squad/VO_Jung_G_GenDecline_3_Filtered_p1	squad/VO_Jung_G_GenDecline_3_Filtered_p0	approved	Jung	I cannot complete that order.	
+squad/VO_Jung_G_GenDecline_4_Filtered_p0	squad/VO_Jung_G_GenDecline_4_Filtered_p0	approved	Jung	Unable to comply.	
+squad/VO_Jung_G_GenDecline_4_Filtered_p1	squad/VO_Jung_G_GenDecline_4_Filtered_p0	approved	Jung	Unable to comply.	
+squad/VO_Jung_G_GenDecline_5_Filtered_p0	squad/VO_Jung_G_GenDecline_5_Filtered_p0	approved	Jung	Negative. I cannot.	
+squad/VO_Jung_G_GenDecline_5_Filtered_p1	squad/VO_Jung_G_GenDecline_5_Filtered_p0	approved	Jung	Negative. I cannot.	
+squad/VO_Jung_G_GenInbound_1_Filtered_p0	squad/VO_Jung_G_GenInbound_1_Filtered_p0	approved	Jung	Inbound.	
+squad/VO_Jung_G_GenInbound_1_Filtered_p1	squad/VO_Jung_G_GenInbound_1_Filtered_p0	approved	Jung	Inbound.	
+squad/VO_Jung_G_GenInbound_2_Filtered_p0	squad/VO_Jung_G_GenInbound_2_Filtered_p0	approved	Jung	On our way.	
+squad/VO_Jung_G_GenInbound_2_Filtered_p1	squad/VO_Jung_G_GenInbound_2_Filtered_p0	approved	Jung	On our way.	
+squad/VO_Jung_G_GenInbound_3_Filtered_p0	squad/VO_Jung_G_GenInbound_3_Filtered_p0	approved	Jung	Heading over.	
+squad/VO_Jung_G_GenInbound_3_Filtered_p1	squad/VO_Jung_G_GenInbound_3_Filtered_p0	approved	Jung	Heading over.	
+squad/VO_Jung_G_GenInbound_4_Filtered_p0	squad/VO_Jung_G_GenInbound_4_Filtered_p0	approved	Jung	On the way.	
+squad/VO_Jung_G_GenInbound_4_Filtered_p1	squad/VO_Jung_G_GenInbound_4_Filtered_p0	approved	Jung	On the way.	
+squad/VO_Jung_G_GrenadeNegative_1_Filtered_p0	squad/VO_Jung_G_GrenadeNegative_1_Filtered_p0	approved	Jung	I cannot throw my grenade!	
+squad/VO_Jung_G_GrenadeNegative_1_Filtered_p1	squad/VO_Jung_G_GrenadeNegative_1_Filtered_p0	approved	Jung	I cannot throw my grenade!	
+squad/VO_Jung_G_GrenadeNegative_2_Filtered_p0	squad/VO_Jung_G_GrenadeNegative_2_Filtered_p0	approved	Jung	Unable to throw a grenade.	
+squad/VO_Jung_G_GrenadeNegative_2_Filtered_p1	squad/VO_Jung_G_GrenadeNegative_2_Filtered_p0	approved	Jung	Unable to throw a grenade.	
+squad/VO_Jung_G_HealRequest_1_Filtered_p0	squad/VO_Jung_G_HealRequest_1_Filtered_p0	approved	Jung	Medic!	
+squad/VO_Jung_G_HealRequest_1_Filtered_p1	squad/VO_Jung_G_HealRequest_1_Filtered_p0	approved	Jung	Medic!	
+squad/VO_Jung_G_HealRequest_2_Filtered_p0	squad/VO_Jung_G_HealRequest_2_Filtered_p0	approved	Jung	I'm bleeding!	
+squad/VO_Jung_G_HealRequest_2_Filtered_p1	squad/VO_Jung_G_HealRequest_2_Filtered_p0	approved	Jung	I'm bleeding!	
+squad/VO_Jung_G_HealRevived_1_Filtered_p0	squad/VO_Jung_G_HealRevived_1_Filtered_p0	approved	Jung	Thank you.	
+squad/VO_Jung_G_HealRevived_1_Filtered_p1	squad/VO_Jung_G_HealRevived_1_Filtered_p0	approved	Jung	Thank you.	
+squad/VO_Jung_G_HealRevived_2_Filtered_p0	squad/VO_Jung_G_HealRevived_2_Filtered_p0	approved	Jung	Much better. Thank you.	
+squad/VO_Jung_G_HealRevived_2_Filtered_p1	squad/VO_Jung_G_HealRevived_2_Filtered_p0	approved	Jung	Much better. Thank you.	
+squad/VO_Jung_G_Hold_1_Filtered_p0	squad/VO_Jung_G_Hold_1_Filtered_p0	approved	Jung	Holding.	
+squad/VO_Jung_G_Hold_1_Filtered_p1	squad/VO_Jung_G_Hold_1_Filtered_p0	approved	Jung	Holding.	
+squad/VO_Jung_G_HostageBattle_1_Filtered_p0	squad/VO_Jung_G_HostageBattle_1_Filtered_p0	approved	Jung	Get down!	
+squad/VO_Jung_G_HostageBattle_1_Filtered_p1	squad/VO_Jung_G_HostageBattle_1_Filtered_p0	approved	Jung	Get down!	
+squad/VO_Jung_G_HostageBattle_2_Filtered_p0	squad/VO_Jung_G_HostageBattle_2_Filtered_p0	approved	Jung	Get your head down!	
+squad/VO_Jung_G_HostageBattle_2_Filtered_p1	squad/VO_Jung_G_HostageBattle_2_Filtered_p0	approved	Jung	Get your head down!	
+squad/VO_Jung_G_HostageBattle_3_Filtered_p0	squad/VO_Jung_G_HostageBattle_3_Filtered_p0	approved	Jung	Go! Go!	
+squad/VO_Jung_G_HostageBattle_3_Filtered_p1	squad/VO_Jung_G_HostageBattle_3_Filtered_p0	approved	Jung	Go! Go!	
+squad/VO_Jung_G_HostageCover_1_Filtered_p0	squad/VO_Jung_G_HostageCover_1_Filtered_p0	approved	Jung	Stay there.	
+squad/VO_Jung_G_HostageCover_1_Filtered_p1	squad/VO_Jung_G_HostageCover_1_Filtered_p0	approved	Jung	Stay there.	
+squad/VO_Jung_G_HostageCover_2_Filtered_p0	squad/VO_Jung_G_HostageCover_2_Filtered_p0	approved	Jung	Get behind that!	
+squad/VO_Jung_G_HostageCover_2_Filtered_p1	squad/VO_Jung_G_HostageCover_2_Filtered_p0	approved	Jung	Get behind that!	
+squad/VO_Jung_G_HostageCover_3_Filtered_p0	squad/VO_Jung_G_HostageCover_3_Filtered_p0	approved	Jung	Hide!	
+squad/VO_Jung_G_HostageCover_3_Filtered_p1	squad/VO_Jung_G_HostageCover_3_Filtered_p0	approved	Jung	Hide!	
+squad/VO_Jung_G_HostageMove_1_Filtered_p0	squad/VO_Jung_G_HostageMove_1_Filtered_p0	approved	Jung	Move!	
+squad/VO_Jung_G_HostageMove_1_Filtered_p1	squad/VO_Jung_G_HostageMove_1_Filtered_p0	approved	Jung	Move!	
+squad/VO_Jung_G_HostageMove_2_Filtered_p0	squad/VO_Jung_G_HostageMove_2_Filtered_p0	approved	Jung	You are in the way!	
+squad/VO_Jung_G_HostageMove_2_Filtered_p1	squad/VO_Jung_G_HostageMove_2_Filtered_p0	approved	Jung	You are in the way!	
+squad/VO_Jung_G_HostageMove_3_Filtered_p0	squad/VO_Jung_G_HostageMove_3_Filtered_p0	approved	Jung	Out of the way!	
+squad/VO_Jung_G_HostageMove_3_Filtered_p1	squad/VO_Jung_G_HostageMove_3_Filtered_p0	approved	Jung	Out of the way!	
+squad/VO_Jung_G_HostageShot_1_Filtered_p0	squad/VO_Jung_G_HostageShot_1_Filtered_p0	approved	Jung	Watch your fire!	
+squad/VO_Jung_G_HostageShot_1_Filtered_p1	squad/VO_Jung_G_HostageShot_1_Filtered_p0	approved	Jung	Watch your fire!	
+squad/VO_Jung_G_HostageShot_2_Filtered_p0	squad/VO_Jung_G_HostageShot_2_Filtered_p0	approved	Jung	Friendlies! Friendlies!	
+squad/VO_Jung_G_HostageShot_2_Filtered_p1	squad/VO_Jung_G_HostageShot_2_Filtered_p0	approved	Jung	Friendlies! Friendlies!	
+squad/VO_Jung_G_HostageSight_1_Filtered_p0	squad/VO_Jung_G_HostageSight_1_Filtered_p0	approved	Jung	Get down! Get down!	
+squad/VO_Jung_G_HostageSight_1_Filtered_p1	squad/VO_Jung_G_HostageSight_1_Filtered_p0	approved	Jung	Get down! Get down!	
+squad/VO_Jung_G_HostageSight_2_Filtered_p0	squad/VO_Jung_G_HostageSight_2_Filtered_p0	approved	Jung	Heads down, now!	
+squad/VO_Jung_G_HostageSight_2_Filtered_p1	squad/VO_Jung_G_HostageSight_2_Filtered_p0	approved	Jung	Heads down, now!	
+squad/VO_Jung_G_HostageSight_3_Filtered_p0	squad/VO_Jung_G_HostageSight_3_Filtered_p0	approved	Jung	Out of the way!	
+squad/VO_Jung_G_HostageSight_3_Filtered_p1	squad/VO_Jung_G_HostageSight_3_Filtered_p0	approved	Jung	Out of the way!	
+squad/VO_Jung_G_HostSpottedMult_1_Filtered_p0	squad/VO_Jung_G_HostSpottedMult_1_Filtered_p0	approved	Jung	Hostages.	
+squad/VO_Jung_G_HostSpottedMult_1_Filtered_p1	squad/VO_Jung_G_HostSpottedMult_1_Filtered_p0	approved	Jung	Hostages.	
+squad/VO_Jung_G_HostSpottedMult_2_Filtered_p0	squad/VO_Jung_G_HostSpottedMult_2_Filtered_p0	approved	Jung	Hostages spotted!	
+squad/VO_Jung_G_HostSpottedMult_2_Filtered_p1	squad/VO_Jung_G_HostSpottedMult_2_Filtered_p0	approved	Jung	Hostages spotted!	
+squad/VO_Jung_G_HostSpottedOne_1_Filtered_p0	squad/VO_Jung_G_HostSpottedOne_1_Filtered_p0	approved	Jung	Hostage in sight.	
+squad/VO_Jung_G_HostSpottedOne_1_Filtered_p1	squad/VO_Jung_G_HostSpottedOne_1_Filtered_p0	approved	Jung	Hostage in sight.	
+squad/VO_Jung_G_HostSpottedOne_2_Filtered_p0	squad/VO_Jung_G_HostSpottedOne_2_Filtered_p0	approved	Jung	Hostage.	
+squad/VO_Jung_G_HostSpottedOne_2_Filtered_p1	squad/VO_Jung_G_HostSpottedOne_2_Filtered_p0	approved	Jung	Hostage.	
+squad/VO_Jung_G_LadderClimbedDown_1_Filtered_p0	squad/VO_Jung_G_LadderClimbedDown_1_Filtered_p0	approved	Jung	I'm down.	
+squad/VO_Jung_G_LadderClimbedDown_1_Filtered_p1	squad/VO_Jung_G_LadderClimbedDown_1_Filtered_p0	approved	Jung	I'm down.	
+squad/VO_Jung_G_LadderClimbedDown_2_Filtered_p0	squad/VO_Jung_G_LadderClimbedDown_2_Filtered_p0	approved	Jung	Ready.	
+squad/VO_Jung_G_LadderClimbedDown_2_Filtered_p1	squad/VO_Jung_G_LadderClimbedDown_2_Filtered_p0	approved	Jung	Ready.	
+squad/VO_Jung_G_LadderClimbedUp_1_Filtered_p0	squad/VO_Jung_G_LadderClimbedUp_1_Filtered_p0	approved	Jung	I'm up.	
+squad/VO_Jung_G_LadderClimbedUp_1_Filtered_p1	squad/VO_Jung_G_LadderClimbedUp_1_Filtered_p0	approved	Jung	I'm up.	
+squad/VO_Jung_G_LadderClimbedUp_2_Filtered_p0	squad/VO_Jung_G_LadderClimbedUp_2_Filtered_p0	approved	Jung	Ready, sir.	
+squad/VO_Jung_G_LadderClimbedUp_2_Filtered_p1	squad/VO_Jung_G_LadderClimbedUp_2_Filtered_p0	approved	Jung	Ready, sir.	
+squad/VO_Jung_G_LadderClimbReady_1_Filtered_p0	squad/VO_Jung_G_LadderClimbReady_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_G_LadderClimbReady_1_Filtered_p1	squad/VO_Jung_G_LadderClimbReady_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_G_LadderClimbReady_2_Filtered_p0	squad/VO_Jung_G_LadderClimbReady_2_Filtered_p0	approved	Jung	Got you covered.	
+squad/VO_Jung_G_LadderClimbReady_2_Filtered_p1	squad/VO_Jung_G_LadderClimbReady_2_Filtered_p0	approved	Jung	Got you covered.	
+squad/VO_Jung_G_Lockpicking_1_Filtered_p0	squad/VO_Jung_G_Lockpicking_1_Filtered_p0	approved	Jung	Pick the lock, understood.	
+squad/VO_Jung_G_Lockpicking_1_Filtered_p1	squad/VO_Jung_G_Lockpicking_1_Filtered_p0	approved	Jung	Pick the lock, understood.	
+squad/VO_Jung_G_LoganHit_1_Filtered_p0	squad/VO_Jung_G_LoganHit_1_Filtered_p0	approved	Jung	You're hit!	
+squad/VO_Jung_G_LoganHit_1_Filtered_p1	squad/VO_Jung_G_LoganHit_1_Filtered_p0	approved	Jung	You're hit!	
+squad/VO_Jung_G_LoganHit_2_Filtered_p0	squad/VO_Jung_G_LoganHit_2_Filtered_p0	approved	Jung	Get out of the line of fire!	
+squad/VO_Jung_G_LoganHit_2_Filtered_p1	squad/VO_Jung_G_LoganHit_2_Filtered_p0	approved	Jung	Get out of the line of fire!	
+squad/VO_Jung_G_LoganIddling_1_Filtered_p0	squad/VO_Jung_G_LoganIddling_1_Filtered_p0	approved	Jung	Bishop, what's wrong?	placeholder
+squad/VO_Jung_G_LoganIddling_2_Filtered_p0	squad/VO_Jung_G_LoganIddling_2_Filtered_p0	approved	Jung	We have to go!	
+squad/VO_Jung_G_LoganIddling_2_Filtered_p1	squad/VO_Jung_G_LoganIddling_2_Filtered_p0	approved	Jung	We have to go!	
+squad/VO_Jung_G_LoganInTheWay_1_Filtered_p0	squad/VO_Jung_G_LoganInTheWay_1_Filtered_p0	approved	Jung	Pardon me.	
+squad/VO_Jung_G_LoganInTheWay_1_Filtered_p1	squad/VO_Jung_G_LoganInTheWay_1_Filtered_p0	approved	Jung	Pardon me.	
+squad/VO_Jung_G_LoganInTheWay_2_Filtered_p0	squad/VO_Jung_G_LoganInTheWay_2_Filtered_p0	approved	Jung	You'll have to move.	
+squad/VO_Jung_G_LoganInTheWay_2_Filtered_p1	squad/VO_Jung_G_LoganInTheWay_2_Filtered_p0	approved	Jung	You'll have to move.	
+squad/VO_Jung_G_LoganKilled_1_Filtered_p0	squad/VO_Jung_G_LoganKilled_1_Filtered_p0	approved	Jung	Lead down! Lead down!	
+squad/VO_Jung_G_LoganKilled_1_Filtered_p1	squad/VO_Jung_G_LoganKilled_1_Filtered_p0	approved	Jung	Lead down! Lead down!	
+squad/VO_Jung_G_LoganShootsWall_1_Filtered_p0	squad/VO_Jung_G_LoganShootsWall_1_Filtered_p0	approved	Jung	Is your weapon malfunctioning?	
+squad/VO_Jung_G_LoganShootsWall_1_Filtered_p1	squad/VO_Jung_G_LoganShootsWall_1_Filtered_p0	approved	Jung	Is your weapon malfunctioning?	
+squad/VO_Jung_G_LoganShootsWall_2_Filtered_p0	squad/VO_Jung_G_LoganShootsWall_2_Filtered_p0	approved	Jung	Itchy finger.	
+squad/VO_Jung_G_LoganShootsWall_2_Filtered_p1	squad/VO_Jung_G_LoganShootsWall_2_Filtered_p0	approved	Jung	Itchy finger.	
+squad/VO_Jung_G_LostContact_1_Filtered_p0	squad/VO_Jung_G_LostContact_1_Filtered_p0	approved	Jung	I can't see them.	
+squad/VO_Jung_G_LostContact_1_Filtered_p1	squad/VO_Jung_G_LostContact_1_Filtered_p0	approved	Jung	I can't see them.	
+squad/VO_Jung_G_LostContact_2_Filtered_p0	squad/VO_Jung_G_LostContact_2_Filtered_p0	approved	Jung	Lost contact.	
+squad/VO_Jung_G_LostContact_2_Filtered_p1	squad/VO_Jung_G_LostContact_2_Filtered_p0	approved	Jung	Lost contact.	
+squad/VO_Jung_G_MateWarning1_1_Filtered_p0	squad/VO_Jung_G_MateWarning1_1_Filtered_p0	approved	Jung	He is dying! Do something!	
+squad/VO_Jung_G_MateWarning1_1_Filtered_p1	squad/VO_Jung_G_MateWarning1_1_Filtered_p0	approved	Jung	He is dying! Do something!	
+squad/VO_Jung_G_MateWarning1_2_Filtered_p0	squad/VO_Jung_G_MateWarning1_2_Filtered_p0	approved	Jung	He needs attention now!	
+squad/VO_Jung_G_MateWarning1_2_Filtered_p1	squad/VO_Jung_G_MateWarning1_2_Filtered_p0	approved	Jung	He needs attention now!	
+squad/VO_Jung_G_MateWarning2_1_Filtered_p0	squad/VO_Jung_G_MateWarning2_1_Filtered_p0	approved	Jung	Do something before he dies!	
+squad/VO_Jung_G_MateWarning2_1_Filtered_p1	squad/VO_Jung_G_MateWarning2_1_Filtered_p0	approved	Jung	Do something before he dies!	
+squad/VO_Jung_G_MateWarning2_2_Filtered_p0	squad/VO_Jung_G_MateWarning2_2_Filtered_p0	approved	Jung	Hurry! Save him!	
+squad/VO_Jung_G_MateWarning2_2_Filtered_p1	squad/VO_Jung_G_MateWarning2_2_Filtered_p0	approved	Jung	Hurry! Save him!	
+squad/VO_Jung_G_MichaelKilled_1_Filtered_p0	squad/VO_Jung_G_MichaelKilled_1_Filtered_p0	approved	Jung	Michael's down!	
+squad/VO_Jung_G_MichaelKilled_1_Filtered_p1	squad/VO_Jung_G_MichaelKilled_1_Filtered_p0	approved	Jung	Michael's down!	
+squad/VO_Jung_G_MissionFail_1_Filtered_p0	squad/VO_Jung_G_MissionFail_1_Filtered_p0	approved	Jung	Too late! He is dead!	
+squad/VO_Jung_G_MissionFail_1_Filtered_p1	squad/VO_Jung_G_MissionFail_1_Filtered_p0	approved	Jung	Too late! He is dead!	
+squad/VO_Jung_G_MissionFail_2_Filtered_p0	squad/VO_Jung_G_MissionFail_2_Filtered_p0	approved	Jung	He's dead.	
+squad/VO_Jung_G_MissionFail_2_Filtered_p1	squad/VO_Jung_G_MissionFail_2_Filtered_p0	approved	Jung	He's dead.	
+squad/VO_Jung_G_Move_1_Filtered_p0	squad/VO_Jung_G_Move_1_Filtered_p0	approved	Jung	On my way.	
+squad/VO_Jung_G_Move_1_Filtered_p1	squad/VO_Jung_G_Move_1_Filtered_p0	approved	Jung	On my way.	
+squad/VO_Jung_G_Move_2_Filtered_p0	squad/VO_Jung_G_Move_2_Filtered_p0	approved	Jung	Moving.	
+squad/VO_Jung_G_Move_2_Filtered_p1	squad/VO_Jung_G_Move_2_Filtered_p0	approved	Jung	Moving.	
+squad/VO_Jung_G_MoveInPosition_1_Filtered_p0	squad/VO_Jung_G_MoveInPosition_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_G_MoveInPosition_1_Filtered_p1	squad/VO_Jung_G_MoveInPosition_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_G_OffensiveToDefensive_1_Filtered_p0	squad/VO_Jung_G_OffensiveToDefensive_1_Filtered_p0	approved	Jung	Under heavy fire.	
+squad/VO_Jung_G_OffensiveToDefensive_1_Filtered_p1	squad/VO_Jung_G_OffensiveToDefensive_1_Filtered_p0	approved	Jung	Under heavy fire.	
+squad/VO_Jung_G_OffensiveToDefensive_2_Filtered_p0	squad/VO_Jung_G_OffensiveToDefensive_2_Filtered_p0	approved	Jung	Get behind cover!	
+squad/VO_Jung_G_OffensiveToDefensive_2_Filtered_p1	squad/VO_Jung_G_OffensiveToDefensive_2_Filtered_p0	approved	Jung	Get behind cover!	
+squad/VO_Jung_G_OffensiveToDefensive_3_Filtered_p0	squad/VO_Jung_G_OffensiveToDefensive_3_Filtered_p0	approved	Jung	In defensive position.	
+squad/VO_Jung_G_OffensiveToDefensive_3_Filtered_p1	squad/VO_Jung_G_OffensiveToDefensive_3_Filtered_p0	approved	Jung	In defensive position.	
+squad/VO_Jung_G_PraiseGrenade_1_Filtered_p0	squad/VO_Jung_G_PraiseGrenade_1_Filtered_p0	approved	Jung	That was bloody.	
+squad/VO_Jung_G_PraiseGrenade_1_Filtered_p1	squad/VO_Jung_G_PraiseGrenade_1_Filtered_p0	approved	Jung	That was bloody.	
+squad/VO_Jung_G_PraiseGrenade_2_Filtered_p0	squad/VO_Jung_G_PraiseGrenade_2_Filtered_p0	approved	Jung	Bad way to go.	
+squad/VO_Jung_G_PraiseGrenade_2_Filtered_p1	squad/VO_Jung_G_PraiseGrenade_2_Filtered_p0	approved	Jung	Bad way to go.	
+squad/VO_Jung_G_PraiseShot1_1_Filtered_p0	squad/VO_Jung_G_PraiseShot1_1_Filtered_p0	approved	Jung	Good shot.	
+squad/VO_Jung_G_PraiseShot1_1_Filtered_p1	squad/VO_Jung_G_PraiseShot1_1_Filtered_p0	approved	Jung	Good shot.	
+squad/VO_Jung_G_PraiseShot2_1_Filtered_p0	squad/VO_Jung_G_PraiseShot2_1_Filtered_p0	approved	Jung	Impressive.	
+squad/VO_Jung_G_PraiseShot2_1_Filtered_p1	squad/VO_Jung_G_PraiseShot2_1_Filtered_p0	approved	Jung	Impressive.	
+squad/VO_Jung_G_Regroup_1_Filtered_p0	squad/VO_Jung_G_Regroup_1_Filtered_p0	approved	Jung	Roger, regrouping.	
+squad/VO_Jung_G_Regroup_1_Filtered_p1	squad/VO_Jung_G_Regroup_1_Filtered_p0	approved	Jung	Roger, regrouping.	
+squad/VO_Jung_G_Regroup_2_Filtered_p0	squad/VO_Jung_G_Regroup_2_Filtered_p0	approved	Jung	Regrouping!	
+squad/VO_Jung_G_Regroup_2_Filtered_p1	squad/VO_Jung_G_Regroup_2_Filtered_p0	approved	Jung	Regrouping!	
+squad/VO_Jung_G_Regroup_3_Filtered_p0	squad/VO_Jung_G_Regroup_3_Filtered_p0	approved	Jung	Inbound.	
+squad/VO_Jung_G_Regroup_3_Filtered_p1	squad/VO_Jung_G_Regroup_3_Filtered_p0	approved	Jung	Inbound.	
+squad/VO_Jung_G_Regrouped_1_Filtered_p0	squad/VO_Jung_G_Regrouped_1_Filtered_p0	approved	Jung	With you.	
+squad/VO_Jung_G_Regrouped_1_Filtered_p1	squad/VO_Jung_G_Regrouped_1_Filtered_p0	approved	Jung	With you.	
+squad/VO_Jung_G_Regrouped_2_Filtered_p0	squad/VO_Jung_G_Regrouped_2_Filtered_p0	approved	Jung	In formation.	
+squad/VO_Jung_G_Regrouped_2_Filtered_p1	squad/VO_Jung_G_Regrouped_2_Filtered_p0	approved	Jung	In formation.	
+squad/VO_Jung_G_RegroupFollow_1_Filtered_p0	squad/VO_Jung_G_RegroupFollow_1_Filtered_p0	approved	Jung	Following.	
+squad/VO_Jung_G_RegroupFollow_1_Filtered_p1	squad/VO_Jung_G_RegroupFollow_1_Filtered_p0	approved	Jung	Following.	
+squad/VO_Jung_G_RegroupFollow_2_Filtered_p0	squad/VO_Jung_G_RegroupFollow_2_Filtered_p0	approved	Jung	We're with you.	
+squad/VO_Jung_G_RegroupFollow_2_Filtered_p1	squad/VO_Jung_G_RegroupFollow_2_Filtered_p0	approved	Jung	We're with you.	
+squad/VO_Jung_G_Revived_1_Filtered_p0	squad/VO_Jung_G_Revived_1_Filtered_p0	approved	Jung	That dressing should hold.	
+squad/VO_Jung_G_Revived_1_Filtered_p1	squad/VO_Jung_G_Revived_1_Filtered_p0	approved	Jung	That dressing should hold.	
+squad/VO_Jung_G_Revived_2_Filtered_p0	squad/VO_Jung_G_Revived_2_Filtered_p0	approved	Jung	On your feet.	
+squad/VO_Jung_G_Revived_2_Filtered_p1	squad/VO_Jung_G_Revived_2_Filtered_p0	approved	Jung	On your feet.	
+squad/VO_Jung_G_RoomClear_Filtered_p0	squad/VO_Jung_G_RoomClear_Filtered_p0	approved	Jung	Sir.	
+squad/VO_Jung_G_RoomClear_Filtered_p1	squad/VO_Jung_G_RoomClear_Filtered_p0	approved	Jung	Sir.	
+squad/VO_Jung_G_RopeClimb_Down_1_Filtered_p0	squad/VO_Jung_G_RopeClimb_Down_1_Filtered_p0	approved	Jung	Climbing down.	
+squad/VO_Jung_G_RopeClimb_Down_1_Filtered_p1	squad/VO_Jung_G_RopeClimb_Down_1_Filtered_p0	approved	Jung	Climbing down.	
+squad/VO_Jung_G_RopeClimbUp_1_Filtered_p0	squad/VO_Jung_G_RopeClimbUp_1_Filtered_p0	approved	Jung	Climbing.	
+squad/VO_Jung_G_RopeClimbUp_1_Filtered_p1	squad/VO_Jung_G_RopeClimbUp_1_Filtered_p0	approved	Jung	Climbing.	
+squad/VO_Jung_G_RopeUseReady_1_Filtered_p0	squad/VO_Jung_G_RopeUseReady_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_G_RopeUseReady_1_Filtered_p1	squad/VO_Jung_G_RopeUseReady_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_G_RopeUseReady_2_Filtered_p0	squad/VO_Jung_G_RopeUseReady_2_Filtered_p0	approved	Jung	Got you covered.	
+squad/VO_Jung_G_RopeUseReady_2_Filtered_p1	squad/VO_Jung_G_RopeUseReady_2_Filtered_p0	approved	Jung	Got you covered.	
+squad/VO_Jung_G_RopeUseReady_3_Filtered_p0	squad/VO_Jung_G_RopeUseReady_3_Filtered_p0	approved	Jung	Ready!	
+squad/VO_Jung_G_RopeUseReady_3_Filtered_p1	squad/VO_Jung_G_RopeUseReady_3_Filtered_p0	approved	Jung	Ready!	
+squad/VO_Jung_G_SmokeAmmoLow_1_Filtered_p0	squad/VO_Jung_G_SmokeAmmoLow_1_Filtered_p0	approved	Jung	I'm low on ammunition.	
+squad/VO_Jung_G_SmokeAmmoLow_1_Filtered_p1	squad/VO_Jung_G_SmokeAmmoLow_1_Filtered_p0	approved	Jung	I'm low on ammunition.	
+squad/VO_Jung_G_SmokeAmmoLow_2_Filtered_p0	squad/VO_Jung_G_SmokeAmmoLow_2_Filtered_p0	approved	Jung	I will need ammunition soon.	
+squad/VO_Jung_G_SmokeAmmoLow_2_Filtered_p1	squad/VO_Jung_G_SmokeAmmoLow_2_Filtered_p0	approved	Jung	I will need ammunition soon.	
+squad/VO_Jung_G_SmokeAmmoLow_3_Filtered_p0	squad/VO_Jung_G_SmokeAmmoLow_3_Filtered_p0	approved	Jung	Almost dry.	
+squad/VO_Jung_G_SmokeAmmoLow_3_Filtered_p1	squad/VO_Jung_G_SmokeAmmoLow_3_Filtered_p0	approved	Jung	Almost dry.	
+squad/VO_Jung_G_SmokeAttack_1_Filtered_p0	squad/VO_Jung_G_SmokeAttack_1_Filtered_p0	approved	Jung	Smoke!	
+squad/VO_Jung_G_SmokeAttack_1_Filtered_p1	squad/VO_Jung_G_SmokeAttack_1_Filtered_p0	approved	Jung	Smoke!	
+squad/VO_Jung_G_SmokeOrder_1_Filtered_p0	squad/VO_Jung_G_SmokeOrder_1_Filtered_p0	approved	Jung	Smoke out!	
+squad/VO_Jung_G_SmokeOrder_1_Filtered_p1	squad/VO_Jung_G_SmokeOrder_1_Filtered_p0	approved	Jung	Smoke out!	
+squad/VO_Jung_G_SpotElite_1_Filtered_p0	squad/VO_Jung_G_SpotElite_1_Filtered_p0	approved	Jung	Spec ops!	
+squad/VO_Jung_G_SpotElite_1_Filtered_p1	squad/VO_Jung_G_SpotElite_1_Filtered_p0	approved	Jung	Spec ops!	
+squad/VO_Jung_G_SpotGrunt_1_Filtered_p0	squad/VO_Jung_G_SpotGrunt_1_Filtered_p0	approved	Jung	Tango spotted.	
+squad/VO_Jung_G_SpotGrunt_1_Filtered_p1	squad/VO_Jung_G_SpotGrunt_1_Filtered_p0	approved	Jung	Tango spotted.	
+squad/VO_Jung_G_SpotRabble_1_Filtered_p0	squad/VO_Jung_G_SpotRabble_1_Filtered_p0	approved	Jung	Tangos.	
+squad/VO_Jung_G_SpotRabble_1_Filtered_p1	squad/VO_Jung_G_SpotRabble_1_Filtered_p0	approved	Jung	Tangos.	
+squad/VO_Jung_G_SpotRear_1_Filtered_p0	squad/VO_Jung_G_SpotRear_1_Filtered_p0	approved	Jung	Tango rear!	
+squad/VO_Jung_G_SpotRear_1_Filtered_p1	squad/VO_Jung_G_SpotRear_1_Filtered_p0	approved	Jung	Tango rear!	
+squad/VO_Jung_G_SpotRear_2_Filtered_p0	squad/VO_Jung_G_SpotRear_2_Filtered_p0	approved	Jung	Behind us!	
+squad/VO_Jung_G_SpotRear_2_Filtered_p1	squad/VO_Jung_G_SpotRear_2_Filtered_p0	approved	Jung	Behind us!	
+squad/VO_Jung_G_SpotSniper_1_Filtered_p0	squad/VO_Jung_G_SpotSniper_1_Filtered_p0	approved	Jung	Sniper!	
+squad/VO_Jung_G_SpotSniper_1_Filtered_p1	squad/VO_Jung_G_SpotSniper_1_Filtered_p0	approved	Jung	Sniper!	
+squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p0	squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
+squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p1	squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
+squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
+squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
+squad/VO_Jung_G_Struggling_1_Filtered	squad/VO_Jung_G_Struggling_1_Filtered	wordless	Jung		
+squad/VO_Jung_G_Struggling_2_Filtered	squad/VO_Jung_G_Struggling_2_Filtered	wordless	Jung		
+squad/VO_Jung_G_Struggling_3_Filtered	squad/VO_Jung_G_Struggling_3_Filtered	wordless	Jung		
+squad/VO_Jung_G_Struggling_15	squad/VO_Jung_G_Struggling_15	wordless	Jung		
+squad/VO_Jung_G_Struggling_23	squad/VO_Jung_G_Struggling_23	wordless	Jung		
+squad/VO_Jung_G_Struggling_31	squad/VO_Jung_G_Struggling_31	wordless	Jung		
+squad/VO_Jung_G_TakeCover_1_Filtered_p0	squad/VO_Jung_G_TakeCover_1_Filtered_p0	approved	Jung	Down. Down.	
+squad/VO_Jung_G_TakeCover_1_Filtered_p1	squad/VO_Jung_G_TakeCover_1_Filtered_p0	approved	Jung	Down. Down.	
+squad/VO_Jung_G_TakeCover_2_Filtered_p0	squad/VO_Jung_G_TakeCover_2_Filtered_p0	approved	Jung	Taking cover.	
+squad/VO_Jung_G_TakeCover_2_Filtered_p1	squad/VO_Jung_G_TakeCover_2_Filtered_p0	approved	Jung	Taking cover.	
+squad/VO_Jung_G_TakingFire_1_Filtered_p0	squad/VO_Jung_G_TakingFire_1_Filtered_p0	approved	Jung	Taking fire.	
+squad/VO_Jung_G_TakingFire_1_Filtered_p1	squad/VO_Jung_G_TakingFire_1_Filtered_p0	approved	Jung	Taking fire.	
+squad/VO_Jung_G_TakingFire_2_Filtered_p0	squad/VO_Jung_G_TakingFire_2_Filtered_p0	approved	Jung	Under fire!	
+squad/VO_Jung_G_TakingFire_2_Filtered_p1	squad/VO_Jung_G_TakingFire_2_Filtered_p0	approved	Jung	Under fire!	
+squad/VO_Jung_G_TangoKilled_1_Filtered_p0	squad/VO_Jung_G_TangoKilled_1_Filtered_p0	approved	Jung	Tango down!	
+squad/VO_Jung_G_TangoKilled_1_Filtered_p1	squad/VO_Jung_G_TangoKilled_1_Filtered_p0	approved	Jung	Tango down!	
+squad/VO_Jung_G_TangoKilled_2_Filtered_p0	squad/VO_Jung_G_TangoKilled_2_Filtered_p0	approved	Jung	Hostile eliminated!	
+squad/VO_Jung_G_TangoKilled_2_Filtered_p1	squad/VO_Jung_G_TangoKilled_2_Filtered_p0	approved	Jung	Hostile eliminated!	
+squad/VO_Jung_G_TangoKilled_3_Filtered_p0	squad/VO_Jung_G_TangoKilled_3_Filtered_p0	approved	Jung	Enemy down.	
+squad/VO_Jung_G_TangoKilled_3_Filtered_p1	squad/VO_Jung_G_TangoKilled_3_Filtered_p0	approved	Jung	Enemy down.	
+squad/VO_Jung_G_TangoKilled_4_Filtered_p0	squad/VO_Jung_G_TangoKilled_4_Filtered_p0	approved	Jung	Threat neutralized.	
+squad/VO_Jung_G_TangoKilled_4_Filtered_p1	squad/VO_Jung_G_TangoKilled_4_Filtered_p0	approved	Jung	Threat neutralized.	
+squad/VO_Jung_G_TangoKilled_5_Filtered_p0	squad/VO_Jung_G_TangoKilled_5_Filtered_p0	approved	Jung	Tango, neutralized.	
+squad/VO_Jung_G_TangoKilled_5_Filtered_p1	squad/VO_Jung_G_TangoKilled_5_Filtered_p0	approved	Jung	Tango, neutralized.	
+squad/VO_Jung_G_TangoKilled_6_Filtered_p0	squad/VO_Jung_G_TangoKilled_6_Filtered_p0	approved	Jung	Hostile down.	
+squad/VO_Jung_G_TangoKilled_6_Filtered_p1	squad/VO_Jung_G_TangoKilled_6_Filtered_p0	approved	Jung	Hostile down.	
+squad/VO_Jung_G_TangoKilled_7_Filtered_p0	squad/VO_Jung_G_TangoKilled_7_Filtered_p0	approved	Jung	Threat eliminated.	
+squad/VO_Jung_G_TangoKilled_7_Filtered_p1	squad/VO_Jung_G_TangoKilled_7_Filtered_p0	approved	Jung	Threat eliminated.	
+squad/VO_Jung_G_TangoKilled_8_Filtered_p0	squad/VO_Jung_G_TangoKilled_8_Filtered_p0	approved	Jung	Hostile pacified.	
+squad/VO_Jung_G_TangoKilled_8_Filtered_p1	squad/VO_Jung_G_TangoKilled_8_Filtered_p0	approved	Jung	Hostile pacified.	
+squad/VO_Jung_G_TangoKilled_9_Filtered_p0	squad/VO_Jung_G_TangoKilled_9_Filtered_p0	approved	Jung	One down.	
+squad/VO_Jung_G_TangoKilled_9_Filtered_p1	squad/VO_Jung_G_TangoKilled_9_Filtered_p0	approved	Jung	One down.	
+squad/VO_Jung_G_TerroPinned_1_Filtered	squad/VO_Jung_G_TerroPinned_1_Filtered	approved	Jung	They're pinned.	
+squad/VO_Jung_G_TerroPinned_2_Filtered	squad/VO_Jung_G_TerroPinned_2_Filtered	approved	Jung	Bishop, they're pinned down.	
+squad/VO_Jung_G_TerroPinned_3_Filtered	squad/VO_Jung_G_TerroPinned_3_Filtered	approved	Jung	We have them immobilized.	
+squad/VO_Jung_G_TerroPinned_4_Filtered	squad/VO_Jung_G_TerroPinned_4_Filtered	approved	Jung	They're out of resources.	
+squad/VO_Jung_G_TerroPinned_5_Filtered	squad/VO_Jung_G_TerroPinned_5_Filtered	approved	Jung	Radicals are neutralized.	
+squad/VO_Jung_G_WeaponNoAmmo_1_Filtered_p0	squad/VO_Jung_G_WeaponNoAmmo_1_Filtered_p0	approved	Jung	I'm out!	
+squad/VO_Jung_G_WeaponNoAmmo_1_Filtered_p1	squad/VO_Jung_G_WeaponNoAmmo_1_Filtered_p0	approved	Jung	I'm out!	
+squad/VO_Jung_G_WeaponNoAmmo_2_Filtered_p0	squad/VO_Jung_G_WeaponNoAmmo_2_Filtered_p0	approved	Jung	I'm empty.	
+squad/VO_Jung_G_WeaponNoAmmo_2_Filtered_p1	squad/VO_Jung_G_WeaponNoAmmo_2_Filtered_p0	approved	Jung	I'm empty.	
+squad/VO_Jung_G_WeaponNoAmmo_3_Filtered_p0	squad/VO_Jung_G_WeaponNoAmmo_3_Filtered_p0	approved	Jung	Weapons dry.	
+squad/VO_Jung_G_WeaponNoAmmo_3_Filtered_p1	squad/VO_Jung_G_WeaponNoAmmo_3_Filtered_p0	approved	Jung	Weapons dry.	
+squad/VO_Jung_G_WeaponNoBreach_1_Filtered_p0	squad/VO_Jung_G_WeaponNoBreach_1_Filtered_p0	approved	Jung	No charges left.	
+squad/VO_Jung_G_WeaponNoBreach_1_Filtered_p1	squad/VO_Jung_G_WeaponNoBreach_1_Filtered_p0	approved	Jung	No charges left.	
+squad/VO_Jung_G_WeaponNoBreach_2_Filtered_p0	squad/VO_Jung_G_WeaponNoBreach_2_Filtered_p0	approved	Jung	Bingo on charges.	
+squad/VO_Jung_G_WeaponNoBreach_2_Filtered_p1	squad/VO_Jung_G_WeaponNoBreach_2_Filtered_p0	approved	Jung	Bingo on charges.	
+squad/VO_Jung_G_WeaponNoFlash_1_Filtered_p0	squad/VO_Jung_G_WeaponNoFlash_1_Filtered_p0	approved	Jung	No flashes left.	
+squad/VO_Jung_G_WeaponNoFlash_1_Filtered_p1	squad/VO_Jung_G_WeaponNoFlash_1_Filtered_p0	approved	Jung	No flashes left.	
+squad/VO_Jung_G_WeaponNoFlash_2_Filtered_p0	squad/VO_Jung_G_WeaponNoFlash_2_Filtered_p0	approved	Jung	Bingo on flashes.	
+squad/VO_Jung_G_WeaponNoFlash_2_Filtered_p1	squad/VO_Jung_G_WeaponNoFlash_2_Filtered_p0	approved	Jung	Bingo on flashes.	
+squad/VO_Jung_G_WeaponNoFrag_1_Filtered_p0	squad/VO_Jung_G_WeaponNoFrag_1_Filtered_p0	approved	Jung	No frags left.	
+squad/VO_Jung_G_WeaponNoFrag_1_Filtered_p1	squad/VO_Jung_G_WeaponNoFrag_1_Filtered_p0	approved	Jung	No frags left.	
+squad/VO_Jung_G_WeaponReload_1_Filtered_p0	squad/VO_Jung_G_WeaponReload_1_Filtered_p0	approved	Jung	Reloading.	
+squad/VO_Jung_G_WeaponReload_1_Filtered_p1	squad/VO_Jung_G_WeaponReload_1_Filtered_p0	approved	Jung	Reloading.	
+squad/VO_Jung_G_Window_1_Filtered_p0	squad/VO_Jung_G_Window_1_Filtered_p0	approved	Jung	I am in position at the window.	
+squad/VO_Jung_G_Window_1_Filtered_p1	squad/VO_Jung_G_Window_1_Filtered_p0	approved	Jung	I am in position at the window.	
+squad/VO_Jung_G_WindowClimbed_1_Filtered_p0	squad/VO_Jung_G_WindowClimbed_1_Filtered_p0	approved	Jung	I'm in position over the window.	
+squad/VO_Jung_G_WindowClimbed_1_Filtered_p1	squad/VO_Jung_G_WindowClimbed_1_Filtered_p0	approved	Jung	I'm in position over the window.	
+squad/VO_Jung_G_WindowClimbUp_1_Filtered_p0	squad/VO_Jung_G_WindowClimbUp_1_Filtered_p0	approved	Jung	I reached the top.	
+squad/VO_Jung_G_WindowClimbUp_1_Filtered_p1	squad/VO_Jung_G_WindowClimbUp_1_Filtered_p0	approved	Jung	I reached the top.	
+squad/VO_Jung_G_WindowUnder_1_Filtered_p0	squad/VO_Jung_G_WindowUnder_1_Filtered_p0	approved	Jung	I am in position under the window.	
+squad/VO_Jung_G_WindowUnder_1_Filtered_p1	squad/VO_Jung_G_WindowUnder_1_Filtered_p0	approved	Jung	I am in position under the window.	
+squad/VO_Jung_G_WoundedGunfire_1_Filtered	squad/VO_Jung_G_WoundedGunfire_1_Filtered	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_2_Filtered	squad/VO_Jung_G_WoundedGunfire_2_Filtered	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_3_Filtered	squad/VO_Jung_G_WoundedGunfire_3_Filtered	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_15	squad/VO_Jung_G_WoundedGunfire_15	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_23	squad/VO_Jung_G_WoundedGunfire_23	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_31	squad/VO_Jung_G_WoundedGunfire_31	wordless	Jung		
+squad/VO_Jung_GabrielKilled_1_Filtered_p0	squad/VO_Jung_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
+squad/VO_Jung_GabrielKilled_1_Filtered_p1	squad/VO_Jung_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
+squad/VO_Jung_GasChoking_1_Filtered	squad/VO_Jung_GasChoking_1_Filtered	wordless	Jung		
+squad/VO_Jung_GasChoking_2_Filtered	squad/VO_Jung_GasChoking_2_Filtered	wordless	Jung		
+squad/VO_Jung_GasChoking_3_Filtered	squad/VO_Jung_GasChoking_3_Filtered	wordless	Jung		
+squad/VO_Jung_GasChoking_15	squad/VO_Jung_GasChoking_15	wordless	Jung		
+squad/VO_Jung_GasChoking_23	squad/VO_Jung_GasChoking_23	wordless	Jung		
+squad/VO_Jung_GasChoking_31	squad/VO_Jung_GasChoking_31	wordless	Jung		
+squad/VO_Jung_GasOrder_1_Filtered_p0	squad/VO_Jung_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
+squad/VO_Jung_GasOrder_1_Filtered_p1	squad/VO_Jung_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
+squad/VO_Jung_GenAffirmative_1_Filtered_p0	squad/VO_Jung_GenAffirmative_1_Filtered_p0	approved	Jung	Copy that.	
+squad/VO_Jung_GenAffirmative_1_Filtered_p1	squad/VO_Jung_GenAffirmative_1_Filtered_p0	approved	Jung	Copy that.	
+squad/VO_Jung_GenAffirmative_2_Filtered_p0	squad/VO_Jung_GenAffirmative_2_Filtered_p0	approved	Jung	Will do.	
+squad/VO_Jung_GenAffirmative_2_Filtered_p1	squad/VO_Jung_GenAffirmative_2_Filtered_p0	approved	Jung	Will do.	
+squad/VO_Jung_GenAffirmative_3_Filtered_p0	squad/VO_Jung_GenAffirmative_3_Filtered_p0	approved	Jung	Right.	
+squad/VO_Jung_GenAffirmative_3_Filtered_p1	squad/VO_Jung_GenAffirmative_3_Filtered_p0	approved	Jung	Right.	
+squad/VO_Jung_GenAffirmative_4_Filtered_p0	squad/VO_Jung_GenAffirmative_4_Filtered_p0	approved	Jung	On it.	
+squad/VO_Jung_GenAffirmative_4_Filtered_p1	squad/VO_Jung_GenAffirmative_4_Filtered_p0	approved	Jung	On it.	
+squad/VO_Jung_GenAffirmative_5_Filtered_p0	squad/VO_Jung_GenAffirmative_5_Filtered_p0	approved	Jung	Understood.	
+squad/VO_Jung_GenAffirmative_5_Filtered_p1	squad/VO_Jung_GenAffirmative_5_Filtered_p0	approved	Jung	Understood.	
+squad/VO_Jung_GenAffirmative_6_Filtered_p0	squad/VO_Jung_GenAffirmative_6_Filtered_p0	approved	Jung	Immediately.	
+squad/VO_Jung_GenAffirmative_6_Filtered_p1	squad/VO_Jung_GenAffirmative_6_Filtered_p0	approved	Jung	Immediately.	
+squad/VO_Jung_GenAffirmative_7_Filtered_p0	squad/VO_Jung_GenAffirmative_7_Filtered_p0	approved	Jung	Yes.	
+squad/VO_Jung_GenAffirmative_7_Filtered_p1	squad/VO_Jung_GenAffirmative_7_Filtered_p0	approved	Jung	Yes.	
+squad/VO_Jung_GenAffirmative_8_Filtered_p0	squad/VO_Jung_GenAffirmative_8_Filtered_p0	approved	Jung	Roger.	
+squad/VO_Jung_GenAffirmative_8_Filtered_p1	squad/VO_Jung_GenAffirmative_8_Filtered_p0	approved	Jung	Roger.	
+squad/VO_Jung_GenAffirmative_9_Filtered_p0	squad/VO_Jung_GenAffirmative_9_Filtered_p0	approved	Jung	Sir.	
+squad/VO_Jung_GenAffirmative_9_Filtered_p1	squad/VO_Jung_GenAffirmative_9_Filtered_p0	approved	Jung	Sir.	
+squad/VO_Jung_GenAffirmative_10_Filtered_p0	squad/VO_Jung_GenAffirmative_10_Filtered_p0	approved	Jung	Confirmed.	
+squad/VO_Jung_GenAffirmative_10_Filtered_p1	squad/VO_Jung_GenAffirmative_10_Filtered_p0	approved	Jung	Confirmed.	
+squad/VO_Jung_GenAffirmative_11_Filtered_p0	squad/VO_Jung_GenAffirmative_11_Filtered_p0	approved	Jung	Got it.	
+squad/VO_Jung_GenAffirmative_11_Filtered_p1	squad/VO_Jung_GenAffirmative_11_Filtered_p0	approved	Jung	Got it.	
+squad/VO_Jung_GenAffirmative_12_Filtered_p0	squad/VO_Jung_GenAffirmative_12_Filtered_p0	approved	Jung	Copy.	
+squad/VO_Jung_GenAffirmative_12_Filtered_p1	squad/VO_Jung_GenAffirmative_12_Filtered_p0	approved	Jung	Copy.	
+squad/VO_Jung_GenAffirmative_13_Filtered_p0	squad/VO_Jung_GenAffirmative_13_Filtered_p0	approved	Jung	Roger that.	
+squad/VO_Jung_GenAffirmative_13_Filtered_p1	squad/VO_Jung_GenAffirmative_13_Filtered_p0	approved	Jung	Roger that.	
+squad/VO_Jung_GenDecline_1_Filtered_p0	squad/VO_Jung_GenDecline_1_Filtered_p0	approved	Jung	I cannot do that.	
+squad/VO_Jung_GenDecline_1_Filtered_p1	squad/VO_Jung_GenDecline_1_Filtered_p0	approved	Jung	I cannot do that.	
+squad/VO_Jung_GenDecline_2_Filtered_p0	squad/VO_Jung_GenDecline_2_Filtered_p0	approved	Jung	I cannot comply.	
+squad/VO_Jung_GenDecline_2_Filtered_p1	squad/VO_Jung_GenDecline_2_Filtered_p0	approved	Jung	I cannot comply.	
+squad/VO_Jung_GenDecline_3_Filtered_p0	squad/VO_Jung_GenDecline_3_Filtered_p0	approved	Jung	I cannot complete that order.	
+squad/VO_Jung_GenDecline_3_Filtered_p1	squad/VO_Jung_GenDecline_3_Filtered_p0	approved	Jung	I cannot complete that order.	
+squad/VO_Jung_GenDecline_4_Filtered_p0	squad/VO_Jung_GenDecline_4_Filtered_p0	approved	Jung	Unable to comply.	
+squad/VO_Jung_GenDecline_4_Filtered_p1	squad/VO_Jung_GenDecline_4_Filtered_p0	approved	Jung	Unable to comply.	
+squad/VO_Jung_GenDecline_5_Filtered_p0	squad/VO_Jung_GenDecline_5_Filtered_p0	approved	Jung	Negative. I cannot.	
+squad/VO_Jung_GenDecline_5_Filtered_p1	squad/VO_Jung_GenDecline_5_Filtered_p0	approved	Jung	Negative. I cannot.	
+squad/VO_Jung_GenInbound_1_Filtered_p0	squad/VO_Jung_GenInbound_1_Filtered_p0	approved	Jung	Inbound.	
+squad/VO_Jung_GenInbound_1_Filtered_p1	squad/VO_Jung_GenInbound_1_Filtered_p0	approved	Jung	Inbound.	
+squad/VO_Jung_GenInbound_2_Filtered_p0	squad/VO_Jung_GenInbound_2_Filtered_p0	approved	Jung	On our way.	
+squad/VO_Jung_GenInbound_2_Filtered_p1	squad/VO_Jung_GenInbound_2_Filtered_p0	approved	Jung	On our way.	
+squad/VO_Jung_GenInbound_3_Filtered_p0	squad/VO_Jung_GenInbound_3_Filtered_p0	approved	Jung	Heading over.	
+squad/VO_Jung_GenInbound_3_Filtered_p1	squad/VO_Jung_GenInbound_3_Filtered_p0	approved	Jung	Heading over.	
+squad/VO_Jung_GenInbound_4_Filtered_p0	squad/VO_Jung_GenInbound_4_Filtered_p0	approved	Jung	On the way.	
+squad/VO_Jung_GenInbound_4_Filtered_p1	squad/VO_Jung_GenInbound_4_Filtered_p0	approved	Jung	On the way.	
+squad/VO_Jung_GoGoGo_2_Filtered_p0	squad/VO_Jung_GoGoGo_2_Filtered_p0	approved	Jung	Go, go.	
+squad/VO_Jung_GoGoGo_2_Filtered_p1	squad/VO_Jung_GoGoGo_2_Filtered_p0	approved	Jung	Go, go.	
+squad/VO_Jung_GrenadeNegative_1_Filtered_p0	squad/VO_Jung_GrenadeNegative_1_Filtered_p0	approved	Jung	I cannot throw my grenade.	
+squad/VO_Jung_GrenadeNegative_1_Filtered_p1	squad/VO_Jung_GrenadeNegative_1_Filtered_p0	approved	Jung	I cannot throw my grenade.	
+squad/VO_Jung_GrenadeNegative_2_Filtered_p0	squad/VO_Jung_GrenadeNegative_2_Filtered_p0	approved	Jung	Unable to throw a grenade.	
+squad/VO_Jung_GrenadeNegative_2_Filtered_p1	squad/VO_Jung_GrenadeNegative_2_Filtered_p0	approved	Jung	Unable to throw a grenade.	
+squad/VO_Jung_HealRequest_1_Filtered_p0	squad/VO_Jung_HealRequest_1_Filtered_p0	approved	Jung	Medic!	
+squad/VO_Jung_HealRequest_1_Filtered_p1	squad/VO_Jung_HealRequest_1_Filtered_p0	approved	Jung	Medic!	
+squad/VO_Jung_HealRequest_2_Filtered_p0	squad/VO_Jung_HealRequest_2_Filtered_p0	approved	Jung	I'm bleeding!	
+squad/VO_Jung_HealRequest_2_Filtered_p1	squad/VO_Jung_HealRequest_2_Filtered_p0	approved	Jung	I'm bleeding!	
+squad/VO_Jung_HealRevived_1_Filtered_p0	squad/VO_Jung_HealRevived_1_Filtered_p0	approved	Jung	Thank you.	
+squad/VO_Jung_HealRevived_1_Filtered_p1	squad/VO_Jung_HealRevived_1_Filtered_p0	approved	Jung	Thank you.	
+squad/VO_Jung_HealRevived_2_Filtered_p0	squad/VO_Jung_HealRevived_2_Filtered_p0	approved	Jung	Much better. Thank you.	
+squad/VO_Jung_HealRevived_2_Filtered_p1	squad/VO_Jung_HealRevived_2_Filtered_p0	approved	Jung	Much better. Thank you.	
+squad/VO_Jung_Hold_1_Filtered_p0	squad/VO_Jung_Hold_1_Filtered_p0	approved	Jung	Holding.	
+squad/VO_Jung_Hold_1_Filtered_p1	squad/VO_Jung_Hold_1_Filtered_p0	approved	Jung	Holding.	
+squad/VO_Jung_HostageBattle_1_Filtered_p0	squad/VO_Jung_HostageBattle_1_Filtered_p0	approved	Jung	Get down.	
+squad/VO_Jung_HostageBattle_1_Filtered_p1	squad/VO_Jung_HostageBattle_1_Filtered_p0	approved	Jung	Get down.	
+squad/VO_Jung_HostageBattle_2_Filtered_p0	squad/VO_Jung_HostageBattle_2_Filtered_p0	approved	Jung	Get your head down!	
+squad/VO_Jung_HostageBattle_2_Filtered_p1	squad/VO_Jung_HostageBattle_2_Filtered_p0	approved	Jung	Get your head down!	
+squad/VO_Jung_HostageBattle_3_Filtered_p0	squad/VO_Jung_HostageBattle_3_Filtered_p0	approved	Jung	Down, down.	
+squad/VO_Jung_HostageBattle_3_Filtered_p1	squad/VO_Jung_HostageBattle_3_Filtered_p0	approved	Jung	Down, down.	
+squad/VO_Jung_HostageCover_1_Filtered_p0	squad/VO_Jung_HostageCover_1_Filtered_p0	approved	Jung	Stay there.	
+squad/VO_Jung_HostageCover_1_Filtered_p1	squad/VO_Jung_HostageCover_1_Filtered_p0	approved	Jung	Stay there.	
+squad/VO_Jung_HostageCover_2_Filtered_p0	squad/VO_Jung_HostageCover_2_Filtered_p0	approved	Jung	Get behind that.	
+squad/VO_Jung_HostageCover_2_Filtered_p1	squad/VO_Jung_HostageCover_2_Filtered_p0	approved	Jung	Get behind that.	
+squad/VO_Jung_HostageCover_3_Filtered_p0	squad/VO_Jung_HostageCover_3_Filtered_p0	approved	Jung	Hide!	
+squad/VO_Jung_HostageCover_3_Filtered_p1	squad/VO_Jung_HostageCover_3_Filtered_p0	approved	Jung	Hide!	
+squad/VO_Jung_HostageMove_1_Filtered_p0	squad/VO_Jung_HostageMove_1_Filtered_p0	approved	Jung	Move!	
+squad/VO_Jung_HostageMove_1_Filtered_p1	squad/VO_Jung_HostageMove_1_Filtered_p0	approved	Jung	Move!	
+squad/VO_Jung_HostageMove_2_Filtered_p0	squad/VO_Jung_HostageMove_2_Filtered_p0	approved	Jung	You are in the way.	
+squad/VO_Jung_HostageMove_2_Filtered_p1	squad/VO_Jung_HostageMove_2_Filtered_p0	approved	Jung	You are in the way.	
+squad/VO_Jung_HostageMove_3_Filtered_p0	squad/VO_Jung_HostageMove_3_Filtered_p0	approved	Jung	Out of the way!	
+squad/VO_Jung_HostageMove_3_Filtered_p1	squad/VO_Jung_HostageMove_3_Filtered_p0	approved	Jung	Out of the way!	
+squad/VO_Jung_HostageShot_1_Filtered_p0	squad/VO_Jung_HostageShot_1_Filtered_p0	approved	Jung	Watch your fire!	
+squad/VO_Jung_HostageShot_1_Filtered_p1	squad/VO_Jung_HostageShot_1_Filtered_p0	approved	Jung	Watch your fire!	
+squad/VO_Jung_HostageShot_2_Filtered_p0	squad/VO_Jung_HostageShot_2_Filtered_p0	approved	Jung	Friendlies! Friendlies!	
+squad/VO_Jung_HostageShot_2_Filtered_p1	squad/VO_Jung_HostageShot_2_Filtered_p0	approved	Jung	Friendlies! Friendlies!	
+squad/VO_Jung_HostageSight_1_Filtered_p0	squad/VO_Jung_HostageSight_1_Filtered_p0	approved	Jung	Get down. Get down.	
+squad/VO_Jung_HostageSight_1_Filtered_p1	squad/VO_Jung_HostageSight_1_Filtered_p0	approved	Jung	Get down. Get down.	
+squad/VO_Jung_HostageSight_2_Filtered_p0	squad/VO_Jung_HostageSight_2_Filtered_p0	approved	Jung	Heads down, now!	
+squad/VO_Jung_HostageSight_2_Filtered_p1	squad/VO_Jung_HostageSight_2_Filtered_p0	approved	Jung	Heads down, now!	
+squad/VO_Jung_HostageSight_3_Filtered_p0	squad/VO_Jung_HostageSight_3_Filtered_p0	approved	Jung	Out of the way!	
+squad/VO_Jung_HostageSight_3_Filtered_p1	squad/VO_Jung_HostageSight_3_Filtered_p0	approved	Jung	Out of the way!	
+squad/VO_Jung_HostSpottedMult_1_Filtered_p0	squad/VO_Jung_HostSpottedMult_1_Filtered_p0	approved	Jung	Hostages.	
+squad/VO_Jung_HostSpottedMult_1_Filtered_p1	squad/VO_Jung_HostSpottedMult_1_Filtered_p0	approved	Jung	Hostages.	
+squad/VO_Jung_HostSpottedMult_2_Filtered_p0	squad/VO_Jung_HostSpottedMult_2_Filtered_p0	approved	Jung	Hostages spotted.	
+squad/VO_Jung_HostSpottedMult_2_Filtered_p1	squad/VO_Jung_HostSpottedMult_2_Filtered_p0	approved	Jung	Hostages spotted.	
+squad/VO_Jung_HostSpottedOne_1_Filtered_p0	squad/VO_Jung_HostSpottedOne_1_Filtered_p0	approved	Jung	Hostage in sight.	
+squad/VO_Jung_HostSpottedOne_1_Filtered_p1	squad/VO_Jung_HostSpottedOne_1_Filtered_p0	approved	Jung	Hostage in sight.	
+squad/VO_Jung_HostSpottedOne_2_Filtered_p0	squad/VO_Jung_HostSpottedOne_2_Filtered_p0	approved	Jung	Hostage.	
+squad/VO_Jung_HostSpottedOne_2_Filtered_p1	squad/VO_Jung_HostSpottedOne_2_Filtered_p0	approved	Jung	Hostage.	
+squad/VO_Jung_LadderClimbedDown_1_Filtered_p0	squad/VO_Jung_LadderClimbedDown_1_Filtered_p0	approved	Jung	I'm down.	
+squad/VO_Jung_LadderClimbedDown_1_Filtered_p1	squad/VO_Jung_LadderClimbedDown_1_Filtered_p0	approved	Jung	I'm down.	
+squad/VO_Jung_LadderClimbedDown_2_Filtered_p0	squad/VO_Jung_LadderClimbedDown_2_Filtered_p0	approved	Jung	Ready.	
+squad/VO_Jung_LadderClimbedDown_2_Filtered_p1	squad/VO_Jung_LadderClimbedDown_2_Filtered_p0	approved	Jung	Ready.	
+squad/VO_Jung_LadderClimbedUp_1_Filtered_p0	squad/VO_Jung_LadderClimbedUp_1_Filtered_p0	approved	Jung	I'm up.	
+squad/VO_Jung_LadderClimbedUp_1_Filtered_p1	squad/VO_Jung_LadderClimbedUp_1_Filtered_p0	approved	Jung	I'm up.	
+squad/VO_Jung_LadderClimbedUp_2_Filtered_p0	squad/VO_Jung_LadderClimbedUp_2_Filtered_p0	approved	Jung	Ready, sir.	
+squad/VO_Jung_LadderClimbedUp_2_Filtered_p1	squad/VO_Jung_LadderClimbedUp_2_Filtered_p0	approved	Jung	Ready, sir.	
+squad/VO_Jung_LadderClimbReady_1_Filtered_p0	squad/VO_Jung_LadderClimbReady_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_LadderClimbReady_1_Filtered_p1	squad/VO_Jung_LadderClimbReady_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_LadderClimbReady_2_Filtered_p0	squad/VO_Jung_LadderClimbReady_2_Filtered_p0	approved	Jung	Got you covered.	
+squad/VO_Jung_LadderClimbReady_2_Filtered_p1	squad/VO_Jung_LadderClimbReady_2_Filtered_p0	approved	Jung	Got you covered.	
+squad/VO_Jung_Lockpicking_1_Filtered_p0	squad/VO_Jung_Lockpicking_1_Filtered_p0	approved	Jung	Pick the lock. Understood.	
+squad/VO_Jung_Lockpicking_1_Filtered_p1	squad/VO_Jung_Lockpicking_1_Filtered_p0	approved	Jung	Pick the lock. Understood.	
+squad/VO_Jung_LoganHit_1_Filtered_p0	squad/VO_Jung_LoganHit_1_Filtered_p0	approved	Jung	You're hit.	
+squad/VO_Jung_LoganHit_1_Filtered_p1	squad/VO_Jung_LoganHit_1_Filtered_p0	approved	Jung	You're hit.	
+squad/VO_Jung_LoganHit_2_Filtered_p0	squad/VO_Jung_LoganHit_2_Filtered_p0	approved	Jung	Get out of the line of fire!	
+squad/VO_Jung_LoganHit_2_Filtered_p1	squad/VO_Jung_LoganHit_2_Filtered_p0	approved	Jung	Get out of the line of fire!	
+squad/VO_Jung_LoganIddling_1_Filtered_p0	squad/VO_Jung_LoganIddling_1_Filtered_p0	approved	Jung	Bishop, what's wrong?	
+squad/VO_Jung_LoganIddling_1_Filtered_p1	squad/VO_Jung_LoganIddling_1_Filtered_p0	approved	Jung	Bishop, what's wrong?	
+squad/VO_Jung_LoganIddling_2_Filtered_p0	squad/VO_Jung_LoganIddling_2_Filtered_p0	approved	Jung	We have to go.	
+squad/VO_Jung_LoganIddling_2_Filtered_p1	squad/VO_Jung_LoganIddling_2_Filtered_p0	approved	Jung	We have to go.	
+squad/VO_Jung_LoganInTheWay_1_Filtered_p0	squad/VO_Jung_LoganInTheWay_1_Filtered_p0	approved	Jung	Pardon me.	
+squad/VO_Jung_LoganInTheWay_1_Filtered_p1	squad/VO_Jung_LoganInTheWay_1_Filtered_p0	approved	Jung	Pardon me.	
+squad/VO_Jung_LoganInTheWay_2_Filtered_p0	squad/VO_Jung_LoganInTheWay_2_Filtered_p0	approved	Jung	You'll have to move.	
+squad/VO_Jung_LoganInTheWay_2_Filtered_p1	squad/VO_Jung_LoganInTheWay_2_Filtered_p0	approved	Jung	You'll have to move.	
+squad/VO_Jung_LoganKilled_1_Filtered_p0	squad/VO_Jung_LoganKilled_1_Filtered_p0	approved	Jung	Lead down! Lead down!	
+squad/VO_Jung_LoganKilled_1_Filtered_p1	squad/VO_Jung_LoganKilled_1_Filtered_p0	approved	Jung	Lead down! Lead down!	
+squad/VO_Jung_LoganShootsWall_1_Filtered_p0	squad/VO_Jung_LoganShootsWall_1_Filtered_p0	approved	Jung	Is your weapon malfunctioning?	
+squad/VO_Jung_LoganShootsWall_1_Filtered_p1	squad/VO_Jung_LoganShootsWall_1_Filtered_p0	approved	Jung	Is your weapon malfunctioning?	
+squad/VO_Jung_LoganShootsWall_2_Filtered_p0	squad/VO_Jung_LoganShootsWall_2_Filtered_p0	approved	Jung	Itchy finger.	
+squad/VO_Jung_LoganShootsWall_2_Filtered_p1	squad/VO_Jung_LoganShootsWall_2_Filtered_p0	approved	Jung	Itchy finger.	
+squad/VO_Jung_LostContact_1_Filtered_p0	squad/VO_Jung_LostContact_1_Filtered_p0	approved	Jung	I can't see them.	
+squad/VO_Jung_LostContact_1_Filtered_p1	squad/VO_Jung_LostContact_1_Filtered_p0	approved	Jung	I can't see them.	
+squad/VO_Jung_LostContact_2_Filtered_p0	squad/VO_Jung_LostContact_2_Filtered_p0	approved	Jung	Lost contact.	
+squad/VO_Jung_LostContact_2_Filtered_p1	squad/VO_Jung_LostContact_2_Filtered_p0	approved	Jung	Lost contact.	
+squad/VO_Jung_MateWarning1_1_Filtered_p0	squad/VO_Jung_MateWarning1_1_Filtered_p0	approved	Jung	He is dying! Do something!	
+squad/VO_Jung_MateWarning1_1_Filtered_p1	squad/VO_Jung_MateWarning1_1_Filtered_p0	approved	Jung	He is dying! Do something!	
+squad/VO_Jung_MateWarning1_2_Filtered_p0	squad/VO_Jung_MateWarning1_2_Filtered_p0	approved	Jung	He needs attention now!	
+squad/VO_Jung_MateWarning1_2_Filtered_p1	squad/VO_Jung_MateWarning1_2_Filtered_p0	approved	Jung	He needs attention now!	
+squad/VO_Jung_MateWarning2_1_Filtered_p0	squad/VO_Jung_MateWarning2_1_Filtered_p0	approved	Jung	Do something before he dies!	
+squad/VO_Jung_MateWarning2_1_Filtered_p1	squad/VO_Jung_MateWarning2_1_Filtered_p0	approved	Jung	Do something before he dies!	
+squad/VO_Jung_MateWarning2_2_Filtered_p0	squad/VO_Jung_MateWarning2_2_Filtered_p0	approved	Jung	Hurry, save him!	
+squad/VO_Jung_MateWarning2_2_Filtered_p1	squad/VO_Jung_MateWarning2_2_Filtered_p0	approved	Jung	Hurry, save him!	
+squad/VO_Jung_MichaelKilled_1_Filtered_p0	squad/VO_Jung_MichaelKilled_1_Filtered_p0	approved	Jung	Michael's down!	
+squad/VO_Jung_MichaelKilled_1_Filtered_p1	squad/VO_Jung_MichaelKilled_1_Filtered_p0	approved	Jung	Michael's down!	
+squad/VO_Jung_MissionFail_1_Filtered_p0	squad/VO_Jung_MissionFail_1_Filtered_p0	approved	Jung	Too late. He is dead.	
+squad/VO_Jung_MissionFail_1_Filtered_p1	squad/VO_Jung_MissionFail_1_Filtered_p0	approved	Jung	Too late. He is dead.	
+squad/VO_Jung_MissionFail_2_Filtered_p0	squad/VO_Jung_MissionFail_2_Filtered_p0	approved	Jung	He's dead.	
+squad/VO_Jung_MissionFail_2_Filtered_p1	squad/VO_Jung_MissionFail_2_Filtered_p0	approved	Jung	He's dead.	
+squad/VO_Jung_Move_1_Filtered_p0	squad/VO_Jung_Move_1_Filtered_p0	approved	Jung	On my way.	
+squad/VO_Jung_Move_1_Filtered_p1	squad/VO_Jung_Move_1_Filtered_p0	approved	Jung	On my way.	
+squad/VO_Jung_Move_2_Filtered_p0	squad/VO_Jung_Move_2_Filtered_p0	approved	Jung	Moving.	
+squad/VO_Jung_Move_2_Filtered_p1	squad/VO_Jung_Move_2_Filtered_p0	approved	Jung	Moving.	
+squad/VO_Jung_MoveInPosition_1_Filtered_p0	squad/VO_Jung_MoveInPosition_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_MoveInPosition_1_Filtered_p1	squad/VO_Jung_MoveInPosition_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_OffensiveToDefensive_1_Filtered_p0	squad/VO_Jung_OffensiveToDefensive_1_Filtered_p0	approved	Jung	Under heavy fire.	
+squad/VO_Jung_OffensiveToDefensive_1_Filtered_p1	squad/VO_Jung_OffensiveToDefensive_1_Filtered_p0	approved	Jung	Under heavy fire.	
+squad/VO_Jung_OffensiveToDefensive_2_Filtered_p0	squad/VO_Jung_OffensiveToDefensive_2_Filtered_p0	approved	Jung	Get behind cover.	
+squad/VO_Jung_OffensiveToDefensive_2_Filtered_p1	squad/VO_Jung_OffensiveToDefensive_2_Filtered_p0	approved	Jung	Get behind cover.	
+squad/VO_Jung_OffensiveToDefensive_3_Filtered_p0	squad/VO_Jung_OffensiveToDefensive_3_Filtered_p0	approved	Jung	In defensive position.	
+squad/VO_Jung_OffensiveToDefensive_3_Filtered_p1	squad/VO_Jung_OffensiveToDefensive_3_Filtered_p0	approved	Jung	In defensive position.	
+squad/VO_Jung_PraiseGrenade_1_Filtered_p0	squad/VO_Jung_PraiseGrenade_1_Filtered_p0	approved	Jung	That was bloody.	
+squad/VO_Jung_PraiseGrenade_1_Filtered_p1	squad/VO_Jung_PraiseGrenade_1_Filtered_p0	approved	Jung	That was bloody.	
+squad/VO_Jung_PraiseGrenade_2_Filtered_p0	squad/VO_Jung_PraiseGrenade_2_Filtered_p0	approved	Jung	Bad way to go.	
+squad/VO_Jung_PraiseGrenade_2_Filtered_p1	squad/VO_Jung_PraiseGrenade_2_Filtered_p0	approved	Jung	Bad way to go.	
+squad/VO_Jung_PraiseShot1_1_Filtered_p0	squad/VO_Jung_PraiseShot1_1_Filtered_p0	approved	Jung	Good shot.	
+squad/VO_Jung_PraiseShot1_1_Filtered_p1	squad/VO_Jung_PraiseShot1_1_Filtered_p0	approved	Jung	Good shot.	
+squad/VO_Jung_PraiseShot2_1_Filtered_p0	squad/VO_Jung_PraiseShot2_1_Filtered_p0	approved	Jung	Impressive.	
+squad/VO_Jung_PraiseShot2_1_Filtered_p1	squad/VO_Jung_PraiseShot2_1_Filtered_p0	approved	Jung	Impressive.	
+squad/VO_Jung_Regroup_1_Filtered_p0	squad/VO_Jung_Regroup_1_Filtered_p0	approved	Jung	Roger, regrouping.	
+squad/VO_Jung_Regroup_1_Filtered_p1	squad/VO_Jung_Regroup_1_Filtered_p0	approved	Jung	Roger, regrouping.	
+squad/VO_Jung_Regroup_2_Filtered_p0	squad/VO_Jung_Regroup_2_Filtered_p0	approved	Jung	Regrouping!	
+squad/VO_Jung_Regroup_2_Filtered_p1	squad/VO_Jung_Regroup_2_Filtered_p0	approved	Jung	Regrouping!	
+squad/VO_Jung_Regroup_3_Filtered_p0	squad/VO_Jung_Regroup_3_Filtered_p0	approved	Jung	Inbound.	
+squad/VO_Jung_Regroup_3_Filtered_p1	squad/VO_Jung_Regroup_3_Filtered_p0	approved	Jung	Inbound.	
+squad/VO_Jung_Regrouped_1_Filtered_p0	squad/VO_Jung_Regrouped_1_Filtered_p0	approved	Jung	With you.	
+squad/VO_Jung_Regrouped_1_Filtered_p1	squad/VO_Jung_Regrouped_1_Filtered_p0	approved	Jung	With you.	
+squad/VO_Jung_Regrouped_2_Filtered_p0	squad/VO_Jung_Regrouped_2_Filtered_p0	approved	Jung	In formation.	
+squad/VO_Jung_Regrouped_2_Filtered_p1	squad/VO_Jung_Regrouped_2_Filtered_p0	approved	Jung	In formation.	
+squad/VO_Jung_RegroupFollow_1_Filtered_p0	squad/VO_Jung_RegroupFollow_1_Filtered_p0	approved	Jung	Following.	
+squad/VO_Jung_RegroupFollow_1_Filtered_p1	squad/VO_Jung_RegroupFollow_1_Filtered_p0	approved	Jung	Following.	
+squad/VO_Jung_RegroupFollow_2_Filtered_p0	squad/VO_Jung_RegroupFollow_2_Filtered_p0	approved	Jung	We're with you.	
+squad/VO_Jung_RegroupFollow_2_Filtered_p1	squad/VO_Jung_RegroupFollow_2_Filtered_p0	approved	Jung	We're with you.	
+squad/VO_Jung_Revived_1_Filtered_p0	squad/VO_Jung_Revived_1_Filtered_p0	approved	Jung	That dressing should hold.	
+squad/VO_Jung_Revived_1_Filtered_p1	squad/VO_Jung_Revived_1_Filtered_p0	approved	Jung	That dressing should hold.	
+squad/VO_Jung_Revived_2_Filtered_p0	squad/VO_Jung_Revived_2_Filtered_p0	approved	Jung	On your feet.	
+squad/VO_Jung_Revived_2_Filtered_p1	squad/VO_Jung_Revived_2_Filtered_p0	approved	Jung	On your feet.	
+squad/VO_Jung_RoomClear_Filtered_p0	squad/VO_Jung_RoomClear_Filtered_p0	approved	Jung	Clear.	
+squad/VO_Jung_RoomClear_Filtered_p1	squad/VO_Jung_RoomClear_Filtered_p0	approved	Jung	Clear.	
+squad/VO_Jung_RopeClimb_Down_1_Filtered_p0	squad/VO_Jung_RopeClimb_Down_1_Filtered_p0	approved	Jung	Climbing down.	
+squad/VO_Jung_RopeClimb_Down_1_Filtered_p1	squad/VO_Jung_RopeClimb_Down_1_Filtered_p0	approved	Jung	Climbing down.	
+squad/VO_Jung_RopeClimbUp_1_Filtered_p0	squad/VO_Jung_RopeClimbUp_1_Filtered_p0	approved	Jung	Climbing.	
+squad/VO_Jung_RopeClimbUp_1_Filtered_p1	squad/VO_Jung_RopeClimbUp_1_Filtered_p0	approved	Jung	Climbing.	
+squad/VO_Jung_RopeUseReady_1_Filtered_p0	squad/VO_Jung_RopeUseReady_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_RopeUseReady_1_Filtered_p1	squad/VO_Jung_RopeUseReady_1_Filtered_p0	approved	Jung	In position.	
+squad/VO_Jung_RopeUseReady_2_Filtered_p0	squad/VO_Jung_RopeUseReady_2_Filtered_p0	approved	Jung	Got you covered.	
+squad/VO_Jung_RopeUseReady_2_Filtered_p1	squad/VO_Jung_RopeUseReady_2_Filtered_p0	approved	Jung	Got you covered.	
+squad/VO_Jung_RopeUseReady_3_Filtered_p0	squad/VO_Jung_RopeUseReady_3_Filtered_p0	approved	Jung	Ready.	
+squad/VO_Jung_RopeUseReady_3_Filtered_p1	squad/VO_Jung_RopeUseReady_3_Filtered_p0	approved	Jung	Ready.	
+squad/VO_Jung_SmokeAmmoLow_1_Filtered_p0	squad/VO_Jung_SmokeAmmoLow_1_Filtered_p0	approved	Jung	I'm low on ammunition.	
+squad/VO_Jung_SmokeAmmoLow_1_Filtered_p1	squad/VO_Jung_SmokeAmmoLow_1_Filtered_p0	approved	Jung	I'm low on ammunition.	
+squad/VO_Jung_SmokeAmmoLow_2_Filtered_p0	squad/VO_Jung_SmokeAmmoLow_2_Filtered_p0	approved	Jung	I will need ammunition soon.	
+squad/VO_Jung_SmokeAmmoLow_2_Filtered_p1	squad/VO_Jung_SmokeAmmoLow_2_Filtered_p0	approved	Jung	I will need ammunition soon.	
+squad/VO_Jung_SmokeAmmoLow_3_Filtered_p0	squad/VO_Jung_SmokeAmmoLow_3_Filtered_p0	approved	Jung	Almost dry.	
+squad/VO_Jung_SmokeAmmoLow_3_Filtered_p1	squad/VO_Jung_SmokeAmmoLow_3_Filtered_p0	approved	Jung	Almost dry.	
+squad/VO_Jung_SmokeAttack_1_Filtered_p0	squad/VO_Jung_SmokeAttack_1_Filtered_p0	approved	Jung	Smoke!	
+squad/VO_Jung_SmokeAttack_1_Filtered_p1	squad/VO_Jung_SmokeAttack_1_Filtered_p0	approved	Jung	Smoke!	
+squad/VO_Jung_SmokeOrder_1_Filtered_p0	squad/VO_Jung_SmokeOrder_1_Filtered_p0	approved	Jung	Smoke out.	
+squad/VO_Jung_SmokeOrder_1_Filtered_p1	squad/VO_Jung_SmokeOrder_1_Filtered_p0	approved	Jung	Smoke out.	
+squad/VO_Jung_SpotElite_1_Filtered_p0	squad/VO_Jung_SpotElite_1_Filtered_p0	approved	Jung	Spec ops.	
+squad/VO_Jung_SpotElite_1_Filtered_p1	squad/VO_Jung_SpotElite_1_Filtered_p0	approved	Jung	Spec ops.	
+squad/VO_Jung_SpotGrunt_1_Filtered_p0	squad/VO_Jung_SpotGrunt_1_Filtered_p0	approved	Jung	Tango spotted.	
+squad/VO_Jung_SpotGrunt_1_Filtered_p1	squad/VO_Jung_SpotGrunt_1_Filtered_p0	approved	Jung	Tango spotted.	
+squad/VO_Jung_SpotRabble_1_Filtered_p0	squad/VO_Jung_SpotRabble_1_Filtered_p0	approved	Jung	Tangos.	
+squad/VO_Jung_SpotRabble_1_Filtered_p1	squad/VO_Jung_SpotRabble_1_Filtered_p0	approved	Jung	Tangos.	
+squad/VO_Jung_SpotRear_1_Filtered_p0	squad/VO_Jung_SpotRear_1_Filtered_p0	approved	Jung	Tango, rear!	
+squad/VO_Jung_SpotRear_1_Filtered_p1	squad/VO_Jung_SpotRear_1_Filtered_p0	approved	Jung	Tango, rear!	
+squad/VO_Jung_SpotRear_2_Filtered_p0	squad/VO_Jung_SpotRear_2_Filtered_p0	approved	Jung	Behind us!	
+squad/VO_Jung_SpotRear_2_Filtered_p1	squad/VO_Jung_SpotRear_2_Filtered_p0	approved	Jung	Behind us!	
+squad/VO_Jung_SpotSniper_1_Filtered_p0	squad/VO_Jung_SpotSniper_1_Filtered_p0	approved	Jung	Sniper!	
+squad/VO_Jung_SpotSniper_1_Filtered_p1	squad/VO_Jung_SpotSniper_1_Filtered_p0	approved	Jung	Sniper!	
+squad/VO_Jung_SpotTangoEngaged_1_Filtered_p0	squad/VO_Jung_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
+squad/VO_Jung_SpotTangoEngaged_1_Filtered_p1	squad/VO_Jung_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
+squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
+squad/VO_Jung_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
+squad/VO_Jung_Struggling_1_Filtered	squad/VO_Jung_Struggling_1_Filtered	wordless	Jung		
+squad/VO_Jung_Struggling_2_Filtered	squad/VO_Jung_Struggling_2_Filtered	wordless	Jung		
+squad/VO_Jung_Struggling_3_Filtered	squad/VO_Jung_Struggling_3_Filtered	wordless	Jung		
+squad/VO_Jung_Struggling_15	squad/VO_Jung_Struggling_15	wordless	Jung		
+squad/VO_Jung_Struggling_23	squad/VO_Jung_Struggling_23	wordless	Jung		
+squad/VO_Jung_Struggling_31	squad/VO_Jung_Struggling_31	wordless	Jung		
+squad/VO_Jung_TakeCover_1_Filtered_p0	squad/VO_Jung_TakeCover_1_Filtered_p0	approved	Jung	Down, down.	
+squad/VO_Jung_TakeCover_1_Filtered_p1	squad/VO_Jung_TakeCover_1_Filtered_p0	approved	Jung	Down, down.	
+squad/VO_Jung_TakeCover_2_Filtered_p0	squad/VO_Jung_TakeCover_2_Filtered_p0	approved	Jung	Taking cover.	
+squad/VO_Jung_TakeCover_2_Filtered_p1	squad/VO_Jung_TakeCover_2_Filtered_p0	approved	Jung	Taking cover.	
+squad/VO_Jung_TakingFire_1_Filtered_p0	squad/VO_Jung_TakingFire_1_Filtered_p0	approved	Jung	Taking fire.	
+squad/VO_Jung_TakingFire_1_Filtered_p1	squad/VO_Jung_TakingFire_1_Filtered_p0	approved	Jung	Taking fire.	
+squad/VO_Jung_TakingFire_2_Filtered_p0	squad/VO_Jung_TakingFire_2_Filtered_p0	approved	Jung	Under fire!	
+squad/VO_Jung_TakingFire_2_Filtered_p1	squad/VO_Jung_TakingFire_2_Filtered_p0	approved	Jung	Under fire!	
+squad/VO_Jung_TangoKilled_1_Filtered_p0	squad/VO_Jung_TangoKilled_1_Filtered_p0	approved	Jung	Tango down.	
+squad/VO_Jung_TangoKilled_1_Filtered_p1	squad/VO_Jung_TangoKilled_1_Filtered_p0	approved	Jung	Tango down.	
+squad/VO_Jung_TangoKilled_2_Filtered_p0	squad/VO_Jung_TangoKilled_2_Filtered_p0	approved	Jung	Hostile eliminated.	
+squad/VO_Jung_TangoKilled_2_Filtered_p1	squad/VO_Jung_TangoKilled_2_Filtered_p0	approved	Jung	Hostile eliminated.	
+squad/VO_Jung_TangoKilled_3_Filtered_p0	squad/VO_Jung_TangoKilled_3_Filtered_p0	approved	Jung	Enemy down.	
+squad/VO_Jung_TangoKilled_3_Filtered_p1	squad/VO_Jung_TangoKilled_3_Filtered_p0	approved	Jung	Enemy down.	
+squad/VO_Jung_TangoKilled_4_Filtered_p0	squad/VO_Jung_TangoKilled_4_Filtered_p0	approved	Jung	Threat neutralized.	
+squad/VO_Jung_TangoKilled_4_Filtered_p1	squad/VO_Jung_TangoKilled_4_Filtered_p0	approved	Jung	Threat neutralized.	
+squad/VO_Jung_TangoKilled_5_Filtered_p0	squad/VO_Jung_TangoKilled_5_Filtered_p0	approved	Jung	Tango neutralized!	
+squad/VO_Jung_TangoKilled_5_Filtered_p1	squad/VO_Jung_TangoKilled_5_Filtered_p0	approved	Jung	Tango neutralized!	
+squad/VO_Jung_TangoKilled_6_Filtered_p0	squad/VO_Jung_TangoKilled_6_Filtered_p0	approved	Jung	Hostile down.	
+squad/VO_Jung_TangoKilled_6_Filtered_p1	squad/VO_Jung_TangoKilled_6_Filtered_p0	approved	Jung	Hostile down.	
+squad/VO_Jung_TangoKilled_7_Filtered_p0	squad/VO_Jung_TangoKilled_7_Filtered_p0	approved	Jung	Threat eliminated.	
+squad/VO_Jung_TangoKilled_7_Filtered_p1	squad/VO_Jung_TangoKilled_7_Filtered_p0	approved	Jung	Threat eliminated.	
+squad/VO_Jung_TangoKilled_8_Filtered_p0	squad/VO_Jung_TangoKilled_8_Filtered_p0	approved	Jung	Hostile pacified.	
+squad/VO_Jung_TangoKilled_8_Filtered_p1	squad/VO_Jung_TangoKilled_8_Filtered_p0	approved	Jung	Hostile pacified.	
+squad/VO_Jung_TangoKilled_9_Filtered_p0	squad/VO_Jung_TangoKilled_9_Filtered_p0	approved	Jung	One down.	
+squad/VO_Jung_TangoKilled_9_Filtered_p1	squad/VO_Jung_TangoKilled_9_Filtered_p0	approved	Jung	One down.	
+squad/VO_Jung_TerroPinned_1_Filtered	squad/VO_Jung_TerroPinned_1_Filtered	approved	Jung	They're pinned.	
+squad/VO_Jung_TerroPinned_2_Filtered	squad/VO_Jung_TerroPinned_2_Filtered	approved	Jung	Bishop, they're pinned down.	
+squad/VO_Jung_TerroPinned_3_Filtered	squad/VO_Jung_TerroPinned_3_Filtered	approved	Jung	We have them immobilized.	
+squad/VO_Jung_TerroPinned_4_Filtered	squad/VO_Jung_TerroPinned_4_Filtered	approved	Jung	They're out of resources.	
+squad/VO_Jung_TerroPinned_5_Filtered	squad/VO_Jung_TerroPinned_5_Filtered	approved	Jung	Radicals are neutralized.	
+squad/VO_Jung_WeaponNoAmmo_1_Filtered_p0	squad/VO_Jung_WeaponNoAmmo_1_Filtered_p0	approved	Jung	I'm out.	
+squad/VO_Jung_WeaponNoAmmo_1_Filtered_p1	squad/VO_Jung_WeaponNoAmmo_1_Filtered_p0	approved	Jung	I'm out.	
+squad/VO_Jung_WeaponNoAmmo_2_Filtered_p0	squad/VO_Jung_WeaponNoAmmo_2_Filtered_p0	approved	Jung	I'm empty.	
+squad/VO_Jung_WeaponNoAmmo_2_Filtered_p1	squad/VO_Jung_WeaponNoAmmo_2_Filtered_p0	approved	Jung	I'm empty.	
+squad/VO_Jung_WeaponNoAmmo_3_Filtered_p0	squad/VO_Jung_WeaponNoAmmo_3_Filtered_p0	approved	Jung	Weapons dry.	
+squad/VO_Jung_WeaponNoAmmo_3_Filtered_p1	squad/VO_Jung_WeaponNoAmmo_3_Filtered_p0	approved	Jung	Weapons dry.	
+squad/VO_Jung_WeaponNoBreach_1_Filtered_p0	squad/VO_Jung_WeaponNoBreach_1_Filtered_p0	approved	Jung	No charges left.	
+squad/VO_Jung_WeaponNoBreach_1_Filtered_p1	squad/VO_Jung_WeaponNoBreach_1_Filtered_p0	approved	Jung	No charges left.	
+squad/VO_Jung_WeaponNoBreach_2_Filtered_p0	squad/VO_Jung_WeaponNoBreach_2_Filtered_p0	approved	Jung	Bingo on charges.	
+squad/VO_Jung_WeaponNoBreach_2_Filtered_p1	squad/VO_Jung_WeaponNoBreach_2_Filtered_p0	approved	Jung	Bingo on charges.	
+squad/VO_Jung_WeaponNoFlash_1_Filtered_p0	squad/VO_Jung_WeaponNoFlash_1_Filtered_p0	approved	Jung	No flashes left.	
+squad/VO_Jung_WeaponNoFlash_1_Filtered_p1	squad/VO_Jung_WeaponNoFlash_1_Filtered_p0	approved	Jung	No flashes left.	
+squad/VO_Jung_WeaponNoFlash_2_Filtered_p0	squad/VO_Jung_WeaponNoFlash_2_Filtered_p0	approved	Jung	Bingo on flashes.	
+squad/VO_Jung_WeaponNoFlash_2_Filtered_p1	squad/VO_Jung_WeaponNoFlash_2_Filtered_p0	approved	Jung	Bingo on flashes.	
+squad/VO_Jung_WeaponNoFrag_1_Filtered_p0	squad/VO_Jung_WeaponNoFrag_1_Filtered_p0	approved	Jung	No frags left.	
+squad/VO_Jung_WeaponNoFrag_1_Filtered_p1	squad/VO_Jung_WeaponNoFrag_1_Filtered_p0	approved	Jung	No frags left.	
+squad/VO_Jung_WeaponReload_1_Filtered_p0	squad/VO_Jung_WeaponReload_1_Filtered_p0	approved	Jung	Reloading.	
+squad/VO_Jung_WeaponReload_1_Filtered_p1	squad/VO_Jung_WeaponReload_1_Filtered_p0	approved	Jung	Reloading.	
+squad/VO_Jung_Window_1_Filtered_p0	squad/VO_Jung_Window_1_Filtered_p0	approved	Jung	I am in position at the window.	
+squad/VO_Jung_Window_1_Filtered_p1	squad/VO_Jung_Window_1_Filtered_p0	approved	Jung	I am in position at the window.	
+squad/VO_Jung_WindowClimbed_1_Filtered_p0	squad/VO_Jung_WindowClimbed_1_Filtered_p0	approved	Jung	I'm in position over the window.	
+squad/VO_Jung_WindowClimbed_1_Filtered_p1	squad/VO_Jung_WindowClimbed_1_Filtered_p0	approved	Jung	I'm in position over the window.	
+squad/VO_Jung_WindowClimbUp_1_Filtered_p0	squad/VO_Jung_WindowClimbUp_1_Filtered_p0	approved	Jung	I reached the top.	
+squad/VO_Jung_WindowClimbUp_1_Filtered_p1	squad/VO_Jung_WindowClimbUp_1_Filtered_p0	approved	Jung	I reached the top.	
+squad/VO_Jung_WindowUnder_1_Filtered_p0	squad/VO_Jung_WindowUnder_1_Filtered_p0	approved	Jung	I'm in position under the window.	
+squad/VO_Jung_WindowUnder_1_Filtered_p1	squad/VO_Jung_WindowUnder_1_Filtered_p0	approved	Jung	I'm in position under the window.	
+squad/VO_Jung_WoundedGunfire_1_Filtered	squad/VO_Jung_WoundedGunfire_1_Filtered	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_2_Filtered	squad/VO_Jung_WoundedGunfire_2_Filtered	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_3_Filtered	squad/VO_Jung_WoundedGunfire_3_Filtered	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_15	squad/VO_Jung_WoundedGunfire_15	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_23	squad/VO_Jung_WoundedGunfire_23	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_31	squad/VO_Jung_WoundedGunfire_31	wordless	Jung		
 other/VO_Disp_RequestFromEliteLead_CH1_23	other/VO_Disp_RequestFromEliteLead_CH1_23	approved	Dispatcher	Incoming.	
 other/VO_Disp_RequestFromEliteLead_CH2_23	other/VO_Disp_RequestFromEliteLead_CH2_23	approved	Dispatcher	Hold on to your position. I'll send them in.	
 other/VO_Disp_RequestFromEliteLead_CH3_23	other/VO_Disp_RequestFromEliteLead_CH3_23	approved	Dispatcher	Archway.	
