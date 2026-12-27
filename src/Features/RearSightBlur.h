@@ -5,7 +5,7 @@
 //
 // It runs after the game has drawn the scene, just before the scene's small copies are made for the
 // post-processing (see Vegas2::Rendering), or before the post-processing itself if there are none. It
-// needs the game's depth pass target, which it remembers from the post-processing of the frame before.
+// needs the game's depth pass target (SceneDepth.h).
 // RearSightFocus.hlsl first finds the focus: the farthest part of the weapon below the screen center,
 // which is the front sight. Then, by Style:
 //
@@ -44,6 +44,7 @@
 #include "HeldScope.h"
 #include "LensBlur.h"
 #include "MouseSensitivity.h"
+#include "SceneDepth.h"
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "CommandListener.h"
 #endif
@@ -125,7 +126,6 @@ struct Targets
     IDirect3DStateBlock9* state;
     int current;                     // which focus is this frame's
     bool maskDrawn, focusValid;
-    IDirect3DTexture9* sceneDepth;   // the game's depth pass target, from the last post-processing
 };
 inline Targets g_targets;
 
@@ -141,7 +141,6 @@ inline void ReleaseTargets()
     SafeRelease(t.mask);
     SafeRelease(t.maskSamples);
     SafeRelease(t.state);
-    SafeRelease(t.sceneDepth);
     t = {};
     LensBlur::ReleaseTargets();
 }
@@ -183,10 +182,7 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
     Targets& t = g_targets;
     if (t.state && t.width == w && t.height == h)
         return true;
-    IDirect3DTexture9* sceneDepth = t.sceneDepth;
-    t.sceneDepth = nullptr;
     ReleaseTargets();
-    t.sceneDepth = sceneDepth;
     UINT hw = (w + 1) / 2, hh = (h + 1) / 2;
     bool ok = CreateTarget(device, 1, 1, D3DFMT_R32F, &t.focus[0]) &&
               CreateTarget(device, 1, 1, D3DFMT_R32F, &t.focus[1]) &&
@@ -450,17 +446,14 @@ inline void BlurFrame(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase
 // The game's draw that makes a small copy of the scene, or of a bigger copy.
 inline HRESULT ShrinkDraw(const D3D9Draws::Draw& d)
 {
-    if (g_enabled && !g_blurredEarly && g_targets.sceneDepth)
+    if (g_enabled && !g_blurredEarly && SceneDepth::Get())
     {
         IDirect3DBaseTexture9* source = nullptr;
         d.device->GetTexture(0, &source);
         if (source && source == g_scene)
         {
             g_blurredEarly = true;
-            IDirect3DTexture9* depth = g_targets.sceneDepth;
-            depth->AddRef();  // BlurFrame may release the targets
-            BlurFrame(d, source, depth);
-            depth->Release();
+            BlurFrame(d, source, SceneDepth::Get());
         }
         SafeRelease(source);
     }
@@ -474,28 +467,17 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
     if (!g_enabled)
     {
         g_amount = 0;
-        if (g_targets.state || g_targets.sceneDepth)
+        if (g_targets.state)
             ReleaseTargets();
     }
     else
     {
-        IDirect3DBaseTexture9 *scene = nullptr, *depth = nullptr;
+        IDirect3DBaseTexture9* scene = nullptr;
         d.device->GetTexture(PostProcess::SceneColorSampler, &scene);
-        d.device->GetTexture(PostProcess::DepthSampler, &depth);
         if (!g_blurredEarly)
-            BlurFrame(d, scene, depth);
+            BlurFrame(d, scene, SceneDepth::Get());
         g_scene = scene;
-        if (depth != g_targets.sceneDepth)
-        {
-            SafeRelease(g_targets.sceneDepth);
-            if (depth && depth->GetType() == D3DRTYPE_TEXTURE)
-            {
-                g_targets.sceneDepth = (IDirect3DTexture9*)depth;
-                depth->AddRef();
-            }
-        }
         SafeRelease(scene);
-        SafeRelease(depth);
     }
 #ifdef HOUSERULES_DEBUG_TOOLS
     if (g_request)
@@ -601,6 +583,8 @@ public:
     bool Install(const ModuleText&) override
     {
         using namespace Vegas2;
+        if (!SceneDepth::Install())
+            return false;
         for (const Rendering::PostProcess::Shader& s : Rendering::PostProcess::Shaders)
             D3D9Draws::Register(s.size, s.hash, &RearSightBlurDetail::PostDraw);
         D3D9Draws::Register(Rendering::PostProcess::ShrinkSize, Rendering::PostProcess::ShrinkHash,

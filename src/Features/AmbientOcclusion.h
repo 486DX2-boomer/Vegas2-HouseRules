@@ -10,8 +10,7 @@
 //   blur       at half size: smooths the first pass's pattern away
 //   composite  at full size: multiplies the scene's color, with the edges kept sharp
 //
-// The depth texture and the vision mode come from the post-processing draw of the frame before. Heat
-// vision is left alone: its scene target holds heat, not light.
+// The vision mode comes from the post-processing draw of the frame before. Heat vision is left alone: its scene target holds heat, not light.
 //
 // All settings are read live. Everything but Apply, Tick and Remove runs on the render thread.
 #pragma once
@@ -27,6 +26,7 @@
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "CommandListener.h"
 #endif
+#include "SceneDepth.h"
 #include <math.h>
 
 namespace AmbientOcclusionDetail
@@ -65,8 +65,6 @@ struct Targets
     UINT width, height;             // of the screen
     IDirect3DTexture9* half[2];     // half size: occlusion, depth
     IDirect3DStateBlock9* state;
-    IDirect3DTexture9* depth;       // the game's depth pass target
-    IDirect3DDevice9* device;       // the game's device, set along with it (no reference held)
     bool heat;                      // the last frame was heat vision
 };
 inline Targets g_targets;
@@ -84,7 +82,6 @@ inline void ReleaseTargets()
     SafeRelease(g_targets.half[0]);
     SafeRelease(g_targets.half[1]);
     SafeRelease(g_targets.state);
-    SafeRelease(g_targets.depth);
     g_targets = {};
 }
 
@@ -153,7 +150,7 @@ inline void Darken(const D3D9Draws::Draw& d, IDirect3DSurface9* scene, UINT w, U
                                   g_radius, MaxRadiusOfDepth, MaxRadiusOnScreen, DepthScale,
                                   FadeStart, 1 / FadeLength, 0, 0 };
     SetTarget(device, 0, t.half[0]);
-    SetSampler(device, 0, t.depth, false);
+    SetSampler(device, 0, SceneDepth::Get(), false);
     device->SetPixelShaderConstantF(0, occlusion, 3);
     Pass(d, g_programs.occlusion, hw, hh);
 
@@ -166,7 +163,7 @@ inline void Darken(const D3D9Draws::Draw& d, IDirect3DSurface9* scene, UINT w, U
     const float composite[8] = { (float)hw, (float)hh, 1.0f / hw, 1.0f / hh, g_strength * StrengthScale, DepthScale, CompositeDepth, 0 };
     device->SetRenderTarget(0, scene);
     SetSampler(device, 0, t.half[1], false);
-    SetSampler(device, 1, t.depth, false);
+    SetSampler(device, 1, SceneDepth::Get(), false);
     device->SetPixelShaderConstantF(0, composite, 2);
 #ifdef HOUSERULES_DEBUG_TOOLS
     if (!g_show)
@@ -186,8 +183,9 @@ inline void Darken(const D3D9Draws::Draw& d, IDirect3DSurface9* scene, UINT w, U
 inline void Draw()
 {
     Targets& t = g_targets;
-    IDirect3DDevice9* device = t.device;
-    if (!t.depth)
+    IDirect3DDevice9* device = SceneDepth::Device();
+    IDirect3DTexture9* sceneDepth = SceneDepth::Get();
+    if (!sceneDepth)
         return Status("no depth texture yet");
     if (t.heat)
         return Status("heat vision");
@@ -198,7 +196,7 @@ inline void Draw()
     D3DSURFACE_DESC depth = {};
     D3D9Draws::Draw d = {};
     d.device = device;
-    if (FAILED(t.depth->GetLevelDesc(0, &depth)) || !CreatePrograms(d) || !CreateTargets(device, depth.Width, depth.Height))
+    if (FAILED(sceneDepth->GetLevelDesc(0, &depth)) || !CreatePrograms(d) || !CreateTargets(device, depth.Width, depth.Height))
         return Status("couldn't create its resources");
     SavedState saved(device);
     saved.Capture(t.state);
@@ -220,32 +218,17 @@ inline void Draw()
     Status("drawn");
 }
 
-// The game's post-processing draw: remembers its depth texture and vision mode for the next frame.
+// The game's post-processing draw: remembers its vision mode for the next frame.
 inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat)
 {
     using namespace Vegas2::Rendering;
     Targets& t = g_targets;
     if (!g_enabled)
     {
-        if (t.state || t.depth)
+        if (t.state)
             ReleaseTargets();
         return d.Original();
     }
-    IDirect3DBaseTexture9* base = nullptr;
-    d.device->GetTexture(PostProcess::DepthSampler, &base);
-    D3DSURFACE_DESC desc = {};
-    if (base != t.depth)
-    {
-        SafeRelease(t.depth);
-        if (base && base->GetType() == D3DRTYPE_TEXTURE && SUCCEEDED(((IDirect3DTexture9*)base)->GetLevelDesc(0, &desc)) &&
-            desc.Format == D3DFMT_A16B16G16R16F)
-        {
-            t.depth = (IDirect3DTexture9*)base;
-            t.depth->AddRef();
-            t.device = d.device;
-        }
-    }
-    SafeRelease(base);
     t.heat = heat;
     return d.Original();
 }
@@ -283,6 +266,8 @@ public:
         if (!m_hooks.beforeFog.Create(draw, (void*)&AmbientOcclusionHooks::DrawBeforeFog, "before fog"))
             return false;
         static_assert(sizeof(PostProcess::Shaders) / sizeof(PostProcess::Shaders[0]) == 3, "one handler per shader");
+        if (!SceneDepth::Install())
+            return false;
         const PostProcess::Shader* s = PostProcess::Shaders;
         D3D9Draws::Register(s[0].size, s[0].hash, &AmbientOcclusionDetail::PostDraw<0>);
         D3D9Draws::Register(s[1].size, s[1].hash, &AmbientOcclusionDetail::PostDraw<1>);

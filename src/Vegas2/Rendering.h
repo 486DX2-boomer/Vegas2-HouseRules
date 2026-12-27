@@ -10,7 +10,8 @@
 // have the depth of what is seen through it.
 //
 // The game's fog shader (DepthBufferTexture) and post-processing shader (CurFramePixelVelSampler)
-// read it. While aimed in, the first-person weapon's depths along the screen's center column
+// read it. With the menu's motion blur option off, the pass is drawn all the same, but the
+// post-processing gets a white 2x2 texture in its place. While aimed in, the first-person weapon's depths along the screen's center column
 // (Unreal units):
 //
 //                   front sight or far end   rear sight
@@ -29,6 +30,9 @@
 namespace Vegas2::Rendering::DepthPass
 {
 inline constexpr float DepthScale = 16.0f;  // view depth = alpha * DepthScale
+// The pixel shader of the pass's first draw, a full-screen DrawPrimitiveUP into alpha only, once a frame.
+inline constexpr unsigned BeginSize = 160;
+inline constexpr uint64_t BeginHash = 0xa136fccac10d3974ull;  // FNV-1a 64 of the bytecode
 }  // namespace Vegas2::Rendering::DepthPass
 
 // The order of a frame, all of it but the bloom at the screen's size:
@@ -98,7 +102,8 @@ inline constexpr Shader Shaders[] = {
 
 // Sampler registers, the same in every variant.
 inline constexpr unsigned SceneColorSampler = 0;  // PreviousLightingTexture
-inline constexpr unsigned DepthSampler = 2;       // CurFramePixelVelSampler: the depth pass's target
+inline constexpr unsigned DepthSampler = 2;       // CurFramePixelVelSampler: the depth pass's target,
+                                                  // with motion blur on only
 
 // Makes each of the scene's small copies, the first from the scene's color itself (sampler 0). The
 // post-processing uses them for bloom, and for the soft edge of the picture while aimed, so a change to
