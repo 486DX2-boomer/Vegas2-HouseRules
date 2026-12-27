@@ -40,6 +40,7 @@ NAMES = {
     "HH2": "Hostage",
     "HOS": "Hostage",
     "SSG": "Hostage",  # asks Bishop to save the family in Mission 1
+    "SHR": "Echo Team Leader",  # never named
     "NSA": "NSA Agent",  # really Gabriel, but captions must not give that away
 }
 # Story videos start with their mission's code; the lines in their soundtracks are never sound cues.

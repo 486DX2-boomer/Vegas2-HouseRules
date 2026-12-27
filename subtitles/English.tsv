@@ -399,6 +399,559 @@ story/Play_VO_BISH_L02_2-3_001_11COY_GSN	story/Play_VO_BISH_L02_2-3_001_11COY_GS
 story/Play_VO_BISH_L02_2-3_001_12CO2_GSN	story/Play_VO_BISH_L02_2-3_001_12CO2_GSN	approved	Coyote	It's good advice.	
 story/Play_VO_BISH_L02_2-3_001_13COY_GSN	story/Play_VO_BISH_L02_2-3_001_13COY_GSN	approved	Coyote	I guess they could easily get rid of us, huh?	
 story/Play_VO_BISH_L02_2-3_001_14CO2_GSN	story/Play_VO_BISH_L02_2-3_001_14CO2_GSN	approved	Coyote	Nah, the Cabreros know we're good soldiers. They have our backs.	
+story/Play_VO_BISH_L02_2-3_001_15SHB_GRV	story/Play_VO_BISH_L02_2-3_001_15SHB_GRV	approved	Bishop	Sharon, still no sign of Miguel down here.	
+story/Play_VO_BISH_L02_2-3_001_15SHB_GRV_fem	story/Play_VO_BISH_L02_2-3_001_15SHB_GRV	approved	Bishop	Sharon, still no sign of Miguel down here.	
+story/Play_VO_BISH_L02_2-3_001_16SSJ_HEL	story/Play_VO_BISH_L02_2-3_001_16SSJ_HEL	approved	Sharon	We've only seen Hazmat outside so far. Nothing suspicious.	
+story/Play_VO_BISH_L02_2-3_001_17SHB_GRV	story/Play_VO_BISH_L02_2-3_001_17SHB_GRV	approved	Bishop	Sharon, no sign of Miguel or the bomb. Meet us outside.	
+story/Play_VO_BISH_L02_2-3_001_17SHB_GRV_fem	story/Play_VO_BISH_L02_2-3_001_17SHB_GRV	approved	Bishop	Sharon, no sign of Miguel or the bomb. Meet us outside.	
+story/Play_VO_BISH_L02_2-3_001_18SSJ_HEL	story/Play_VO_BISH_L02_2-3_001_18SSJ_HEL	approved	Sharon	Inbound.	
+story/Play_VO_BISH_L02_2-4_001_01HZM_GSN	story/Play_VO_BISH_L02_2-4_001_01HZM_GSN	approved	Hazmat	Is it contained?	
+story/Play_VO_BISH_L02_2-4_001_02HZ2_GSN	story/Play_VO_BISH_L02_2-4_001_02HZ2_GSN	approved	Hazmat	Looks like it.	
+story/Play_VO_BISH_L02_2-4_001_03HZM_GSN	story/Play_VO_BISH_L02_2-4_001_03HZM_GSN	approved	Hazmat	How bad is it in there?	
+story/Play_VO_BISH_L02_2-4_001_04HZ2_GSN	story/Play_VO_BISH_L02_2-4_001_04HZ2_GSN	approved	Hazmat	Bad. I need you and Danvers working the tents. Hey! Danvers! Over here!	
+story/Play_VO_BISH_L02_2-4_001_05HZM_GSN	story/Play_VO_BISH_L02_2-4_001_05HZM_GSN	approved	Hazmat	Where's he going?	
+story/Play_VO_BISH_L02_2-4_001_06SJP_GSR	story/Play_VO_BISH_L02_2-4_001_06SJP_GSR	approved	Jung	Look, he's limping!	
+story/Play_VO_BISH_L02_2-4_001_07SHB_GRV	story/Play_VO_BISH_L02_2-4_001_07SHB_GRV	approved	Bishop	Miguel, stop!	
+story/Play_VO_BISH_L02_2-4_001_07SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_07SHB_GRV	approved	Bishop	Miguel, stop!	
+story/Play_VO_BISH_L02_2-4_001_08SHB_GRV	story/Play_VO_BISH_L02_2-4_001_08SHB_GRV	approved	Bishop	Sharon, Miguel is in a hazmat suit and running towards the residential area.	
+story/Play_VO_BISH_L02_2-4_001_08SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_08SHB_GRV	approved	Bishop	Sharon, Miguel is in a hazmat suit and running towards the residential area.	
+story/Play_VO_BISH_L02_2-4_001_09SSJ_HEL	story/Play_VO_BISH_L02_2-4_001_09SSJ_HEL	approved	Sharon	Damn, so that's how we did it. We're inbound.	
+story/Play_VO_BISH_L02_2-4_001_11TMC_GRV	story/Play_VO_BISH_L02_2-4_001_11TMC_GRV	approved	Miguel	Kill them, dammit!	
+story/Play_VO_BISH_L02_2-4_001_12TMC_GRV	story/Play_VO_BISH_L02_2-4_001_12TMC_GRV	approved	Miguel	Get out there!	
+story/Play_VO_BISH_L02_2-4_001_13TMC_GRV	story/Play_VO_BISH_L02_2-4_001_13TMC_GRV	approved	Miguel	Out of the way!	
+story/Play_VO_BISH_L02_2-4_001_17TMC_GRV	story/Play_VO_BISH_L02_2-4_001_17TMC_GRV	approved	Miguel	Damn, I didn't do anything! Why are you chasing me?	
+story/Play_VO_BISH_L02_2-4_001_18SMW_RAD	story/Play_VO_BISH_L02_2-4_001_18SMW_RAD	approved	Michael	Drop the fucking gun!	
+story/Play_VO_BISH_L02_2-4_001_20TMC_GRV	story/Play_VO_BISH_L02_2-4_001_20TMC_GRV	approved	Miguel	I don't know what you're talking about.	
+story/Play_VO_BISH_L02_2-4_001_22TMC_GRV	story/Play_VO_BISH_L02_2-4_001_22TMC_GRV	approved	Miguel	Because you did such a great job at stopping the first one, right? You guys are a joke!	
+story/Play_VO_BISH_L02_2-4_001_23SMW_RAD	story/Play_VO_BISH_L02_2-4_001_23SMW_RAD	approved	Michael	Permission to fire!	
+story/Play_VO_BISH_L02_2-4_001_25TMC_GRV	story/Play_VO_BISH_L02_2-4_001_25TMC_GRV	approved	Miguel	You don't scare me.	
+story/Play_VO_BISH_L02_2-4_001_26SHB_GRV	story/Play_VO_BISH_L02_2-4_001_26SHB_GRV	approved	Bishop	Mike, take the shot!	
+story/Play_VO_BISH_L02_2-4_001_26SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_26SHB_GRV	approved	Bishop	Mike, take the shot!	
+story/Play_VO_BISH_L02_2-4_001_27SMW_RAD	story/Play_VO_BISH_L02_2-4_001_27SMW_RAD	approved	Michael	Teach.	
+story/Play_VO_BISH_L02_2-4_001_29TMC_GRV	story/Play_VO_BISH_L02_2-4_001_29TMC_GRV	approved	Miguel	The convention center. It's on its way to the con-	
+story/Play_VO_BISH_L02_2-4_001_30SHB_GRV	story/Play_VO_BISH_L02_2-4_001_30SHB_GRV	approved	Bishop	Sharon, the second bomb is on its way to the Vegas Convention Center.	
+story/Play_VO_BISH_L02_2-4_001_30SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_30SHB_GRV	approved	Bishop	Sharon, the second bomb is on its way to the Vegas Convention Center.	
+story/Play_VO_BISH_L02_2-4_001_31SSJ_HEL	story/Play_VO_BISH_L02_2-4_001_31SSJ_HEL	approved	Sharon	I'll notify the NSA. Gary, bring us down.	
+story/Play_VO_BISH_L02_2-4_001_32SJP_RAD	story/Play_VO_BISH_L02_2-4_001_32SJP_RAD	approved	Jung	What do we do with him?	
+story/Play_VO_BISH_L02_2-4_001_33SHB_GRV	story/Play_VO_BISH_L02_2-4_001_33SHB_GRV	approved	Bishop	I could care less. His brother's my target now.	
+story/Play_VO_BISH_L02_2-4_001_33SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_33SHB_GRV	approved	Bishop	I could care less. His brother's my target now.	
+story/Play_VO_BISH_L02_2-4_001_34TMC_GRV	story/Play_VO_BISH_L02_2-4_001_34TMC_GRV	approved	Miguel	You think you can catch Alvarez? Ha! He makes a living running circles around people like you!	
+story/Play_VO_BISH_L02_2-4_001_35SHB_GRV	story/Play_VO_BISH_L02_2-4_001_35SHB_GRV	approved	Bishop	Should we tell Alvarez that his little brother ratted him out?	
+story/Play_VO_BISH_L02_2-4_001_35SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_35SHB_GRV	approved	Bishop	Should we tell Alvarez that his little brother ratted him out?	
+story/Play_VO_BISH_L02_2-4_001_36TMC_GRV	story/Play_VO_BISH_L02_2-4_001_36TMC_GRV	approved	Miguel	Putas! I'll fucking blow your head off!	
+story/Play_VO_BISH_L02_2-4_001_38SHB_GRV	story/Play_VO_BISH_L02_2-4_001_38SHB_GRV	approved	Bishop	Got him. Had no choice. He was going for the gun.	
+story/Play_VO_BISH_L02_2-4_001_38SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_38SHB_GRV	approved	Bishop	Got him. Had no choice. He was going for the gun.	
+story/Play_VO_BISH_L02_2-4_001_39SMW_RAD	story/Play_VO_BISH_L02_2-4_001_39SMW_RAD	approved	Michael	Bishop, you knew he'd do that, didn't you?	
+story/Play_VO_BISH_L02_2-4_001_40SHB_GRV	story/Play_VO_BISH_L02_2-4_001_40SHB_GRV	approved	Bishop	Talk!	
+story/Play_VO_BISH_L02_2-4_001_40SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_40SHB_GRV	approved	Bishop	Talk!	
+story/Play_VO_BISH_L02_2-4_001_41SHB_GRV	story/Play_VO_BISH_L02_2-4_001_41SHB_GRV	approved	Bishop	Where's the second bomb?	
+story/Play_VO_BISH_L02_2-4_001_41SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_41SHB_GRV	approved	Bishop	Where's the second bomb?	
+story/Play_VO_BISH_L02_2-4_001_42SMW_RAD	story/Play_VO_BISH_L02_2-4_001_42SMW_RAD	approved	Michael	Where's the second bomb?	
+story/Play_VO_BISH_L02_2-4_001_43SMW_RAD	story/Play_VO_BISH_L02_2-4_001_43SMW_RAD	approved	Michael	One more time. Where is the second bomb?	
+story/Play_VO_BISH_L02_2-4_001_44SHB_GRV	story/Play_VO_BISH_L02_2-4_001_44SHB_GRV	approved	Bishop	Do we know how many died?	
+story/Play_VO_BISH_L02_2-4_001_44SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_44SHB_GRV	approved	Bishop	Do we know how many died?	
+story/Play_VO_BISH_L02_2-4_001_45SSJ_IHE	story/Play_VO_BISH_L02_2-4_001_45SSJ_IHE	approved	Sharon	Bishop, I...	
+story/Play_VO_BISH_L02_2-4_001_46SHB_GRV	story/Play_VO_BISH_L02_2-4_001_46SHB_GRV	approved	Bishop	How could something like this happen? You always expect someone to stop it. People like us are supposed to stop it.	
+story/Play_VO_BISH_L02_2-4_001_46SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_001_46SHB_GRV	approved	Bishop	How could something like this happen? You always expect someone to stop it. People like us are supposed to stop it.	
+story/Play_VO_BISH_L02_2-4_001_47SSJ_IHE	story/Play_VO_BISH_L02_2-4_001_47SSJ_IHE	approved	Sharon	We aren't superheroes.	
+story/Play_VO_BISH_L02_2-4_002_01SHB_GRV	story/Play_VO_BISH_L02_2-4_002_01SHB_GRV	approved	Bishop	Focus your fire. Don't hit the houses.	
+story/Play_VO_BISH_L02_2-4_002_01SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_002_01SHB_GRV	approved	Bishop	Focus your fire. Don't hit the houses.	
+story/Play_VO_BISH_L02_2-4_002_02SHB_GRV	story/Play_VO_BISH_L02_2-4_002_02SHB_GRV	approved	Bishop	Stay inside.	
+story/Play_VO_BISH_L02_2-4_002_02SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_002_02SHB_GRV	approved	Bishop	Stay inside.	
+story/Play_VO_BISH_L02_2-4_002_03SHB_GRV	story/Play_VO_BISH_L02_2-4_002_03SHB_GRV	approved	Bishop	Get down. Get down.	
+story/Play_VO_BISH_L02_2-4_002_03SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_002_03SHB_GRV	approved	Bishop	Get down. Get down.	
+story/Play_VO_BISH_L02_2-4_002_04SHB_GRV	story/Play_VO_BISH_L02_2-4_002_04SHB_GRV	approved	Bishop	Sharon, give us a visual on Miguel.	
+story/Play_VO_BISH_L02_2-4_002_04SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_002_04SHB_GRV	approved	Bishop	Sharon, give us a visual on Miguel.	
+story/Play_VO_BISH_L02_2-4_002_05SHB_GRV	story/Play_VO_BISH_L02_2-4_002_05SHB_GRV	approved	Bishop	Stay on him. If he hides, I want to know where.	
+story/Play_VO_BISH_L02_2-4_002_05SHB_GRV_fem	story/Play_VO_BISH_L02_2-4_002_05SHB_GRV	approved	Bishop	Stay on him. If he hides, I want to know where.	
+story/Play_VO_BISH_L02_2-4_002_09SMW_RAD	story/Play_VO_BISH_L02_2-4_002_09SMW_RAD	approved	Michael	Drop the gun!	
+story/Play_VO_BISH_L03_3-1_001_01SHB_GRV	story/Play_VO_BISH_L03_3-1_001_01SHB_GRV	approved	Bishop	I'm a bit worried about Miguel's information.	
+story/Play_VO_BISH_L03_3-1_001_01SHB_GRV_fem	story/Play_VO_BISH_L03_3-1_001_01SHB_GRV	approved	Bishop	I'm a bit worried about Miguel's information.	
+story/Play_VO_BISH_L03_3-1_001_02SSJ_IHE	story/Play_VO_BISH_L03_3-1_001_02SSJ_IHE	approved	Sharon	I was too, but I was able to dig up something interesting. A security call was sent out from the convention center. Within a minute, the security chief, Dennis Cohen, called it in as a false alarm.	
+story/Play_VO_BISH_L03_3-1_001_03SMW_IHE	story/Play_VO_BISH_L03_3-1_001_03SMW_IHE	approved	Michael	Likely at gunpoint.	
+story/Play_VO_BISH_L03_3-1_001_04SSJ_IHE	story/Play_VO_BISH_L03_3-1_001_04SSJ_IHE	approved	Sharon	Lawrence is on the line again. I'm patching him through.	
+story/Play_VO_BISH_L03_3-1_001_06SHB_GRV	story/Play_VO_BISH_L03_3-1_001_06SHB_GRV	approved	Bishop	We followed your call on this.	
+story/Play_VO_BISH_L03_3-1_001_06SHB_GRV_fem	story/Play_VO_BISH_L03_3-1_001_06SHB_GRV	approved	Bishop	We followed your call on this.	
+story/Play_VO_BISH_L03_3-1_001_08SHB_GRV	story/Play_VO_BISH_L03_3-1_001_08SHB_GRV	approved	Bishop	We'll stop it.	
+story/Play_VO_BISH_L03_3-1_001_08SHB_GRV_fem	story/Play_VO_BISH_L03_3-1_001_08SHB_GRV	approved	Bishop	We'll stop it.	
+story/Play_VO_BISH_L03_3-1_001_09SMW_IHE	story/Play_VO_BISH_L03_3-1_001_09SMW_IHE	approved	Michael	Asshole.	
+story/Play_VO_BISH_L03_3-1_001_10SHB_GRV	story/Play_VO_BISH_L03_3-1_001_10SHB_GRV	approved	Bishop	What does Six have to say about this?	
+story/Play_VO_BISH_L03_3-1_001_10SHB_GRV_fem	story/Play_VO_BISH_L03_3-1_001_10SHB_GRV	approved	Bishop	What does Six have to say about this?	
+story/Play_VO_BISH_L03_3-1_001_11SSJ_IHE	story/Play_VO_BISH_L03_3-1_001_11SSJ_IHE	approved	Sharon	All agencies are on the same page here. The bomb is our top priority.	
+story/Play_VO_BISH_L03_3-1_001_12SGK_IHE	story/Play_VO_BISH_L03_3-1_001_12SGK_IHE	approved	Gary	I'm dropping you off near the South Hall entrance!	
+story/Play_VO_BISH_L03_3-1_001_13SSJ_IHE	story/Play_VO_BISH_L03_3-1_001_13SSJ_IHE	approved	Sharon	You'll find the security center just past shipping and receiving.	
+story/Play_VO_BISH_L03_3-1_001_14SHB_GRV	story/Play_VO_BISH_L03_3-1_001_14SHB_GRV	approved	Bishop	Understood.	
+story/Play_VO_BISH_L03_3-1_001_14SHB_GRV_fem	story/Play_VO_BISH_L03_3-1_001_14SHB_GRV	approved	Bishop	Understood.	
+story/Play_VO_BISH_L03_3-1_002_01SHB_GRV	story/Play_VO_BISH_L03_3-1_002_01SHB_GRV	approved	Bishop	Mike, check the van.	
+story/Play_VO_BISH_L03_3-1_002_01SHB_GRV_fem	story/Play_VO_BISH_L03_3-1_002_01SHB_GRV	approved	Bishop	Mike, check the van.	
+story/Play_VO_BISH_L03_3-1_002_02SMW_RAD	story/Play_VO_BISH_L03_3-1_002_02SMW_RAD	approved	Michael	Empty.	
+story/Play_VO_BISH_L03_3-1_002_03SHB_GRV	story/Play_VO_BISH_L03_3-1_002_03SHB_GRV	approved	Bishop	Sharon, we found the van, but there's no sign of the bomb.	
+story/Play_VO_BISH_L03_3-1_002_03SHB_GRV_fem	story/Play_VO_BISH_L03_3-1_002_03SHB_GRV	approved	Bishop	Sharon, we found the van, but there's no sign of the bomb.	
+story/Play_VO_BISH_L03_3-1_002_04SSJ_HEL	story/Play_VO_BISH_L03_3-1_002_04SSJ_HEL	approved	Sharon	Look for Dennis Cohen in the security office. He's our only lead.	
+story/Play_VO_BISH_L03_3-1_002_05SHB_GRV	story/Play_VO_BISH_L03_3-1_002_05SHB_GRV	approved	Bishop	On it.	
+story/Play_VO_BISH_L03_3-1_002_05SHB_GRV_fem	story/Play_VO_BISH_L03_3-1_002_05SHB_GRV	approved	Bishop	On it.	
+story/Play_VO_BISH_L03_3-2_001_01SHB_GRV	story/Play_VO_BISH_L03_3-2_001_01SHB_GRV	approved	Bishop	Where's Dennis Cohen?	
+story/Play_VO_BISH_L03_3-2_001_01SHB_GRV_fem	story/Play_VO_BISH_L03_3-2_001_01SHB_GRV	approved	Bishop	Where's Dennis Cohen?	
+story/Play_VO_BISH_L03_3-2_001_02SJP_RAD	story/Play_VO_BISH_L03_3-2_001_02SJP_RAD	approved	Jung	We might be able to locate him with the security cameras.	
+story/Play_VO_BISH_L03_3-2_001_03SJP_RAD	story/Play_VO_BISH_L03_3-2_001_03SJP_RAD	approved	Jung	Orders, boss.	
+story/Play_VO_BISH_L03_3-2_001_04SJP_RAD	story/Play_VO_BISH_L03_3-2_001_04SJP_RAD	approved	Jung	Waiting on you, sir.	
+story/Play_VO_BISH_L03_3-2_001_05SJP_RAD	story/Play_VO_BISH_L03_3-2_001_05SJP_RAD	approved	Jung	I've got something. I'll patch it through.	
+story/Play_VO_BISH_L03_3-2_001_11SHB_GRV	story/Play_VO_BISH_L03_3-2_001_11SHB_GRV	approved	Bishop	Sharon, we found Cohen. Alvarez is here too. He mentioned a name, Irena. You may want to run a...	
+story/Play_VO_BISH_L03_3-2_001_11SHB_GRV_fem	story/Play_VO_BISH_L03_3-2_001_11SHB_GRV	approved	Bishop	Sharon, we found Cohen. Alvarez is here too. He mentioned a name, Irena. You may want to run a...	
+story/Play_VO_BISH_L03_3-2_001_12SSJ_HEL	story/Play_VO_BISH_L03_3-2_001_12SSJ_HEL	approved	Sharon	Irena Morales? She's a major player. Logan's team is pursuing her in Mexico.	
+story/Play_VO_BISH_L03_3-2_001_13SHB_GRV	story/Play_VO_BISH_L03_3-2_001_13SHB_GRV	approved	Bishop	Update Six. Cohen's in trouble. We're headed to the main stage.	
+story/Play_VO_BISH_L03_3-2_001_13SHB_GRV_fem	story/Play_VO_BISH_L03_3-2_001_13SHB_GRV	approved	Bishop	Update Six. Cohen's in trouble. We're headed to the main stage.	
+story/Play_VO_BISH_L03_3-3_001_01EO1_GRV	story/Play_VO_BISH_L03_3-3_001_01EO1_GRV	approved	EO1	Gotta say, this is a cool booth. How much money would you guess these games make in one year?	Character is probably an unnamed terrorist
+story/Play_VO_BISH_L03_3-3_001_02EO2_GRV	story/Play_VO_BISH_L03_3-3_001_02EO2_GRV	approved	EO2	I have no idea.	probably an unnamed terrorist
+story/Play_VO_BISH_L03_3-3_001_03EO1_GRV	story/Play_VO_BISH_L03_3-3_001_03EO1_GRV	approved	EO1	I have a cousin working on one of those war games. He says they want to make it a non-violent game, you know, cause of all the bad media.	
+story/Play_VO_BISH_L03_3-3_001_04EO2_GRV	story/Play_VO_BISH_L03_3-3_001_04EO2_GRV	approved	EO2	A video game about war with no violence? Yeah right. How do you shoot at stuff?	
+story/Play_VO_BISH_L03_3-3_001_05EO1_GRV	story/Play_VO_BISH_L03_3-3_001_05EO1_GRV	approved	EO1	You don't. You choose not to attack and allow your diplomats to work everything out.	
+story/Play_VO_BISH_L03_3-3_001_06EO2_GRV	story/Play_VO_BISH_L03_3-3_001_06EO2_GRV	approved	EO2	So you control the diplomats.	
+story/Play_VO_BISH_L03_3-3_001_07EO1_GRV	story/Play_VO_BISH_L03_3-3_001_07EO1_GRV	approved	EO1	Hell no, you don't control diplomats. You let them loose and they do, uh, diplomatic stuff and everybody's happy.	
+story/Play_VO_BISH_L03_3-3_001_08EO2_GRV	story/Play_VO_BISH_L03_3-3_001_08EO2_GRV	approved	EO2	So what's the point of the game?	
+story/Play_VO_BISH_L03_3-3_001_09EO1_GRV	story/Play_VO_BISH_L03_3-3_001_09EO1_GRV	approved	EO1	Point of all video games: to make mad amounts of money.	
+story/Play_VO_BISH_L03_3-3_001_10EO2_GRV	story/Play_VO_BISH_L03_3-3_001_10EO2_GRV	approved	EO2	Will it work?	
+story/Play_VO_BISH_L03_3-3_001_11EO1_GRV	story/Play_VO_BISH_L03_3-3_001_11EO1_GRV	approved	EO1	Hell yes, it will.	
+story/Play_VO_BISH_L03_3-3_001_12EO2_GRV	story/Play_VO_BISH_L03_3-3_001_12EO2_GRV	approved	EO2	Man. We are so in the wrong business.	
+story/Play_VO_BISH_L03_3-3_001_13SHB_GRV	story/Play_VO_BISH_L03_3-3_001_13SHB_GRV	approved	Bishop	We have to do this silently. We can't risk Cohen.	
+story/Play_VO_BISH_L03_3-3_001_13SHB_GRV_fem	story/Play_VO_BISH_L03_3-3_001_13SHB_GRV	approved	Bishop	We have to do this silently. We can't risk Cohen.	
+story/Play_VO_BISH_L03_3-3_001_14SHB_GRV	story/Play_VO_BISH_L03_3-3_001_14SHB_GRV	approved	Bishop	Stealth is key here. We hit them before they see us.	
+story/Play_VO_BISH_L03_3-3_001_14SHB_GRV_fem	story/Play_VO_BISH_L03_3-3_001_14SHB_GRV	approved	Bishop	Stealth is key here. We hit them before they see us.	
+story/Play_VO_BISH_L03_3-3_001_15CDC_GRV	story/Play_VO_BISH_L03_3-3_001_15CDC_GRV	approved	Cohen	I didn't see anything, man! I don't even know what this is all about!	
+story/Play_VO_BISH_L03_3-3_001_15CDC_SEC	story/Play_VO_BISH_L03_3-3_001_15CDC_SEC	approved	Cohen	I didn't say anything, man! I don't even know what this is all about!	
+story/Play_VO_BISH_L03_3-3_001_16EO1_GRV	story/Play_VO_BISH_L03_3-3_001_16EO1_GRV	approved	EO1	You expect us to believe that.	
+story/Play_VO_BISH_L03_3-3_001_16EO1_SEC	story/Play_VO_BISH_L03_3-3_001_16EO1_SEC	approved	EO1	You expect us to believe that.	
+story/Play_VO_BISH_L03_3-3_001_17CDC_GRV	story/Play_VO_BISH_L03_3-3_001_17CDC_GRV	approved	Cohen	I'm just a working stiff like you! I hate my job! You think I like wearing this uniform? It means nothing! You and I. We're not so-	
+story/Play_VO_BISH_L03_3-3_001_17CDC_SEC	story/Play_VO_BISH_L03_3-3_001_17CDC_SEC	approved	Cohen	I'm just a working stiff like you! I hate my job! You think I like wearing this uniform? It means nothing! You and I, we're not so-	
+story/Play_VO_BISH_L03_3-3_001_18EO2_GRV	story/Play_VO_BISH_L03_3-3_001_18EO2_GRV	approved	EO2	Let's just blow this piece of shit up and get out of here.	
+story/Play_VO_BISH_L03_3-3_001_18EO2_SEC	story/Play_VO_BISH_L03_3-3_001_18EO2_SEC	approved	EO2	Let's just blow this piece of shit up and get out of here.	
+story/Play_VO_BISH_L03_3-3_001_19CDC_GRV	story/Play_VO_BISH_L03_3-3_001_19CDC_GRV	approved	Cohen	How am I a piece of shit? You're the ones who are planning to kill all those-	
+story/Play_VO_BISH_L03_3-3_001_19CDC_SEC	story/Play_VO_BISH_L03_3-3_001_19CDC_SEC	approved	Cohen	How am I a piece of shit? You're the ones who are planning to kill all those-	
+story/Play_VO_BISH_L03_3-3_001_20EO1_GRV	story/Play_VO_BISH_L03_3-3_001_20EO1_GRV	approved	EO1	I thought you said you didn't see anything.	
+story/Play_VO_BISH_L03_3-3_001_20EO1_SEC	story/Play_VO_BISH_L03_3-3_001_20EO1_SEC	approved	EO1	I thought you said you didn't see anything.	
+story/Play_VO_BISH_L03_3-3_001_21CDC_GRV	story/Play_VO_BISH_L03_3-3_001_21CDC_GRV	approved	Cohen	I didn't!	
+story/Play_VO_BISH_L03_3-3_001_21CDC_SEC	story/Play_VO_BISH_L03_3-3_001_21CDC_SEC	approved	Cohen	I didn't!	
+story/Play_VO_BISH_L03_3-3_001_22EO2_GRV	story/Play_VO_BISH_L03_3-3_001_22EO2_GRV	approved	EO2	Just do it.	
+story/Play_VO_BISH_L03_3-3_001_22EO2_SEC	story/Play_VO_BISH_L03_3-3_001_22EO2_SEC	approved	EO2	Just do it.	
+story/Play_VO_BISH_L03_3-3_001_23EO1_GRV	story/Play_VO_BISH_L03_3-3_001_23EO1_GRV	approved	EO1	Alright, alright. So long, Dennis.	
+story/Play_VO_BISH_L03_3-3_001_23EO1_SEC	story/Play_VO_BISH_L03_3-3_001_23EO1_SEC	approved	EO1	Alright, alright. So long, Dennis.	
+story/Play_VO_BISH_L03_3-3_001_24CDC_GRV	story/Play_VO_BISH_L03_3-3_001_24CDC_GRV	approved	Cohen	Wait!	
+story/Play_VO_BISH_L03_3-3_001_26CDC_GRV	story/Play_VO_BISH_L03_3-3_001_26CDC_GRV	approved	Cohen	Hurry! Get me out of this!	
+story/Play_VO_BISH_L03_3-3_001_27SHB_GRV	story/Play_VO_BISH_L03_3-3_001_27SHB_GRV	approved	Bishop	Don't move. Mike, is this what we're looking for?	
+story/Play_VO_BISH_L03_3-3_001_27SHB_GRV_fem	story/Play_VO_BISH_L03_3-3_001_27SHB_GRV	approved	Bishop	Don't move. Mike, is this what we're looking for?	
+story/Play_VO_BISH_L03_3-3_001_28SMW_RAD	story/Play_VO_BISH_L03_3-3_001_28SMW_RAD	approved	Michael	No, this one's too small.	
+story/Play_VO_BISH_L03_3-3_001_30CDC_GRV	story/Play_VO_BISH_L03_3-3_001_30CDC_GRV	approved	Cohen	Come on man, what are you doing? Get me out of this!	
+story/Play_VO_BISH_L03_3-3_001_31SMW_RAD	story/Play_VO_BISH_L03_3-3_001_31SMW_RAD	approved	Michael	Should I disarm it, boss?	
+story/Play_VO_BISH_L03_3-3_001_32CDC_GRV	story/Play_VO_BISH_L03_3-3_001_32CDC_GRV	approved	Cohen	Oh god, why is it beeping? Get it off me, you assholes!	
+story/Play_VO_BISH_L03_3-3_001_33SMW_RAD	story/Play_VO_BISH_L03_3-3_001_33SMW_RAD	approved	Michael	Stop shaking.	
+story/Play_VO_BISH_L03_3-3_001_34CDC_GRV	story/Play_VO_BISH_L03_3-3_001_34CDC_GRV	approved	Cohen	I'm trying. This isn't easy, you know.	
+story/Play_VO_BISH_L03_3-3_001_35SJP_RAD	story/Play_VO_BISH_L03_3-3_001_35SJP_RAD	approved	Jung	Incoming.	
+story/Play_VO_BISH_L03_3-3_001_36CDC_GRV	story/Play_VO_BISH_L03_3-3_001_36CDC_GRV	approved	Cohen	Oh, God.	
+story/Play_VO_BISH_L03_3-3_001_37SJP_RAD	story/Play_VO_BISH_L03_3-3_001_37SJP_RAD	approved	Jung	What is it? Mike!	
+story/Play_VO_BISH_L03_3-3_001_38SMW_RAD	story/Play_VO_BISH_L03_3-3_001_38SMW_RAD	approved	Michael	He wet himself. I've almost got this... there.	
+story/Play_VO_BISH_L03_3-3_001_39CDC_GRV	story/Play_VO_BISH_L03_3-3_001_39CDC_GRV	approved	Cohen	You're an angel, man. Hurry! They're headed to the monorail station! Past the North Hall!	
+story/Play_VO_BISH_L03_3-3_001_40SHB_GRV	story/Play_VO_BISH_L03_3-3_001_40SHB_GRV	approved	Bishop	What's the next stop?	
+story/Play_VO_BISH_L03_3-3_001_40SHB_GRV_fem	story/Play_VO_BISH_L03_3-3_001_40SHB_GRV	approved	Bishop	What's the next stop?	
+story/Play_VO_BISH_L03_3-3_001_41CDC_GRV	story/Play_VO_BISH_L03_3-3_001_41CDC_GRV	approved	Cohen	The ho... the hotel!	
+story/Play_VO_BISH_L03_3-3_001_42SHB_GRV	story/Play_VO_BISH_L03_3-3_001_42SHB_GRV	approved	Bishop	Christ! Sharon, the bomb is en route to the monorail. The hotel is their target. Get EMS on it.	
+story/Play_VO_BISH_L03_3-3_001_42SHB_GRV_fem	story/Play_VO_BISH_L03_3-3_001_42SHB_GRV	approved	Bishop	Christ! Sharon, the bomb is en route to the monorail. The hotel is their target. Get EMS on it.	
+story/Play_VO_BISH_L03_3-3_001_43SSJ_HEL	story/Play_VO_BISH_L03_3-3_001_43SSJ_HEL	approved	Sharon	Understood.	
+story/Play_VO_BISH_L03_3-3_001_44CDC_GRV	story/Play_VO_BISH_L03_3-3_001_44CDC_GRV	approved	Cohen	Wait! Don't leave me here!	
+story/Play_VO_BISH_L03_3-3_001_45SMW_RAD	story/Play_VO_BISH_L03_3-3_001_45SMW_RAD	approved	Michael	Keep the volume down. You'll be fine until the police arrive.	
+story/Play_VO_BISH_L03_3-3_001_46EO1_GRV	story/Play_VO_BISH_L03_3-3_001_46EO1_GRV	approved	EO1	They're in here! Take them down!	
+story/Play_VO_BISH_L03_3-3_001_48SMW_RAD	story/Play_VO_BISH_L03_3-3_001_48SMW_RAD	approved	Michael	Watch my back. I need to keep working.	
+story/Play_VO_BISH_L03_3-3_001_49SMW_RAD	story/Play_VO_BISH_L03_3-3_001_49SMW_RAD	approved	Michael	Hold them off a bit longer.	
+story/Play_VO_BISH_L03_3-3_001_50SHB_GRV	story/Play_VO_BISH_L03_3-3_001_50SHB_GRV	approved	Bishop	Cohen's down.	
+story/Play_VO_BISH_L03_3-3_001_50SHB_GRV_fem	story/Play_VO_BISH_L03_3-3_001_50SHB_GRV	approved	Bishop	Cohen's down.	
+story/Play_VO_BISH_L03_3-3_001_51SJP_RAD	story/Play_VO_BISH_L03_3-3_001_51SJP_RAD	approved	Jung	There's the train.	
+story/Play_VO_BISH_L03_3-3_001_52SHB_GRV	story/Play_VO_BISH_L03_3-3_001_52SHB_GRV	approved	Bishop	He said North Hall. Let's move!	
+story/Play_VO_BISH_L03_3-3_001_52SHB_GRV_fem	story/Play_VO_BISH_L03_3-3_001_52SHB_GRV	approved	Bishop	He said North Hall. Let's move!	
+story/Play_VO_BISH_L03_3-4_001_01SHB_GRV	story/Play_VO_BISH_L03_3-4_001_01SHB_GRV	approved	Bishop	Mike, see to the bomb. Jung, I need you to keep that train from leaving.	
+story/Play_VO_BISH_L03_3-4_001_01SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_01SHB_GRV	approved	Bishop	Mike, see to the bomb. Jung, I need you to keep that train from leaving.	
+story/Play_VO_BISH_L03_3-4_001_02SJP_RAD	story/Play_VO_BISH_L03_3-4_001_02SJP_RAD	approved	Jung	Affirmative.	
+story/Play_VO_BISH_L03_3-4_001_03SMW_RAD	story/Play_VO_BISH_L03_3-4_001_03SMW_RAD	approved	Michael	Don't be shy, baby. Show us what you've got.	
+story/Play_VO_BISH_L03_3-4_001_05SMW_RAD	story/Play_VO_BISH_L03_3-4_001_05SMW_RAD	approved	Michael	Now now, there's no need for that, sweetheart.	
+story/Play_VO_BISH_L03_3-4_001_10SHB_GRV	story/Play_VO_BISH_L03_3-4_001_10SHB_GRV	approved	Bishop	Jung, try to keep the train here.	
+story/Play_VO_BISH_L03_3-4_001_10SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_10SHB_GRV	approved	Bishop	Jung, try to keep the train here.	
+story/Play_VO_BISH_L03_3-4_001_11SJP_RAD	story/Play_VO_BISH_L03_3-4_001_11SJP_RAD	approved	Jung	It looks like they've already reprogrammed the schedule. The train will be leaving soon.	
+story/Play_VO_BISH_L03_3-4_001_12SHB_GRV	story/Play_VO_BISH_L03_3-4_001_12SHB_GRV	approved	Bishop	How much longer?	
+story/Play_VO_BISH_L03_3-4_001_12SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_12SHB_GRV	approved	Bishop	How much longer?	
+story/Play_VO_BISH_L03_3-4_001_13SJP_RAD	story/Play_VO_BISH_L03_3-4_001_13SJP_RAD	approved	Jung	Just under a minute.	
+story/Play_VO_BISH_L03_3-4_001_17SHB_GRV	story/Play_VO_BISH_L03_3-4_001_17SHB_GRV	approved	Bishop	Can you reprogram it?	
+story/Play_VO_BISH_L03_3-4_001_17SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_17SHB_GRV	approved	Bishop	Can you reprogram it?	
+story/Play_VO_BISH_L03_3-4_001_18SJP_RAD	story/Play_VO_BISH_L03_3-4_001_18SJP_RAD	approved	Jung	I'm still looking, but it doesn't seem to have any remote access.	
+story/Play_VO_BISH_L03_3-4_001_33SHB_GRV	story/Play_VO_BISH_L03_3-4_001_33SHB_GRV	approved	Bishop	Is it disarmed?	
+story/Play_VO_BISH_L03_3-4_001_33SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_33SHB_GRV	approved	Bishop	Is it disarmed?	
+story/Play_VO_BISH_L03_3-4_001_35SMW_RAD	story/Play_VO_BISH_L03_3-4_001_35SMW_RAD	approved	Michael	Yes. I stopped the countdown.	
+story/Play_VO_BISH_L03_3-4_001_36SMW_RAD	story/Play_VO_BISH_L03_3-4_001_36SMW_RAD	approved	Michael	Shit.	
+story/Play_VO_BISH_L03_3-4_001_37SHB_GRV	story/Play_VO_BISH_L03_3-4_001_37SHB_GRV	approved	Bishop	What is that?	
+story/Play_VO_BISH_L03_3-4_001_37SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_37SHB_GRV	approved	Bishop	What is that?	
+story/Play_VO_BISH_L03_3-4_001_38SMW_RAD	story/Play_VO_BISH_L03_3-4_001_38SMW_RAD	approved	Michael	Remote access. They're gonna detonate it manually.	
+story/Play_VO_BISH_L03_3-4_001_39SHB_GRV	story/Play_VO_BISH_L03_3-4_001_39SHB_GRV	approved	Bishop	Jung, how much time do we have?	
+story/Play_VO_BISH_L03_3-4_001_39SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_39SHB_GRV	approved	Bishop	Jung, how much time do we have?	
+story/Play_VO_BISH_L03_3-4_001_43SJP_RAD	story/Play_VO_BISH_L03_3-4_001_43SJP_RAD	approved	Jung	Not much.	
+story/Play_VO_BISH_L03_3-4_001_44SHB_GRV	story/Play_VO_BISH_L03_3-4_001_44SHB_GRV	approved	Bishop	Sharon, make sure nobody's near this station but us.	
+story/Play_VO_BISH_L03_3-4_001_44SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_44SHB_GRV	approved	Bishop	Sharon, make sure nobody's near this station but us.	
+story/Play_VO_BISH_L03_3-4_001_45SSJ_HEL	story/Play_VO_BISH_L03_3-4_001_45SSJ_HEL	approved	Sharon	It's clear.	
+story/Play_VO_BISH_L03_3-4_001_46SMW_RAD	story/Play_VO_BISH_L03_3-4_001_46SMW_RAD	approved	Michael	You're gonna blow it up!	
+story/Play_VO_BISH_L03_3-4_001_47SHB_GRV	story/Play_VO_BISH_L03_3-4_001_47SHB_GRV	approved	Bishop	Yes, between here and the hotel. Find cover. Sharon, tell me when the train clears the station.	
+story/Play_VO_BISH_L03_3-4_001_47SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_47SHB_GRV	approved	Bishop	Yes, between here and the hotel. Find cover. Sharon, tell me when the train clears the station.	
+story/Play_VO_BISH_L03_3-4_001_49SSJ_HEL	story/Play_VO_BISH_L03_3-4_001_49SSJ_HEL	approved	Sharon	Just a little further.	
+story/Play_VO_BISH_L03_3-4_001_50SSJ_HEL	story/Play_VO_BISH_L03_3-4_001_50SSJ_HEL	approved	Sharon	You're clear now!	
+story/Play_VO_BISH_L03_3-4_001_51SHB_GRV	story/Play_VO_BISH_L03_3-4_001_51SHB_GRV	approved	Bishop	Mike.	
+story/Play_VO_BISH_L03_3-4_001_51SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_51SHB_GRV	approved	Bishop	Mike.	
+story/Play_VO_BISH_L03_3-4_001_53SSJ_HEL	story/Play_VO_BISH_L03_3-4_001_53SSJ_HEL	approved	Sharon	It's getting too close to the hotel! Blow it up now!	
+story/Play_VO_BISH_L03_3-4_001_54SSJ_HEL	story/Play_VO_BISH_L03_3-4_001_54SSJ_HEL	approved	Sharon	It's too late. We missed our chance.	
+story/Play_VO_BISH_L03_3-4_001_55SHB_GRV	story/Play_VO_BISH_L03_3-4_001_55SHB_GRV	approved	Bishop	Jesus.	
+story/Play_VO_BISH_L03_3-4_001_55SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_55SHB_GRV	approved	Bishop	Jesus.	
+story/Play_VO_BISH_L03_3-4_001_56SMW_RAD	story/Play_VO_BISH_L03_3-4_001_56SMW_RAD	approved	Michael	You said it, Teach.	
+story/Play_VO_BISH_L03_3-4_001_57SHB_GRV	story/Play_VO_BISH_L03_3-4_001_57SHB_GRV	approved	Bishop	What does it look like out there, Sharon?	
+story/Play_VO_BISH_L03_3-4_001_57SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_57SHB_GRV	approved	Bishop	What does it look like out there, Sharon?	
+story/Play_VO_BISH_L03_3-4_001_58SSJ_HEL	story/Play_VO_BISH_L03_3-4_001_58SSJ_HEL	approved	Sharon	Nobody was near the blast.	
+story/Play_VO_BISH_L03_3-4_001_59SHB_GRV	story/Play_VO_BISH_L03_3-4_001_59SHB_GRV	approved	Bishop	Good. We'll meet you outside. You boys still awake?	
+story/Play_VO_BISH_L03_3-4_001_59SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_001_59SHB_GRV	approved	Bishop	Good. We'll meet you outside. You boys still awake?	
+story/Play_VO_BISH_L03_3-4_002_01SSJ_IHE	story/Play_VO_BISH_L03_3-4_002_01SSJ_IHE	approved	Sharon	Bishop, I've got one of Lawrence's agents on the line.	
+story/Play_VO_BISH_L03_3-4_002_03SHB_GRV	story/Play_VO_BISH_L03_3-4_002_03SHB_GRV	approved	Bishop	I am.	
+story/Play_VO_BISH_L03_3-4_002_03SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_002_03SHB_GRV	approved	Bishop	I am.	
+story/Play_VO_BISH_L03_3-4_002_05SHB_GRV	story/Play_VO_BISH_L03_3-4_002_05SHB_GRV	approved	Bishop	Are they watching the roof?	
+story/Play_VO_BISH_L03_3-4_002_05SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_002_05SHB_GRV	approved	Bishop	Are they watching the roof?	
+story/Play_VO_BISH_L03_3-4_002_07SHB_GRV	story/Play_VO_BISH_L03_3-4_002_07SHB_GRV	approved	Bishop	We're inbound. How do we reach you?	
+story/Play_VO_BISH_L03_3-4_002_07SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_002_07SHB_GRV	approved	Bishop	We're inbound. How do we reach you?	
+story/Play_VO_BISH_L03_3-4_002_09SJP_IHE	story/Play_VO_BISH_L03_3-4_002_09SJP_IHE	approved	Jung	I still don't understand the point of all this. No demands? No political statements?	
+story/Play_VO_BISH_L03_3-4_002_10SMW_IHE	story/Play_VO_BISH_L03_3-4_002_10SMW_IHE	approved	Michael	And the scale of the attacks.	
+story/Play_VO_BISH_L03_3-4_002_11SHB_GRV	story/Play_VO_BISH_L03_3-4_002_11SHB_GRV	approved	Bishop	Whoever funded the Cabreros has deep pockets.	
+story/Play_VO_BISH_L03_3-4_002_11SHB_GRV_fem	story/Play_VO_BISH_L03_3-4_002_11SHB_GRV	approved	Bishop	Whoever funded the Cabreros has deep pockets.	
+story/Play_VO_BISH_L03_3-4_002_12SSJ_IHE	story/Play_VO_BISH_L03_3-4_002_12SSJ_IHE	approved	Sharon	It's not just the Cabreros. The link to Irena has Six worried.	
+story/Play_VO_BISH_L04_4-1_001_01SSJ_IHE	story/Play_VO_BISH_L04_4-1_001_01SSJ_IHE	approved	Sharon	Six has deployed Echo Team as our backup. They'll cover the opposite side of the building.	
+story/Play_VO_BISH_L04_4-1_001_02SGK_IHE	story/Play_VO_BISH_L04_4-1_001_02SGK_IHE	approved	Gary	We'll reach the penthouses shortly!	
+story/Play_VO_BISH_L04_4-1_001_03SSJ_IHE	story/Play_VO_BISH_L04_4-1_001_03SSJ_IHE	approved	Sharon	I've pulled up the penthouse blueprints. It's going to be crowded in there, but I'll update you whenever...	
+story/Play_VO_BISH_L04_4-1_001_04SHB_GRV	story/Play_VO_BISH_L04_4-1_001_04SHB_GRV	approved	Bishop	Sharon!	
+story/Play_VO_BISH_L04_4-1_001_04SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_001_04SHB_GRV	approved	Bishop	Sharon!	
+story/Play_VO_BISH_L04_4-1_001_05SGK_IHE	story/Play_VO_BISH_L04_4-1_001_05SGK_IHE	approved	Gary	She's not moving! Get out! You've gotta get out now!	
+story/Play_VO_BISH_L04_4-1_001_06SJP_IHE	story/Play_VO_BISH_L04_4-1_001_06SJP_IHE	approved	Jung	What about Sharon?	
+story/Play_VO_BISH_L04_4-1_001_07SGK_IHE	story/Play_VO_BISH_L04_4-1_001_07SGK_IHE	approved	Gary	I'll see to her! Just go!	
+story/Play_VO_BISH_L04_4-1_002_01SHB_GRV	story/Play_VO_BISH_L04_4-1_002_01SHB_GRV	approved	Bishop	This ends now. I want these snipers cleared!	
+story/Play_VO_BISH_L04_4-1_002_01SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_01SHB_GRV	approved	Bishop	This ends now. I want these snipers cleared!	
+story/Play_VO_BISH_L04_4-1_002_02NSA_RAD	story/Play_VO_BISH_L04_4-1_002_02NSA_RAD	approved	NSA Agent	Bishop, what happened out there? I saw your bird go down.	
+story/Play_VO_BISH_L04_4-1_002_03SHB_GRV	story/Play_VO_BISH_L04_4-1_002_03SHB_GRV	approved	Bishop	You said the roof was clear.	
+story/Play_VO_BISH_L04_4-1_002_03SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_03SHB_GRV	approved	Bishop	You said the roof was clear.	
+story/Play_VO_BISH_L04_4-1_002_04NSA_RAD	story/Play_VO_BISH_L04_4-1_002_04NSA_RAD	approved	NSA Agent	It was! They must have arrived when I was hacking the security network.	
+story/Play_VO_BISH_L04_4-1_002_09NSA_RAD	story/Play_VO_BISH_L04_4-1_002_09NSA_RAD	approved	NSA Agent	Bishop, I'm cutting power to the elevators. That should slow down the tangos.	
+story/Play_VO_BISH_L04_4-1_002_10NSA_RAD	story/Play_VO_BISH_L04_4-1_002_10NSA_RAD	approved	NSA Agent	Bishop, bit of an oops coming your way. Sorry.	
+story/Play_VO_BISH_L04_4-1_002_11SHB_GRV	story/Play_VO_BISH_L04_4-1_002_11SHB_GRV	approved	Bishop	Repeat that.	
+story/Play_VO_BISH_L04_4-1_002_11SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_11SHB_GRV	approved	Bishop	Repeat that.	
+story/Play_VO_BISH_L04_4-1_002_12NSA_RAD	story/Play_VO_BISH_L04_4-1_002_12NSA_RAD	approved	NSA Agent	Oops.	
+story/Play_VO_BISH_L04_4-1_002_13NSA_RAD	story/Play_VO_BISH_L04_4-1_002_13NSA_RAD	approved	NSA Agent	I'll have the lights back up momentarily. The wiring in these newer buildings is a bit...	
+story/Play_VO_BISH_L04_4-1_002_14SHB_GRV	story/Play_VO_BISH_L04_4-1_002_14SHB_GRV	approved	Bishop	Radio silence.	
+story/Play_VO_BISH_L04_4-1_002_14SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_14SHB_GRV	approved	Bishop	Radio silence.	
+story/Play_VO_BISH_L04_4-1_002_15NSA_RAD	story/Play_VO_BISH_L04_4-1_002_15NSA_RAD	approved	NSA Agent	I think I've got something here. Yeah, just give me a few minutes and I'll...	
+story/Play_VO_BISH_L04_4-1_002_16SHB_GRV	story/Play_VO_BISH_L04_4-1_002_16SHB_GRV	approved	Bishop	Not now!	
+story/Play_VO_BISH_L04_4-1_002_16SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_16SHB_GRV	approved	Bishop	Not now!	
+story/Play_VO_BISH_L04_4-1_002_17SHR_RAD	story/Play_VO_BISH_L04_4-1_002_17SHR_RAD	approved	Echo Team Leader	Bravo Team, this is Echo Team. We're on the rooftop and moving inside. Watch your fire!	Character name unknown. Echo Team characters appear to be all unnamed. We could call him "Echo Team" or "Echo Team Leader"
+story/Play_VO_BISH_L04_4-1_002_18SHB_GRV	story/Play_VO_BISH_L04_4-1_002_18SHB_GRV	approved	Bishop	Roger that. We'll definitely need your assist downstairs.	
+story/Play_VO_BISH_L04_4-1_002_18SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_18SHB_GRV	approved	Bishop	Roger that. We'll definitely need your assist downstairs.	
+story/Play_VO_BISH_L04_4-1_002_19SHR_RAD	story/Play_VO_BISH_L04_4-1_002_19SHR_RAD	approved	Echo Team Leader	You'll have it.	
+story/Play_VO_BISH_L04_4-1_002_20SHR_RAD	story/Play_VO_BISH_L04_4-1_002_20SHR_RAD	approved	Echo Team Leader	Bishop, we've met little resistance. Tangoes seem to have cleared out.	
+story/Play_VO_BISH_L04_4-1_002_21SHB_GRV	story/Play_VO_BISH_L04_4-1_002_21SHB_GRV	approved	Bishop	Still heavy here.	
+story/Play_VO_BISH_L04_4-1_002_21SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_21SHB_GRV	approved	Bishop	Still heavy here.	
+story/Play_VO_BISH_L04_4-1_002_22SHR_RAD	story/Play_VO_BISH_L04_4-1_002_22SHR_RAD	approved	Echo Team Leader	We're moving upstairs.	
+story/Play_VO_BISH_L04_4-1_002_23SHB_GRV	story/Play_VO_BISH_L04_4-1_002_23SHB_GRV	approved	Bishop	Roger that.	
+story/Play_VO_BISH_L04_4-1_002_23SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_23SHB_GRV	approved	Bishop	Roger that.	
+story/Play_VO_BISH_L04_4-1_002_24SHR_RAD	story/Play_VO_BISH_L04_4-1_002_24SHR_RAD	approved	Echo Team Leader	Bishop, all's quiet over here. It looks- wait. There's-	
+story/Play_VO_BISH_L04_4-1_002_25SHB_GRV	story/Play_VO_BISH_L04_4-1_002_25SHB_GRV	approved	Bishop	Echo Team, check in.	
+story/Play_VO_BISH_L04_4-1_002_25SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_25SHB_GRV	approved	Bishop	Echo Team, check in.	
+story/Play_VO_BISH_L04_4-1_002_26SMW_RAD	story/Play_VO_BISH_L04_4-1_002_26SMW_RAD	approved	Michael	This is insane!	
+story/Play_VO_BISH_L04_4-1_002_27SHB_GRV	story/Play_VO_BISH_L04_4-1_002_27SHB_GRV	approved	Bishop	Repeat, Echo Team, check in!	
+story/Play_VO_BISH_L04_4-1_002_27SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_27SHB_GRV	approved	Bishop	Repeat, Echo Team, check in!	
+story/Play_VO_BISH_L04_4-1_002_28NSA_RAD	story/Play_VO_BISH_L04_4-1_002_28NSA_RAD	approved	NSA Agent	Bishop.	
+story/Play_VO_BISH_L04_4-1_002_29SHB_GRV	story/Play_VO_BISH_L04_4-1_002_29SHB_GRV	approved	Bishop	What the fuck was that?	
+story/Play_VO_BISH_L04_4-1_002_29SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_29SHB_GRV	approved	Bishop	What the fuck was that?	
+story/Play_VO_BISH_L04_4-1_002_30NSA_RAD	story/Play_VO_BISH_L04_4-1_002_30NSA_RAD	approved	NSA Agent	You got out in time. Good. The wall shook in here. It must have been an explosion.	
+story/Play_VO_BISH_L04_4-1_002_31SHB_GRV	story/Play_VO_BISH_L04_4-1_002_31SHB_GRV	approved	Bishop	Of course, it was an explosion. We've lost contact with Echo Team. Can you locate them?	
+story/Play_VO_BISH_L04_4-1_002_31SHB_GRV_fem	story/Play_VO_BISH_L04_4-1_002_31SHB_GRV	approved	Bishop	Of course, it was an explosion. We've lost contact with Echo Team. Can you locate them?	
+story/Play_VO_BISH_L04_4-1_002_32NSA_RAD	story/Play_VO_BISH_L04_4-1_002_32NSA_RAD	approved	NSA Agent	No, all my feeds went dead. This room's useless now. I'm headed towards the casino downstairs. I'll contact you when I'm set up again.	
+story/Play_VO_BISH_L04_4-1_002_35EO1_GRV	story/Play_VO_BISH_L04_4-1_002_35EO1_GRV	approved	EO1	Man, I still can't believe Alvarez took down a fucking helicopter.	unnamed terrorist
+story/Play_VO_BISH_L04_4-1_002_36EO2_GRV	story/Play_VO_BISH_L04_4-1_002_36EO2_GRV	approved	EO2	Lucky shot, if you ask me.	
+story/Play_VO_BISH_L04_4-1_002_37EO1_GRV	story/Play_VO_BISH_L04_4-1_002_37EO1_GRV	approved	EO1	Lucky shot my ass. What'd you get so far?	
+story/Play_VO_BISH_L04_4-1_002_38EO2_GRV	story/Play_VO_BISH_L04_4-1_002_38EO2_GRV	approved	EO2	Well, I'm sure I hit something.	
+story/Play_VO_BISH_L04_4-1_002_39EO1_GRV	story/Play_VO_BISH_L04_4-1_002_39EO1_GRV	approved	EO1	Yeah, he did. Air. Probably pavement too.	
+story/Play_VO_BISH_L04_4-1_002_40EO2_GRV	story/Play_VO_BISH_L04_4-1_002_40EO2_GRV	approved	EO2	Shut up! It's not my fault my weapon locked. These guns Cabrera's supplying us with are crap!	
+story/Play_VO_BISH_L04_4-1_002_41EO1_GRV	story/Play_VO_BISH_L04_4-1_002_41EO1_GRV	approved	EO1	Yeah, you keep telling yourself that. Alvarez got a helicopter with his crap gun.	
+story/Play_VO_BISH_L04_4-1_002_42EO2_GRV	story/Play_VO_BISH_L04_4-1_002_42EO2_GRV	approved	EO2	Shut up.	
+story/Play_VO_BISH_L04_4-2_001_01SHB_GRV	story/Play_VO_BISH_L04_4-2_001_01SHB_GRV	approved	Bishop	We rope down here.	
+story/Play_VO_BISH_L04_4-2_001_02SMW_RAD	story/Play_VO_BISH_L04_4-2_001_02SMW_RAD	approved	Michael	Sir.	
+story/Play_VO_BISH_L04_4-2_002_01NSA_RAD	story/Play_VO_BISH_L04_4-2_002_01NSA_RAD	approved	NSA Agent	Bishop, I'm in the Elements Theater now. This place is packed with hostiles. Where are you?	
+story/Play_VO_BISH_L04_4-2_002_02SHB_GRV	story/Play_VO_BISH_L04_4-2_002_02SHB_GRV	approved	Bishop	We're in the casino. We'll make our way towards Elements.	
+story/Play_VO_BISH_L04_4-2_002_02SHB_GRV_fem	story/Play_VO_BISH_L04_4-2_002_02SHB_GRV	approved	Bishop	We're in the casino. We'll make our way towards Elements.	
+story/Play_VO_BISH_L04_4-2_002_03NSA_RAD	story/Play_VO_BISH_L04_4-2_002_03NSA_RAD	approved	NSA Agent	I can't reach the theater's security room on my own. It's too well guarded. You're on your own from here on out. I'm gonna snoop around and see if I can find anything on Alvarez.	
+story/Play_VO_BISH_L04_4-2_002_04SHB_GRV	story/Play_VO_BISH_L04_4-2_002_04SHB_GRV	approved	Bishop	Thanks for the help.	
+story/Play_VO_BISH_L04_4-2_002_04SHB_GRV_fem	story/Play_VO_BISH_L04_4-2_002_04SHB_GRV	approved	Bishop	Thanks for the help.	
+story/Play_VO_BISH_L04_4-2_002_05SWA_GRV	story/Play_VO_BISH_L04_4-2_002_05SWA_GRV	approved	SWA	Officer down! Casino hall! There's too many! Back me up here!	Unknown character. Friendly police or SWAT? I believe this conversation is unused in-game.
+story/Play_VO_BISH_L04_4-2_002_06SWA_GRV	story/Play_VO_BISH_L04_4-2_002_06SWA_GRV	approved	SWA	Thanks for the assist. It's a mess in there. They're threatening to kill all the hostages if we try to assault any of the rooms.	
+story/Play_VO_BISH_L04_4-2_002_07SJP_RAD	story/Play_VO_BISH_L04_4-2_002_07SJP_RAD	approved	Jung	Is there a security room we can access?	
+story/Play_VO_BISH_L04_4-2_002_08SWA_GRV	story/Play_VO_BISH_L04_4-2_002_08SWA_GRV	approved	SWA	Yeah, it's on the second floor, but my squad took a pounding when we tried to push to it.	
+story/Play_VO_BISH_L04_4-2_002_09SHB_GRV	story/Play_VO_BISH_L04_4-2_002_09SHB_GRV	approved	Bishop	Thanks for the info. We're going in.	
+story/Play_VO_BISH_L04_4-2_002_09SHB_GRV_fem	story/Play_VO_BISH_L04_4-2_002_09SHB_GRV	approved	Bishop	Thanks for the info. We're going in.	
+story/Play_VO_BISH_L04_4-2_002_10SWA_GRV	story/Play_VO_BISH_L04_4-2_002_10SWA_GRV	approved	SWA	We've lost contact with some of our guys in there. Watch your fire. Officer down. I need medical help in the casino hall.	
+story/Play_VO_BISH_L04_4-3_005_01SJP_RAD	story/Play_VO_BISH_L04_4-3_005_01SJP_RAD	approved	Jung	I can access those camera feeds if you need me to.	
+story/Play_VO_BISH_L04_4-3_005_04SJP_RAD	story/Play_VO_BISH_L04_4-3_005_04SJP_RAD	approved	Jung	Tangoes incoming.	
+story/Play_VO_BISH_L04_4-3_005_05SHB_GRV	story/Play_VO_BISH_L04_4-3_005_05SHB_GRV	approved	Bishop	Status, Jung.	
+story/Play_VO_BISH_L04_4-3_005_05SHB_GRV_fem	story/Play_VO_BISH_L04_4-3_005_05SHB_GRV	approved	Bishop	Status, Jung.	
+story/Play_VO_BISH_L04_4-3_005_07SJP_RAD	story/Play_VO_BISH_L04_4-3_005_07SJP_RAD	approved	Jung	There! We've got hostages on the music stage!	
+story/Play_VO_BISH_L04_4-3_005_08SJP_RAD	story/Play_VO_BISH_L04_4-3_005_08SJP_RAD	approved	Jung	Looks like they're setting up something in the Chinese theater.	
+story/Play_VO_BISH_L04_4-3_005_09SMW_RAD	story/Play_VO_BISH_L04_4-3_005_09SMW_RAD	approved	Michael	Explosives. This could get real ugly.	
+story/Play_VO_BISH_L04_4-4_002_02SHB_GRV	story/Play_VO_BISH_L04_4-4_002_02SHB_GRV	approved	Bishop	Stay covered. Focus your fire.	
+story/Play_VO_BISH_L04_4-4_002_02SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_002_02SHB_GRV	approved	Bishop	Stay covered. Focus your fire.	
+story/Play_VO_BISH_L04_4-4_002_04SHB_GRV	story/Play_VO_BISH_L04_4-4_002_04SHB_GRV	approved	Bishop	We've cleaned out the Elements Theater. Is Sharon...	
+story/Play_VO_BISH_L04_4-4_002_04SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_002_04SHB_GRV	approved	Bishop	We've cleaned out the Elements Theater. Is Sharon...	
+story/Play_VO_BISH_L04_4-4_002_06SJP_RAD	story/Play_VO_BISH_L04_4-4_002_06SJP_RAD	approved	Jung	Acknowledged.	
+story/Play_VO_BISH_L04_4-4_002_08SHB_GRV	story/Play_VO_BISH_L04_4-4_002_08SHB_GRV	approved	Bishop	You'll be in good hands with Logan.	
+story/Play_VO_BISH_L04_4-4_002_08SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_002_08SHB_GRV	approved	Bishop	You'll be in good hands with Logan.	
+story/Play_VO_BISH_L04_4-4_002_09SMW_RAD	story/Play_VO_BISH_L04_4-4_002_09SMW_RAD	approved	Michael	No worries, Teach!	
+story/Play_VO_BISH_L04_4-4_002_10SJP_RAD	story/Play_VO_BISH_L04_4-4_002_10SJP_RAD	approved	Jung	We'll see you soon!	
+story/Play_VO_BISH_L04_4-4_002_11SHB_GRV	story/Play_VO_BISH_L04_4-4_002_11SHB_GRV	approved	Bishop	It's good to see you back in the air.	
+story/Play_VO_BISH_L04_4-4_002_11SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_002_11SHB_GRV	approved	Bishop	It's good to see you back in the air.	
+story/Play_VO_BISH_L04_4-4_002_12SGK_IHE	story/Play_VO_BISH_L04_4-4_002_12SGK_IHE	approved	Gary	I've been through worse! Looks like we have a guest!	
+story/Play_VO_BISH_L04_4-4_002_13NSA_GRV	story/Play_VO_BISH_L04_4-4_002_13NSA_GRV	approved	NSA Agent	I'm glad I caught you. We found Alvarez.	
+story/Play_VO_BISH_L04_4-4_002_14SHB_GRV	story/Play_VO_BISH_L04_4-4_002_14SHB_GRV	approved	Bishop	Where?	
+story/Play_VO_BISH_L04_4-4_002_14SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_002_14SHB_GRV	approved	Bishop	Where?	
+story/Play_VO_BISH_L04_4-4_002_15NSA_GRV	story/Play_VO_BISH_L04_4-4_002_15NSA_GRV	approved	NSA Agent	The Clark County airstrip. Getting his plane ride out of the country.	
+story/Play_VO_BISH_L04_4-4_002_16SHB_GRV	story/Play_VO_BISH_L04_4-4_002_16SHB_GRV	approved	Bishop	Gary, get Six on the line.	
+story/Play_VO_BISH_L04_4-4_002_16SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_002_16SHB_GRV	approved	Bishop	Gary, get Six on the line.	
+story/Play_VO_BISH_L04_4-4_002_18SHB_GRV	story/Play_VO_BISH_L04_4-4_002_18SHB_GRV	approved	Bishop	We've got a passenger. The NSA has located Alvarez.	
+story/Play_VO_BISH_L04_4-4_002_18SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_002_18SHB_GRV	approved	Bishop	We've got a passenger. The NSA has located Alvarez.	
+story/Play_VO_BISH_L04_4-4_002_20SHB_GRV	story/Play_VO_BISH_L04_4-4_002_20SHB_GRV	approved	Bishop	Understood. Returning to base.	
+story/Play_VO_BISH_L04_4-4_002_20SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_002_20SHB_GRV	approved	Bishop	Understood. Returning to base.	
+story/Play_VO_BISH_L04_4-4_002_21NSA_GRV	story/Play_VO_BISH_L04_4-4_002_21NSA_GRV	approved	NSA Agent	Can they hear me through that thing? Hey! Can you hear me?	
+story/Play_VO_BISH_L04_4-4_002_23NSA_GRV	story/Play_VO_BISH_L04_4-4_002_23NSA_GRV	approved	NSA Agent	If we don't act now, we miss him. He'll be gone within hours. There will be more attacks.	
+story/Play_VO_BISH_L04_4-4_002_25SHB_GRV	story/Play_VO_BISH_L04_4-4_002_25SHB_GRV	approved	Bishop	Gary, get us to the airstrip.	
+story/Play_VO_BISH_L04_4-4_002_25SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_002_25SHB_GRV	approved	Bishop	Gary, get us to the airstrip.	
+story/Play_VO_BISH_L04_4-4_003_16SC1_GRV	story/Play_VO_BISH_L04_4-4_003_16SC1_GRV	approved	SC1	Come on. Can't you see that there's no way you're gonna get out of this? They won't bargain with you. They'll come in and kill every single one of you. You can still do the right thing.	Character unknown. Seems to be a hostage who is part of Rainbow? The enemy response seems to be "must sound great at the academy"
+story/Play_VO_BISH_L04_4-4_003_18SC1_GRV	story/Play_VO_BISH_L04_4-4_003_18SC1_GRV	approved	SC1	I'm sure you have loved ones back home too. They wouldn't want you to be part of this nonsense. Come on, what do you say? We'll walk out together. I'll make sure they don't shoot.	
+story/Play_VO_BISH_L04_4-4_003_19EO2_GRV	story/Play_VO_BISH_L04_4-4_003_19EO2_GRV	approved	EO2	I'm sure that shit must sound great back at the academy. Does it ever really work?	
+story/Play_VO_BISH_L04_4-4_003_20SC1_GRV	story/Play_VO_BISH_L04_4-4_003_20SC1_GRV	approved	SC1	You fucking animal.	
+story/Play_VO_BISH_L04_4-4_003_21EO2_GRV	story/Play_VO_BISH_L04_4-4_003_21EO2_GRV	approved	EO2	That's more like it. Let's hear how you really feel.	
+story/Play_VO_BISH_L04_4-4_003_22SC1_GRV	story/Play_VO_BISH_L04_4-4_003_22SC1_GRV	approved	SC1	Every time one of you fuckers comes down here with an agenda, it's always the same thing. You show your bomb, we kill you, the world cheers!	
+story/Play_VO_BISH_L04_4-4_003_23EO2_GRV	story/Play_VO_BISH_L04_4-4_003_23EO2_GRV	approved	EO2	Good. Was that so hard? Now it's my turn. I'm going home in a ride that your people will provide for me and I'll collect a nice paycheck. You're going home in a bag and hopefully your family will collect a nice insurance check.	
+story/Play_VO_BISH_L04_4-4_003_24SC1_GRV	story/Play_VO_BISH_L04_4-4_003_24SC1_GRV	approved	SC1	Jesus Christ!	
+story/Play_VO_BISH_L04_4-4_003_25SC1_GRV	story/Play_VO_BISH_L04_4-4_003_25SC1_GRV	approved	SC1	Thank you. I'll take care of these people now.	
+story/Play_VO_BISH_L04_4-4_003_26SC1_GRV	story/Play_VO_BISH_L04_4-4_003_26SC1_GRV	approved	SC1	You can't do this!	
+story/Play_VO_BISH_L04_4-4_003_27EO2_GRV	story/Play_VO_BISH_L04_4-4_003_27EO2_GRV	approved	EO2	Done.	
+story/Play_VO_BISH_L04_4-4_003_29SHB_GRV	story/Play_VO_BISH_L04_4-4_003_29SHB_GRV	approved	Bishop	To the roof.	
+story/Play_VO_BISH_L04_4-4_003_29SHB_GRV_fem	story/Play_VO_BISH_L04_4-4_003_29SHB_GRV	approved	Bishop	To the roof.	
+story/Play_VO_BISH_L04_4-4_003_31SIX_RAD	story/Play_VO_BISH_L04_4-4_003_31SIX_RAD	approved	Six	The hostages have been killed! I want you out of there!	
+story/Play_VO_BISH_L05_5-1_001_01COY_GRV	story/Play_VO_BISH_L05_5-1_001_01COY_GRV	approved	Coyote	You sure this is the place?	
+story/Play_VO_BISH_L05_5-1_001_02CO2_GRV	story/Play_VO_BISH_L05_5-1_001_02CO2_GRV	approved	Coyote	Yeah, this is it.	
+story/Play_VO_BISH_L05_5-1_001_03COY_GRV	story/Play_VO_BISH_L05_5-1_001_03COY_GRV	approved	Coyote	I don't like this. Where is everybody?	
+story/Play_VO_BISH_L05_5-1_001_04CO2_GRV	story/Play_VO_BISH_L05_5-1_001_04CO2_GRV	approved	Coyote	Alvarez is collecting our payment. You wanna get paid, right?	
+story/Play_VO_BISH_L05_5-1_001_05COY_GRV	story/Play_VO_BISH_L05_5-1_001_05COY_GRV	approved	Coyote	Of course.	
+story/Play_VO_BISH_L05_5-1_001_06CO2_GRV	story/Play_VO_BISH_L05_5-1_001_06CO2_GRV	approved	Coyote	He'll call us when he's ready to leave. Bishop, drop near here. Stay on guard.	
+story/Play_VO_BISH_L05_5-1_001_07SHB_GRV	story/Play_VO_BISH_L05_5-1_001_07SHB_GRV	approved	Bishop	What the hell?	
+story/Play_VO_BISH_L05_5-1_001_07SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_001_07SHB_GRV	approved	Bishop	What the hell?	
+story/Play_VO_BISH_L05_5-1_001_08NSA_RAD	story/Play_VO_BISH_L05_5-1_001_08NSA_RAD	approved	NSA Agent	Bishop, looks like a large number of tangoes at the oil refinery. Alvarez might be with them.	
+story/Play_VO_BISH_L05_5-1_001_09SHB_GRV	story/Play_VO_BISH_L05_5-1_001_09SHB_GRV	approved	Bishop	Roger that.	
+story/Play_VO_BISH_L05_5-1_001_09SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_001_09SHB_GRV	approved	Bishop	Roger that.	
+story/Play_VO_BISH_L05_5-1_001_10NSA_RAD	story/Play_VO_BISH_L05_5-1_001_10NSA_RAD	approved	NSA Agent	I'll recon the airstrip and report back.	
+story/Play_VO_BISH_L05_5-1_002_01SHB_GRV	story/Play_VO_BISH_L05_5-1_002_01SHB_GRV	approved	Bishop	Why did the Cabreros do this?	
+story/Play_VO_BISH_L05_5-1_002_01SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_002_01SHB_GRV	approved	Bishop	Why did the Cabreros do this?	
+story/Play_VO_BISH_L05_5-1_002_02SHB_GRV	story/Play_VO_BISH_L05_5-1_002_02SHB_GRV	approved	Bishop	The attacks seem so random.	
+story/Play_VO_BISH_L05_5-1_002_02SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_002_02SHB_GRV	approved	Bishop	The attacks seem so random.	
+story/Play_VO_BISH_L05_5-1_002_03NSA_GRV	story/Play_VO_BISH_L05_5-1_002_03NSA_GRV	approved	NSA Agent	Maybe they are. Maybe there's no meaning behind them at all.	
+story/Play_VO_BISH_L05_5-1_002_04SHB_GRV	story/Play_VO_BISH_L05_5-1_002_04SHB_GRV	approved	Bishop	Is that your theory?	
+story/Play_VO_BISH_L05_5-1_002_04SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_002_04SHB_GRV	approved	Bishop	Is that your theory?	
+story/Play_VO_BISH_L05_5-1_002_05NSA_GRV	story/Play_VO_BISH_L05_5-1_002_05NSA_GRV	approved	NSA Agent	No.	
+story/Play_VO_BISH_L05_5-1_002_06SGK_IHE	story/Play_VO_BISH_L05_5-1_002_06SGK_IHE	approved	Gary	That airstrip will be heavily guarded! I can't risk dropping you there!	
+story/Play_VO_BISH_L05_5-1_002_07SHB_GRV	story/Play_VO_BISH_L05_5-1_002_07SHB_GRV	approved	Bishop	We'll move in from the oil field.	
+story/Play_VO_BISH_L05_5-1_002_07SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_002_07SHB_GRV	approved	Bishop	We'll move in from the oil field.	
+story/Play_VO_BISH_L05_5-1_002_08NSA_GRV	story/Play_VO_BISH_L05_5-1_002_08NSA_GRV	approved	NSA Agent	We should split up. I work better on my own.	
+story/Play_VO_BISH_L05_5-1_002_09SHB_GRV	story/Play_VO_BISH_L05_5-1_002_09SHB_GRV	approved	Bishop	Keep a low profile. Contact me if you find Alvarez. We take him alive.	
+story/Play_VO_BISH_L05_5-1_002_09SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_002_09SHB_GRV	approved	Bishop	Keep a low profile. Contact me if you find Alvarez. We take him alive.	
+story/Play_VO_BISH_L05_5-1_002_10SHB_GRV	story/Play_VO_BISH_L05_5-1_002_10SHB_GRV	approved	Bishop	Gary, I'll start from here.	
+story/Play_VO_BISH_L05_5-1_002_10SHB_GRV_fem	story/Play_VO_BISH_L05_5-1_002_10SHB_GRV	approved	Bishop	Gary, I'll start from here.	
+story/Play_VO_BISH_L05_5-1_002_11NSA_GRV	story/Play_VO_BISH_L05_5-1_002_11NSA_GRV	approved	NSA Agent	Bring me in a bit closer.	
+story/Play_VO_BISH_L05_5-2_001_02CO2_GRV	story/Play_VO_BISH_L05_5-2_001_02CO2_GRV	approved	Coyote	It's just one guy.	
+story/Play_VO_BISH_L05_5-2_001_03COY_GRV	story/Play_VO_BISH_L05_5-2_001_03COY_GRV	approved	Coyote	Can't be.	
+story/Play_VO_BISH_L05_5-3_001_01COY_GRV	story/Play_VO_BISH_L05_5-3_001_01COY_GRV	approved	Coyote	Bishop's coming your way, boss.	
+story/Play_VO_BISH_L05_5-3_001_02COY_GRV	story/Play_VO_BISH_L05_5-3_001_02COY_GRV	approved	Coyote	Yeah, I realize that. No, we tried.	
+story/Play_VO_BISH_L05_5-3_001_03NSA_RAD	story/Play_VO_BISH_L05_5-3_001_03NSA_RAD	approved	NSA Agent	Bishop. Still there?	
+story/Play_VO_BISH_L05_5-3_001_04SHB_GRV	story/Play_VO_BISH_L05_5-3_001_04SHB_GRV	approved	Bishop	Alvarez isn't here.	
+story/Play_VO_BISH_L05_5-3_001_04SHB_GRV_fem	story/Play_VO_BISH_L05_5-3_001_04SHB_GRV	approved	Bishop	Alvarez isn't here.	
+story/Play_VO_BISH_L05_5-3_001_05NSA_RAD	story/Play_VO_BISH_L05_5-3_001_05NSA_RAD	approved	NSA Agent	No, he's here. We're in a hangar on the airstrip. Hurry!	
+story/Play_VO_BISH_L05_5-4_002_01SGN_INT	story/Play_VO_BISH_L05_5-4_002_01SGN_INT	approved	Gabriel	My identity is still safe?	
+story/Play_VO_BISH_L05_5-4_002_02TAC_INT	story/Play_VO_BISH_L05_5-4_002_02TAC_INT	approved	Alvarez	I didn't leak it.	
+story/Play_VO_BISH_L05_5-4_002_03SGN_INT	story/Play_VO_BISH_L05_5-4_002_03SGN_INT	approved	Gabriel	Perfect. Your plane's outside.	
+story/Play_VO_BISH_L05_5-4_002_04TAC_INT	story/Play_VO_BISH_L05_5-4_002_04TAC_INT	approved	Alvarez	And the money? This is the full amount.	
+story/Play_VO_BISH_L05_5-4_002_05TAC_INT	story/Play_VO_BISH_L05_5-4_002_05TAC_INT	approved	Alvarez	You son of a- ugh!	
+story/Play_VO_BISH_L05_5-4_002_06SGN_INT	story/Play_VO_BISH_L05_5-4_002_06SGN_INT	approved	Gabriel	You know, it's funny. After all I've accomplished, you still make me feel like a fuckup.	
+story/Play_VO_BISH_L05_5-4_002_07SHB_GRV	story/Play_VO_BISH_L05_5-4_002_07SHB_GRV	approved	Bishop	Gabe, but you're Rainbow. Why?	
+story/Play_VO_BISH_L05_5-4_002_07SHB_GRV_fem	story/Play_VO_BISH_L05_5-4_002_07SHB_GRV	approved	Bishop	Gabe, but you're Rainbow. Why?	
+story/Play_VO_BISH_L05_5-4_002_08SGN_INT	story/Play_VO_BISH_L05_5-4_002_08SGN_INT	approved	Gabriel	You taught me my lesson years ago. I have to look out for myself. For what it's worth, though, I'm sorry it came to this.	
+story/Play_VO_BISH_L05_5-4_002_09SHB_GRV	story/Play_VO_BISH_L05_5-4_002_09SHB_GRV	approved	Bishop	Gabe.	
+story/Play_VO_BISH_L05_5-4_002_09SHB_GRV_fem	story/Play_VO_BISH_L05_5-4_002_09SHB_GRV	approved	Bishop	Gabe.	
+story/Play_VO_BISH_L05_5-4_002_10SGN_INT	story/Play_VO_BISH_L05_5-4_002_10SGN_INT	approved	Gabriel	Bishop, just try to hang on. Now!	
+story/Play_VO_BISH_L05_5-4_002_14SHB_GRV	story/Play_VO_BISH_L05_5-4_002_14SHB_GRV	approved	Bishop	(coughing) Shit.	
+story/Play_VO_BISH_L05_5-4_002_14SHB_GRV_fem	story/Play_VO_BISH_L05_5-4_002_14SHB_GRV	approved	Bishop	(coughing) Shit.	
+story/Play_VO_BISH_L05_5-4_003_01SGK_GRV	story/Play_VO_BISH_L05_5-4_003_01SGK_GRV	approved	Gary	(coughing) Gotta get you out of this.	
+story/Play_VO_BISH_L05_5-4_003_02SGK_GRV	story/Play_VO_BISH_L05_5-4_003_02SGK_GRV	approved	Gary	You're going to be okay. I'm taking you back to the chopper. Can you understand me?	
+story/Play_VO_BISH_L05_5-4_003_03SGK_GRV	story/Play_VO_BISH_L05_5-4_003_03SGK_GRV	approved	Gary	No, still dazed. In and out of it, seems to be breathing normally.	
+story/Play_VO_BISH_L05_5-4_003_04SGK_GRV	story/Play_VO_BISH_L05_5-4_003_04SGK_GRV	approved	Gary	Good to have you back. Whoa, careful!	
+story/Play_VO_BISH_L05_5-4_003_05SGK_GRV	story/Play_VO_BISH_L05_5-4_003_05SGK_GRV	approved	Gary	Back in business.	
+story/Play_VO_BISH_L05_5-4_003_06SHB_GRV	story/Play_VO_BISH_L05_5-4_003_06SHB_GRV	approved	Bishop	Gabriel.	
+story/Play_VO_BISH_L05_5-4_003_06SHB_GRV_fem	story/Play_VO_BISH_L05_5-4_003_06SHB_GRV	approved	Bishop	Gabriel.	
+story/Play_VO_BISH_L05_5-4_003_07SGK_GRV	story/Play_VO_BISH_L05_5-4_003_07SGK_GRV	approved	Gary	Gabe's been busy. He stole some nasty warhead prototypes and gave Logan's team the slip. He's been playing us all. Six is gonna want to talk to you. Hold on.	
+story/Play_VO_BISH_L05_5-4_003_09SHB_GRV	story/Play_VO_BISH_L05_5-4_003_09SHB_GRV	approved	Bishop	What about Gabriel?	
+story/Play_VO_BISH_L05_5-4_003_09SHB_GRV_fem	story/Play_VO_BISH_L05_5-4_003_09SHB_GRV	approved	Bishop	What about Gabriel?	
+story/Play_VO_BISH_L05_5-4_003_11SHB_GRV	story/Play_VO_BISH_L05_5-4_003_11SHB_GRV	approved	Bishop	He's the one responsible for all of this. I know it.	
+story/Play_VO_BISH_L05_5-4_003_11SHB_GRV_fem	story/Play_VO_BISH_L05_5-4_003_11SHB_GRV	approved	Bishop	He's the one responsible for all of this. I know it.	
+story/Play_VO_BISH_L05_5-4_003_13SHB_GRV	story/Play_VO_BISH_L05_5-4_003_13SHB_GRV	approved	Bishop	But we can-	
+story/Play_VO_BISH_L05_5-4_003_13SHB_GRV_fem	story/Play_VO_BISH_L05_5-4_003_13SHB_GRV	approved	Bishop	But we can-	
+story/Play_VO_BISH_L05_5-4_004_02SHB_GRV	story/Play_VO_BISH_L05_5-4_004_02SHB_GRV	approved	Bishop	Gary, I'm gonna need your help.	
+story/Play_VO_BISH_L05_5-4_004_02SHB_GRV_fem	story/Play_VO_BISH_L05_5-4_004_02SHB_GRV	approved	Bishop	Gary, I'm gonna need your help.	
+story/Play_VO_BISH_L05_5-4_004_03NSA_RAD	story/Play_VO_BISH_L05_5-4_004_03NSA_RAD	approved	NSA Agent	Have you found Alvarez? Wait. I'll call you back. I might have something.	
+story/Play_VO_BISH_L05_5-4_004_04NSA_RAD	story/Play_VO_BISH_L05_5-4_004_04NSA_RAD	approved	NSA Agent	I've got him on camera in the train yard. I'm on my way there.	
+story/Play_VO_BISH_L05_5-4_004_05NSA_RAD	story/Play_VO_BISH_L05_5-4_004_05NSA_RAD	approved	NSA Agent	False alarm. Never trust a blurry camera feed. Can you go check out the other side of the refinery? I'll finish here and I'll meet you in the middle.	
+story/Play_VO_BISH_L05_5-4_004_06NSA_RAD	story/Play_VO_BISH_L05_5-4_004_06NSA_RAD	approved	NSA Agent	What's going on? The fire doors up here closed on me. I'm locked in. Can you shut off that alarm?	
+story/Play_VO_BISH_L05_5-4_004_07NSA_RAD	story/Play_VO_BISH_L05_5-4_004_07NSA_RAD	approved	NSA Agent	Thanks. I owe you one.	
+story/Play_VO_BISH_L06_6-1_001_01SHB_GRV	story/Play_VO_BISH_L06_6-1_001_01SHB_GRV	approved	Bishop	Thanks for agreeing to this, but I don't want to jeopardize your careers. You can still bail out.	
+story/Play_VO_BISH_L06_6-1_001_01SHB_GRV_fem	story/Play_VO_BISH_L06_6-1_001_01SHB_GRV	approved	Bishop	Thanks for agreeing to this, but I don't want to jeopardize your careers. You can still bail out.	
+story/Play_VO_BISH_L06_6-1_001_02SGK_IHE	story/Play_VO_BISH_L06_6-1_001_02SGK_IHE	approved	Gary	After all the favors I called in to get this bird, not a chance!	
+story/Play_VO_BISH_L06_6-1_001_03SJP_IHE	story/Play_VO_BISH_L06_6-1_001_03SJP_IHE	approved	Jung	You can count on us. Six will understand.	
+story/Play_VO_BISH_L06_6-1_001_04SMW_RAD	story/Play_VO_BISH_L06_6-1_001_04SMW_RAD	approved	Michael	Yeah, once we bring in Gabriel.	
+story/Play_VO_BISH_L06_6-1_001_05SJP_IHE	story/Play_VO_BISH_L06_6-1_001_05SJP_IHE	approved	Jung	Why would Gabe do this?	
+story/Play_VO_BISH_L06_6-1_001_06SHB_GRV	story/Play_VO_BISH_L06_6-1_001_06SHB_GRV	approved	Bishop	I don't think we have all the pieces yet. The Cabreros were obviously in it for the money, but Gabe never planned to pay them.	
+story/Play_VO_BISH_L06_6-1_001_06SHB_GRV_fem	story/Play_VO_BISH_L06_6-1_001_06SHB_GRV	approved	Bishop	I don't think we have all the pieces yet. The Cabreros were obviously in it for the money, but Gabe never planned to pay them.	
+story/Play_VO_BISH_L06_6-1_001_07SMW_RAD	story/Play_VO_BISH_L06_6-1_001_07SMW_RAD	approved	Michael	Irena Morales was always about sending a violent message. The target probably didn't even matter.	
+story/Play_VO_BISH_L06_6-1_001_08SJP_IHE	story/Play_VO_BISH_L06_6-1_001_08SJP_IHE	approved	Jung	You think they were all pawns?	
+story/Play_VO_BISH_L06_6-1_001_09SHB_GRV	story/Play_VO_BISH_L06_6-1_001_09SHB_GRV	approved	Bishop	They're all dead and Gabe's still here.	
+story/Play_VO_BISH_L06_6-1_001_09SHB_GRV_fem	story/Play_VO_BISH_L06_6-1_001_09SHB_GRV	approved	Bishop	They're all dead and Gabe's still here.	
+story/Play_VO_BISH_L06_6-1_001_10SMW_RAD	story/Play_VO_BISH_L06_6-1_001_10SMW_RAD	approved	Michael	Not for long.	
+story/Play_VO_BISH_L06_6-1_001_11SGK_IHE	story/Play_VO_BISH_L06_6-1_001_11SGK_IHE	approved	Gary	This is it! Good luck and Godspeed!	
+story/Play_VO_BISH_L06_6-1_001_12SMW_RAD	story/Play_VO_BISH_L06_6-1_001_12SMW_RAD	approved	Michael	This place is huge! Surely Gabe can't afford something like this.	
+story/Play_VO_BISH_L06_6-1_001_13SMW_RAD	story/Play_VO_BISH_L06_6-1_001_13SMW_RAD	approved	Michael	What do we have here?	
+story/Play_VO_BISH_L06_6-1_001_14SJP_RAD	story/Play_VO_BISH_L06_6-1_001_14SJP_RAD	approved	Jung	Buyers.	
+story/Play_VO_BISH_L06_6-2_001_01EO1_GRV	story/Play_VO_BISH_L06_6-2_001_01EO1_GRV	approved	EO1	Have these things even been tested?	another unnamed terrorist probably. context seems to be terrorists buying weapons, could be named "Buyer" but "Terrorist" is probably best
+story/Play_VO_BISH_L06_6-2_001_02EO2_GRV	story/Play_VO_BISH_L06_6-2_001_02EO2_GRV	approved	EO2	Only in a lab. We'll be giving them their first live run.	Unnamed terrorist again
+story/Play_VO_BISH_L06_6-2_001_03EO1_GRV	story/Play_VO_BISH_L06_6-2_001_03EO1_GRV	approved	EO1	Shouldn't we get a discount for that? What if they don't work?	
+story/Play_VO_BISH_L06_6-2_001_04EO2_GRV	story/Play_VO_BISH_L06_6-2_001_04EO2_GRV	approved	EO2	Well, we do know where the guy lives.	
+story/Play_VO_BISH_L06_6-2_001_05EO1_GRV	story/Play_VO_BISH_L06_6-2_001_05EO1_GRV	approved	EO1	Yeah, that's true.	
+story/Play_VO_BISH_L06_6-2_001_16EO1_GRV	story/Play_VO_BISH_L06_6-2_001_16EO1_GRV	approved	EO1	What's going on out there?	
+story/Play_VO_BISH_L06_6-2_001_17EO2_GRV	story/Play_VO_BISH_L06_6-2_001_17EO2_GRV	approved	EO2	Deal must have gone bad. Just stay ready. We hold this position.	
+story/Play_VO_BISH_L06_6-2_001_18EO1_GRV	story/Play_VO_BISH_L06_6-2_001_18EO1_GRV	approved	EO1	What if it's the police?	
+story/Play_VO_BISH_L06_6-2_001_19EO2_GRV	story/Play_VO_BISH_L06_6-2_001_19EO2_GRV	approved	EO2	We hold this position.	
+story/Play_VO_BISH_L06_6-2_001_20EO1_GRV	story/Play_VO_BISH_L06_6-2_001_20EO1_GRV	approved	EO1	What if-	
+story/Play_VO_BISH_L06_6-2_001_21EO2_GRV	story/Play_VO_BISH_L06_6-2_001_21EO2_GRV	approved	EO2	We hold this position!	
+story/Play_VO_BISH_L06_6-2_001_22SLK_RAD	story/Play_VO_BISH_L06_6-2_001_22SLK_RAD	approved	Logan	Bishop.	
+story/Play_VO_BISH_L06_6-2_001_23SHB_GRV	story/Play_VO_BISH_L06_6-2_001_23SHB_GRV	approved	Bishop	Logan, we're not going back.	
+story/Play_VO_BISH_L06_6-2_001_23SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_001_23SHB_GRV	approved	Bishop	Logan, we're not going back.	
+story/Play_VO_BISH_L06_6-2_001_24SLK_RAD	story/Play_VO_BISH_L06_6-2_001_24SLK_RAD	approved	Logan	Going back? This is your team? Trust each other above all else? We work together and we protect each other.	
+story/Play_VO_BISH_L06_6-2_001_25SHB_GRV	story/Play_VO_BISH_L06_6-2_001_25SHB_GRV	approved	Bishop	Who said that horseshit?	
+story/Play_VO_BISH_L06_6-2_001_25SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_001_25SHB_GRV	approved	Bishop	Who said that horseshit?	
+story/Play_VO_BISH_L06_6-2_001_26SLK_RAD	story/Play_VO_BISH_L06_6-2_001_26SLK_RAD	approved	Logan	If I recall, someone very wise once told me that.	
+story/Play_VO_BISH_L06_6-2_001_27SHB_GRV	story/Play_VO_BISH_L06_6-2_001_27SHB_GRV	approved	Bishop	Someone very wise. Isn't that a stretch?	
+story/Play_VO_BISH_L06_6-2_001_27SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_001_27SHB_GRV	approved	Bishop	Someone very wise. Isn't that a stretch?	
+story/Play_VO_BISH_L06_6-2_001_28SLK_RAD	story/Play_VO_BISH_L06_6-2_001_28SLK_RAD	approved	Logan	I call them like I see them, sir. We'll continue on this level. Delta Team is clearing the east wing. Charlie's on the west.	
+story/Play_VO_BISH_L06_6-2_001_29SLK_RAD	story/Play_VO_BISH_L06_6-2_001_29SLK_RAD	approved	Logan	Bishop, we found the buyers. You won't believe this. It's an episode of Rainbow's Most Wanted in here.	
+story/Play_VO_BISH_L06_6-2_001_30SHB_GRV	story/Play_VO_BISH_L06_6-2_001_30SHB_GRV	approved	Bishop	And Gabe?	
+story/Play_VO_BISH_L06_6-2_001_30SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_001_30SHB_GRV	approved	Bishop	And Gabe?	
+story/Play_VO_BISH_L06_6-2_001_31SLK_RAD	story/Play_VO_BISH_L06_6-2_001_31SLK_RAD	approved	Logan	Not here. We'll keep looking.	
+story/Play_VO_BISH_L06_6-2_002_02SGN_GRV	story/Play_VO_BISH_L06_6-2_002_02SGN_GRV	approved	Gabriel	Why won't you fucking die?	
+story/Play_VO_BISH_L06_6-2_002_03SHB_GRV	story/Play_VO_BISH_L06_6-2_002_03SHB_GRV	approved	Bishop	Give it up, Gabe!	
+story/Play_VO_BISH_L06_6-2_002_03SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_002_03SHB_GRV	approved	Bishop	Give it up, Gabe!	
+story/Play_VO_BISH_L06_6-2_003_10SHB_GRV	story/Play_VO_BISH_L06_6-2_003_10SHB_GRV	approved	Bishop	I wasn't sure I'd get to you in time.	
+story/Play_VO_BISH_L06_6-2_003_10SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_003_10SHB_GRV	approved	Bishop	I wasn't sure I'd get to you in time.	
+story/Play_VO_BISH_L06_6-2_003_11SMW_RAD	story/Play_VO_BISH_L06_6-2_003_11SMW_RAD	approved	Michael	I knew you had my back, Teach.	
+story/Play_VO_BISH_L06_6-2_003_15SHB_GRV	story/Play_VO_BISH_L06_6-2_003_15SHB_GRV	approved	Bishop	Jung, hack the computer.	
+story/Play_VO_BISH_L06_6-2_003_15SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_003_15SHB_GRV	approved	Bishop	Jung, hack the computer.	
+story/Play_VO_BISH_L06_6-2_003_17SJP_RAD	story/Play_VO_BISH_L06_6-2_003_17SJP_RAD	approved	Jung	This building doesn't officially belong to anyone. They're only using it as a meeting place.	
+story/Play_VO_BISH_L06_6-2_003_18SJP_RAD	story/Play_VO_BISH_L06_6-2_003_18SJP_RAD	approved	Jung	Gabriel's been selling information. Our personal records are all here. Our addresses... Our families.	
+story/Play_VO_BISH_L06_6-2_003_19SMW_RAD	story/Play_VO_BISH_L06_6-2_003_19SMW_RAD	approved	Michael	Son of a bitch!	
+story/Play_VO_BISH_L06_6-2_003_20SJP_RAD	story/Play_VO_BISH_L06_6-2_003_20SJP_RAD	approved	Jung	It gets worse. He's taking bids on all kinds of weapons. He sold NATO information. Even the micropulse warheads are being negotiated.	
+story/Play_VO_BISH_L06_6-2_004_07SMW_RAD	story/Play_VO_BISH_L06_6-2_004_07SMW_RAD	approved	Michael	For what it's worth... If you hadn't pushed me, I'd still be back at that gym.	
+story/Play_VO_BISH_L06_6-2_004_10SLK_RAD	story/Play_VO_BISH_L06_6-2_004_10SLK_RAD	approved	Logan	Hold on, that's not-	
+story/Play_VO_BISH_L06_6-2_004_12SHB_GRV	story/Play_VO_BISH_L06_6-2_004_12SHB_GRV	approved	Bishop	Thank you, sir.	
+story/Play_VO_BISH_L06_6-2_004_12SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_004_12SHB_GRV	approved	Bishop	Thank you, sir.	
+story/Play_VO_BISH_L06_6-2_004_13SMW_RAD	story/Play_VO_BISH_L06_6-2_004_13SMW_RAD	approved	Michael	Alright, Teach!	
+story/Play_VO_BISH_L06_6-2_004_14SJP_RAD	story/Play_VO_BISH_L06_6-2_004_14SJP_RAD	approved	Jung	It's about time.	
+story/Play_VO_BISH_L06_6-2_005_01SGN_RAD	story/Play_VO_BISH_L06_6-2_005_01SGN_RAD	approved	Gabriel	I know how you must feel, Mike. Will Bishop even try to protect you, or just leave you there to die?	
+story/Play_VO_BISH_L06_6-2_005_02SGN_RAD	story/Play_VO_BISH_L06_6-2_005_02SGN_RAD	approved	Gabriel	You're a persistent son of a bitch, Bishop. I'll give you that.	
+story/Play_VO_BISH_L06_6-2_005_03SGN_RAD	story/Play_VO_BISH_L06_6-2_005_03SGN_RAD	approved	Gabriel	Let's see how you handle this one... Teach.	
+story/Play_VO_BISH_L06_6-2_005_05SGN_RAD	story/Play_VO_BISH_L06_6-2_005_05SGN_RAD	approved	Gabriel	If you put your guns down and walk toward the front door, my men have orders to let you and your team walk out of here.	
+story/Play_VO_BISH_L06_6-2_005_06SMW_RAD	story/Play_VO_BISH_L06_6-2_005_06SMW_RAD	approved	Michael	Sure.	
+story/Play_VO_BISH_L06_6-2_005_11SGN_RAD	story/Play_VO_BISH_L06_6-2_005_11SGN_RAD	approved	Gabriel	Hey Bishop, what do you get when you mix a bullet and a pretty little intel officer?	
+story/Play_VO_BISH_L06_6-2_005_12SHB_GRV	story/Play_VO_BISH_L06_6-2_005_12SHB_GRV	approved	Bishop	Fuck you.	
+story/Play_VO_BISH_L06_6-2_005_12SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_005_12SHB_GRV	approved	Bishop	Fuck you.	
+story/Play_VO_BISH_L06_6-2_005_13SGN_RAD	story/Play_VO_BISH_L06_6-2_005_13SGN_RAD	approved	Gabriel	Oh right. You've heard this one before.	
+story/Play_VO_BISH_L06_6-2_006_01SHB_GRV	story/Play_VO_BISH_L06_6-2_006_01SHB_GRV	approved	Bishop	Thank you.	
+story/Play_VO_BISH_L06_6-2_006_01SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_01SHB_GRV	approved	Bishop	Thank you.	
+story/Play_VO_BISH_L06_6-2_006_02EO1_GRV	story/Play_VO_BISH_L06_6-2_006_02EO1_GRV	approved	EO1	Do it now!	terrorist
+story/Play_VO_BISH_L06_6-2_006_03EO1_GRV	story/Play_VO_BISH_L06_6-2_006_03EO1_GRV	approved	EO1	Go!	
+story/Play_VO_BISH_L06_6-2_006_10SGN_RAD	story/Play_VO_BISH_L06_6-2_006_10SGN_RAD	approved	Gabriel	You're old and outdated, Bishop. Your time has passed. It's pathetic. You're pathetic.	
+story/Play_VO_BISH_L06_6-2_006_12SMW_RAD	story/Play_VO_BISH_L06_6-2_006_12SMW_RAD	approved	Michael	That's an odd place for a bomb.	
+story/Play_VO_BISH_L06_6-2_006_14SMW_RAD	story/Play_VO_BISH_L06_6-2_006_14SMW_RAD	approved	Michael	What the?	
+story/Play_VO_BISH_L06_6-2_006_17SJP_RAD	story/Play_VO_BISH_L06_6-2_006_17SJP_RAD	approved	Jung	If we can find the estate power box, I can disable the security before we head inside. It may give us the upper hand.	
+story/Play_VO_BISH_L06_6-2_006_18SHB_GRV	story/Play_VO_BISH_L06_6-2_006_18SHB_GRV	approved	Bishop	Good idea. Keep an eye out.	
+story/Play_VO_BISH_L06_6-2_006_18SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_18SHB_GRV	approved	Bishop	Good idea. Keep an eye out.	
+story/Play_VO_BISH_L06_6-2_006_19SHB_GRV	story/Play_VO_BISH_L06_6-2_006_19SHB_GRV	approved	Bishop	Jung, see what you can do.	
+story/Play_VO_BISH_L06_6-2_006_19SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_19SHB_GRV	approved	Bishop	Jung, see what you can do.	
+story/Play_VO_BISH_L06_6-2_006_20SJP_RAD	story/Play_VO_BISH_L06_6-2_006_20SJP_RAD	approved	Jung	I've cut power to the security system.	
+story/Play_VO_BISH_L06_6-2_006_21SHB_GRV	story/Play_VO_BISH_L06_6-2_006_21SHB_GRV	approved	Bishop	Stay here.	
+story/Play_VO_BISH_L06_6-2_006_21SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_21SHB_GRV	approved	Bishop	Stay here.	
+story/Play_VO_BISH_L06_6-2_006_22SMW_RAD	story/Play_VO_BISH_L06_6-2_006_22SMW_RAD	approved	Michael	I don't think it's a-	
+story/Play_VO_BISH_L06_6-2_006_23SHB_GRV	story/Play_VO_BISH_L06_6-2_006_23SHB_GRV	approved	Bishop	That's an order. I need to do this.	
+story/Play_VO_BISH_L06_6-2_006_23SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_23SHB_GRV	approved	Bishop	That's an order. I need to do this.	
+story/Play_VO_BISH_L06_6-2_006_24SGN_GRV	story/Play_VO_BISH_L06_6-2_006_24SGN_GRV	approved	Gabriel	Come to teach me another lesson, Bishop?	
+story/Play_VO_BISH_L06_6-2_006_25SHB_GRV	story/Play_VO_BISH_L06_6-2_006_25SHB_GRV	approved	Bishop	We both know it's too late for that.	
+story/Play_VO_BISH_L06_6-2_006_25SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_25SHB_GRV	approved	Bishop	We both know it's too late for that.	
+story/Play_VO_BISH_L06_6-2_006_26SGN_GRV	story/Play_VO_BISH_L06_6-2_006_26SGN_GRV	approved	Gabriel	This is all so surreal, isn't it? I never thought it could go this far.	
+story/Play_VO_BISH_L06_6-2_006_27SHB_GRV	story/Play_VO_BISH_L06_6-2_006_27SHB_GRV	approved	Bishop	It's over now.	
+story/Play_VO_BISH_L06_6-2_006_27SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_27SHB_GRV	approved	Bishop	It's over now.	
+story/Play_VO_BISH_L06_6-2_006_28SGN_GRV	story/Play_VO_BISH_L06_6-2_006_28SGN_GRV	approved	Gabriel	For you, maybe.	
+story/Play_VO_BISH_L06_6-2_006_29SHB_GRV	story/Play_VO_BISH_L06_6-2_006_29SHB_GRV	approved	Bishop	You need help, Gabe. We can get that for you.	
+story/Play_VO_BISH_L06_6-2_006_29SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_29SHB_GRV	approved	Bishop	You need help, Gabe. We can get that for you.	
+story/Play_VO_BISH_L06_6-2_006_30SGN_GRV	story/Play_VO_BISH_L06_6-2_006_30SGN_GRV	approved	Gabriel	Help. Ha. You think I need help? Look at what I accomplished without you. I outsmarted you, Logan, even Six.	
+story/Play_VO_BISH_L06_6-2_006_31SHB_GRV	story/Play_VO_BISH_L06_6-2_006_31SHB_GRV	approved	Bishop	What did you accomplish, Gabe?	
+story/Play_VO_BISH_L06_6-2_006_31SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_31SHB_GRV	approved	Bishop	What did you accomplish, Gabe?	
+story/Play_VO_BISH_L06_6-2_006_32SGN_GRV	story/Play_VO_BISH_L06_6-2_006_32SGN_GRV	approved	Gabriel	I am-	
+story/Play_VO_BISH_L06_6-2_006_33SHB_GRV	story/Play_VO_BISH_L06_6-2_006_33SHB_GRV	approved	Bishop	You betrayed everyone who ever trusted you.	
+story/Play_VO_BISH_L06_6-2_006_33SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_33SHB_GRV	approved	Bishop	You betrayed everyone who ever trusted you.	
+story/Play_VO_BISH_L06_6-2_006_34SGN_GRV	story/Play_VO_BISH_L06_6-2_006_34SGN_GRV	approved	Gabriel	No, you let me down. You always covered for me every fucking time.	
+story/Play_VO_BISH_L06_6-2_006_35SHB_GRV	story/Play_VO_BISH_L06_6-2_006_35SHB_GRV	approved	Bishop	Of course I did.	
+story/Play_VO_BISH_L06_6-2_006_35SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_35SHB_GRV	approved	Bishop	Of course I did.	
+story/Play_VO_BISH_L06_6-2_006_36SGN_GRV	story/Play_VO_BISH_L06_6-2_006_36SGN_GRV	approved	Gabriel	Of course you did. Bishop's fuck up. That's all I've ever been. You never let me deal with my own mistakes. You always had an excuse for me.	
+story/Play_VO_BISH_L06_6-2_006_37SHB_GRV	story/Play_VO_BISH_L06_6-2_006_37SHB_GRV	approved	Bishop	Six wanted you out. I defended you.	
+story/Play_VO_BISH_L06_6-2_006_37SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_37SHB_GRV	approved	Bishop	Six wanted you out. I defended you.	
+story/Play_VO_BISH_L06_6-2_006_38SGN_GRV	story/Play_VO_BISH_L06_6-2_006_38SGN_GRV	approved	Gabriel	You always tried to control me. You never let me show you how good I was. Now I've shown you.	
+story/Play_VO_BISH_L06_6-2_006_39SHB_GRV	story/Play_VO_BISH_L06_6-2_006_39SHB_GRV	approved	Bishop	Gabe, stand down!	
+story/Play_VO_BISH_L06_6-2_006_39SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_39SHB_GRV	approved	Bishop	Gabe, stand down!	
+story/Play_VO_BISH_L06_6-2_006_40SGN_GRV	story/Play_VO_BISH_L06_6-2_006_40SGN_GRV	approved	Gabriel	More orders? Move out, fall in, fuck you!	
+story/Play_VO_BISH_L06_6-2_006_41SGN_GRV	story/Play_VO_BISH_L06_6-2_006_41SGN_GRV	approved	Gabriel	Now it's all payback. What's the Rainbow body count? Sharon? Kan? Echo Team? Payback! Who's next? Your dog Logan? I'm better than he ever was and you promoted him! Your friends? Do you even have friends? Oh yeah, I know all about-	
+story/Play_VO_BISH_L06_6-2_006_42SHB_GRV	story/Play_VO_BISH_L06_6-2_006_42SHB_GRV	approved	Bishop	Gabe! This isn't worth it!	
+story/Play_VO_BISH_L06_6-2_006_42SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_42SHB_GRV	approved	Bishop	Gabe! This isn't worth it!	
+story/Play_VO_BISH_L06_6-2_006_43SGN_GRV	story/Play_VO_BISH_L06_6-2_006_43SGN_GRV	approved	Gabriel	No, you're right. But this is...	
+story/Play_VO_BISH_L06_6-2_006_46SLK_RAD	story/Play_VO_BISH_L06_6-2_006_46SLK_RAD	approved	Logan	You did the right thing.	
+story/Play_VO_BISH_L06_6-2_006_47SHB_GRV	story/Play_VO_BISH_L06_6-2_006_47SHB_GRV	approved	Bishop	Yeah. Let Six know I'm ready to talk.	
+story/Play_VO_BISH_L06_6-2_006_47SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_47SHB_GRV	approved	Bishop	Yeah. Let Six know I'm ready to talk.	
+story/Play_VO_BISH_L06_6-2_006_49SHB_GRV	story/Play_VO_BISH_L06_6-2_006_49SHB_GRV	approved	Bishop	It's been a long day. Let's get out of here.	
+story/Play_VO_BISH_L06_6-2_006_49SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_49SHB_GRV	approved	Bishop	It's been a long day. Let's get out of here.	
+story/Play_VO_BISH_L06_6-2_006_50SHB_GRV	story/Play_VO_BISH_L06_6-2_006_50SHB_GRV	approved	Bishop	They have a combat chopper here!	
+story/Play_VO_BISH_L06_6-2_006_50SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_50SHB_GRV	approved	Bishop	They have a combat chopper here!	
+story/Play_VO_BISH_L06_6-2_006_51JOE_RAD	story/Play_VO_BISH_L06_6-2_006_51JOE_RAD	approved	Joanna	Bishop! Joanna here, Bravo Team. I'm with Logan. We passed a surface-to-air missile battery on our way to...	
+story/Play_VO_BISH_L06_6-2_006_52SHB_GRV	story/Play_VO_BISH_L06_6-2_006_52SHB_GRV	approved	Bishop	Can you use it to take down the chopper?	
+story/Play_VO_BISH_L06_6-2_006_52SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_52SHB_GRV	approved	Bishop	Can you use it to take down the chopper?	
+story/Play_VO_BISH_L06_6-2_006_53JOE_RAD	story/Play_VO_BISH_L06_6-2_006_53JOE_RAD	approved	Joanna	Negative, we wouldn't have a visual. Maybe if they use their radio, I could localize them using their transponder signal.	
+story/Play_VO_BISH_L06_6-2_006_54SHB_GRV	story/Play_VO_BISH_L06_6-2_006_54SHB_GRV	approved	Bishop	Confirmed. I'll give them a reason to use their radio.	
+story/Play_VO_BISH_L06_6-2_006_54SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_54SHB_GRV	approved	Bishop	Confirmed. I'll give them a reason to use their radio.	
+story/Play_VO_BISH_L06_6-2_006_55JOE_RAD	story/Play_VO_BISH_L06_6-2_006_55JOE_RAD	approved	Joanna	It worked. They just called for backup. Hang in there. I'm locking a missile on their signal.	
+story/Play_VO_BISH_L06_6-2_006_56SHB_GRV	story/Play_VO_BISH_L06_6-2_006_56SHB_GRV	approved	Bishop	Roger that.	
+story/Play_VO_BISH_L06_6-2_006_56SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_56SHB_GRV	approved	Bishop	Roger that.	
+story/Play_VO_BISH_L06_6-2_006_57SHB_GRV	story/Play_VO_BISH_L06_6-2_006_57SHB_GRV	approved	Bishop	Good work, Bravo Team. Helicopter is down.	
+story/Play_VO_BISH_L06_6-2_006_57SHB_GRV_fem	story/Play_VO_BISH_L06_6-2_006_57SHB_GRV	approved	Bishop	Good work, Bravo Team. Helicopter is down.	
+story/Play_VO_BISH_L06_6-2_006_58JOE_RAD	story/Play_VO_BISH_L06_6-2_006_58JOE_RAD	approved	Joanna	Roger that. Good luck, Bishop.	
+story/Play_VO_BISH_L06_6-2_006_59JOE_RAD	story/Play_VO_BISH_L06_6-2_006_59JOE_RAD	approved	Joanna	Coordinates are 75% locked in.	
+story/Play_VO_BISH_L06_6-2_006_60JOE_RAD	story/Play_VO_BISH_L06_6-2_006_60JOE_RAD	approved	Joanna	Coordinates are 50% locked in.	
+story/Play_VO_BISH_L06_6-2_006_61JOE_RAD	story/Play_VO_BISH_L06_6-2_006_61JOE_RAD	approved	Joanna	Coordinates are 25% locked in.	
+story/Play_VO_BISH_L06_6-2_006_62JOE_RAD	story/Play_VO_BISH_L06_6-2_006_62JOE_RAD	approved	Joanna	I have them now. Just a few more seconds.	
+story/Play_VO_BISH_L06_6-2_006_63JOE_RAD	story/Play_VO_BISH_L06_6-2_006_63JOE_RAD	approved	Joanna	Missile is in the air.	
 video/PIC_macroop-1_final_01	video/PIC_macroop-1_final_01	approved	Six	Bishop, the control room's sending you the schematics on the radio tower.	
 video/PIC_macroop-1_final_02	video/PIC_macroop-1_final_02	approved	Six	Ahead, you should see two entrances. The tangos have set up barricades across the plaza in front.	
 video/PIC_macroop-1_final_03	video/PIC_macroop-1_final_03	approved	Six	Our team circled around and we're currently securing the rear exits.	
