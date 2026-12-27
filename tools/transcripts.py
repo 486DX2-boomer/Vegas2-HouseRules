@@ -29,6 +29,15 @@ NAMES = {
     "TAC": "Alvarez",  # Alvarez Cabrero
     "JOE": "Joanna",   # gives her own name in Mission 6
     "DTR": "Terrorist",  # the hostage taker in the prologue; never named
+    "COY": "Coyote",   # Miguel's smugglers; the cue names spell out "CoyoteLead"
+    "CO2": "Coyote",
+    "CL1": "Coyote",
+    "HZM": "Hazmat",
+    "HZ2": "Hazmat",
+    "HH1": "Hostage",
+    "HH2": "Hostage",
+    "HOS": "Hostage",
+    "SSG": "Hostage",  # asks Bishop to save the family in Mission 1
     "NSA": "NSA Agent",  # really Gabriel, but captions must not give that away
 }
 SAME = 0.75  # drafts at least this alike count as the same words
