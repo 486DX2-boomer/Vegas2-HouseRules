@@ -30,7 +30,10 @@
 // nearer the eye (about 0.3), so they blur more.
 //
 // It follows the aiming movement: it comes in over the last part of the way to the eye, and is gone again
-// soon after the gun leaves it. It stays off while in cover, where aiming is over the shoulder.
+// soon after the gun leaves it. It stays off while in cover, where aiming is over the shoulder,
+// and in heat vision: that picture comes from a digital sensor with a small aperture, which has everything
+// in focus. (The game also leaves the gun out of the depth pass there, so close to a wall the wall would
+// be taken for the front sight.)
 // All settings are read live.
 #pragma once
 #include "../Core/D3D9Draws.h"
@@ -99,6 +102,7 @@ inline float g_gunFov = 1;  // the zoom of the view of the gun: 1 at the hip, le
 inline LONGLONG g_lastFrame;
 inline IDirect3DBaseTexture9* g_scene;  // the scene's color in the last post-processing, only to compare
 inline bool g_blurredEarly;             // this frame is done, before its small copies were made
+inline bool g_heat;                     // the last post-processing was heat vision's
 
 // Created on first use and kept: shaders and declarations survive device resets.
 struct Programs
@@ -314,7 +318,7 @@ inline double Raised()
 }
 
 // Render thread, once a frame: how much of the blur to show. Aiming from cover is over the shoulder, with
-// no sights near the eye, so there is none.
+// no sights near the eye, so there is none, and none in heat vision.
 inline double Fade(double seconds)
 {
     g_raised = Raised();
@@ -327,6 +331,8 @@ inline double Fade(double seconds)
         wanted = 0;
     double step = seconds / ShortestFade;
     g_amount = wanted > g_amount + step ? g_amount + step : wanted < g_amount - step ? g_amount - step : wanted;
+    if (g_heat)
+        g_amount = 0;  // at once
 #ifdef HOUSERULES_DEBUG_TOOLS
     static double ms;
     ms += seconds * 1000;
@@ -461,8 +467,9 @@ inline HRESULT ShrinkDraw(const D3D9Draws::Draw& d)
 }
 
 // The game's post-processing draw.
-inline HRESULT PostDraw(const D3D9Draws::Draw& d)
+inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat)
 {
+    g_heat = heat;
     using namespace Vegas2::Rendering;
     if (!g_enabled)
     {
@@ -485,6 +492,16 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
 #endif
     g_blurredEarly = false;
     return d.Original();
+}
+
+inline HRESULT NormalPostDraw(const D3D9Draws::Draw& d)
+{
+    return PostDraw(d, false);
+}
+
+inline HRESULT HeatPostDraw(const D3D9Draws::Draw& d)
+{
+    return PostDraw(d, true);
 }
 
 // The surface to draw the mask into, like the game's target (desc): multisampled or not.
@@ -576,7 +593,7 @@ public:
         : Feature("RearSightBlur",
                   "Rear sight blur: while aiming, the eye focuses on the front sight, so everything nearer (the\n"
                   "rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front\n"
-                  "sight, the target and scope reticles stay sharp.")
+                  "sight, the target and scope reticles stay sharp. Off in thermal vision.")
     {
     }
 
@@ -586,7 +603,10 @@ public:
         if (!SceneDepth::Install())
             return false;
         for (const Rendering::PostProcess::Shader& s : Rendering::PostProcess::Shaders)
-            D3D9Draws::Register(s.size, s.hash, &RearSightBlurDetail::PostDraw);
+            D3D9Draws::Register(s.size, s.hash,
+                                s.hash == Rendering::PostProcess::ThermalVision.hash
+                                    ? &RearSightBlurDetail::HeatPostDraw
+                                    : &RearSightBlurDetail::NormalPostDraw);
         D3D9Draws::Register(Rendering::PostProcess::ShrinkSize, Rendering::PostProcess::ShrinkHash,
                             &RearSightBlurDetail::ShrinkDraw);
         D3D9Draws::Register(Weapons::Gadgets::Scopes::ReticlePixelShader::Size,

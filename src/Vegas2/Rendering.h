@@ -7,7 +7,8 @@
 // pixel shader. Its alpha is the linear view depth divided by 16, in Unreal units; red and green
 // hold small screen velocities for motion blur. Nothing drawn (the sky) is 65504, half float's
 // largest value. Translucent meshes such as scope lenses aren't in it, so pixels behind a lens
-// have the depth of what is seen through it.
+// have the depth of what is seen through it. In heat vision the first-person weapon and arms aren't
+// either: pixels on them have the depth of what is behind.
 //
 // The game's fog shader (DepthBufferTexture) and post-processing shader (CurFramePixelVelSampler)
 // read it. With the menu's motion blur option off, the pass is drawn all the same, but the

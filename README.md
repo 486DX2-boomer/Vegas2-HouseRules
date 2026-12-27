@@ -61,7 +61,7 @@ get a fresh one.
 | `[ReflexSight] Core` | `0.8` | White-hot center, 0 - 10. 0 = off, for the deepest red. |
 | `[ReflexSight] Color` | `Red` | `Red`, `Green`, `Amber`, `Blue`, or `Custom` to use `Hue`. |
 | `[ReflexSight] Hue` | `0` | Dot color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
-| `[RearSightBlur] Enabled` | `1` | While aiming, the eye focuses on the front sight, so everything nearer (the rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front sight, the target and scope reticles stay sharp. Off while in cover, where aiming is over the shoulder. |
+| `[RearSightBlur] Enabled` | `1` | While aiming, the eye focuses on the front sight, so everything nearer (the rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front sight, the target and scope reticles stay sharp. Off while in cover, where aiming is over the shoulder, and in thermal vision, whose sensor has everything in focus. |
 | `[RearSightBlur] Style` | `Lens` | `Lens` = blurred like a camera lens focused on the front sight, with soft edges. `Gentle` = the first version's lighter blur, which keeps hard edges. |
 | `[RearSightBlur] BlurStrength` | `1` | `Style=Lens` only: how strong the blur is, 0 - 4. 2 = twice as wide. The nearer a part is to the eye, the more it blurs, so the AK47's rear sight, far forward, blurs less than most. |
 | `[RearSightBlur] Strength` | `2` | `Style=Gentle` only: blur radius in pixels at 1440p (scaled with the resolution) of a part half as far away as the front sight, 0 - 20. Nearer parts blur more: most rifles' rear sights about twice this, the AK47's (further forward) about as much. |
