@@ -248,6 +248,8 @@ public:
         size_t part = 0;                              // the one being spoken
         ULONGLONG partSince = 0;                      // GetTickCount64
         ULONGLONG played = 0;                         // ms, without pauses
+        std::vector<uint8_t*> pieces;                 // of a cue that plays several sounds in turn, else empty
+        bool silent = false;                          // the piece that plays now is a pause
 
         const std::string& Shown() const { return s_split && !parts.empty() ? parts[part].text : text; }
     };
@@ -255,7 +257,7 @@ public:
     static inline volatile bool s_split = true;  // long captions in parts
 
     static void Started(uint8_t* source, uint8_t* component, uint8_t* cue, uint8_t* owner,
-                        const std::string& take)
+                        const std::string& take, const std::vector<uint8_t*>& pieces, bool silent)
     {
         namespace Audio = Vegas2::Audio;
         namespace Engine = Vegas2::Engine;
@@ -294,7 +296,27 @@ public:
         line.sources.push_back({ source, component });
         line.radioOnly = filtered;
         line.take = take;
+        line.pieces = pieces;
+        line.silent = silent;
         Add(line, name, speaker, now);
+    }
+
+    // A cue that plays several sounds in turn goes on to the next: the caption shows while there is a voice.
+    static void Piece(uint8_t* piece, bool silent)
+    {
+        std::lock_guard<std::mutex> lock(s_lock);
+        for (Line& l : s_lines)
+            if (!l.end && std::find(l.pieces.begin(), l.pieces.end(), piece) != l.pieces.end())
+            {
+                if (!silent)
+                {
+                    l.start = l.partSince = GetTickCount64();
+                    l.part = 0;
+                    l.played = 0;
+                }
+                l.silent = silent;
+                s_version++;
+            }
     }
 
     static void Pretend(const std::string& cue, double seconds)
@@ -410,14 +432,15 @@ public:
         const ULONGLONG now = GetTickCount64(), frame = GamePause::Check() ? 0 : now - s_lastFrame;
         s_lastFrame = now;
         std::lock_guard<std::mutex> lock(s_lock);
-        const Line *top = nullptr, *bottom = nullptr, *story = nullptr, *secondStory = nullptr, *chatter = nullptr;
+        const Line *top = nullptr, *bottom = nullptr, *story = nullptr, *secondStory = nullptr, *chatter = nullptr,
+                   *repeating = nullptr;
         for (Line& l : s_lines)
         {
             if (l.pretendEnd && !l.end && now >= l.pretendEnd)
                 l.end = now;
             if (!l.end)
                 Advance(l, now, frame);
-            if (l.wordless && !wordless)
+            if (l.silent || (l.wordless && !wordless))
                 continue;
             if (l.id == s_top && Readable(l, now))
                 top = &l;
@@ -430,7 +453,11 @@ public:
             }
             else if (!l.end && now - l.start < FreshMs)
                 chatter = &l;
+            else if (!l.end && !l.pieces.empty())
+                repeating = &l;  // an announcement comes back up after chatter that replaced it
         }
+        if (!chatter)
+            chatter = repeating;
         if (story && (!top || top->end))
         {
             top = story;
@@ -614,10 +641,15 @@ private:
     {
         namespace Source = Vegas2::Audio::SoundSource;
         s_take.clear();
+        s_silence = s_sample = false;
+        s_pieces.clear();
         s_parent = nullptr;
         s_playThread = GetCurrentThreadId();
         s_active->m_play.Original()(source);
         s_playThread = 0;
+        const bool silent = s_silence && !s_sample;
+        if (silent && s_pieces.empty())
+            return;  // nothing to hear, so nothing to caption
         uint8_t *wave, *component, *cue, *owner = nullptr;
         int32_t voice;
         if (SafeRead(source + Source::Voice, voice) && voice != -1 && SafeRead(source + Source::WaveInstance, wave) &&
@@ -625,7 +657,7 @@ private:
             SafeRead(component + s_soundCue.offset, cue) && cue)
         {
             SafeRead(component + s_owner.offset, owner);
-            VoiceLines::Started(source, component, cue, owner, s_take);
+            VoiceLines::Started(source, component, cue, owner, s_take, s_pieces, silent);
         }
     }
 
@@ -633,11 +665,25 @@ private:
     static int __cdecl PlayResource(uint8_t* resource, void* a, void* b, void* c, void* d, void* e, void* f)
     {
         const auto original = s_active->m_resource.Original();
+        namespace Resource = Vegas2::Audio::SoundResource;
+        int32_t type = 0;
+        SafeRead(resource + Resource::Type, type);
         if (s_playThread != GetCurrentThreadId())
+        {
+            VoiceLines::Piece(resource, type == Resource::Silence);
             return original(resource, a, b, c, d, e, f);
+        }
         uint8_t* const parent = s_parent;
         if (parent)
             s_take += TakeOf(parent, resource);
+        s_silence |= type == Resource::Silence;
+        s_sample |= type == Resource::Sample;
+        uint8_t *items, *item;
+        int32_t count;
+        if (type == Resource::Sequence && SafeRead(resource + Resource::SequenceItems, items) &&
+            SafeRead(resource + Resource::SequenceCount, count))
+            for (int32_t i = 0; i < count && i < MaxPieces && SafeRead(items + i * sizeof(item), item); i++)
+                s_pieces.push_back(item);
         s_parent = resource;
         const int voice = original(resource, a, b, c, d, e, f);
         s_parent = parent;
@@ -682,6 +728,9 @@ private:
     static inline volatile DWORD s_playThread = 0;
     static inline uint8_t* s_parent = nullptr;
     static inline std::string s_take;
+    static inline bool s_silence = false, s_sample = false;  // the types it came down to
+    static constexpr int32_t MaxPieces = 64;
+    static inline std::vector<uint8_t*> s_pieces;  // of the Sequence in it, if any
 };
 
 // The game's font texture for its HUD text: small pictures of letters, which the game scales up. Their

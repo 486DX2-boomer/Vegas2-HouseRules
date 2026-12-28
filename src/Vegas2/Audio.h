@@ -74,10 +74,17 @@ typedef void(__thiscall* Stop_t)(void* source, int argument);
 // A cue's event plays one of DARE's sound resources, which can hold others: Pair picks a child by a
 // switch value, Random picks one at random. Playing one plays the picked child through the same
 // function, down to the Sample. All of the player's callouts are a Pair of Randoms, or a Random.
+// Where a line was never recorded (or was cut), the cue still plays, but down to a Silence of one second:
+// 1,858 voice cues, many of them radio copies, e.g. VO_Michael_ExplosDetonate_1.
 namespace SoundResource
 {
 inline constexpr size_t Type = 0x04;  // int32
-inline constexpr int32_t Sample = 1, Pair = 3, Random = 4;
+inline constexpr int32_t Sample = 1, Sequence = 2, Pair = 3, Random = 4, Silence = 8;
+
+// A Sequence plays its children one after another, e.g. an announcement and the silence until it repeats.
+// Playing it plays the first; the later ones come through the same function from the engine's update,
+// outside any SoundSource's Play.
+inline constexpr size_t SequenceItems = 0x30, SequenceCount = 0x34;  // array of pointers, int32
 
 // The children of the types that pick one: an array whose items start with the child's pointer.
 struct ChildList
