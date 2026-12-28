@@ -70,4 +70,32 @@ inline constexpr const char* StopSig =
     "56 8B F1 8B 06 8B 50 1C 57 FF D2 85 C0 8B 7C 24 0C 0F 84 86 00 00 00 8B 56 08 85 D2";
 typedef void(__thiscall* Stop_t)(void* source, int argument);
 }  // namespace SoundSource
+
+// A cue's event plays one of DARE's sound resources, which can hold others: Pair picks a child by a
+// switch value, Random picks one at random. Playing one plays the picked child through the same
+// function, down to the Sample. All of the player's callouts are a Pair of Randoms, or a Random.
+namespace SoundResource
+{
+inline constexpr size_t Type = 0x04;  // int32
+inline constexpr int32_t Sample = 1, Pair = 3, Random = 4;
+
+// The children of the types that pick one: an array whose items start with the child's pointer.
+struct ChildList
+{
+    int32_t type;
+    size_t items, count;  // offsets in the resource
+    size_t stride;
+    char mark;            // in the names of the extracted recordings: VO_Harlan_Move_p0r3
+};
+inline constexpr ChildList ChildLists[] = {
+    { Pair, 0x14, 0x18, 0x08, 'p' },
+    { Random, 0x34, 0x38, 0x10, 'r' },
+};
+
+// int Play(resource, ...), __cdecl, 7 arguments. The game calls it from SoundSource's Play.
+inline constexpr const char* PlaySig =
+    "81 EC 88 00 00 00 A1 ?? ?? ?? ?? 33 C4 89 84 24 84 00 00 00 53 8B 9C 24 98 00 00 00 55 8B AC 24 A8 00 00 00 "
+    "56 8B B4 24 98 00 00 00 83 7E 0C 00";
+typedef int(__cdecl* Play_t)(uint8_t* resource, void*, void*, void*, void*, void*, void*);
+}  // namespace SoundResource
 }  // namespace Vegas2::Audio

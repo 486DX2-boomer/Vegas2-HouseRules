@@ -80,16 +80,21 @@ public:
             if (cells.size() < 5)
                 continue;
             const bool wordless = cells[2] == "wordless";
-            if (wordless || !cells[4].empty())  // a cue's first recording counts
-                s_entries.insert({ CueOf(cells[0]), { cells[3], Plain(cells[4]), wordless, cells[0] } });
+            if (wordless || !cells[4].empty())  // without a take, a cue's first recording counts
+                for (bool take : { true, false })
+                    s_entries.insert({ CueOf(cells[0], take), { cells[3], Plain(cells[4]), wordless, cells[0] } });
         }
         for (const std::vector<std::string>& cells : ReadTable("splits.tsv"))  // recording, start, text
         {
             if (cells.size() < 3)
                 continue;
-            const auto e = s_entries.find(CueOf(cells[0]));
-            if (e != s_entries.end() && e->second.recording == cells[0])
-                e->second.parts.push_back({ atof(cells[1].c_str()), cells[2] });
+            const std::string named = CueOf(cells[0], true), plain = CueOf(cells[0], false);
+            for (const std::string* key : { &named, &plain })
+            {
+                const auto e = s_entries.find(*key);
+                if (e != s_entries.end() && e->second.recording == cells[0] && (key == &named || plain != named))
+                    e->second.parts.push_back({ atof(cells[1].c_str()), cells[2] });
+            }
         }
         // Parts from before an edit of the text don't add up to it: show that line whole.
         for (auto& e : s_entries)
@@ -102,10 +107,22 @@ public:
         }
     }
 
-    static const Entry* Find(const std::string& cue)
+    // take: which of the cue's recordings plays, e.g. "p0r1", or empty if it has only one.
+    static const Entry* Find(const std::string& cue, const std::string& take)
     {
-        const auto e = s_entries.find(Key(cue));
-        return e == s_entries.end() ? nullptr : &e->second;
+        std::vector<std::string> names;
+        if (!take.empty())
+        {
+            names.push_back(cue + "_" + take);
+            // A recording that is the same in both versions of a callout is only listed once.
+            if (take.size() > 2 && take[0] == 'p' && (take[1] == '0' || take[1] == '1'))
+                names.push_back(cue + "_p" + (take[1] == '0' ? '1' : '0') + take.substr(2));
+        }
+        names.push_back(cue);
+        for (const std::string& name : names)
+            if (const auto e = s_entries.find(Key(name)); e != s_entries.end())
+                return &e->second;
+        return nullptr;
     }
 
     // The engine's names ignore case.
@@ -117,19 +134,23 @@ public:
     }
 
 private:
-    // The cue a recording belongs to, as Find gets it: squad/VO_Jung_Ambush_1_Filtered_p0 is one of the
-    // recordings of VO_Jung_Ambush_1, whose radio copy has the suffix.
-    static std::string CueOf(const std::string& recording)
+    // The cue a recording belongs to, as Find looks it up, with or without the take: squad/VO_Jung_Ambush_1_Filtered_p0
+    // is take p0 of VO_Jung_Ambush_1, whose radio copy has the suffix. A take with an r, one of several random
+    // picks, always keeps it: VO_Harlan_Move_p0r3.
+    static std::string CueOf(const std::string& recording, bool take)
     {
-        std::string cue = recording.substr(recording.find('/') + 1);
+        std::string cue = recording.substr(recording.find('/') + 1), mark;
         const size_t part = cue.rfind("_p");
         if (part != std::string::npos && part + 2 < cue.size() &&
             cue.find_first_not_of("0123456789", part + 2) == std::string::npos)
+        {
+            mark = cue.substr(part);
             cue.resize(part);
+        }
         const size_t suffix = strlen(Vegas2::Audio::FilteredSuffix);
         if (cue.size() > suffix && _stricmp(cue.c_str() + cue.size() - suffix, Vegas2::Audio::FilteredSuffix) == 0)
             cue.resize(cue.size() - suffix);
-        return Key(cue);
+        return Key(take ? cue + mark : cue);
     }
 
     // Without the | that marks a split in the reviewed text.
@@ -207,6 +228,7 @@ public:
     struct Line
     {
         std::string bank, cue, speaker, owner;
+        std::string take;  // which of the cue's recordings, e.g. "p0r1"; empty if it has only one
         std::string text;  // UTF-8, empty if the line isn't transcribed
         ULONGLONG start = 0, end = 0;  // GetTickCount64; end 0 while it plays
         struct Source
@@ -230,7 +252,8 @@ public:
 
     static inline volatile bool s_split = true;  // long captions in parts
 
-    static void Started(uint8_t* source, uint8_t* component, uint8_t* cue, uint8_t* owner)
+    static void Started(uint8_t* source, uint8_t* component, uint8_t* cue, uint8_t* owner,
+                        const std::string& take)
     {
         namespace Audio = Vegas2::Audio;
         namespace Engine = Vegas2::Engine;
@@ -268,6 +291,7 @@ public:
         line.owner = ownerClass;
         line.sources.push_back({ source, component });
         line.radioOnly = filtered;
+        line.take = take;
         Add(line, name, speaker, now);
     }
 
@@ -312,7 +336,7 @@ private:
         line.start = line.partSince = now;
         line.story |= StoryMark(name) != std::string::npos;
         line.wordless = Wordless(name);
-        if (const Transcripts::Entry* e = Transcripts::Find(name))
+        if (const Transcripts::Entry* e = Transcripts::Find(name, line.take))
         {
             line.text = e->text;
             line.wordless = e->wordless;
@@ -523,7 +547,8 @@ private:
     static inline ULONGLONG s_bottomSince, s_lastFrame;
 };
 
-// Function hooks on FDareSoundSource::Play and Stop.
+// Function hooks on FDareSoundSource::Play and Stop, and on DARE's own play function, which says which
+// of a cue's recordings was picked.
 class VoiceCaptionsHooks
 {
 public:
@@ -532,14 +557,17 @@ public:
         namespace Source = Vegas2::Audio::SoundSource;
         uint8_t* play = FindUnique(m, Source::PlaySig);
         uint8_t* stop = FindUnique(m, Source::StopSig);
-        if (!play || !stop)
+        uint8_t* resource = FindUnique(m, Vegas2::Audio::SoundResource::PlaySig);
+        if (!play || !stop || !resource)
         {
-            Log("voice captions: sound source signatures not found (Play %p, Stop %p)", play, stop);
+            Log("voice captions: signatures not found (sound source Play %p, Stop %p, resource Play %p)", play, stop,
+                resource);
             return false;
         }
         s_active = this;
         if (m_play.Create(play, (void*)&Play, "FDareSoundSource::Play") &&
-            m_stop.Create(stop, (void*)&Stop, "FDareSoundSource::Stop"))
+            m_stop.Create(stop, (void*)&Stop, "FDareSoundSource::Stop") &&
+            m_resource.Create(resource, (void*)&PlayResource, "DARE's resource play"))
             return true;
         Remove();
         return false;
@@ -548,20 +576,26 @@ public:
     // Looks up the properties the hooks read, then enables them. False until the classes are loaded.
     bool Enable()
     {
-        return s_soundCue.Get() >= 0 && s_owner.Get() >= 0 && m_stop.Enable() && m_play.Enable();
+        return s_soundCue.Get() >= 0 && s_owner.Get() >= 0 && m_stop.Enable() &&
+               m_resource.Enable() && m_play.Enable();
     }
 
     void Remove()
     {
         m_play.Remove();
         m_stop.Remove();
+        m_resource.Remove();
     }
 
 private:
     static void __fastcall Play(uint8_t* source, void*)
     {
         namespace Source = Vegas2::Audio::SoundSource;
+        s_take.clear();
+        s_parent = nullptr;
+        s_playThread = GetCurrentThreadId();
         s_active->m_play.Original()(source);
+        s_playThread = 0;
         uint8_t *wave, *component, *cue, *owner = nullptr;
         int32_t voice;
         if (SafeRead(source + Source::Voice, voice) && voice != -1 && SafeRead(source + Source::WaveInstance, wave) &&
@@ -569,8 +603,43 @@ private:
             SafeRead(component + s_soundCue.offset, cue) && cue)
         {
             SafeRead(component + s_owner.offset, owner);
-            VoiceLines::Started(source, component, cue, owner);
+            VoiceLines::Started(source, component, cue, owner, s_take);
         }
+    }
+
+    // Calls itself for the child a resource picks, so the calls inside one Play spell out the take.
+    static int __cdecl PlayResource(uint8_t* resource, void* a, void* b, void* c, void* d, void* e, void* f)
+    {
+        const auto original = s_active->m_resource.Original();
+        if (s_playThread != GetCurrentThreadId())
+            return original(resource, a, b, c, d, e, f);
+        uint8_t* const parent = s_parent;
+        if (parent)
+            s_take += TakeOf(parent, resource);
+        s_parent = resource;
+        const int voice = original(resource, a, b, c, d, e, f);
+        s_parent = parent;
+        return voice;
+    }
+
+    // Which child of its parent a resource is, e.g. "r2"; empty if the parent isn't of a type that picks one.
+    static std::string TakeOf(uint8_t* parent, uint8_t* child)
+    {
+        namespace Resource = Vegas2::Audio::SoundResource;
+        int32_t type;
+        if (!SafeRead(parent + Resource::Type, type))
+            return "";
+        for (const Resource::ChildList& list : Resource::ChildLists)
+        {
+            uint8_t *items, *item;
+            int32_t count;
+            if (list.type != type || !SafeRead(parent + list.items, items) || !SafeRead(parent + list.count, count))
+                continue;
+            for (int32_t i = 0; i < count && SafeRead(items + i * list.stride, item); i++)
+                if (item == child)
+                    return list.mark + std::to_string(i);
+        }
+        return "";
     }
 
     static void __fastcall Stop(uint8_t* source, void*, int argument)
@@ -586,6 +655,11 @@ private:
                                                           Vegas2::Audio::OwnerProperty, "ObjectProperty" };
     FunctionHook<Vegas2::Audio::SoundSource::Play_t> m_play;
     FunctionHook<Vegas2::Audio::SoundSource::Stop_t> m_stop;
+    FunctionHook<Vegas2::Audio::SoundResource::Play_t> m_resource;
+    // For the Play that is running, on its thread only.
+    static inline volatile DWORD s_playThread = 0;
+    static inline uint8_t* s_parent = nullptr;
+    static inline std::string s_take;
 };
 
 // Draws the lines to show in the lower part of the finished frame, centered. Render thread only.
@@ -1080,7 +1154,7 @@ private:
         for (const VoiceLines::Line& l : VoiceLines::Last(n > 0 ? n : 20))
         {
             CommandPipe::Json j;
-            j.Str("speaker", l.speaker).Str("cue", l.cue).Str("text", l.text).Str("shown", l.Shown()).Num("played", l.played / 1000.0).Str("bank", l.bank).Str("owner", l.owner).Bool("story", l.story).Bool("wordless", l.wordless);
+            j.Str("speaker", l.speaker).Str("cue", l.cue).Str("take", l.take).Str("text", l.text).Str("shown", l.Shown()).Num("played", l.played / 1000.0).Str("bank", l.bank).Str("owner", l.owner).Bool("story", l.story).Bool("wordless", l.wordless);
             j.Num("startedAgo", (now - l.start) / 1000.0).Bool("playing", !l.end);
             j.Num("seconds", ((l.end ? l.end : now) - l.start) / 1000.0);
             list += (list.empty() ? "" : ",") + j.Object();
