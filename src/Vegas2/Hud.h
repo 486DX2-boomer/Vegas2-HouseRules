@@ -128,6 +128,7 @@ namespace Vegas2::Hud::ObjectiveText
 inline constexpr const char* FontFile = "..\\KellerGame\\Content\\Menus\\Fonts\\AnimusText.ttf";
 inline constexpr const wchar_t* FontName = L"AnimusText";
 inline constexpr float FontHeight = 33 / 1440.0f;    // the em; rows are the font's own height apart
+inline constexpr float SheetFontHeight = 18;         // the em of FontSheet's letters, in its pixels
 inline constexpr float LetterSpacing = 2.5f / 1440;  // added after every letter
 inline constexpr uint8_t Color[3] = { 185, 200, 216 };
 inline constexpr float ShadowOffset = 3 / 1440.0f;  // right and down
@@ -137,3 +138,18 @@ inline constexpr float PanelRadius = 26 / 1440.0f;
 inline constexpr float PanelEdge = 3 / 1440.0f;  // width of its soft rim
 inline constexpr float PadX = 31 / 1440.0f, PadTop = 9 / 1440.0f, PadBottom = 11 / 1440.0f;
 }  // namespace Vegas2::Hud::ObjectiveText
+
+// The font texture of the HUD's text, next to ObjectiveText::FontFile: capitals 13 pixels high, scaled up on
+// the screen. Numbers in the .mft are big-endian. The glyphs' count (2 bytes) comes CountAfterPath bytes after
+// the end of the path of the .ttf it was made from, then the glyphs:
+//   0 u16 character, 2 u8 width, 3 u8 height, 4 s8 left of the picture from the pen, 5 s8 its top above the
+//   baseline, 6 u8 advance, 7 float u0, v0, u1, v1, 23 u16 unknown (0)
+namespace Vegas2::Hud::FontSheet
+{
+inline constexpr const char* File = "R6_TXT_26.mft";
+inline constexpr const char* ImageFile = "R6_TXT_26 0.tga";
+inline constexpr const char* Magic = "Magma Font";
+inline constexpr size_t PathLength = 0x52;  // u8, then the path
+inline constexpr size_t CountAfterPath = 0x1E;
+inline constexpr size_t GlyphSize = 25;
+}  // namespace Vegas2::Hud::FontSheet

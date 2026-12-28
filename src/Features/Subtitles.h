@@ -684,6 +684,133 @@ private:
     static inline std::string s_take;
 };
 
+// The game's font texture for its HUD text: small pictures of letters, which the game scales up. Their
+// strokes are snapped to whole pixels, so they look thinner and less round than the font's outlines.
+class GlyphSheet
+{
+public:
+    // folder: with the slash at its end.
+    void Load(const std::string& folder)
+    {
+        namespace Sheet = Vegas2::Hud::FontSheet;
+        const std::string font = Read(folder + Sheet::File), image = Read(folder + Sheet::ImageFile);
+        const uint8_t *f = (const uint8_t*)font.data(), *tga = (const uint8_t*)image.data();
+        const auto word = [](const uint8_t* p) { return p[0] << 8 | p[1]; };
+        const auto number = [](const uint8_t* p) {
+            const uint32_t bits = (uint32_t)p[0] << 24 | p[1] << 16 | p[2] << 8 | p[3];
+            float value;
+            memcpy(&value, &bits, 4);
+            return value;
+        };
+        size_t table = 0;
+        if (font.size() > Sheet::PathLength && !font.compare(0, strlen(Sheet::Magic), Sheet::Magic))
+            table = Sheet::PathLength + 1 + f[Sheet::PathLength] + Sheet::CountAfterPath;
+        if (!table || table + 2 > font.size() || table + 2 + word(f + table) * Sheet::GlyphSize > font.size() ||
+            image.size() < TgaHeader)
+            return Fail("unexpected contents");
+        // Uncompressed, 4 bytes a pixel, bottom row first; the letters are in alpha.
+        m_width = tga[12] | tga[13] << 8;
+        const int height = tga[14] | tga[15] << 8;
+        const size_t pixels = TgaHeader + tga[0];
+        if (tga[2] != 2 || tga[16] != 32 || (tga[17] & 0x20) || image.size() < pixels + (size_t)m_width * height * 4)
+            return Fail("unexpected image format");
+        std::vector<float> ink((size_t)m_width * height);
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < m_width; x++)
+                ink[(size_t)y * m_width + x] = tga[pixels + ((size_t)(height - 1 - y) * m_width + x) * 4 + 3] / 255.0f;
+        std::unordered_map<wchar_t, Glyph> glyphs;
+        for (int i = 0; i < word(f + table); i++)
+        {
+            const uint8_t* g = f + table + 2 + i * Sheet::GlyphSize;
+            // The texture coordinates are of the middle of the pixel before the picture.
+            const Glyph glyph = { g[2], g[3], (int8_t)g[4], (int8_t)g[5], g[6],
+                                  (int)(number(g + 7) * m_width + 1), (int)(number(g + 11) * height + 1) };
+            if (glyph.x < 0 || glyph.y < 0 || glyph.x + glyph.width > m_width || glyph.y + glyph.height > height)
+                return Fail("a letter outside the image");
+            glyphs[(wchar_t)word(g)] = glyph;
+        }
+        m_ink.swap(ink);
+        m_glyphs.swap(glyphs);
+    }
+
+    bool Has(const std::wstring& text) const
+    {
+        for (wchar_t c : text)
+            if (!m_glyphs.count(c))
+                return false;
+        return true;
+    }
+
+    // scale: screen pixels per pixel of the texture; spacing: screen pixels added after every letter.
+    float Width(const std::wstring& text, float scale, float spacing) const
+    {
+        float width = 0;
+        for (wchar_t c : text)
+            width += m_glyphs.at(c).advance * scale + spacing;
+        return width;
+    }
+
+    // Adds the text to a w x h image of ink, scaled with bilinear filtering.
+    void Draw(std::vector<float>& ink, int w, int h, const std::wstring& text, float x, float baseline, float scale,
+              float spacing) const
+    {
+        for (wchar_t c : text)
+        {
+            const Glyph& g = m_glyphs.at(c);
+            const float left = x + g.left * scale, top = baseline - g.top * scale;
+            // Filtering reaches half a pixel of the texture past the picture's edges.
+            const int x0 = (std::max)(0, (int)floorf(left - scale / 2)), y0 = (std::max)(0, (int)floorf(top - scale / 2)),
+                      x1 = (std::min)(w, (int)ceilf(left + (g.width + 0.5f) * scale)),
+                      y1 = (std::min)(h, (int)ceilf(top + (g.height + 0.5f) * scale));
+            for (int py = y0; py < y1; py++)
+                for (int px = x0; px < x1; px++)
+                {
+                    float& out = ink[(size_t)py * w + px];
+                    out = (std::min)(1.0f, out + Sample(g, (px + 0.5f - left) / scale - 0.5f, (py + 0.5f - top) / scale - 0.5f));
+                }
+            x += g.advance * scale + spacing;
+        }
+    }
+
+private:
+    struct Glyph
+    {
+        int width, height, left, top, advance;  // left: from the pen; top: above the baseline
+        int x, y;                               // in the texture
+    };
+    static constexpr size_t TgaHeader = 18;
+
+    float Sample(const Glyph& g, float u, float v) const
+    {
+        const int x = (int)floorf(u), y = (int)floorf(v);
+        const float fx = u - x, fy = v - y;
+        return (At(g, x, y) * (1 - fx) + At(g, x + 1, y) * fx) * (1 - fy) +
+               (At(g, x, y + 1) * (1 - fx) + At(g, x + 1, y + 1) * fx) * fy;
+    }
+
+    float At(const Glyph& g, int x, int y) const
+    {
+        return x < 0 || y < 0 || x >= g.width || y >= g.height ? 0.0f : m_ink[(size_t)(g.y + y) * m_width + g.x + x];
+    }
+
+    static std::string Read(const std::string& path)
+    {
+        std::ifstream file(path, std::ios::binary);
+        std::ostringstream data;
+        data << file.rdbuf();
+        return data.str();
+    }
+
+    static void Fail(const char* why)
+    {
+        Warn("subtitles: can't use the game's font texture (%s), so Style=Soft looks like Sharp", why);
+    }
+
+    int m_width = 0;
+    std::vector<float> m_ink;
+    std::unordered_map<wchar_t, Glyph> m_glyphs;
+};
+
 // Draws the lines to show in the lower part of the finished frame, centered. Render thread only.
 class CaptionDrawing
 {
@@ -717,9 +844,7 @@ public:
     static inline volatile bool s_wordless = false;
     static inline volatile bool s_names = false;
     static inline volatile bool s_debugStyle = false;
-    // Style=Soft: the caption drawn as for a screen this many lines high, then scaled up with bilinear
-    // filtering. 0 (Sharp): at the screen's own resolution.
-    static inline volatile int s_softLines = 0;
+    static inline volatile bool s_soft = false;  // letters from the game's own font texture (GlyphSheet)
 
     // The game's own typeface, for this process only.
     static void LoadFont()
@@ -729,6 +854,7 @@ public:
         s_fontFile = exe;
         s_fontFile.erase(s_fontFile.find_last_of('\\') + 1);
         s_fontFile += HudLook::FontFile;
+        s_sheet.Load(s_fontFile.substr(0, s_fontFile.find_last_of('\\') + 1));
         s_hasFont = AddFontResourceExA(s_fontFile.c_str(), FR_PRIVATE, nullptr) > 0;
         if (!s_hasFont)
             Warn("voice captions: couldn't load %s, using Segoe UI", s_fontFile.c_str());
@@ -753,8 +879,7 @@ private:
     struct Caption
     {
         IDirect3DTexture9* texture = nullptr;
-        int width = 0, height = 0;  // on the screen; the texture of the soft style has fewer pixels
-        int margin = 0;             // transparent, around that
+        int width = 0, height = 0;
         LONG line = 0;  // what it shows
     };
 
@@ -850,12 +975,21 @@ private:
               nameFont = HudFont(Pixels(Scale * screen * NameHeight));
         HGDIOBJ oldFont = SelectObject(dc, font);
         SetTextCharacterExtra(dc, Pixels(Scale * screen * HudLook::LetterSpacing));
+        // Soft: the same rows, height and baseline, but with the letters of the game's font texture.
+        const bool soft = s_soft && s_sheet.Has(text);
+        const float sheetScale = screen * HudLook::FontHeight / HudLook::SheetFontHeight,
+                    spacing = screen * HudLook::LetterSpacing;
+        const auto widthOf = [&](const std::wstring& row) {
+            return soft ? (int)ceilf(Scale * s_sheet.Width(row, sheetScale, spacing)) : (int)Extent(dc, row).cx;
+        };
         const std::vector<std::wstring> rows =
-            Rows(dc, text, (int)(Scale * (std::min)(screenWidth * 0.9f, screen * MaxWidth)));
+            Rows(widthOf, text, (int)(Scale * (std::min)(screenWidth * 0.9f, screen * MaxWidth)));
         const int rowHeight = (int)Extent(dc, L"A").cy;
+        TEXTMETRICW metrics = {};
+        GetTextMetricsW(dc, &metrics);
         int textWidth = 0, textHeight = rowHeight * (int)rows.size();
         for (const std::wstring& row : rows)
-            textWidth = (std::max)(textWidth, (int)Extent(dc, row).cx);
+            textWidth = (std::max)(textWidth, widthOf(row));
         if (!name.empty())
         {
             SelectObject(dc, nameFont);
@@ -883,7 +1017,8 @@ private:
             int top = padTop * Scale;
             for (const std::wstring& row : rows)
             {
-                TextOutW(dc, padX * Scale, top, row.c_str(), (int)row.size());
+                if (!soft)
+                    TextOutW(dc, padX * Scale, top, row.c_str(), (int)row.size());
                 top += rowHeight;
             }
             if (!name.empty())
@@ -897,6 +1032,9 @@ private:
                 for (int x = 0; x < w * Scale; x++)
                     ink[(size_t)(y / Scale) * w + x / Scale] +=
                         pixels[((size_t)y * w * Scale + x) * 4 + 1] / (255.0f * Scale * Scale);
+            for (size_t i = 0; soft && i < rows.size(); i++)
+                s_sheet.Draw(ink, w, h, rows[i], (float)padX,
+                             padTop + (float)(rowHeight * (int)i + metrics.tmAscent) / Scale, sheetScale, spacing);
             UploadHud(device, caption, ink, w, h, screen);
             SelectObject(dc, oldBitmap);
             DeleteObject(bitmap);
@@ -911,16 +1049,15 @@ private:
     static void UploadHud(IDirect3DDevice9* device, Caption& caption, const std::vector<float>& ink, int w, int h,
                           float screen)
     {
-        // The soft style's margin lets the filtering fade the panel's edges out.
-        const float scale = s_softLines ? (std::max)(1.0f, screen / s_softLines) : 1.0f;
-        const int margin = scale > 1 ? (int)ceilf(scale) : 0, fullWidth = w + 2 * margin, fullHeight = h + 2 * margin;
-        std::vector<uint32_t> image((size_t)fullWidth * fullHeight);
+        D3DLOCKED_RECT locked;
+        if (!CreateLocked(device, caption, w, h, locked))
+            return;
         const int shadow = (std::max)(1, Pixels(screen * HudLook::ShadowOffset));
         const float edge = (std::max)(1.0f, screen * HudLook::PanelEdge),
                     radius = (std::min)(screen * HudLook::PanelRadius, h * 0.5f);
         for (int y = 0; y < h; y++)
         {
-            uint32_t* out = &image[(size_t)(y + margin) * fullWidth + margin];
+            uint32_t* out = (uint32_t*)((uint8_t*)locked.pBits + (size_t)y * locked.Pitch);
             for (int x = 0; x < w; x++)
             {
                 // How far this pixel is inside the rounded rectangle.
@@ -939,44 +1076,7 @@ private:
                 out[x] = color;
             }
         }
-        const int textureWidth = Pixels(fullWidth / scale), textureHeight = Pixels(fullHeight / scale);
-        if (scale > 1)
-            image = Shrink(image, fullWidth, fullHeight, textureWidth, textureHeight);
-        D3DLOCKED_RECT locked;
-        if (!CreateLocked(device, caption, textureWidth, textureHeight, locked))
-            return;
-        for (int y = 0; y < textureHeight; y++)
-            memcpy((uint8_t*)locked.pBits + (size_t)y * locked.Pitch, &image[(size_t)y * textureWidth],
-                   textureWidth * sizeof(uint32_t));
         caption.texture->UnlockRect(0);
-        caption.width = w;
-        caption.height = h;
-        caption.margin = margin;
-    }
-
-    // A smaller copy of an image: each pixel is the average of the area it covers.
-    static std::vector<uint32_t> Shrink(const std::vector<uint32_t>& image, int w, int h, int toWidth, int toHeight)
-    {
-        std::vector<uint32_t> out((size_t)toWidth * toHeight);
-        const float stepX = (float)w / toWidth, stepY = (float)h / toHeight;
-        for (int y = 0; y < toHeight; y++)
-            for (int x = 0; x < toWidth; x++)
-            {
-                const float left = x * stepX, right = left + stepX, top = y * stepY, bottom = top + stepY;
-                float sum[4] = {}, area = 0;
-                for (int v = (int)top; v < h && v < bottom; v++)
-                    for (int u = (int)left; u < w && u < right; u++)
-                    {
-                        const float part = ((std::min)(u + 1.0f, right) - (std::max)((float)u, left)) *
-                                           ((std::min)(v + 1.0f, bottom) - (std::max)((float)v, top));
-                        area += part;
-                        for (int c = 0; c < 4; c++)
-                            sum[c] += part * (image[(size_t)v * w + u] >> (8 * c) & 0xFF);
-                    }
-                for (int c = 0; c < 4; c++)
-                    out[(size_t)y * toWidth + x] |= (uint32_t)(sum[c] / area + 0.5f) << (8 * c);
-            }
-        return out;
     }
 
     static SIZE Extent(HDC dc, const std::wstring& text)
@@ -988,13 +1088,14 @@ private:
 
     // The text broken at spaces into rows of at most this width. DrawTextW can do that too, but it draws
     // letters with extra spacing further apart than it measures them, which cut the rows' ends off.
-    static std::vector<std::wstring> Rows(HDC dc, const std::wstring& text, int width)
+    template <typename WidthOf>
+    static std::vector<std::wstring> Rows(WidthOf widthOf, const std::wstring& text, int width)
     {
         std::vector<std::wstring> rows;
         std::wistringstream words(text);
         for (std::wstring word; words >> word;)
         {
-            if (!rows.empty() && Extent(dc, rows.back() + L" " + word).cx <= width)
+            if (!rows.empty() && widthOf(rows.back() + L" " + word) <= width)
                 rows.back() += L" " + word;
             else
                 rows.push_back(word);
@@ -1034,7 +1135,6 @@ private:
         }
         caption.width = w;
         caption.height = h;
-        caption.margin = 0;
         return true;
     }
 
@@ -1074,18 +1174,18 @@ private:
         device->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
         device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
         device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-        ScreenPass::SetSampler(device, 0, caption.texture, caption.margin > 0);  // only the soft style is scaled
-        const int w = caption.width + 2 * caption.margin, h = caption.height + 2 * caption.margin;
-        D3DVIEWPORT9 viewport = { (DWORD)(std::max)(((int)screen.Width - w) / 2, 0),
-                                  (DWORD)(std::max)(y - caption.margin, 0), (DWORD)w, (DWORD)h, 0, 1 };
+        ScreenPass::SetSampler(device, 0, caption.texture, false);
+        D3DVIEWPORT9 viewport = { ((DWORD)screen.Width - caption.width) / 2, (DWORD)(std::max)(y, 0),
+                                  (DWORD)caption.width, (DWORD)caption.height, 0, 1 };
         device->SetViewport(&viewport);
-        ScreenPass::Pass(d, s_shader, w, h);
+        ScreenPass::Pass(d, s_shader, caption.width, caption.height);
         saved.Restore(d);
         device->EndScene();
     }
 
     static inline Caption s_top, s_bottom;
     static inline std::string s_fontFile;
+    static inline GlyphSheet s_sheet;
     static inline bool s_hasFont = false;
     static inline IDirect3DPixelShader9* s_shader;
     static inline IDirect3DStateBlock9* s_state;
@@ -1145,7 +1245,7 @@ public:
 
     void Apply() override
     {
-        CaptionDrawing::s_softLines = m_style == Soft ? m_softLines : 0;
+        CaptionDrawing::s_soft = m_style == Soft;
         VoiceLines::Touch();
         s_enabled = Enabled();
         if (s_enabled)
@@ -1183,11 +1283,8 @@ protected:
     {
         static const char* const styles[] = { "Sharp", "Soft" };
         v.Choice("Style", m_style, Sharp, styles, 2,
-                 "Sharp = drawn at the screen's full resolution.\n"
-                 "Soft = drawn at a lower resolution and scaled up, to match the softer look of the game's own HUD.");
-        v.Int("SoftRenderingResolution", m_softLines, 1100, 240, 4320,
-              "For Style=Soft: the resolution to draw at, in lines of screen height, e.g. 720. Lower = blurrier. The\n"
-              "text stays the same size. No effect if it isn't lower than the game's own resolution.");
+                 "Sharp = smooth letters at the screen's full resolution.\n"
+                 "Soft = the game's own low resolution letters, scaled up like the rest of its HUD.");
     }
 
 private:
@@ -1265,7 +1362,7 @@ private:
         r->Reply(CommandPipe::Json().Bool("show", s_show).Bool("missionFailed", s_missionFailed).Raw("lines", "[" + list + "]"));
     }
 
-    int m_style = Sharp, m_softLines = 0;
+    int m_style = Sharp;
     static inline volatile bool s_enabled = false;
     static inline volatile bool s_show = true;
     static inline volatile bool s_missionFailed = false;
