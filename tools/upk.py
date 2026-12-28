@@ -6,7 +6,7 @@ Layout worked out from the files themselves:
   import: ClassPackage, ClassName, Outer, ObjectName            (4 x i32)
   export: Class, Super, Outer, Name, ?, ?, Flags, Size, Offset, ComponentCount (10 x i32)
           followed by ComponentCount x 8 bytes
-  names in exports/imports: low 16 bits = name index, high bits = instance number
+  names in exports/imports: low 19 bits = name index, high bits = instance number + 1
 Object references: 0 = none, >0 = export[i-1], <0 = import[-i-1].
 
 usage: python upk.py PACKAGE NAME_REGEX   -> lists matching objects with class and owner
@@ -35,8 +35,9 @@ class Package:
             o += 40 + e[9] * 8
 
     def name(self, v):
-        n = self.names[v & 0xFFFF]
-        return n if v >> 16 == 0 else '%s_%d' % (n, (v >> 16) - 1)
+        n = self.names[v & 0x7FFFF]
+        number = (v & 0xFFFFFFFF) >> 19
+        return '%s_%d' % (n, number - 1) if number else n
 
     def obj_name(self, ref):
         if ref > 0:
