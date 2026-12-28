@@ -62,10 +62,8 @@ get a fresh one.
 | `[ReflexSight] Color` | `Red` | `Red`, `Green`, `Amber`, `Blue`, or `Custom` to use `Hue`. |
 | `[ReflexSight] Hue` | `0` | Dot color for `Color=Custom`, in degrees: 0 red, 120 green, 240 blue. |
 | `[RearSightBlur] Enabled` | `1` | While aiming, the eye focuses on the front sight, so everything nearer (the rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front sight, the target and scope reticles stay sharp. Off while in cover, where aiming is over the shoulder, and in thermal vision, whose sensor has everything in focus. |
-| `[RearSightBlur] Style` | `Lens` | `Lens` = blurred like a camera lens focused on the front sight, with soft edges. `Gentle` = the first version's lighter blur, which keeps hard edges. |
-| `[RearSightBlur] BlurStrength` | `1` | `Style=Lens` only: how strong the blur is, 0 - 4. 2 = twice as wide. The nearer a part is to the eye, the more it blurs, so the AK47's rear sight, far forward, blurs less than most. |
-| `[RearSightBlur] Strength` | `2` | `Style=Gentle` only: blur radius in pixels at 1440p (scaled with the resolution) of a part half as far away as the front sight, 0 - 20. Nearer parts blur more: most rifles' rear sights about twice this, the AK47's (further forward) about as much. |
-| `[RearSightBlur] MaxRadius` | `8` | `Style=Gentle` only: largest blur radius in pixels at 1440p, 0 - 32, for the parts nearest the eye. |
+| `[RearSightBlur] Style` | `Lens` | `Lens` = blurred like a camera lens focused on the front sight, with edges that fade into the background. `Simple` = a subtle softening that keeps the gun's outline. Costs less performance. |
+| `[RearSightBlur] BlurStrength` | `1` | How strong the blur is, in either style, 0 - 4. 1 = the style's normal look, 2 = twice as wide. The nearer a part is to the eye, the more it blurs, so the AK47's rear sight, far forward, blurs less than most. |
 | `[AmbientOcclusion] Enabled` | `1` | Ambient occlusion: softly darkens corners, creases and the places where things touch. Drawn before fog, smoke, glass and the HUD, so those aren't darkened. Off in thermal vision. |
 | `[AmbientOcclusion] Strength` | `0.6` | How dark it gets, 0 - 4. 0 = not at all, higher = darker. |
 | `[AmbientOcclusion] Radius` | `80` | How far from a corner the darkening reaches, 5 - 300, in the game's units (a person is about 180 tall). |
@@ -259,7 +257,7 @@ depth pass (`src/Features/SceneDepth.h`), so a wall close by is never taken for 
 scale that same number, so there is one strength setting. The blurred parts are spread in a layer of their
 own over the sharp scene, so their edges are soft too. The game never draws what the gun hides, so the scene
 behind those edges is filled in from the colors around them, and the real background eases into
-that, except around the aiming point, so the gun's outline doesn't show in it. It costs about 1 ms a frame while aiming, at
+that, except around the aiming point, so the gun's outline doesn't show in it. It costs about 0.9 ms a frame while aiming (`Style=Simple` about 0.5), at
 2560x1440 on the development PC.
 
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45

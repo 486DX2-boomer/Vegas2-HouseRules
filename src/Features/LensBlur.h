@@ -44,7 +44,7 @@ namespace LensBlur
 using namespace ScreenPass;
 
 inline constexpr float ReferenceHeight = 1440.0f;
-inline constexpr float RadiusScale = 240.0f;  // at strength 1
+inline constexpr float RadiusScale = 120.0f;  // at strength 1
 inline constexpr float MaxRadius = 40.0f;     // pixels at ReferenceHeight
 // The largest radius in half-size pixels, whatever the resolution: LensReach.hlsl's TileReach allows it.
 inline constexpr float MaxLensRadius = 32.0f;

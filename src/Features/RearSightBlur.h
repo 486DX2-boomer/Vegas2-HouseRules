@@ -9,9 +9,9 @@
 // RearSightFocus.hlsl first finds the focus: the farthest part of the weapon below the screen center,
 // which is the front sight. Then, by Style:
 //
-// Lens, the second version: see LensBlur.h.
+// Lens, the default: see LensBlur.h.
 //
-// Gentle, the first version, kept until Lens has proven itself (src/Shaders/RearSight*.hlsl):
+// Simple, the subtle and cheaper one, which softens the gun but keeps its outline (src/Shaders/RearSight*.hlsl):
 //
 //   prepare    the scene at half size, with each pixel's blur radius from its depth
 //   gather     the near blur, horizontally then vertically: a layer of out-of-focus parts that
@@ -24,10 +24,12 @@
 // target. The game draws the scene multisampled and resolves it into a texture, so the mask is
 // drawn into a multisampled surface like the scene's and resolved too.
 //
-// Gentle's blur radius is Strength * (focus / depth - 1) pixels (at 1440 lines; scaled with the
-// screen's height), up to MaxRadius: a part half as far as the front sight gets Strength. The
+// Simple's blur radius is SimpleRadius * (focus / depth - 1) pixels (at 1440 lines; scaled with the
+// screen's height), up to SimpleMaxRadius: a part half as far as the front sight gets SimpleRadius. The
 // AK47's rear sight is far forward (about 0.4 - 0.5 of the front sight's distance), most rifles'
 // nearer the eye (about 0.3), so they blur more.
+//
+// BlurStrength multiplies either style's radius. 1 is each style's normal look.
 //
 // It follows the aiming movement: it comes in over the last part of the way to the eye, and is gone again
 // soon after the gun leaves it. It stays off while in cover, where aiming is over the shoulder,
@@ -73,7 +75,9 @@ inline constexpr double ShortestFade = 0.05;
 // BlurStrength at the zoom of iron sights, and more through a scope, which magnifies the gun too: its
 // eyepiece is far away by its depth, and would stay sharp otherwise.
 inline constexpr float MinGunFov = 0.02f;  // half the sniper scopes' 0.04
-// Strength and MaxRadius are in pixels at this screen height.
+// Simple's radius at BlurStrength 1 for a part half as far away as the front sight, and the largest, in
+// pixels at this screen height.
+inline constexpr float SimpleRadius = 2.0f, SimpleMaxRadius = 8.0f;
 inline constexpr float ReferenceHeight = 1440.0f;
 // The largest blur radius in half-size pixels (RearSightGather.hlsl's reach).
 inline constexpr float MaxHalfRadius = 16.0f;
@@ -81,13 +85,13 @@ inline constexpr float MaxHalfRadius = 16.0f;
 enum Style
 {
     Lens,
-    Gentle
+    Simple
 };
 
 // Set by Apply: whether to blur, and the settings.
 inline volatile bool g_enabled;
 inline volatile int g_style;
-inline volatile float g_blurStrength, g_strength, g_maxRadius;
+inline volatile float g_blurStrength;
 
 // The controller and its take-cover flag, found by Tick and read on the render thread.
 inline uint8_t* volatile g_controller;
@@ -240,9 +244,9 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
 
     // Prepare: radii in half-size pixels.
     float scale = (float)h / ReferenceHeight / 2;
-    float maxRadius = g_maxRadius * scale;
+    float maxRadius = SimpleMaxRadius * g_blurStrength * scale;
     const float prepare[8] = { 1.0f / w, 1.0f / h, 0, 0, DepthPass::DepthScale,
-                               (float)(g_strength * scale * g_amount),
+                               (float)(SimpleRadius * g_blurStrength * scale * g_amount),
                                maxRadius < MaxHalfRadius ? maxRadius : MaxHalfRadius, 0 };
     SetTarget(device, 0, t.prepared);
     SetSampler(device, 0, scene, true);
@@ -634,8 +638,6 @@ public:
     {
         RearSightBlurDetail::g_style = m_style;
         RearSightBlurDetail::g_blurStrength = m_blurStrength;
-        RearSightBlurDetail::g_strength = m_strength;
-        RearSightBlurDetail::g_maxRadius = m_maxRadius;
         RearSightBlurDetail::g_enabled = Enabled();
         if (Enabled())
             Tick();
@@ -658,19 +660,13 @@ public:
 protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
-        static const char* const styles[] = { "Lens", "Gentle" };
+        static const char* const styles[] = { "Lens", "Simple" };
         v.Choice("Style", m_style, RearSightBlurDetail::Lens, styles, 2,
-                 "Lens = blurred like a camera lens focused on the front sight, with soft edges.\n"
-                 "Gentle = the first version's lighter blur, which keeps hard edges.");
+                 "Lens = blurred like a camera lens focused on the front sight, with edges that fade into the background.\n"
+                 "Simple = a subtle softening that keeps the gun's outline. Costs less performance.");
         v.Float("BlurStrength", m_blurStrength, 1.0f, 0.0f, 4.0f,
-                "Style=Lens only: how strong the blur is. 2 = twice as wide. The nearer a part is to the eye,\n"
-                "the more it blurs, so the AK47's rear sight, far forward, blurs less than most.");
-        v.Float("Strength", m_strength, 2.0f, 0.0f, 20.0f,
-                "Style=Gentle only: blur radius in pixels (at 1440p; scaled with the resolution) of a part half as\n"
-                "far away as the front sight. Nearer parts blur more: most rifles' rear sights about twice this,\n"
-                "the AK47's, further forward, about as much.");
-        v.Float("MaxRadius", m_maxRadius, 8.0f, 0.0f, 32.0f,
-                "Style=Gentle only: largest blur radius, in pixels at 1440p, for the parts nearest the eye.");
+                "How strong the blur is, in either style. 1 = the style's normal look, 2 = twice as wide. The nearer\n"
+                "a part is to the eye, the more it blurs, so the AK47's rear sight, far forward, blurs less than most.");
     }
 
 private:
@@ -694,7 +690,7 @@ private:
     }
 
     int m_style = RearSightBlurDetail::Lens;
-    float m_blurStrength = 1, m_strength = 2, m_maxRadius = 8;
+    float m_blurStrength = 1;
 
     bool m_drawsAcquired = false;
 };
