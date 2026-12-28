@@ -1,12 +1,14 @@
-// Debug builds only: captions each voice line while it plays, as the proof of the method for subtitles.
+// Subtitles: captions each voice line while it plays. Debug builds only for now, because the text is read
+// from the repository.
+//
 // The text comes from this repository's subtitles/English.tsv (see tools/transcripts.py), read when the
 // game starts. A line that isn't transcribed yet shows its cue name instead.
 //
 //   voices [N]            the last N voice lines (default 20): cue, speaker, text, when it started and
 //                         how long it played
 //   voices show 0|1       captions on the screen (on by default)
-//   voices style hud|debug  hud (the default): like the game's objective messages, without cue names;
-//                         debug: plain white text on a strip, with cue names
+//   voices style hud|debug  hud (the default): like the game's objective messages, as set in the ini,
+//                         without cue names; debug: plain white text on a strip, with cue names
 //   voices names 0|1      the cue name under each caption, to report a line by (on in the debug style)
 //   voices wordless 0|1   captions for crying, screams and dying too (off by default)
 //   voices split 0|1      long captions in parts of two rows, in time with the voice (on by default)
@@ -52,7 +54,7 @@ public:
     {
         // The debug build compiles with /FC, which makes __FILE__ this header's full path.
         std::string path = __FILE__;
-        for (int up = 0; up < 3; up++)  // VoiceCaptions.h, Features, src
+        for (int up = 0; up < 3; up++)  // Subtitles.h, Features, src
             path.resize((std::min)(path.size(), path.find_last_of("\\/")));
         path = path + "\\subtitles\\" + name;
         std::ifstream file(path);
@@ -359,6 +361,19 @@ public:
         Detach(source, GetTickCount64());
     }
 
+    // For when nothing says any more when a line ends.
+    static void EndAll()
+    {
+        std::lock_guard<std::mutex> lock(s_lock);
+        for (Line& l : s_lines)
+        {
+            l.sources.clear();
+            if (!l.end)
+                l.end = GetTickCount64();
+        }
+        s_version++;
+    }
+
     // Ends lines whose source has moved on to something else without a Stop, e.g. after a reload.
     static void DropStale()
     {
@@ -549,7 +564,7 @@ private:
 
 // Function hooks on FDareSoundSource::Play and Stop, and on DARE's own play function, which says which
 // of a cue's recordings was picked.
-class VoiceCaptionsHooks
+class SubtitlesHooks
 {
 public:
     bool Create(const ModuleText& m)
@@ -578,6 +593,13 @@ public:
     {
         return s_soundCue.Get() >= 0 && s_owner.Get() >= 0 && m_stop.Enable() &&
                m_resource.Enable() && m_play.Enable();
+    }
+
+    void Disable()
+    {
+        m_play.Disable();
+        m_resource.Disable();
+        m_stop.Disable();
     }
 
     void Remove()
@@ -648,7 +670,7 @@ private:
         s_active->m_stop.Original()(source, argument);
     }
 
-    static inline VoiceCaptionsHooks* s_active;
+    static inline SubtitlesHooks* s_active;
     static inline Vegas2::Engine::CachedProperty s_soundCue{ Vegas2::Audio::AudioComponentClass,
                                                              Vegas2::Audio::SoundCueProperty, "ObjectProperty" };
     static inline Vegas2::Engine::CachedProperty s_owner{ Vegas2::Audio::ActorComponentClass,
@@ -695,6 +717,9 @@ public:
     static inline volatile bool s_wordless = false;
     static inline volatile bool s_names = false;
     static inline volatile bool s_debugStyle = false;
+    // Style=Soft: the caption drawn as for a screen this many lines high, then scaled up with bilinear
+    // filtering. 0 (Sharp): at the screen's own resolution.
+    static inline volatile int s_softLines = 0;
 
     // The game's own typeface, for this process only.
     static void LoadFont()
@@ -728,7 +753,8 @@ private:
     struct Caption
     {
         IDirect3DTexture9* texture = nullptr;
-        int width = 0, height = 0;
+        int width = 0, height = 0;  // on the screen; the texture of the soft style has fewer pixels
+        int margin = 0;             // transparent, around that
         LONG line = 0;  // what it shows
     };
 
@@ -885,15 +911,16 @@ private:
     static void UploadHud(IDirect3DDevice9* device, Caption& caption, const std::vector<float>& ink, int w, int h,
                           float screen)
     {
-        D3DLOCKED_RECT locked;
-        if (!CreateLocked(device, caption, w, h, locked))
-            return;
+        // The soft style's margin lets the filtering fade the panel's edges out.
+        const float scale = s_softLines ? (std::max)(1.0f, screen / s_softLines) : 1.0f;
+        const int margin = scale > 1 ? (int)ceilf(scale) : 0, fullWidth = w + 2 * margin, fullHeight = h + 2 * margin;
+        std::vector<uint32_t> image((size_t)fullWidth * fullHeight);
         const int shadow = (std::max)(1, Pixels(screen * HudLook::ShadowOffset));
         const float edge = (std::max)(1.0f, screen * HudLook::PanelEdge),
                     radius = (std::min)(screen * HudLook::PanelRadius, h * 0.5f);
         for (int y = 0; y < h; y++)
         {
-            uint32_t* out = (uint32_t*)((uint8_t*)locked.pBits + (size_t)y * locked.Pitch);
+            uint32_t* out = &image[(size_t)(y + margin) * fullWidth + margin];
             for (int x = 0; x < w; x++)
             {
                 // How far this pixel is inside the rounded rectangle.
@@ -912,7 +939,44 @@ private:
                 out[x] = color;
             }
         }
+        const int textureWidth = Pixels(fullWidth / scale), textureHeight = Pixels(fullHeight / scale);
+        if (scale > 1)
+            image = Shrink(image, fullWidth, fullHeight, textureWidth, textureHeight);
+        D3DLOCKED_RECT locked;
+        if (!CreateLocked(device, caption, textureWidth, textureHeight, locked))
+            return;
+        for (int y = 0; y < textureHeight; y++)
+            memcpy((uint8_t*)locked.pBits + (size_t)y * locked.Pitch, &image[(size_t)y * textureWidth],
+                   textureWidth * sizeof(uint32_t));
         caption.texture->UnlockRect(0);
+        caption.width = w;
+        caption.height = h;
+        caption.margin = margin;
+    }
+
+    // A smaller copy of an image: each pixel is the average of the area it covers.
+    static std::vector<uint32_t> Shrink(const std::vector<uint32_t>& image, int w, int h, int toWidth, int toHeight)
+    {
+        std::vector<uint32_t> out((size_t)toWidth * toHeight);
+        const float stepX = (float)w / toWidth, stepY = (float)h / toHeight;
+        for (int y = 0; y < toHeight; y++)
+            for (int x = 0; x < toWidth; x++)
+            {
+                const float left = x * stepX, right = left + stepX, top = y * stepY, bottom = top + stepY;
+                float sum[4] = {}, area = 0;
+                for (int v = (int)top; v < h && v < bottom; v++)
+                    for (int u = (int)left; u < w && u < right; u++)
+                    {
+                        const float part = ((std::min)(u + 1.0f, right) - (std::max)((float)u, left)) *
+                                           ((std::min)(v + 1.0f, bottom) - (std::max)((float)v, top));
+                        area += part;
+                        for (int c = 0; c < 4; c++)
+                            sum[c] += part * (image[(size_t)v * w + u] >> (8 * c) & 0xFF);
+                    }
+                for (int c = 0; c < 4; c++)
+                    out[(size_t)y * toWidth + x] |= (uint32_t)(sum[c] / area + 0.5f) << (8 * c);
+            }
+        return out;
     }
 
     static SIZE Extent(HDC dc, const std::wstring& text)
@@ -970,6 +1034,7 @@ private:
         }
         caption.width = w;
         caption.height = h;
+        caption.margin = 0;
         return true;
     }
 
@@ -1009,11 +1074,12 @@ private:
         device->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
         device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
         device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-        ScreenPass::SetSampler(device, 0, caption.texture, false);
-        D3DVIEWPORT9 viewport = { ((DWORD)screen.Width - caption.width) / 2, (DWORD)(std::max)(y, 0),
-                                  (DWORD)caption.width, (DWORD)caption.height, 0, 1 };
+        ScreenPass::SetSampler(device, 0, caption.texture, caption.margin > 0);  // only the soft style is scaled
+        const int w = caption.width + 2 * caption.margin, h = caption.height + 2 * caption.margin;
+        D3DVIEWPORT9 viewport = { (DWORD)(std::max)(((int)screen.Width - w) / 2, 0),
+                                  (DWORD)(std::max)(y - caption.margin, 0), (DWORD)w, (DWORD)h, 0, 1 };
         device->SetViewport(&viewport);
-        ScreenPass::Pass(d, s_shader, caption.width, caption.height);
+        ScreenPass::Pass(d, s_shader, w, h);
         saved.Restore(d);
         device->EndScene();
     }
@@ -1053,9 +1119,14 @@ private:
     static inline uint32_t s_mask;
 };
 
-class VoiceCaptions final : public DebugTool
+class Subtitles final : public Feature
 {
 public:
+    Subtitles()
+        : Feature("Subtitles", "Subtitles for the voice lines: story, radio, your squad and your own orders.")
+    {
+    }
+
     bool Install(const ModuleText& m) override
     {
         Transcripts::Load();
@@ -1072,6 +1143,20 @@ public:
         return true;
     }
 
+    void Apply() override
+    {
+        CaptionDrawing::s_softLines = m_style == Soft ? m_softLines : 0;
+        VoiceLines::Touch();
+        s_enabled = Enabled();
+        if (s_enabled)
+            return;  // Tick starts it
+        m_hooks.Disable();
+        VoiceLines::EndAll();
+        if (m_drawing)
+            D3D9Draws::Release();
+        m_listening = m_drawing = false;
+    }
+
     void Tick() override
     {
         if (!m_listening)
@@ -1085,7 +1170,7 @@ public:
 
     void Remove() override
     {
-        s_show = false;
+        s_enabled = false;
         m_hooks.Remove();
         if (m_drawing)
             D3D9Draws::Release();
@@ -1093,10 +1178,28 @@ public:
         m_listening = m_drawing = false;
     }
 
+protected:
+    void DescribeOptions(OptionsVisitor& v) override
+    {
+        static const char* const styles[] = { "Sharp", "Soft" };
+        v.Choice("Style", m_style, Sharp, styles, 2,
+                 "Sharp = drawn at the screen's full resolution.\n"
+                 "Soft = drawn at a lower resolution and scaled up, to match the softer look of the game's own HUD.");
+        v.Int("SoftRenderingResolution", m_softLines, 1100, 240, 4320,
+              "For Style=Soft: the resolution to draw at, in lines of screen height, e.g. 720. Lower = blurrier. The\n"
+              "text stays the same size. No effect if it isn't lower than the game's own resolution.");
+    }
+
 private:
+    enum Style
+    {
+        Sharp,
+        Soft
+    };
+
     static void OnPresent(IDirect3DDevice9* device)
     {
-        if (s_show && !s_missionFailed)
+        if (s_enabled && s_show && !s_missionFailed)
             CaptionDrawing::Draw(device);
     }
 
@@ -1162,8 +1265,10 @@ private:
         r->Reply(CommandPipe::Json().Bool("show", s_show).Bool("missionFailed", s_missionFailed).Raw("lines", "[" + list + "]"));
     }
 
+    int m_style = Sharp, m_softLines = 0;
+    static inline volatile bool s_enabled = false;
     static inline volatile bool s_show = true;
     static inline volatile bool s_missionFailed = false;
-    VoiceCaptionsHooks m_hooks;
+    SubtitlesHooks m_hooks;
     bool m_listening = false, m_drawing = false;
 };

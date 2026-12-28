@@ -110,6 +110,9 @@ get a fresh one.
 | `[WeaponRecentering] Enabled` | `1` | Holds the gun lower and nearer the center of the view at the hip. Only for looks, and it works with any laser sight setting. |
 | `[WeaponRecentering] Lower` | `0` | How far to lower the gun, -10 - 10. 0 = the original height. |
 | `[WeaponRecentering] Center` | `0` | How far to move the gun towards the center of the view, -10 - 10. 0 = the original position. |
+| `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
+| `[Subtitles] Style` | `Sharp` | `Sharp` = drawn at the screen's full resolution. `Soft` = drawn at a lower resolution and scaled up, to match the softer look of the game's own HUD. |
+| `[Subtitles] SoftRenderingResolution` | `1100` | For `Style=Soft`: the resolution to draw at, in lines of screen height, 240 - 4320. Lower = blurrier. The text stays the same size. No effect if it isn't lower than the game's own resolution. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Enabled` | `0` | Frame rate cap for testing. |

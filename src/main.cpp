@@ -48,9 +48,9 @@
 #include "Features/InventoryControl.h"
 #include "Features/SceneLaunch.h"
 #include "Features/Screenshot.h"
+#include "Features/Subtitles.h"
 #include "Features/Teleport.h"
 #include "Features/VideoCaptions.h"
-#include "Features/VoiceCaptions.h"
 #endif
 #include <unknwn.h>
 
@@ -120,7 +120,7 @@ static CommandListener  g_commandListener;
 static SceneLaunch      g_sceneLaunch;
 static InventoryControl g_inventoryControl;
 static Teleport         g_teleport;
-static VoiceCaptions    g_voiceCaptions;
+static Subtitles        g_subtitles;
 static VideoCaptions    g_videoCaptions;
 static Screenshot       g_screenshot;
 static DrawInspector    g_drawInspector;
@@ -134,12 +134,15 @@ static GamepadControl   g_gamepadControl;
 static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_motionBlurFix, &g_filmGrain,
                                        &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework, &g_ambientOcclusion,
                                        &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_fieldOfView,
-                                       &g_weaponRecentering };
+                                       &g_weaponRecentering,
+#ifdef HOUSERULES_DEBUG_TOOLS
+                                       &g_subtitles,  // reads its text from the repository for now
+#endif
+};
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
-// VoiceCaptions before Screenshot, so screenshots show the captions.
 static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
-                                           &g_voiceCaptions, &g_videoCaptions, &g_screenshot, &g_drawInspector, &g_coverControl,
+                                           &g_videoCaptions, &g_screenshot, &g_drawInspector, &g_coverControl,
                                            &g_gamepadControl };
 #endif
 

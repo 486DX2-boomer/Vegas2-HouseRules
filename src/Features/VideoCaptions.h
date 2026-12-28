@@ -1,6 +1,6 @@
 // Debug builds only: captions the dialogue in the soundtracks of the game's videos, which no sound cue
 // plays for. subtitles/videos.tsv says when each line of a video starts and ends; the text comes from
-// subtitles/English.tsv like any other line's (see VoiceCaptions.h, which also draws them).
+// subtitles/English.tsv like any other line's (see Subtitles.h, which also draws them).
 //
 //   videos    the videos opened so far: name, frame, time, whether it's still open, how it was opened
 //
@@ -10,7 +10,7 @@
 #pragma once
 #include "../Core/Hook.h"
 #include "../Vegas2/Vegas2.h"
-#include "VoiceCaptions.h"
+#include "Subtitles.h"
 #include <filesystem>
 #include <fstream>
 

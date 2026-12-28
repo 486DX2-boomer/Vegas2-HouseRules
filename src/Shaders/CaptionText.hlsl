@@ -1,4 +1,4 @@
-// Voice captions (see VoiceCaptions.h): the caption texture as it is, blended over the finished
+// Subtitles (see Subtitles.h): the caption texture as it is, blended over the finished
 // frame as premultiplied alpha (ONE, INVSRCALPHA).
 //
 // Compile with tools/compile_shaders.py, which writes CaptionText.ps.h.

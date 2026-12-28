@@ -13,7 +13,7 @@ two transcription models' drafts (drafts_v2.jsonl, drafts_v3.jsonl, drafts_video
 """
 import csv, difflib, json, os, re, textwrap
 
-ROW, ROWS = 70, 2  # letters in a row of the caption box (VoiceCaptions.h), and the most rows
+ROW, ROWS = 70, 2  # letters in a row of the caption box (Subtitles.h), and the most rows
 JOINERS = set("and but or so because that when while if which who where until before after than to for with "
               "y o pero porque que cuando si para con".split())
 
