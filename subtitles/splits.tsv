@@ -79,3 +79,95 @@ radio/VO_MCRO_M04_004_01SMW_RAD	0.00	We can expect tight quarters and a lot of c
 radio/VO_MCRO_M04_004_01SMW_RAD	3.76	Shotguns will tear through enemy cover if they're ducking behind furniture. It's a good time for heavy firepower.
 radio/VO_MCRO_M04_004_06SMW_RAD	0.00	We have to push through tough opposition and long ranges.
 radio/VO_MCRO_M04_004_06SMW_RAD	3.52	At this point, I go with an assault rifle or sniper rifle, but trust your own judgment on this one.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_3	0.00	Seriously, I've already earned my horns. I shot a judge, clipped a nun with my truck once.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_3	7.36	Believe it or not, I even ate puppy meat overseas.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_3	11.36	But I never thought I'd see the day when I'd become a traitor to my own country.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_3	0.00	Seriously, I've already earned my horns. I shot a judge, clipped a nun with my truck once.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_3	5.36	Believe it or not, I even ate puppy meat overseas.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_3	8.40	But I never thought I'd see the day when I'd become a traitor to my own country.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_3	0.00	Seriously, I've already earned my horns. I shot a judge, clipped a nun with my truck once.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_3	5.36	Believe it or not, I even ate puppy meat overseas.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_3	8.08	But I never thought I'd see the day when I'd become a traitor to my own country.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_3	0.00	Seriously, I've already earned my horns. I shot a judge, clipped a nun with my truck once.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_3	8.08	Believe it or not, I even ate puppy meat overseas.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_3	11.76	But I never thought I'd see the day when I'd become a traitor to my own country.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_4	0.00	You lost your desk job because of your ADD.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_4	2.64	Your wife left you for a car dealer because you lost your job and she took the kids with her.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_4	7.92	Your insurance won't cover you anymore, but you still have to pay taxes.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_4	12.56	Why the hell would you be waving a flag anyway? Uncle Sam?
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_4	0.00	You lost your desk job because of your ADD.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_4	2.96	Your wife left you for a car dealer because you lost your job and she took the kids with her.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_4	8.24	Your insurance won't cover you anymore, but you still have to pay taxes.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_4	12.56	Why the hell would you be waving a flag anyway? Uncle Sam?
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_4	0.00	You lost your desk job because of your ADD.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_4	2.32	Your wife left you for a car dealer because you lost your job and she took the kids with her.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_4	6.88	Your insurance won't cover you anymore, but you still have to pay taxes.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_4	10.56	Why the hell would you be waving a flag anyway? Uncle Sam?
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_4	0.00	You lost your desk job because of your ADD.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_4	3.20	Your wife left you for a car dealer because you lost your job and she took the kids with her.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_4	8.96	Your insurance won't cover you anymore, but you still have to pay taxes.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_4	13.92	Why the hell would you be waving a flag anyway? Uncle Sam?
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_4	0.00	Miguel's more talk than action. Alvarez is the one who scares me.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_4	4.24	He seems very calm, but I guarantee you, that's a man on the verge of snapping.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_4	0.00	Miguel's more talk than action. Alvarez is the one who scares me.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_4	4.96	He seems very calm, but I guarantee you, that's a man on the verge of snapping.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_4	0.00	Miguel's more talk than action. Alvarez is the one who scares me.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_4	3.68	He seems very calm, but I guarantee you, that's a man on the verge of snapping.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_4	0.00	Miguel's more talk than action. Alvarez is the one who scares me.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_4	4.64	He seems very calm, but I guarantee you, that's a man on the verge of snapping.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_8	0.00	The Cabreros smuggle whole families across the border, sometimes at no cost. But there is a cost.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_8	6.96	Sure, the family will be set up in a new home with better opportunities,
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_8	11.52	but the fathers, and sometimes the sons, will get a call.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_8	0.00	The Cabreros smuggle whole families across the border, sometimes at no cost. But there is a cost.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_8	6.88	Sure, the family will be set up in a new home with better opportunities,
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_8	10.72	but the fathers, and sometimes the sons, will get a call.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_8	0.00	The Cabreros smuggle whole families across the border, sometimes at no cost. But there is a cost.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_8	5.76	Sure, the family will be set up in a new home with better opportunities,
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_8	9.36	but the fathers, and sometimes the sons, will get a call.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_8	0.00	The Cabreros smuggle whole families across the border, sometimes at no cost. But there is a cost.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_8	6.32	Sure, the family will be set up in a new home with better opportunities,
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_8	10.48	but the fathers, and sometimes the sons, will get a call.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH09_5	0.00	These guys are openly attacking another country. And not just any country.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH09_5	4.48	They're attacking the United States. You don't usually walk away from that.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH09_5	0.00	These guys are openly attacking another country. And not just any country.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH09_5	4.24	They're attacking the United States. You don't usually walk away from that.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH09_5	0.00	These guys are openly attacking another country. And not just any country.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH09_5	4.00	They're attacking the United States. You don't usually walk away from that.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH09_5	0.00	These guys are openly attacking another country. And not just any country.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH09_5	5.04	They're attacking the United States. You don't usually walk away from that.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_5	0.00	I never touched the stuff, I don't even know what it smells like.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_5	3.60	I guess he felt bad because I saw him and decided to share.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_5	0.00	I never touched the stuff, I don't even know what it smells like.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_5	3.76	I guess he felt bad because I saw him and decided to share.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_5	0.00	I never touched the stuff, I don't even know what it smells like.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_5	3.04	I guess he felt bad because I saw him and decided to share.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_5	0.00	I never touched the stuff. I don't even know what it smells like.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_5	4.32	I guess he felt bad because I saw him and he decided to share.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_6	0.00	Are you out of your freaking mind? That shit'll kill ya.
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_6	3.20	You take a sniff of that, you might as well put a bullet through your head.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_6	0.00	Are you out of your freaking mind? That shit'll kill ya.
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_6	3.36	You take a sniff of that, you might as well put a bullet through your head.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_6	0.00	Are you out of your freaking mind? That shit'll kill ya.
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_6	3.04	You take a sniff of that, you might as well put a bullet through your head.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_6	0.00	Are you out of your freaking mind? That shit'll kill ya.
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_6	4.80	You take a sniff of that, you might as well put a bullet through your head.
+enemy/VO_Terro01_EngSpk_Casino02_006	0.00	What he said was that the cops, federales and military are going to be fighting for control.
+enemy/VO_Terro01_EngSpk_Casino02_006	5.76	The cops can't control what's happening, so they'll use the federales.
+enemy/VO_Terro01_EngSpk_Casino02_006	10.08	The federales don't want the military involved, but they can't control us either.
+enemy/VO_Terro02_EngSpk_Casino02_006	0.00	What he said was that the cops, federales and military are going to be fighting for control.
+enemy/VO_Terro02_EngSpk_Casino02_006	5.84	The cops can't control what's happening, so they'll use the federales.
+enemy/VO_Terro02_EngSpk_Casino02_006	9.92	The federales don't want the military involved, but they can't control us either.
+enemy/VO_Terro03_EngSpk_Casino02_006	0.00	What he said was that the cops, federales and military are going to be fighting for control.
+enemy/VO_Terro03_EngSpk_Casino02_006	4.48	The cops can't control what's happening, so they'll use the federales.
+enemy/VO_Terro03_EngSpk_Casino02_006	7.68	The federales don't want the military involved, but they can't control us either.
+enemy/VO_Terro04_EngSpk_Casino02_006	0.00	What he said was that the cops, federales and military are going to be fighting for control.
+enemy/VO_Terro04_EngSpk_Casino02_006	4.48	The cops can't control what's happening, so they'll use the federales.
+enemy/VO_Terro04_EngSpk_Casino02_006	8.08	The federales don't want the military involved, but they can't control us either.
+enemy/VO_Terro01_EngSpk_Casino04_011	0.00	Enough. I'm sorry you no longer believe in the cause, but I won't let you insult it.
+enemy/VO_Terro01_EngSpk_Casino04_011	4.56	Say one more word and I'll shoot you myself.
+enemy/VO_Terro02_EngSpk_Casino04_011	0.00	Enough. I'm sorry you no longer believe in the cause, but I won't let you insult it.
+enemy/VO_Terro02_EngSpk_Casino04_011	5.52	Say one more word and I'll shoot you myself.
+enemy/VO_Terro03_EngSpk_Casino04_011	0.00	Enough. I'm sorry you no longer believe in the cause, but I won't let you insult it.
+enemy/VO_Terro03_EngSpk_Casino04_011	4.72	Say one more word and I'll shoot you myself.
+enemy/VO_Terro04_EngSpk_Casino04_011	0.00	Enough. I'm sorry you no longer believe in the cause, but I won't let you insult it.
+enemy/VO_Terro04_EngSpk_Casino04_011	4.56	Say one more word and I'll shoot you myself.

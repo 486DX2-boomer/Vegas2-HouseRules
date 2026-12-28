@@ -1102,24 +1102,24 @@ squad/VO_Gabriel_Ambush_1_Filtered_p0	squad/VO_Gabriel_Ambush_1_Filtered_p0	appr
 squad/VO_Gabriel_Ambush_1_Filtered_p1	squad/VO_Gabriel_Ambush_1_Filtered_p0	approved	Gabriel	Ambush!	
 squad/VO_Gabriel_Ambush_2_Filtered_p0	squad/VO_Gabriel_Ambush_2_Filtered_p0	approved	Gabriel	Shit, ambush!	
 squad/VO_Gabriel_Ambush_2_Filtered_p1	squad/VO_Gabriel_Ambush_2_Filtered_p0	approved	Gabriel	Shit, ambush!	
-squad/VO_Gabriel_Blinded_1_Filtered	squad/VO_Gabriel_Blinded_1_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Blinded_2_Filtered	squad/VO_Gabriel_Blinded_2_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Blinded_3_Filtered	squad/VO_Gabriel_Blinded_3_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Blinded_1	squad/VO_Gabriel_Blinded_1	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_1_Filtered	squad/VO_Gabriel_Blinded_1_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Blinded_2	squad/VO_Gabriel_Blinded_2	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_2_Filtered	squad/VO_Gabriel_Blinded_2_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Blinded_3	squad/VO_Gabriel_Blinded_3	wordless	Gabriel		
-squad/VO_Gabriel_Burn_1_Filtered	squad/VO_Gabriel_Burn_1_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Burn_2_Filtered	squad/VO_Gabriel_Burn_2_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Burn_3_Filtered	squad/VO_Gabriel_Burn_3_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_3_Filtered	squad/VO_Gabriel_Blinded_3_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Burn_1	squad/VO_Gabriel_Burn_1	wordless	Gabriel		
+squad/VO_Gabriel_Burn_1_Filtered	squad/VO_Gabriel_Burn_1_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Burn_2	squad/VO_Gabriel_Burn_2	wordless	Gabriel		
+squad/VO_Gabriel_Burn_2_Filtered	squad/VO_Gabriel_Burn_2_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Burn_3	squad/VO_Gabriel_Burn_3	wordless	Gabriel		
-squad/VO_Gabriel_CaughtInExplosion_1_Filtered	squad/VO_Gabriel_CaughtInExplosion_1_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_CaughtInExplosion_2_Filtered	squad/VO_Gabriel_CaughtInExplosion_2_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_CaughtInExplosion_3_Filtered	squad/VO_Gabriel_CaughtInExplosion_3_Filtered	wordless	Gabriel		
+squad/VO_Gabriel_Burn_3_Filtered	squad/VO_Gabriel_Burn_3_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_CaughtInExplosion_1	squad/VO_Gabriel_CaughtInExplosion_1	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_1_Filtered	squad/VO_Gabriel_CaughtInExplosion_1_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_CaughtInExplosion_2	squad/VO_Gabriel_CaughtInExplosion_2	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_2_Filtered	squad/VO_Gabriel_CaughtInExplosion_2_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_CaughtInExplosion_3	squad/VO_Gabriel_CaughtInExplosion_3	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_3_Filtered	squad/VO_Gabriel_CaughtInExplosion_3_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_ChopperFastRope_1_Filtered_p0	squad/VO_Gabriel_ChopperFastRope_1_Filtered_p0	approved	Gabriel	Forgot how to use the fast rope, huh?	Doesn't sound like Gabriel's voice actor (Elias Toufexis.) This is probably unused/placeholder
 squad/VO_Gabriel_ChopperFastRope_1_Filtered_p1	squad/VO_Gabriel_ChopperFastRope_1_Filtered_p0	approved	Gabriel	Forgot how to use the fast rope, huh?	Doesn't sound like Gabriel's voice actor (Elias Toufexis.) This is probably unused/placeholder
 squad/VO_Gabriel_ChopperFastRope_2_Filtered_p0	squad/VO_Gabriel_ChopperFastRope_2_Filtered_p0	approved	Gabriel	You fast-roping down, or not?	
@@ -1170,16 +1170,16 @@ squad/VO_Gabriel_DoorSmokeClear_2_Filtered_p0	squad/VO_Gabriel_DoorSmokeClear_2_
 squad/VO_Gabriel_DoorSmokeClear_2_Filtered_p1	squad/VO_Gabriel_DoorSmokeClear_2_Filtered_p0	approved	Gabriel	Smoke and clear. On it.	
 squad/VO_Gabriel_DoorStack_1_Filtered_p0	squad/VO_Gabriel_DoorStack_1_Filtered_p0	approved	Gabriel	Stacking.	
 squad/VO_Gabriel_DoorStack_1_Filtered_p1	squad/VO_Gabriel_DoorStack_1_Filtered_p0	approved	Gabriel	Stacking.	
-squad/VO_Gabriel_Dying_6_Filtered	squad/VO_Gabriel_Dying_6_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Dying_7_Filtered	squad/VO_Gabriel_Dying_7_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Dying_8_Filtered	squad/VO_Gabriel_Dying_8_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Dying_9_Filtered	squad/VO_Gabriel_Dying_9_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Dying_10_Filtered	squad/VO_Gabriel_Dying_10_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Dying_6	squad/VO_Gabriel_Dying_6	wordless	Gabriel		
+squad/VO_Gabriel_Dying_6_Filtered	squad/VO_Gabriel_Dying_6_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Dying_7	squad/VO_Gabriel_Dying_7	wordless	Gabriel		
+squad/VO_Gabriel_Dying_7_Filtered	squad/VO_Gabriel_Dying_7_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Dying_8	squad/VO_Gabriel_Dying_8	wordless	Gabriel		
+squad/VO_Gabriel_Dying_8_Filtered	squad/VO_Gabriel_Dying_8_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Dying_9	squad/VO_Gabriel_Dying_9	wordless	Gabriel		
+squad/VO_Gabriel_Dying_9_Filtered	squad/VO_Gabriel_Dying_9_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Dying_10	squad/VO_Gabriel_Dying_10	wordless	Gabriel		
+squad/VO_Gabriel_Dying_10_Filtered	squad/VO_Gabriel_Dying_10_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_EnemyFlanked_1_Filtered_p0	squad/VO_Gabriel_EnemyFlanked_1_Filtered_p0	approved	Gabriel	They're flanking us!	
 squad/VO_Gabriel_EnemyFlanked_1_Filtered_p1	squad/VO_Gabriel_EnemyFlanked_1_Filtered_p0	approved	Gabriel	They're flanking us!	
 squad/VO_Gabriel_EnemyFlanked_2_Filtered_p0	squad/VO_Gabriel_EnemyFlanked_2_Filtered_p0	approved	Gabriel	We're being flanked!	
@@ -1206,12 +1206,12 @@ squad/VO_Gabriel_FriendlyKill_1_Filtered_p0	squad/VO_Gabriel_FriendlyKill_1_Filt
 squad/VO_Gabriel_FriendlyKill_1_Filtered_p1	squad/VO_Gabriel_FriendlyKill_1_Filtered_p0	approved	Gabriel	Jesus, he's dead.	
 squad/VO_Gabriel_FriendlyKill_2_Filtered_p0	squad/VO_Gabriel_FriendlyKill_2_Filtered_p0	approved	Gabriel	You murdered him.	
 squad/VO_Gabriel_FriendlyKill_2_Filtered_p1	squad/VO_Gabriel_FriendlyKill_2_Filtered_p0	approved	Gabriel	You murdered him.	
-squad/VO_Gabriel_GasChoking_4_Filtered	squad/VO_Gabriel_GasChoking_4_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_GasChoking_5_Filtered	squad/VO_Gabriel_GasChoking_5_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_GasChoking_6_Filtered	squad/VO_Gabriel_GasChoking_6_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_GasChoking_4	squad/VO_Gabriel_GasChoking_4	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_4_Filtered	squad/VO_Gabriel_GasChoking_4_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_GasChoking_5	squad/VO_Gabriel_GasChoking_5	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_5_Filtered	squad/VO_Gabriel_GasChoking_5_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_GasChoking_6	squad/VO_Gabriel_GasChoking_6	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_6_Filtered	squad/VO_Gabriel_GasChoking_6_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_GasOrder_1_Filtered_p0	squad/VO_Gabriel_GasOrder_1_Filtered_p0	approved	Gabriel	Gas out.	Gas grenade? probably a cut feature
 squad/VO_Gabriel_GasOrder_1_Filtered_p1	squad/VO_Gabriel_GasOrder_1_Filtered_p0	approved	Gabriel	Gas out.	Gas grenade? probably a cut feature
 squad/VO_Gabriel_GenAffirmative_1_Filtered_p0	squad/VO_Gabriel_GenAffirmative_1_Filtered_p0	approved	Gabriel	Got it.	
@@ -1418,10 +1418,10 @@ squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	squad/VO_Gabriel_SpotTangoEngage
 squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p1	squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	approved	Gabriel	Contact Tango.	
 squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	approved	Gabriel	Engaging Tango.	
 squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p1	squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	approved	Gabriel	Engaging Tango.	
-squad/VO_Gabriel_Struggling_5_Filtered	squad/VO_Gabriel_Struggling_5_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Struggling_6_Filtered	squad/VO_Gabriel_Struggling_6_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Struggling_5	squad/VO_Gabriel_Struggling_5	wordless	Gabriel		
+squad/VO_Gabriel_Struggling_5_Filtered	squad/VO_Gabriel_Struggling_5_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Struggling_6	squad/VO_Gabriel_Struggling_6	wordless	Gabriel		
+squad/VO_Gabriel_Struggling_6_Filtered	squad/VO_Gabriel_Struggling_6_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_TakeCover_1_Filtered_p0	squad/VO_Gabriel_TakeCover_1_Filtered_p0	approved	Gabriel	Taking cover.	
 squad/VO_Gabriel_TakeCover_1_Filtered_p1	squad/VO_Gabriel_TakeCover_1_Filtered_p0	approved	Gabriel	Taking cover.	
 squad/VO_Gabriel_TakingFire_1_Filtered_p0	squad/VO_Gabriel_TakingFire_1_Filtered_p0	approved	Gabriel	Under fire.	
@@ -1476,36 +1476,36 @@ squad/VO_Gabriel_WindowClimbUp_1_Filtered_p0	squad/VO_Gabriel_WindowClimbUp_1_Fi
 squad/VO_Gabriel_WindowClimbUp_1_Filtered_p1	squad/VO_Gabriel_WindowClimbUp_1_Filtered_p0	approved	Gabriel	In position up top.	
 squad/VO_Gabriel_WindowUnder_1_Filtered_p0	squad/VO_Gabriel_WindowUnder_1_Filtered_p0	approved	Gabriel	I'm right under the window.	
 squad/VO_Gabriel_WindowUnder_1_Filtered_p1	squad/VO_Gabriel_WindowUnder_1_Filtered_p0	approved	Gabriel	I'm right under the window.	
-squad/VO_Gabriel_WoundedGunfire_1_Filtered	squad/VO_Gabriel_WoundedGunfire_1_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_WoundedGunfire_2_Filtered	squad/VO_Gabriel_WoundedGunfire_2_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_WoundedGunfire_3_Filtered	squad/VO_Gabriel_WoundedGunfire_3_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_WoundedGunfire_1	squad/VO_Gabriel_WoundedGunfire_1	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_1_Filtered	squad/VO_Gabriel_WoundedGunfire_1_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_WoundedGunfire_2	squad/VO_Gabriel_WoundedGunfire_2	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_2_Filtered	squad/VO_Gabriel_WoundedGunfire_2_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_WoundedGunfire_3	squad/VO_Gabriel_WoundedGunfire_3	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_3_Filtered	squad/VO_Gabriel_WoundedGunfire_3_Filtered	wordless	Gabriel		
 squad/VO_Jung_Advance_1_Filtered_p0	squad/VO_Jung_Advance_1_Filtered_p0	approved	Jung	Moving.	
 squad/VO_Jung_Advance_1_Filtered_p1	squad/VO_Jung_Advance_1_Filtered_p0	approved	Jung	Moving.	
 squad/VO_Jung_Ambush_1_Filtered_p0	squad/VO_Jung_Ambush_1_Filtered_p0	approved	Jung	It's an ambush!	
 squad/VO_Jung_Ambush_1_Filtered_p1	squad/VO_Jung_Ambush_1_Filtered_p0	approved	Jung	It's an ambush!	
 squad/VO_Jung_Ambush_2_Filtered_p0	squad/VO_Jung_Ambush_2_Filtered_p0	approved	Jung	Ambush!	
 squad/VO_Jung_Ambush_2_Filtered_p1	squad/VO_Jung_Ambush_2_Filtered_p0	approved	Jung	Ambush!	
-squad/VO_Jung_Blinded_1_Filtered	squad/VO_Jung_Blinded_1_Filtered	wordless	Jung		
-squad/VO_Jung_Blinded_2_Filtered	squad/VO_Jung_Blinded_2_Filtered	wordless	Jung		
-squad/VO_Jung_Blinded_3_Filtered	squad/VO_Jung_Blinded_3_Filtered	wordless	Jung		
 squad/VO_Jung_Blinded_1	squad/VO_Jung_Blinded_1	wordless	Jung		
+squad/VO_Jung_Blinded_1_Filtered	squad/VO_Jung_Blinded_1_Filtered	wordless	Jung		
 squad/VO_Jung_Blinded_2	squad/VO_Jung_Blinded_2	wordless	Jung		
+squad/VO_Jung_Blinded_2_Filtered	squad/VO_Jung_Blinded_2_Filtered	wordless	Jung		
 squad/VO_Jung_Blinded_3	squad/VO_Jung_Blinded_3	wordless	Jung		
-squad/VO_Jung_Burn_1_Filtered	squad/VO_Jung_Burn_1_Filtered	wordless	Jung		
-squad/VO_Jung_Burn_2_Filtered	squad/VO_Jung_Burn_2_Filtered	wordless	Jung		
-squad/VO_Jung_Burn_3_Filtered	squad/VO_Jung_Burn_3_Filtered	wordless	Jung		
+squad/VO_Jung_Blinded_3_Filtered	squad/VO_Jung_Blinded_3_Filtered	wordless	Jung		
 squad/VO_Jung_Burn_1	squad/VO_Jung_Burn_1	wordless	Jung		
+squad/VO_Jung_Burn_1_Filtered	squad/VO_Jung_Burn_1_Filtered	wordless	Jung		
 squad/VO_Jung_Burn_2	squad/VO_Jung_Burn_2	wordless	Jung		
+squad/VO_Jung_Burn_2_Filtered	squad/VO_Jung_Burn_2_Filtered	wordless	Jung		
 squad/VO_Jung_Burn_3	squad/VO_Jung_Burn_3	wordless	Jung		
-squad/VO_Jung_CaughtInExplosion_1_Filtered	squad/VO_Jung_CaughtInExplosion_1_Filtered	wordless	Jung		
-squad/VO_Jung_CaughtInExplosion_2_Filtered	squad/VO_Jung_CaughtInExplosion_2_Filtered	wordless	Jung		
-squad/VO_Jung_CaughtInExplosion_3_Filtered	squad/VO_Jung_CaughtInExplosion_3_Filtered	wordless	Jung		
+squad/VO_Jung_Burn_3_Filtered	squad/VO_Jung_Burn_3_Filtered	wordless	Jung		
 squad/VO_Jung_CaughtInExplosion_1	squad/VO_Jung_CaughtInExplosion_1	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_1_Filtered	squad/VO_Jung_CaughtInExplosion_1_Filtered	wordless	Jung		
 squad/VO_Jung_CaughtInExplosion_2	squad/VO_Jung_CaughtInExplosion_2	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_2_Filtered	squad/VO_Jung_CaughtInExplosion_2_Filtered	wordless	Jung		
 squad/VO_Jung_CaughtInExplosion_3	squad/VO_Jung_CaughtInExplosion_3	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_3_Filtered	squad/VO_Jung_CaughtInExplosion_3_Filtered	wordless	Jung		
 squad/VO_Jung_ChopperFastRope_1_Filtered_p0	squad/VO_Jung_ChopperFastRope_1_Filtered_p0	approved	Jung	This is it, Bishop. Back in action.	Doesn't sound like Jung, may be placeholder
 squad/VO_Jung_ChopperFastRope_2_Filtered_p0	squad/VO_Jung_ChopperFastRope_2_Filtered_p0	approved	Jung	Right behind you, Bishop!	
 squad/VO_Jung_ChopperFastRope_3_Filtered_p0	squad/VO_Jung_ChopperFastRope_3_Filtered_p0	approved	Jung	Down the rope, Bishop. We're waiting.	
@@ -1546,16 +1546,16 @@ squad/VO_Jung_DoorSmokeClear_1_Filtered_p0	squad/VO_Jung_DoorSmokeClear_1_Filter
 squad/VO_Jung_DoorSmokeClear_1_Filtered_p1	squad/VO_Jung_DoorSmokeClear_1_Filtered_p0	approved	Jung	Smoke and clear. Understood.	
 squad/VO_Jung_DoorStack_1_Filtered_p0	squad/VO_Jung_DoorStack_1_Filtered_p0	approved	Jung	Stacking.	
 squad/VO_Jung_DoorStack_1_Filtered_p1	squad/VO_Jung_DoorStack_1_Filtered_p0	approved	Jung	Stacking.	
-squad/VO_Jung_Dying_6_Filtered	squad/VO_Jung_Dying_6_Filtered	wordless	Jung		
-squad/VO_Jung_Dying_7_Filtered	squad/VO_Jung_Dying_7_Filtered	wordless	Jung		
-squad/VO_Jung_Dying_8_Filtered	squad/VO_Jung_Dying_8_Filtered	wordless	Jung		
-squad/VO_Jung_Dying_9_Filtered	squad/VO_Jung_Dying_9_Filtered	wordless	Jung		
-squad/VO_Jung_Dying_10_Filtered	squad/VO_Jung_Dying_10_Filtered	wordless	Jung		
 squad/VO_Jung_Dying_6	squad/VO_Jung_Dying_6	wordless	Jung		
+squad/VO_Jung_Dying_6_Filtered	squad/VO_Jung_Dying_6_Filtered	wordless	Jung		
 squad/VO_Jung_Dying_7	squad/VO_Jung_Dying_7	wordless	Jung		
+squad/VO_Jung_Dying_7_Filtered	squad/VO_Jung_Dying_7_Filtered	wordless	Jung		
 squad/VO_Jung_Dying_8	squad/VO_Jung_Dying_8	wordless	Jung		
+squad/VO_Jung_Dying_8_Filtered	squad/VO_Jung_Dying_8_Filtered	wordless	Jung		
 squad/VO_Jung_Dying_9	squad/VO_Jung_Dying_9	wordless	Jung		
+squad/VO_Jung_Dying_9_Filtered	squad/VO_Jung_Dying_9_Filtered	wordless	Jung		
 squad/VO_Jung_Dying_10	squad/VO_Jung_Dying_10	wordless	Jung		
+squad/VO_Jung_Dying_10_Filtered	squad/VO_Jung_Dying_10_Filtered	wordless	Jung		
 squad/VO_Jung_EnemyFlanked_1_Filtered_p0	squad/VO_Jung_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us!	
 squad/VO_Jung_EnemyFlanked_1_Filtered_p1	squad/VO_Jung_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us!	
 squad/VO_Jung_EnemyFlanked_2_Filtered_p0	squad/VO_Jung_EnemyFlanked_2_Filtered_p0	approved	Jung	We're being flanked.	
@@ -1594,24 +1594,24 @@ squad/VO_Jung_G_Ambush_1_Filtered_p0	squad/VO_Jung_G_Ambush_1_Filtered_p0	approv
 squad/VO_Jung_G_Ambush_1_Filtered_p1	squad/VO_Jung_G_Ambush_1_Filtered_p0	approved	Jung	It's an ambush!	
 squad/VO_Jung_G_Ambush_2_Filtered_p0	squad/VO_Jung_G_Ambush_2_Filtered_p0	approved	Jung	Ambush!	
 squad/VO_Jung_G_Ambush_2_Filtered_p1	squad/VO_Jung_G_Ambush_2_Filtered_p0	approved	Jung	Ambush!	
-squad/VO_Jung_G_Blinded_1_Filtered	squad/VO_Jung_G_Blinded_1_Filtered	wordless	Jung		
-squad/VO_Jung_G_Blinded_2_Filtered	squad/VO_Jung_G_Blinded_2_Filtered	wordless	Jung		
-squad/VO_Jung_G_Blinded_3_Filtered	squad/VO_Jung_G_Blinded_3_Filtered	wordless	Jung		
 squad/VO_Jung_G_Blinded_1	squad/VO_Jung_G_Blinded_1	wordless	Jung		
+squad/VO_Jung_G_Blinded_1_Filtered	squad/VO_Jung_G_Blinded_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_Blinded_2	squad/VO_Jung_G_Blinded_2	wordless	Jung		
+squad/VO_Jung_G_Blinded_2_Filtered	squad/VO_Jung_G_Blinded_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_Blinded_3	squad/VO_Jung_G_Blinded_3	wordless	Jung		
-squad/VO_Jung_G_Burn_1_Filtered	squad/VO_Jung_G_Burn_1_Filtered	wordless	Jung		
-squad/VO_Jung_G_Burn_2_Filtered	squad/VO_Jung_G_Burn_2_Filtered	wordless	Jung		
-squad/VO_Jung_G_Burn_3_Filtered	squad/VO_Jung_G_Burn_3_Filtered	wordless	Jung		
+squad/VO_Jung_G_Blinded_3_Filtered	squad/VO_Jung_G_Blinded_3_Filtered	wordless	Jung		
 squad/VO_Jung_G_Burn_1	squad/VO_Jung_G_Burn_1	wordless	Jung		
+squad/VO_Jung_G_Burn_1_Filtered	squad/VO_Jung_G_Burn_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_Burn_2	squad/VO_Jung_G_Burn_2	wordless	Jung		
+squad/VO_Jung_G_Burn_2_Filtered	squad/VO_Jung_G_Burn_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_Burn_3	squad/VO_Jung_G_Burn_3	wordless	Jung		
-squad/VO_Jung_G_CaughtInExplosion_1_Filtered	squad/VO_Jung_G_CaughtInExplosion_1_Filtered	wordless	Jung		
-squad/VO_Jung_G_CaughtInExplosion_2_Filtered	squad/VO_Jung_G_CaughtInExplosion_2_Filtered	wordless	Jung		
-squad/VO_Jung_G_CaughtInExplosion_3_Filtered	squad/VO_Jung_G_CaughtInExplosion_3_Filtered	wordless	Jung		
+squad/VO_Jung_G_Burn_3_Filtered	squad/VO_Jung_G_Burn_3_Filtered	wordless	Jung		
 squad/VO_Jung_G_CaughtInExplosion_1	squad/VO_Jung_G_CaughtInExplosion_1	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_1_Filtered	squad/VO_Jung_G_CaughtInExplosion_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_CaughtInExplosion_2	squad/VO_Jung_G_CaughtInExplosion_2	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_2_Filtered	squad/VO_Jung_G_CaughtInExplosion_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_CaughtInExplosion_3	squad/VO_Jung_G_CaughtInExplosion_3	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_3_Filtered	squad/VO_Jung_G_CaughtInExplosion_3_Filtered	wordless	Jung		
 squad/VO_Jung_G_ChopperFastRope_1_Filtered_p0	squad/VO_Jung_G_ChopperFastRope_1_Filtered_p0	approved	Jung	This is it, Bishop. Back in action!	
 squad/VO_Jung_G_ChopperFastRope_2_Filtered_p0	squad/VO_Jung_G_ChopperFastRope_2_Filtered_p0	approved	Jung	Right behind you, Bishop.	
 squad/VO_Jung_G_ChopperFastRope_3_Filtered_p0	squad/VO_Jung_G_ChopperFastRope_3_Filtered_p0	approved	Jung	Down the rope, Bishop. We're waiting.	
@@ -1652,16 +1652,16 @@ squad/VO_Jung_G_DoorSmokeClear_1_Filtered_p0	squad/VO_Jung_G_DoorSmokeClear_1_Fi
 squad/VO_Jung_G_DoorSmokeClear_1_Filtered_p1	squad/VO_Jung_G_DoorSmokeClear_1_Filtered_p0	approved	Jung	Smoke and clear. Understood.	
 squad/VO_Jung_G_DoorStack_1_Filtered_p0	squad/VO_Jung_G_DoorStack_1_Filtered_p0	approved	Jung	Stacking.	
 squad/VO_Jung_G_DoorStack_1_Filtered_p1	squad/VO_Jung_G_DoorStack_1_Filtered_p0	approved	Jung	Stacking.	
-squad/VO_Jung_G_Dying_6_Filtered	squad/VO_Jung_G_Dying_6_Filtered	wordless	Jung		
-squad/VO_Jung_G_Dying_7_Filtered	squad/VO_Jung_G_Dying_7_Filtered	wordless	Jung		
-squad/VO_Jung_G_Dying_8_Filtered	squad/VO_Jung_G_Dying_8_Filtered	wordless	Jung		
-squad/VO_Jung_G_Dying_9_Filtered	squad/VO_Jung_G_Dying_9_Filtered	wordless	Jung		
-squad/VO_Jung_G_Dying_10_Filtered	squad/VO_Jung_G_Dying_10_Filtered	wordless	Jung		
 squad/VO_Jung_G_Dying_6	squad/VO_Jung_G_Dying_6	wordless	Jung		
+squad/VO_Jung_G_Dying_6_Filtered	squad/VO_Jung_G_Dying_6_Filtered	wordless	Jung		
 squad/VO_Jung_G_Dying_7	squad/VO_Jung_G_Dying_7	wordless	Jung		
+squad/VO_Jung_G_Dying_7_Filtered	squad/VO_Jung_G_Dying_7_Filtered	wordless	Jung		
 squad/VO_Jung_G_Dying_8	squad/VO_Jung_G_Dying_8	wordless	Jung		
+squad/VO_Jung_G_Dying_8_Filtered	squad/VO_Jung_G_Dying_8_Filtered	wordless	Jung		
 squad/VO_Jung_G_Dying_9	squad/VO_Jung_G_Dying_9	wordless	Jung		
+squad/VO_Jung_G_Dying_9_Filtered	squad/VO_Jung_G_Dying_9_Filtered	wordless	Jung		
 squad/VO_Jung_G_Dying_10	squad/VO_Jung_G_Dying_10	wordless	Jung		
+squad/VO_Jung_G_Dying_10_Filtered	squad/VO_Jung_G_Dying_10_Filtered	wordless	Jung		
 squad/VO_Jung_G_EnemyFlanked_1_Filtered_p0	squad/VO_Jung_G_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us.	
 squad/VO_Jung_G_EnemyFlanked_1_Filtered_p1	squad/VO_Jung_G_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us.	
 squad/VO_Jung_G_EnemyFlanked_2_Filtered_p0	squad/VO_Jung_G_EnemyFlanked_2_Filtered_p0	approved	Jung	We're being flanked.	
@@ -1696,12 +1696,12 @@ squad/VO_Jung_G_FriendlyKill_2_Filtered_p0	squad/VO_Jung_G_FriendlyKill_2_Filter
 squad/VO_Jung_G_FriendlyKill_2_Filtered_p1	squad/VO_Jung_G_FriendlyKill_2_Filtered_p0	approved	Jung	Stand down! Stand down!	
 squad/VO_Jung_G_GabrielKilled_1_Filtered_p0	squad/VO_Jung_G_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
 squad/VO_Jung_G_GabrielKilled_1_Filtered_p1	squad/VO_Jung_G_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
-squad/VO_Jung_G_GasChoking_1_Filtered	squad/VO_Jung_G_GasChoking_1_Filtered	wordless	Jung		
-squad/VO_Jung_G_GasChoking_2_Filtered	squad/VO_Jung_G_GasChoking_2_Filtered	wordless	Jung		
-squad/VO_Jung_G_GasChoking_3_Filtered	squad/VO_Jung_G_GasChoking_3_Filtered	wordless	Jung		
 squad/VO_Jung_G_GasChoking_1	squad/VO_Jung_G_GasChoking_1	wordless	Jung		
+squad/VO_Jung_G_GasChoking_1_Filtered	squad/VO_Jung_G_GasChoking_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_GasChoking_2	squad/VO_Jung_G_GasChoking_2	wordless	Jung		
+squad/VO_Jung_G_GasChoking_2_Filtered	squad/VO_Jung_G_GasChoking_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_GasChoking_3	squad/VO_Jung_G_GasChoking_3	wordless	Jung		
+squad/VO_Jung_G_GasChoking_3_Filtered	squad/VO_Jung_G_GasChoking_3_Filtered	wordless	Jung		
 squad/VO_Jung_G_GasOrder_1_Filtered_p0	squad/VO_Jung_G_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
 squad/VO_Jung_G_GasOrder_1_Filtered_p1	squad/VO_Jung_G_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
 squad/VO_Jung_G_GenAffirmative_1_Filtered_p0	squad/VO_Jung_G_GenAffirmative_1_Filtered_p0	approved	Jung	Copy that.	
@@ -1923,12 +1923,12 @@ squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p0	squad/VO_Jung_G_SpotTangoEngaged_
 squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p1	squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
 squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
 squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
-squad/VO_Jung_G_Struggling_1_Filtered	squad/VO_Jung_G_Struggling_1_Filtered	wordless	Jung		
-squad/VO_Jung_G_Struggling_2_Filtered	squad/VO_Jung_G_Struggling_2_Filtered	wordless	Jung		
-squad/VO_Jung_G_Struggling_3_Filtered	squad/VO_Jung_G_Struggling_3_Filtered	wordless	Jung		
 squad/VO_Jung_G_Struggling_1	squad/VO_Jung_G_Struggling_1	wordless	Jung		
+squad/VO_Jung_G_Struggling_1_Filtered	squad/VO_Jung_G_Struggling_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_Struggling_2	squad/VO_Jung_G_Struggling_2	wordless	Jung		
+squad/VO_Jung_G_Struggling_2_Filtered	squad/VO_Jung_G_Struggling_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_Struggling_3	squad/VO_Jung_G_Struggling_3	wordless	Jung		
+squad/VO_Jung_G_Struggling_3_Filtered	squad/VO_Jung_G_Struggling_3_Filtered	wordless	Jung		
 squad/VO_Jung_G_TakeCover_1_Filtered_p0	squad/VO_Jung_G_TakeCover_1_Filtered_p0	approved	Jung	Down. Down.	
 squad/VO_Jung_G_TakeCover_1_Filtered_p1	squad/VO_Jung_G_TakeCover_1_Filtered_p0	approved	Jung	Down. Down.	
 squad/VO_Jung_G_TakeCover_2_Filtered_p0	squad/VO_Jung_G_TakeCover_2_Filtered_p0	approved	Jung	Taking cover.	
@@ -1986,20 +1986,20 @@ squad/VO_Jung_G_WindowClimbUp_1_Filtered_p0	squad/VO_Jung_G_WindowClimbUp_1_Filt
 squad/VO_Jung_G_WindowClimbUp_1_Filtered_p1	squad/VO_Jung_G_WindowClimbUp_1_Filtered_p0	approved	Jung	I reached the top.	
 squad/VO_Jung_G_WindowUnder_1_Filtered_p0	squad/VO_Jung_G_WindowUnder_1_Filtered_p0	approved	Jung	I am in position under the window.	
 squad/VO_Jung_G_WindowUnder_1_Filtered_p1	squad/VO_Jung_G_WindowUnder_1_Filtered_p0	approved	Jung	I am in position under the window.	
-squad/VO_Jung_G_WoundedGunfire_1_Filtered	squad/VO_Jung_G_WoundedGunfire_1_Filtered	wordless	Jung		
-squad/VO_Jung_G_WoundedGunfire_2_Filtered	squad/VO_Jung_G_WoundedGunfire_2_Filtered	wordless	Jung		
-squad/VO_Jung_G_WoundedGunfire_3_Filtered	squad/VO_Jung_G_WoundedGunfire_3_Filtered	wordless	Jung		
 squad/VO_Jung_G_WoundedGunfire_1	squad/VO_Jung_G_WoundedGunfire_1	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_1_Filtered	squad/VO_Jung_G_WoundedGunfire_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_WoundedGunfire_2	squad/VO_Jung_G_WoundedGunfire_2	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_2_Filtered	squad/VO_Jung_G_WoundedGunfire_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_WoundedGunfire_3	squad/VO_Jung_G_WoundedGunfire_3	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_3_Filtered	squad/VO_Jung_G_WoundedGunfire_3_Filtered	wordless	Jung		
 squad/VO_Jung_GabrielKilled_1_Filtered_p0	squad/VO_Jung_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
 squad/VO_Jung_GabrielKilled_1_Filtered_p1	squad/VO_Jung_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
-squad/VO_Jung_GasChoking_1_Filtered	squad/VO_Jung_GasChoking_1_Filtered	wordless	Jung		
-squad/VO_Jung_GasChoking_2_Filtered	squad/VO_Jung_GasChoking_2_Filtered	wordless	Jung		
-squad/VO_Jung_GasChoking_3_Filtered	squad/VO_Jung_GasChoking_3_Filtered	wordless	Jung		
 squad/VO_Jung_GasChoking_1	squad/VO_Jung_GasChoking_1	wordless	Jung		
+squad/VO_Jung_GasChoking_1_Filtered	squad/VO_Jung_GasChoking_1_Filtered	wordless	Jung		
 squad/VO_Jung_GasChoking_2	squad/VO_Jung_GasChoking_2	wordless	Jung		
+squad/VO_Jung_GasChoking_2_Filtered	squad/VO_Jung_GasChoking_2_Filtered	wordless	Jung		
 squad/VO_Jung_GasChoking_3	squad/VO_Jung_GasChoking_3	wordless	Jung		
+squad/VO_Jung_GasChoking_3_Filtered	squad/VO_Jung_GasChoking_3_Filtered	wordless	Jung		
 squad/VO_Jung_GasOrder_1_Filtered_p0	squad/VO_Jung_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
 squad/VO_Jung_GasOrder_1_Filtered_p1	squad/VO_Jung_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
 squad/VO_Jung_GenAffirmative_1_Filtered_p0	squad/VO_Jung_GenAffirmative_1_Filtered_p0	approved	Jung	Copy that.	
@@ -2224,12 +2224,12 @@ squad/VO_Jung_SpotTangoEngaged_1_Filtered_p0	squad/VO_Jung_SpotTangoEngaged_1_Fi
 squad/VO_Jung_SpotTangoEngaged_1_Filtered_p1	squad/VO_Jung_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
 squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
 squad/VO_Jung_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
-squad/VO_Jung_Struggling_1_Filtered	squad/VO_Jung_Struggling_1_Filtered	wordless	Jung		
-squad/VO_Jung_Struggling_2_Filtered	squad/VO_Jung_Struggling_2_Filtered	wordless	Jung		
-squad/VO_Jung_Struggling_3_Filtered	squad/VO_Jung_Struggling_3_Filtered	wordless	Jung		
 squad/VO_Jung_Struggling_1	squad/VO_Jung_Struggling_1	wordless	Jung		
+squad/VO_Jung_Struggling_1_Filtered	squad/VO_Jung_Struggling_1_Filtered	wordless	Jung		
 squad/VO_Jung_Struggling_2	squad/VO_Jung_Struggling_2	wordless	Jung		
+squad/VO_Jung_Struggling_2_Filtered	squad/VO_Jung_Struggling_2_Filtered	wordless	Jung		
 squad/VO_Jung_Struggling_3	squad/VO_Jung_Struggling_3	wordless	Jung		
+squad/VO_Jung_Struggling_3_Filtered	squad/VO_Jung_Struggling_3_Filtered	wordless	Jung		
 squad/VO_Jung_TakeCover_1_Filtered_p0	squad/VO_Jung_TakeCover_1_Filtered_p0	approved	Jung	Down, down.	
 squad/VO_Jung_TakeCover_1_Filtered_p1	squad/VO_Jung_TakeCover_1_Filtered_p0	approved	Jung	Down, down.	
 squad/VO_Jung_TakeCover_2_Filtered_p0	squad/VO_Jung_TakeCover_2_Filtered_p0	approved	Jung	Taking cover.	
@@ -2287,12 +2287,12 @@ squad/VO_Jung_WindowClimbUp_1_Filtered_p0	squad/VO_Jung_WindowClimbUp_1_Filtered
 squad/VO_Jung_WindowClimbUp_1_Filtered_p1	squad/VO_Jung_WindowClimbUp_1_Filtered_p0	approved	Jung	I reached the top.	
 squad/VO_Jung_WindowUnder_1_Filtered_p0	squad/VO_Jung_WindowUnder_1_Filtered_p0	approved	Jung	I'm in position under the window.	
 squad/VO_Jung_WindowUnder_1_Filtered_p1	squad/VO_Jung_WindowUnder_1_Filtered_p0	approved	Jung	I'm in position under the window.	
-squad/VO_Jung_WoundedGunfire_1_Filtered	squad/VO_Jung_WoundedGunfire_1_Filtered	wordless	Jung		
-squad/VO_Jung_WoundedGunfire_2_Filtered	squad/VO_Jung_WoundedGunfire_2_Filtered	wordless	Jung		
-squad/VO_Jung_WoundedGunfire_3_Filtered	squad/VO_Jung_WoundedGunfire_3_Filtered	wordless	Jung		
 squad/VO_Jung_WoundedGunfire_1	squad/VO_Jung_WoundedGunfire_1	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_1_Filtered	squad/VO_Jung_WoundedGunfire_1_Filtered	wordless	Jung		
 squad/VO_Jung_WoundedGunfire_2	squad/VO_Jung_WoundedGunfire_2	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_2_Filtered	squad/VO_Jung_WoundedGunfire_2_Filtered	wordless	Jung		
 squad/VO_Jung_WoundedGunfire_3	squad/VO_Jung_WoundedGunfire_3	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_3_Filtered	squad/VO_Jung_WoundedGunfire_3_Filtered	wordless	Jung		
 squad/VO_Logan_014x_FX	squad/VO_Logan_014x_FX	approved	Logan	Inbound.	
 squad/VO_Logan_205_FX	squad/VO_Logan_205_FX	approved	Logan	Frag out.	
 squad/VO_Logan_254_FX	squad/VO_Logan_254_FX	approved	Logan	Show them how it's done.	
@@ -2322,42 +2322,42 @@ squad/VO_Logan_BishopShootsWall_1_Filtered_p0	squad/VO_Logan_BishopShootsWall_1_
 squad/VO_Logan_BishopShootsWall_1_Filtered_p1	squad/VO_Logan_BishopShootsWall_1_Filtered_p0	approved	Logan	What are you trying to hit?	
 squad/VO_Logan_BishopShootsWall_2_Filtered_p0	squad/VO_Logan_BishopShootsWall_2_Filtered_p0	approved	Logan	Did you kill it, sir?	
 squad/VO_Logan_BishopShootsWall_2_Filtered_p1	squad/VO_Logan_BishopShootsWall_2_Filtered_p0	approved	Logan	Did you kill it, sir?	
-squad/VO_Logan_Blinded_1_Filtered	squad/VO_Logan_Blinded_1_Filtered	wordless	Logan		
-squad/VO_Logan_Blinded_2_Filtered	squad/VO_Logan_Blinded_2_Filtered	wordless	Logan		
-squad/VO_Logan_Blinded_3_Filtered	squad/VO_Logan_Blinded_3_Filtered	wordless	Logan		
-squad/VO_Logan_Blinded_4_Filtered	squad/VO_Logan_Blinded_4_Filtered	wordless	Logan		
-squad/VO_Logan_Blinded_5_Filtered	squad/VO_Logan_Blinded_5_Filtered	wordless	Logan		
-squad/VO_Logan_Blinded_6_Filtered	squad/VO_Logan_Blinded_6_Filtered	wordless	Logan		
 squad/VO_Logan_Blinded_1	squad/VO_Logan_Blinded_1	wordless	Logan		
+squad/VO_Logan_Blinded_1_Filtered	squad/VO_Logan_Blinded_1_Filtered	wordless	Logan		
 squad/VO_Logan_Blinded_2	squad/VO_Logan_Blinded_2	wordless	Logan		
+squad/VO_Logan_Blinded_2_Filtered	squad/VO_Logan_Blinded_2_Filtered	wordless	Logan		
 squad/VO_Logan_Blinded_3	squad/VO_Logan_Blinded_3	wordless	Logan		
+squad/VO_Logan_Blinded_3_Filtered	squad/VO_Logan_Blinded_3_Filtered	wordless	Logan		
 squad/VO_Logan_Blinded_4	squad/VO_Logan_Blinded_4	wordless	Logan		
+squad/VO_Logan_Blinded_4_Filtered	squad/VO_Logan_Blinded_4_Filtered	wordless	Logan		
 squad/VO_Logan_Blinded_5	squad/VO_Logan_Blinded_5	wordless	Logan		
+squad/VO_Logan_Blinded_5_Filtered	squad/VO_Logan_Blinded_5_Filtered	wordless	Logan		
 squad/VO_Logan_Blinded_6	squad/VO_Logan_Blinded_6	wordless	Logan		
-squad/VO_Logan_Burn_1_Filtered	squad/VO_Logan_Burn_1_Filtered	wordless	Logan		
-squad/VO_Logan_Burn_2_Filtered	squad/VO_Logan_Burn_2_Filtered	wordless	Logan		
-squad/VO_Logan_Burn_3_Filtered	squad/VO_Logan_Burn_3_Filtered	wordless	Logan		
-squad/VO_Logan_Burn_4_Filtered	squad/VO_Logan_Burn_4_Filtered	wordless	Logan		
-squad/VO_Logan_Burn_5_Filtered	squad/VO_Logan_Burn_5_Filtered	wordless	Logan		
-squad/VO_Logan_Burn_6_Filtered	squad/VO_Logan_Burn_6_Filtered	wordless	Logan		
+squad/VO_Logan_Blinded_6_Filtered	squad/VO_Logan_Blinded_6_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_1	squad/VO_Logan_Burn_1	wordless	Logan		
+squad/VO_Logan_Burn_1_Filtered	squad/VO_Logan_Burn_1_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_2	squad/VO_Logan_Burn_2	wordless	Logan		
+squad/VO_Logan_Burn_2_Filtered	squad/VO_Logan_Burn_2_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_3	squad/VO_Logan_Burn_3	wordless	Logan		
+squad/VO_Logan_Burn_3_Filtered	squad/VO_Logan_Burn_3_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_4	squad/VO_Logan_Burn_4	wordless	Logan		
+squad/VO_Logan_Burn_4_Filtered	squad/VO_Logan_Burn_4_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_5	squad/VO_Logan_Burn_5	wordless	Logan		
+squad/VO_Logan_Burn_5_Filtered	squad/VO_Logan_Burn_5_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_6	squad/VO_Logan_Burn_6	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_1_Filtered	squad/VO_Logan_CaughtInExplosion_1_Filtered	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_2_Filtered	squad/VO_Logan_CaughtInExplosion_2_Filtered	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_3_Filtered	squad/VO_Logan_CaughtInExplosion_3_Filtered	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_4_Filtered	squad/VO_Logan_CaughtInExplosion_4_Filtered	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_5_Filtered	squad/VO_Logan_CaughtInExplosion_5_Filtered	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_6_Filtered	squad/VO_Logan_CaughtInExplosion_6_Filtered	wordless	Logan		
+squad/VO_Logan_Burn_6_Filtered	squad/VO_Logan_Burn_6_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_1	squad/VO_Logan_CaughtInExplosion_1	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_1_Filtered	squad/VO_Logan_CaughtInExplosion_1_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_2	squad/VO_Logan_CaughtInExplosion_2	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_2_Filtered	squad/VO_Logan_CaughtInExplosion_2_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_3	squad/VO_Logan_CaughtInExplosion_3	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_3_Filtered	squad/VO_Logan_CaughtInExplosion_3_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_4	squad/VO_Logan_CaughtInExplosion_4	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_4_Filtered	squad/VO_Logan_CaughtInExplosion_4_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_5	squad/VO_Logan_CaughtInExplosion_5	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_5_Filtered	squad/VO_Logan_CaughtInExplosion_5_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_6	squad/VO_Logan_CaughtInExplosion_6	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_6_Filtered	squad/VO_Logan_CaughtInExplosion_6_Filtered	wordless	Logan		
 squad/VO_Logan_ChopperFastRope_1_Filtered_p0	squad/VO_Logan_ChopperFastRope_1_Filtered_p0	approved	Logan	Waiting on you.	
 squad/VO_Logan_ChopperFastRope_1_Filtered_p1	squad/VO_Logan_ChopperFastRope_1_Filtered_p0	approved	Logan	Waiting on you.	
 squad/VO_Logan_ChopperFastRope_2_Filtered_p0	squad/VO_Logan_ChopperFastRope_2_Filtered_p0	approved	Logan	Are we just gonna sit here?	
@@ -2408,25 +2408,25 @@ squad/VO_Logan_DoorSmokeClear_2_Filtered_p0	squad/VO_Logan_DoorSmokeClear_2_Filt
 squad/VO_Logan_DoorSmokeClear_2_Filtered_p1	squad/VO_Logan_DoorSmokeClear_2_Filtered_p0	approved	Logan	Smoke and clear. On it.	
 squad/VO_Logan_DoorStack_1_Filtered_p0	squad/VO_Logan_DoorStack_1_Filtered_p0	approved	Logan	Stacking.	
 squad/VO_Logan_DoorStack_1_Filtered_p1	squad/VO_Logan_DoorStack_1_Filtered_p0	approved	Logan	Stacking.	
-squad/VO_Logan_Dying_2_Filtered	squad/VO_Logan_Dying_2_Filtered	wordless	Logan		
-squad/VO_Logan_Dying_3_Filtered	squad/VO_Logan_Dying_3_Filtered	wordless	Logan		
-squad/VO_Logan_Dying_4_Filtered	squad/VO_Logan_Dying_4_Filtered	wordless	Logan		
-squad/VO_Logan_Dying_5_Filtered	squad/VO_Logan_Dying_5_Filtered	wordless	Logan		
-squad/VO_Logan_Dying_6_Filtered	squad/VO_Logan_Dying_6_Filtered	wordless	Logan		
-squad/VO_Logan_Dying_7_Filtered	squad/VO_Logan_Dying_7_Filtered	wordless	Logan		
-squad/VO_Logan_Dying_8_Filtered	squad/VO_Logan_Dying_8_Filtered	wordless	Logan		
-squad/VO_Logan_Dying_9_Filtered	squad/VO_Logan_Dying_9_Filtered	wordless	Logan		
-squad/VO_Logan_Dying_10_Filtered	squad/VO_Logan_Dying_10_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_1	squad/VO_Logan_Dying_1	wordless	Logan		
 squad/VO_Logan_Dying_2	squad/VO_Logan_Dying_2	wordless	Logan		
+squad/VO_Logan_Dying_2_Filtered	squad/VO_Logan_Dying_2_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_3	squad/VO_Logan_Dying_3	wordless	Logan		
+squad/VO_Logan_Dying_3_Filtered	squad/VO_Logan_Dying_3_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_4	squad/VO_Logan_Dying_4	wordless	Logan		
+squad/VO_Logan_Dying_4_Filtered	squad/VO_Logan_Dying_4_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_5	squad/VO_Logan_Dying_5	wordless	Logan		
+squad/VO_Logan_Dying_5_Filtered	squad/VO_Logan_Dying_5_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_6	squad/VO_Logan_Dying_6	wordless	Logan		
+squad/VO_Logan_Dying_6_Filtered	squad/VO_Logan_Dying_6_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_7	squad/VO_Logan_Dying_7	wordless	Logan		
+squad/VO_Logan_Dying_7_Filtered	squad/VO_Logan_Dying_7_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_8	squad/VO_Logan_Dying_8	wordless	Logan		
+squad/VO_Logan_Dying_8_Filtered	squad/VO_Logan_Dying_8_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_9	squad/VO_Logan_Dying_9	wordless	Logan		
+squad/VO_Logan_Dying_9_Filtered	squad/VO_Logan_Dying_9_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_10	squad/VO_Logan_Dying_10	wordless	Logan		
+squad/VO_Logan_Dying_10_Filtered	squad/VO_Logan_Dying_10_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_Filtered	squad/VO_Logan_Dying_Filtered	wordless	Logan		
 squad/VO_Logan_EnemyFireBomb_1_Filtered_p0	squad/VO_Logan_EnemyFireBomb_1_Filtered_p0	approved	Logan	Firebomb!	
 squad/VO_Logan_EnemyFireBomb_1_Filtered_p1	squad/VO_Logan_EnemyFireBomb_1_Filtered_p0	approved	Logan	Firebomb!	
@@ -2457,18 +2457,18 @@ squad/VO_Logan_FriendlyKill_2_Filtered_p0	squad/VO_Logan_FriendlyKill_2_Filtered
 squad/VO_Logan_FriendlyKill_2_Filtered_p1	squad/VO_Logan_FriendlyKill_2_Filtered_p0	approved	Logan	Damn it, you killed him!	
 squad/VO_Logan_GabrielKilled_1_Filtered_p0	squad/VO_Logan_GabrielKilled_1_Filtered_p0	approved	Logan	Man down!	
 squad/VO_Logan_GabrielKilled_1_Filtered_p1	squad/VO_Logan_GabrielKilled_1_Filtered_p0	approved	Logan	Man down!	
-squad/VO_Logan_GasChocking_1_Filtered	squad/VO_Logan_GasChocking_1_Filtered	wordless	Logan		
-squad/VO_Logan_GasChocking_2_Filtered	squad/VO_Logan_GasChocking_2_Filtered	wordless	Logan		
-squad/VO_Logan_GasChocking_3_Filtered	squad/VO_Logan_GasChocking_3_Filtered	wordless	Logan		
-squad/VO_Logan_GasChocking_4_Filtered	squad/VO_Logan_GasChocking_4_Filtered	wordless	Logan		
-squad/VO_Logan_GasChocking_5_Filtered	squad/VO_Logan_GasChocking_5_Filtered	wordless	Logan		
-squad/VO_Logan_GasChocking_6_Filtered	squad/VO_Logan_GasChocking_6_Filtered	wordless	Logan		
 squad/VO_Logan_GasChocking_1	squad/VO_Logan_GasChocking_1	wordless	Logan		
+squad/VO_Logan_GasChocking_1_Filtered	squad/VO_Logan_GasChocking_1_Filtered	wordless	Logan		
 squad/VO_Logan_GasChocking_2	squad/VO_Logan_GasChocking_2	wordless	Logan		
+squad/VO_Logan_GasChocking_2_Filtered	squad/VO_Logan_GasChocking_2_Filtered	wordless	Logan		
 squad/VO_Logan_GasChocking_3	squad/VO_Logan_GasChocking_3	wordless	Logan		
+squad/VO_Logan_GasChocking_3_Filtered	squad/VO_Logan_GasChocking_3_Filtered	wordless	Logan		
 squad/VO_Logan_GasChocking_4	squad/VO_Logan_GasChocking_4	wordless	Logan		
+squad/VO_Logan_GasChocking_4_Filtered	squad/VO_Logan_GasChocking_4_Filtered	wordless	Logan		
 squad/VO_Logan_GasChocking_5	squad/VO_Logan_GasChocking_5	wordless	Logan		
+squad/VO_Logan_GasChocking_5_Filtered	squad/VO_Logan_GasChocking_5_Filtered	wordless	Logan		
 squad/VO_Logan_GasChocking_6	squad/VO_Logan_GasChocking_6	wordless	Logan		
+squad/VO_Logan_GasChocking_6_Filtered	squad/VO_Logan_GasChocking_6_Filtered	wordless	Logan		
 squad/VO_Logan_GasOrder_1_Filtered_p0	squad/VO_Logan_GasOrder_1_Filtered_p0	approved	Logan	Gas out.	
 squad/VO_Logan_GasOrder_1_Filtered_p1	squad/VO_Logan_GasOrder_1_Filtered_p0	approved	Logan	Gas out.	
 squad/VO_Logan_GenAffirmative_1_Filtered_p0	squad/VO_Logan_GenAffirmative_1_Filtered_p0	approved	Logan	Copy that.	
@@ -2724,18 +2724,18 @@ squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	squad/VO_Logan_SpotTangoEngaged_1_
 squad/VO_Logan_SpotTangoEngaged_1_Filtered_p1	squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	approved	Logan	Contact Tango!	
 squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	approved	Logan	Engaging Tango.	
 squad/VO_Logan_SpotTangoEngaged_2_Filtered_p1	squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	approved	Logan	Engaging Tango.	
-squad/VO_Logan_Struggling_1_Filtered	squad/VO_Logan_Struggling_1_Filtered	wordless	Logan		
-squad/VO_Logan_Struggling_2_Filtered	squad/VO_Logan_Struggling_2_Filtered	wordless	Logan		
-squad/VO_Logan_Struggling_3_Filtered	squad/VO_Logan_Struggling_3_Filtered	wordless	Logan		
-squad/VO_Logan_Struggling_4_Filtered	squad/VO_Logan_Struggling_4_Filtered	wordless	Logan		
-squad/VO_Logan_Struggling_5_Filtered	squad/VO_Logan_Struggling_5_Filtered	wordless	Logan		
-squad/VO_Logan_Struggling_6_Filtered	squad/VO_Logan_Struggling_6_Filtered	wordless	Logan		
 squad/VO_Logan_Struggling_1	squad/VO_Logan_Struggling_1	wordless	Logan		
+squad/VO_Logan_Struggling_1_Filtered	squad/VO_Logan_Struggling_1_Filtered	wordless	Logan		
 squad/VO_Logan_Struggling_2	squad/VO_Logan_Struggling_2	wordless	Logan		
+squad/VO_Logan_Struggling_2_Filtered	squad/VO_Logan_Struggling_2_Filtered	wordless	Logan		
 squad/VO_Logan_Struggling_3	squad/VO_Logan_Struggling_3	wordless	Logan		
+squad/VO_Logan_Struggling_3_Filtered	squad/VO_Logan_Struggling_3_Filtered	wordless	Logan		
 squad/VO_Logan_Struggling_4	squad/VO_Logan_Struggling_4	wordless	Logan		
+squad/VO_Logan_Struggling_4_Filtered	squad/VO_Logan_Struggling_4_Filtered	wordless	Logan		
 squad/VO_Logan_Struggling_5	squad/VO_Logan_Struggling_5	wordless	Logan		
+squad/VO_Logan_Struggling_5_Filtered	squad/VO_Logan_Struggling_5_Filtered	wordless	Logan		
 squad/VO_Logan_Struggling_6	squad/VO_Logan_Struggling_6	wordless	Logan		
+squad/VO_Logan_Struggling_6_Filtered	squad/VO_Logan_Struggling_6_Filtered	wordless	Logan		
 squad/VO_Logan_TakeCover_1_Filtered_p0	squad/VO_Logan_TakeCover_1_Filtered_p0	approved	Logan	Taking cover.	
 squad/VO_Logan_TakeCover_1_Filtered_p1	squad/VO_Logan_TakeCover_1_Filtered_p0	approved	Logan	Taking cover.	
 squad/VO_Logan_TakingFire_1_Filtered_p0	squad/VO_Logan_TakingFire_1_Filtered_p0	approved	Logan	Under fire!	
@@ -2794,42 +2794,42 @@ squad/VO_Logan_WindowClimbUp_1_Filtered_p0	squad/VO_Logan_WindowClimbUp_1_Filter
 squad/VO_Logan_WindowClimbUp_1_Filtered_p1	squad/VO_Logan_WindowClimbUp_1_Filtered_p0	approved	Logan	In position up top.	
 squad/VO_Logan_WindowUnder_1_Filtered_p0	squad/VO_Logan_WindowUnder_1_Filtered_p0	approved	Logan	I'm right under the window.	
 squad/VO_Logan_WindowUnder_1_Filtered_p1	squad/VO_Logan_WindowUnder_1_Filtered_p0	approved	Logan	I'm right under the window.	
-squad/VO_Logan_WoundedGunfire_1_Filtered	squad/VO_Logan_WoundedGunfire_1_Filtered	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_2_Filtered	squad/VO_Logan_WoundedGunfire_2_Filtered	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_3_Filtered	squad/VO_Logan_WoundedGunfire_3_Filtered	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_4_Filtered	squad/VO_Logan_WoundedGunfire_4_Filtered	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_5_Filtered	squad/VO_Logan_WoundedGunfire_5_Filtered	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_6_Filtered	squad/VO_Logan_WoundedGunfire_6_Filtered	wordless	Logan		
 squad/VO_Logan_WoundedGunfire_1	squad/VO_Logan_WoundedGunfire_1	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_1_Filtered	squad/VO_Logan_WoundedGunfire_1_Filtered	wordless	Logan		
 squad/VO_Logan_WoundedGunfire_2	squad/VO_Logan_WoundedGunfire_2	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_2_Filtered	squad/VO_Logan_WoundedGunfire_2_Filtered	wordless	Logan		
 squad/VO_Logan_WoundedGunfire_3	squad/VO_Logan_WoundedGunfire_3	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_3_Filtered	squad/VO_Logan_WoundedGunfire_3_Filtered	wordless	Logan		
 squad/VO_Logan_WoundedGunfire_4	squad/VO_Logan_WoundedGunfire_4	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_4_Filtered	squad/VO_Logan_WoundedGunfire_4_Filtered	wordless	Logan		
 squad/VO_Logan_WoundedGunfire_5	squad/VO_Logan_WoundedGunfire_5	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_5_Filtered	squad/VO_Logan_WoundedGunfire_5_Filtered	wordless	Logan		
 squad/VO_Logan_WoundedGunfire_6	squad/VO_Logan_WoundedGunfire_6	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_6_Filtered	squad/VO_Logan_WoundedGunfire_6_Filtered	wordless	Logan		
 squad/VO_Michael_Advance_1_Filtered_p0	squad/VO_Michael_Advance_1_Filtered_p0	approved	Michael	Advancing.	
 squad/VO_Michael_Advance_1_Filtered_p1	squad/VO_Michael_Advance_1_Filtered_p0	approved	Michael	Advancing.	
 squad/VO_Michael_Ambush_1_Filtered_p0	squad/VO_Michael_Ambush_1_Filtered_p0	approved	Michael	Hell, they're on us!	
 squad/VO_Michael_Ambush_1_Filtered_p1	squad/VO_Michael_Ambush_1_Filtered_p0	approved	Michael	Hell, they're on us!	
 squad/VO_Michael_Ambush_2_Filtered_p0	squad/VO_Michael_Ambush_2_Filtered_p0	approved	Michael	Ambush!	
 squad/VO_Michael_Ambush_2_Filtered_p1	squad/VO_Michael_Ambush_2_Filtered_p0	approved	Michael	Ambush!	
-squad/VO_Michael_Blinded_23_Filtered	squad/VO_Michael_Blinded_23_Filtered	wordless	Michael		
-squad/VO_Michael_Blinded_24_Filtered	squad/VO_Michael_Blinded_24_Filtered	wordless	Michael		
-squad/VO_Michael_Blinded_27_Filtered	squad/VO_Michael_Blinded_27_Filtered	wordless	Michael		
 squad/VO_Michael_Blinded_23	squad/VO_Michael_Blinded_23	wordless	Michael		
+squad/VO_Michael_Blinded_23_Filtered	squad/VO_Michael_Blinded_23_Filtered	wordless	Michael		
 squad/VO_Michael_Blinded_24	squad/VO_Michael_Blinded_24	wordless	Michael		
+squad/VO_Michael_Blinded_24_Filtered	squad/VO_Michael_Blinded_24_Filtered	wordless	Michael		
 squad/VO_Michael_Blinded_27	squad/VO_Michael_Blinded_27	wordless	Michael		
-squad/VO_Michael_Burn_17_Filtered	squad/VO_Michael_Burn_17_Filtered	wordless	Michael		
-squad/VO_Michael_Burn_18_Filtered	squad/VO_Michael_Burn_18_Filtered	wordless	Michael		
-squad/VO_Michael_Burn_19_Filtered	squad/VO_Michael_Burn_19_Filtered	wordless	Michael		
+squad/VO_Michael_Blinded_27_Filtered	squad/VO_Michael_Blinded_27_Filtered	wordless	Michael		
 squad/VO_Michael_Burn_17	squad/VO_Michael_Burn_17	wordless	Michael		
+squad/VO_Michael_Burn_17_Filtered	squad/VO_Michael_Burn_17_Filtered	wordless	Michael		
 squad/VO_Michael_Burn_18	squad/VO_Michael_Burn_18	wordless	Michael		
+squad/VO_Michael_Burn_18_Filtered	squad/VO_Michael_Burn_18_Filtered	wordless	Michael		
 squad/VO_Michael_Burn_19	squad/VO_Michael_Burn_19	wordless	Michael		
-squad/VO_Michael_CaughtInExplosion_29_Filtered	squad/VO_Michael_CaughtInExplosion_29_Filtered	wordless	Michael		
-squad/VO_Michael_CaughtInExplosion_30_Filtered	squad/VO_Michael_CaughtInExplosion_30_Filtered	wordless	Michael		
-squad/VO_Michael_CaughtInExplosion_31_Filtered	squad/VO_Michael_CaughtInExplosion_31_Filtered	wordless	Michael		
+squad/VO_Michael_Burn_19_Filtered	squad/VO_Michael_Burn_19_Filtered	wordless	Michael		
 squad/VO_Michael_CaughtInExplosion_29	squad/VO_Michael_CaughtInExplosion_29	wordless	Michael		
+squad/VO_Michael_CaughtInExplosion_29_Filtered	squad/VO_Michael_CaughtInExplosion_29_Filtered	wordless	Michael		
 squad/VO_Michael_CaughtInExplosion_30	squad/VO_Michael_CaughtInExplosion_30	wordless	Michael		
+squad/VO_Michael_CaughtInExplosion_30_Filtered	squad/VO_Michael_CaughtInExplosion_30_Filtered	wordless	Michael		
 squad/VO_Michael_CaughtInExplosion_31	squad/VO_Michael_CaughtInExplosion_31	wordless	Michael		
+squad/VO_Michael_CaughtInExplosion_31_Filtered	squad/VO_Michael_CaughtInExplosion_31_Filtered	wordless	Michael		
 squad/VO_Michael_ChopperFastRope_1_Filtered_p0	squad/VO_Michael_ChopperFastRope_1_Filtered_p0	approved	Michael	Just like old times, huh?	
 squad/VO_Michael_ChopperFastRope_2_Filtered_p0	squad/VO_Michael_ChopperFastRope_2_Filtered_p0	approved	Michael	Zip zip, down the rope, boss.	
 squad/VO_Michael_ChopperFastRope_3_Filtered_p0	squad/VO_Michael_ChopperFastRope_3_Filtered_p0	approved	Michael	Last one down gets to defuse whatever bomb we encounter.	
@@ -2923,24 +2923,24 @@ squad/VO_Michael_G_Ambush_1_Filtered_p0	squad/VO_Michael_G_Ambush_1_Filtered_p0	
 squad/VO_Michael_G_Ambush_1_Filtered_p1	squad/VO_Michael_G_Ambush_1_Filtered_p0	approved	Michael	Hell, they're on us!	
 squad/VO_Michael_G_Ambush_2_Filtered_p0	squad/VO_Michael_G_Ambush_2_Filtered_p0	approved	Michael	Ambush!	
 squad/VO_Michael_G_Ambush_2_Filtered_p1	squad/VO_Michael_G_Ambush_2_Filtered_p0	approved	Michael	Ambush!	
-squad/VO_Michael_G_Blinded_23_Filtered	squad/VO_Michael_G_Blinded_23_Filtered	approved	Michael	I can't see!	
-squad/VO_Michael_G_Blinded_24_Filtered	squad/VO_Michael_G_Blinded_24_Filtered	wordless	Michael		
-squad/VO_Michael_G_Blinded_27_Filtered	squad/VO_Michael_G_Blinded_27_Filtered	wordless	Michael		
 squad/VO_Michael_G_Blinded_23	squad/VO_Michael_G_Blinded_23	wordless	Michael		
+squad/VO_Michael_G_Blinded_23_Filtered	squad/VO_Michael_G_Blinded_23_Filtered	approved	Michael	I can't see!	
 squad/VO_Michael_G_Blinded_24	squad/VO_Michael_G_Blinded_24	wordless	Michael		
+squad/VO_Michael_G_Blinded_24_Filtered	squad/VO_Michael_G_Blinded_24_Filtered	wordless	Michael		
 squad/VO_Michael_G_Blinded_27	squad/VO_Michael_G_Blinded_27	wordless	Michael		
-squad/VO_Michael_G_Burn_17_Filtered	squad/VO_Michael_G_Burn_17_Filtered	wordless	Michael		
-squad/VO_Michael_G_Burn_18_Filtered	squad/VO_Michael_G_Burn_18_Filtered	wordless	Michael		
-squad/VO_Michael_G_Burn_19_Filtered	squad/VO_Michael_G_Burn_19_Filtered	wordless	Michael		
+squad/VO_Michael_G_Blinded_27_Filtered	squad/VO_Michael_G_Blinded_27_Filtered	wordless	Michael		
 squad/VO_Michael_G_Burn_17	squad/VO_Michael_G_Burn_17	wordless	Michael		
+squad/VO_Michael_G_Burn_17_Filtered	squad/VO_Michael_G_Burn_17_Filtered	wordless	Michael		
 squad/VO_Michael_G_Burn_18	squad/VO_Michael_G_Burn_18	wordless	Michael		
+squad/VO_Michael_G_Burn_18_Filtered	squad/VO_Michael_G_Burn_18_Filtered	wordless	Michael		
 squad/VO_Michael_G_Burn_19	squad/VO_Michael_G_Burn_19	wordless	Michael		
-squad/VO_Michael_G_CaughtInExplosion_29_Filtered	squad/VO_Michael_G_CaughtInExplosion_29_Filtered	wordless	Michael		
-squad/VO_Michael_G_CaughtInExplosion_30_Filtered	squad/VO_Michael_G_CaughtInExplosion_30_Filtered	wordless	Michael		
-squad/VO_Michael_G_CaughtInExplosion_31_Filtered	squad/VO_Michael_G_CaughtInExplosion_31_Filtered	wordless	Michael		
+squad/VO_Michael_G_Burn_19_Filtered	squad/VO_Michael_G_Burn_19_Filtered	wordless	Michael		
 squad/VO_Michael_G_CaughtInExplosion_29	squad/VO_Michael_G_CaughtInExplosion_29	wordless	Michael		
+squad/VO_Michael_G_CaughtInExplosion_29_Filtered	squad/VO_Michael_G_CaughtInExplosion_29_Filtered	wordless	Michael		
 squad/VO_Michael_G_CaughtInExplosion_30	squad/VO_Michael_G_CaughtInExplosion_30	wordless	Michael		
+squad/VO_Michael_G_CaughtInExplosion_30_Filtered	squad/VO_Michael_G_CaughtInExplosion_30_Filtered	wordless	Michael		
 squad/VO_Michael_G_CaughtInExplosion_31	squad/VO_Michael_G_CaughtInExplosion_31	wordless	Michael		
+squad/VO_Michael_G_CaughtInExplosion_31_Filtered	squad/VO_Michael_G_CaughtInExplosion_31_Filtered	wordless	Michael		
 squad/VO_Michael_G_ChopperFastRope_1_Filtered_p0	squad/VO_Michael_G_ChopperFastRope_1_Filtered_p0	approved	Michael	Just like old times, huh?	
 squad/VO_Michael_G_ChopperFastRope_2_Filtered_p0	squad/VO_Michael_G_ChopperFastRope_2_Filtered_p0	approved	Michael	Zip zip, down the rope, boss.	
 squad/VO_Michael_G_ChopperFastRope_3_Filtered_p0	squad/VO_Michael_G_ChopperFastRope_3_Filtered_p0	approved	Michael	Last one down gets to defuse whatever bomb we encounter.	
@@ -3030,12 +3030,12 @@ squad/VO_Michael_G_FriendlyKill_1_Filtered_p1	squad/VO_Michael_G_FriendlyKill_1_
 squad/VO_Michael_G_FriendlyKill_2_Filtered_p0	squad/VO_Michael_G_FriendlyKill_2_Filtered_p0	approved	Michael	Why would you do this?	
 squad/VO_Michael_G_GabrielKilled_1_Filtered_p0	squad/VO_Michael_G_GabrielKilled_1_Filtered_p0	approved	Michael	Gabe's down.	
 squad/VO_Michael_G_GabrielKilled_1_Filtered_p1	squad/VO_Michael_G_GabrielKilled_1_Filtered_p0	approved	Michael	Gabe's down.	
-squad/VO_Michael_G_GasChoking_35_Filtered	squad/VO_Michael_G_GasChoking_35_Filtered	wordless	Michael		
-squad/VO_Michael_G_GasChoking_36_Filtered	squad/VO_Michael_G_GasChoking_36_Filtered	wordless	Michael		
-squad/VO_Michael_G_GasChoking_37_Filtered	squad/VO_Michael_G_GasChoking_37_Filtered	wordless	Michael		
 squad/VO_Michael_G_GasChoking_35	squad/VO_Michael_G_GasChoking_35	wordless	Michael		
+squad/VO_Michael_G_GasChoking_35_Filtered	squad/VO_Michael_G_GasChoking_35_Filtered	wordless	Michael		
 squad/VO_Michael_G_GasChoking_36	squad/VO_Michael_G_GasChoking_36	wordless	Michael		
+squad/VO_Michael_G_GasChoking_36_Filtered	squad/VO_Michael_G_GasChoking_36_Filtered	wordless	Michael		
 squad/VO_Michael_G_GasChoking_37	squad/VO_Michael_G_GasChoking_37	wordless	Michael		
+squad/VO_Michael_G_GasChoking_37_Filtered	squad/VO_Michael_G_GasChoking_37_Filtered	wordless	Michael		
 squad/VO_Michael_G_GasOrder_1_Filtered_p0	squad/VO_Michael_G_GasOrder_1_Filtered_p0	approved	Michael	Gas out!	
 squad/VO_Michael_G_GasOrder_1_Filtered_p1	squad/VO_Michael_G_GasOrder_1_Filtered_p0	approved	Michael	Gas out!	
 squad/VO_Michael_G_GenAffirmative_1_Filtered_p0	squad/VO_Michael_G_GenAffirmative_1_Filtered_p0	approved	Michael	Copy that.	
@@ -3281,12 +3281,12 @@ squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p0	squad/VO_Michael_G_SpotTangoEn
 squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p1	squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, Tango!	
 squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p0	squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging Tango!	
 squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p1	squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging Tango!	
-squad/VO_Michael_G_Struggling_47_Filtered	squad/VO_Michael_G_Struggling_47_Filtered	wordless	Michael		
-squad/VO_Michael_G_Struggling_48_Filtered	squad/VO_Michael_G_Struggling_48_Filtered	wordless	Michael		
-squad/VO_Michael_G_Struggling_49_Filtered	squad/VO_Michael_G_Struggling_49_Filtered	wordless	Michael		
 squad/VO_Michael_G_Struggling_47	squad/VO_Michael_G_Struggling_47	wordless	Michael		
+squad/VO_Michael_G_Struggling_47_Filtered	squad/VO_Michael_G_Struggling_47_Filtered	wordless	Michael		
 squad/VO_Michael_G_Struggling_48	squad/VO_Michael_G_Struggling_48	wordless	Michael		
+squad/VO_Michael_G_Struggling_48_Filtered	squad/VO_Michael_G_Struggling_48_Filtered	wordless	Michael		
 squad/VO_Michael_G_Struggling_49	squad/VO_Michael_G_Struggling_49	wordless	Michael		
+squad/VO_Michael_G_Struggling_49_Filtered	squad/VO_Michael_G_Struggling_49_Filtered	wordless	Michael		
 squad/VO_Michael_G_TakeCover_1_Filtered_p0	squad/VO_Michael_G_TakeCover_1_Filtered_p0	approved	Michael	Taking cover.	
 squad/VO_Michael_G_TakeCover_1_Filtered_p1	squad/VO_Michael_G_TakeCover_1_Filtered_p0	approved	Michael	Taking cover.	
 squad/VO_Michael_G_TakingFire_1_Filtered_p0	squad/VO_Michael_G_TakingFire_1_Filtered_p0	approved	Michael	Taking fire!	
@@ -3345,19 +3345,19 @@ squad/VO_Michael_G_WindowClimbUp_1_Filtered_p0	squad/VO_Michael_G_WindowClimbUp_
 squad/VO_Michael_G_WindowClimbUp_1_Filtered_p1	squad/VO_Michael_G_WindowClimbUp_1_Filtered_p0	approved	Michael	I'm up top.	
 squad/VO_Michael_G_WindowUnder_1_Filtered_p0	squad/VO_Michael_G_WindowUnder_1_Filtered_p0	approved	Michael	I'm under the window.	
 squad/VO_Michael_G_WindowUnder_1_Filtered_p1	squad/VO_Michael_G_WindowUnder_1_Filtered_p0	approved	Michael	I'm under the window.	
-squad/VO_Michael_G_WoundedGunfire_11_Filtered	squad/VO_Michael_G_WoundedGunfire_11_Filtered	wordless	Michael		
-squad/VO_Michael_G_WoundedGunfire_13_Filtered	squad/VO_Michael_G_WoundedGunfire_13_Filtered	wordless	Michael		
 squad/VO_Michael_G_WoundedGunfire_11	squad/VO_Michael_G_WoundedGunfire_11	wordless	Michael		
+squad/VO_Michael_G_WoundedGunfire_11_Filtered	squad/VO_Michael_G_WoundedGunfire_11_Filtered	wordless	Michael		
 squad/VO_Michael_G_WoundedGunfire_12	squad/VO_Michael_G_WoundedGunfire_12	wordless	Michael		
 squad/VO_Michael_G_WoundedGunfire_13	squad/VO_Michael_G_WoundedGunfire_13	wordless	Michael		
+squad/VO_Michael_G_WoundedGunfire_13_Filtered	squad/VO_Michael_G_WoundedGunfire_13_Filtered	wordless	Michael		
 squad/VO_Michael_GabrielKilled_1_Filtered_p0	squad/VO_Michael_GabrielKilled_1_Filtered_p0	approved	Michael	Gabe's down!	Probably unused? Don't think there's a section where Gabe and Michael are squadmates at the same time
 squad/VO_Michael_GabrielKilled_1_Filtered_p1	squad/VO_Michael_GabrielKilled_1_Filtered_p0	approved	Michael	Gabe's down!	Probably unused? Don't think there's a section where Gabe and Michael are squadmates at the same time
-squad/VO_Michael_GasChoking_35_Filtered	squad/VO_Michael_GasChoking_35_Filtered	wordless	Michael		
-squad/VO_Michael_GasChoking_36_Filtered	squad/VO_Michael_GasChoking_36_Filtered	wordless	Michael		
-squad/VO_Michael_GasChoking_37_Filtered	squad/VO_Michael_GasChoking_37_Filtered	wordless	Michael		
 squad/VO_Michael_GasChoking_35	squad/VO_Michael_GasChoking_35	wordless	Michael		
+squad/VO_Michael_GasChoking_35_Filtered	squad/VO_Michael_GasChoking_35_Filtered	wordless	Michael		
 squad/VO_Michael_GasChoking_36	squad/VO_Michael_GasChoking_36	wordless	Michael		
+squad/VO_Michael_GasChoking_36_Filtered	squad/VO_Michael_GasChoking_36_Filtered	wordless	Michael		
 squad/VO_Michael_GasChoking_37	squad/VO_Michael_GasChoking_37	wordless	Michael		
+squad/VO_Michael_GasChoking_37_Filtered	squad/VO_Michael_GasChoking_37_Filtered	wordless	Michael		
 squad/VO_Michael_GasOrder_1_Filtered_p0	squad/VO_Michael_GasOrder_1_Filtered_p0	approved	Michael	Gas out!	
 squad/VO_Michael_GasOrder_1_Filtered_p1	squad/VO_Michael_GasOrder_1_Filtered_p0	approved	Michael	Gas out!	
 squad/VO_Michael_GenAffirmative_1_Filtered_p0	squad/VO_Michael_GenAffirmative_1_Filtered_p0	approved	Michael	Copy that.	
@@ -3602,12 +3602,12 @@ squad/VO_Michael_SpotTangoEngaged_1_Filtered_p0	squad/VO_Michael_SpotTangoEngage
 squad/VO_Michael_SpotTangoEngaged_1_Filtered_p1	squad/VO_Michael_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, Tango.	
 squad/VO_Michael_SpotTangoEngaged_2_Filtered_p0	squad/VO_Michael_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging Tango!	
 squad/VO_Michael_SpotTangoEngaged_2_Filtered_p1	squad/VO_Michael_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging Tango!	
-squad/VO_Michael_Struggling_47_Filtered	squad/VO_Michael_Struggling_47_Filtered	wordless	Michael		
-squad/VO_Michael_Struggling_48_Filtered	squad/VO_Michael_Struggling_48_Filtered	wordless	Michael		
-squad/VO_Michael_Struggling_49_Filtered	squad/VO_Michael_Struggling_49_Filtered	wordless	Michael		
 squad/VO_Michael_Struggling_47	squad/VO_Michael_Struggling_47	wordless	Michael		
+squad/VO_Michael_Struggling_47_Filtered	squad/VO_Michael_Struggling_47_Filtered	wordless	Michael		
 squad/VO_Michael_Struggling_48	squad/VO_Michael_Struggling_48	wordless	Michael		
+squad/VO_Michael_Struggling_48_Filtered	squad/VO_Michael_Struggling_48_Filtered	wordless	Michael		
 squad/VO_Michael_Struggling_49	squad/VO_Michael_Struggling_49	wordless	Michael		
+squad/VO_Michael_Struggling_49_Filtered	squad/VO_Michael_Struggling_49_Filtered	wordless	Michael		
 squad/VO_Michael_TakeCover_1_Filtered_p0	squad/VO_Michael_TakeCover_1_Filtered_p0	approved	Michael	Taking cover.	
 squad/VO_Michael_TakeCover_1_Filtered_p1	squad/VO_Michael_TakeCover_1_Filtered_p0	approved	Michael	Taking cover.	
 squad/VO_Michael_TakingFire_1_Filtered_p0	squad/VO_Michael_TakingFire_1_Filtered_p0	approved	Michael	Taking fire!	
@@ -3666,11 +3666,11 @@ squad/VO_Michael_WindowClimbUp_1_Filtered_p0	squad/VO_Michael_WindowClimbUp_1_Fi
 squad/VO_Michael_WindowClimbUp_1_Filtered_p1	squad/VO_Michael_WindowClimbUp_1_Filtered_p0	approved	Michael	I'm up top.	
 squad/VO_Michael_WindowUnder_1_Filtered_p0	squad/VO_Michael_WindowUnder_1_Filtered_p0	approved	Michael	I'm under the window.	
 squad/VO_Michael_WindowUnder_1_Filtered_p1	squad/VO_Michael_WindowUnder_1_Filtered_p0	approved	Michael	I'm under the window.	
-squad/VO_Michael_WoundedGunfire_11_Filtered	squad/VO_Michael_WoundedGunfire_11_Filtered	wordless	Michael		
-squad/VO_Michael_WoundedGunfire_13_Filtered	squad/VO_Michael_WoundedGunfire_13_Filtered	wordless	Michael		
 squad/VO_Michael_WoundedGunfire_11	squad/VO_Michael_WoundedGunfire_11	wordless	Michael		
+squad/VO_Michael_WoundedGunfire_11_Filtered	squad/VO_Michael_WoundedGunfire_11_Filtered	wordless	Michael		
 squad/VO_Michael_WoundedGunfire_12	squad/VO_Michael_WoundedGunfire_12	wordless	Michael		
 squad/VO_Michael_WoundedGunfire_13	squad/VO_Michael_WoundedGunfire_13	wordless	Michael		
+squad/VO_Michael_WoundedGunfire_13_Filtered	squad/VO_Michael_WoundedGunfire_13_Filtered	wordless	Michael		
 player/VO_Harlan_Advance_p0r0	player/VO_Harlan_Advance_p0r0	approved	Bishop	Forward.	
 player/VO_Harlan_F_Advance_p0r0	player/VO_Harlan_Advance_p0r0	approved	Bishop	Forward.	
 player/VO_Harlan_Advance_p0r1	player/VO_Harlan_Advance_p0r1	approved	Bishop	Advance.	
@@ -3686,6 +3686,7 @@ player/VO_Harlan_Blinded_r3	player/VO_Harlan_Blinded_r3	wordless	Bishop
 player/VO_Harlan_Burned_r0	player/VO_Harlan_Burned_r0	wordless	Bishop		
 player/VO_Harlan_Burned_r1	player/VO_Harlan_Burned_r1	wordless	Bishop		
 player/VO_Harlan_Burned_r2	player/VO_Harlan_Burned_r2	wordless	Bishop		
+player/VO_Harlan_CaughtInExplosion	player/VO_Harlan_CaughtInExplosion	wordless	Bishop		
 player/VO_Harlan_DoorBreachPlace_p0r0	player/VO_Harlan_DoorBreachPlace_p0r0	approved	Bishop	Breach and clear.	
 player/VO_Harlan_F_DoorBreachPlace_p0r0	player/VO_Harlan_DoorBreachPlace_p0r0	approved	Bishop	Breach and clear.	
 player/VO_Harlan_DoorBreachPlace_p1r0	player/VO_Harlan_DoorBreachPlace_p1r0	approved	Bishop	Breach and clear.	
@@ -3724,6 +3725,7 @@ player/VO_Harlan_F_Blinded_r3	player/VO_Harlan_F_Blinded_r3	wordless	Bishop
 player/VO_Harlan_F_Burned_r0	player/VO_Harlan_F_Burned_r0	wordless	Bishop		
 player/VO_Harlan_F_Burned_r1	player/VO_Harlan_F_Burned_r1	wordless	Bishop		
 player/VO_Harlan_F_Burned_r2	player/VO_Harlan_F_Burned_r2	wordless	Bishop		
+player/VO_Harlan_F_CaughtInExplosion	player/VO_Harlan_F_CaughtInExplosion	wordless	Bishop		
 player/VO_Harlan_F_Dying_r2	player/VO_Harlan_F_Dying_r2	wordless	Bishop		
 player/VO_Harlan_F_Dying_r3	player/VO_Harlan_F_Dying_r3	wordless	Bishop		
 player/VO_Harlan_F_Dying_r4	player/VO_Harlan_F_Dying_r4	wordless	Bishop		
@@ -3741,6 +3743,7 @@ player/VO_Harlan_F_G_Blinded_r3	player/VO_Harlan_F_G_Blinded_r3	wordless	Bishop
 player/VO_Harlan_F_G_Burned_r0	player/VO_Harlan_F_G_Burned_r0	wordless	Bishop		
 player/VO_Harlan_F_G_Burned_r1	player/VO_Harlan_F_G_Burned_r1	wordless	Bishop		
 player/VO_Harlan_F_G_Burned_r2	player/VO_Harlan_F_G_Burned_r2	wordless	Bishop		
+player/VO_Harlan_F_G_CaughtInExplosion	player/VO_Harlan_F_G_CaughtInExplosion	wordless	Bishop		
 player/VO_Harlan_F_G_DoorBreachPlace_p0r0	player/VO_Harlan_G_DoorBreachPlace_p0r0	approved	Bishop	Breach and clear.	
 player/VO_Harlan_G_DoorBreachPlace_p0r0	player/VO_Harlan_G_DoorBreachPlace_p0r0	approved	Bishop	Breach and clear.	
 player/VO_Harlan_F_G_DoorBreachPlace_p1r0	player/VO_Harlan_G_DoorBreachPlace_p1r0	approved	Bishop	Breach and clear.	
@@ -4161,6 +4164,7 @@ player/VO_Harlan_G_Blinded_r3	player/VO_Harlan_G_Blinded_r3	wordless	Bishop
 player/VO_Harlan_G_Burned_r0	player/VO_Harlan_G_Burned_r0	wordless	Bishop		
 player/VO_Harlan_G_Burned_r1	player/VO_Harlan_G_Burned_r1	wordless	Bishop		
 player/VO_Harlan_G_Burned_r2	player/VO_Harlan_G_Burned_r2	wordless	Bishop		
+player/VO_Harlan_G_CaughtInExplosion	player/VO_Harlan_G_CaughtInExplosion	wordless	Bishop		
 player/VO_Harlan_G_Dying_r0	player/VO_Harlan_G_Dying_r0	wordless	Bishop		
 player/VO_Harlan_G_Dying_r2	player/VO_Harlan_G_Dying_r2	wordless	Bishop		
 player/VO_Harlan_G_Dying_r3	player/VO_Harlan_G_Dying_r3	wordless	Bishop		
@@ -4539,6 +4543,832 @@ player/VO_Harlan_WoundedGunfire_r1	player/VO_Harlan_WoundedGunfire_r1	wordless	B
 player/VO_Harlan_WoundedGunfire_r2	player/VO_Harlan_WoundedGunfire_r2	wordless	Bishop		
 player/VO_Harlan_F_WoundedGunfire_r2	player/VO_Harlan_WoundedGunfire_r2	wordless	Bishop		
 player/VO_Harlan_WoundedGunfire_r3	player/VO_Harlan_WoundedGunfire_r3	wordless	Bishop		
+enemy/VO_Terro01_EngSpk_1Man_Order1	EngSpk_1Man_Order1	approved	Terro01_EngSpk	Go check it out.	
+enemy/VO_Terro02_EngSpk_1Man_Order1	EngSpk_1Man_Order1	approved	Terro02_EngSpk	Go check it out.	
+enemy/VO_Terro03_EngSpk_1Man_Order1	EngSpk_1Man_Order1	approved	Terro03_EngSpk	Go check it out.	
+enemy/VO_Terro04_EngSpk_1Man_Order1	EngSpk_1Man_Order1	approved	Terro04_EngSpk	Go check it out.	
+enemy/VO_Terro01_EngSpk_1Man_Order2	EngSpk_1Man_Order2	approved	Terro01_EngSpk	Check it out.	
+enemy/VO_Terro02_EngSpk_1Man_Order2	EngSpk_1Man_Order2	approved	Terro02_EngSpk	Check it out.	
+enemy/VO_Terro03_EngSpk_1Man_Order2	EngSpk_1Man_Order2	approved	Terro03_EngSpk	Check it out.	
+enemy/VO_Terro04_EngSpk_1Man_Order2	EngSpk_1Man_Order2	approved	Terro04_EngSpk	Check it out.	
+enemy/VO_Terro01_EngSpk_1Man_Order3	EngSpk_1Man_Order3	approved	Terro01_EngSpk	Find out what's happening.	
+enemy/VO_Terro02_EngSpk_1Man_Order3	EngSpk_1Man_Order3	approved	Terro02_EngSpk	Find out what's happening.	
+enemy/VO_Terro03_EngSpk_1Man_Order3	EngSpk_1Man_Order3	approved	Terro03_EngSpk	Find out what's happening.	
+enemy/VO_Terro04_EngSpk_1Man_Order3	EngSpk_1Man_Order3	approved	Terro04_EngSpk	Find out what's happening.	
+enemy/VO_Terro01_EngSpk_1Man_Response1	EngSpk_1Man_Response1	approved	Terro01_EngSpk	Yeah, cabrón.	
+enemy/VO_Terro02_EngSpk_1Man_Response1	EngSpk_1Man_Response1	approved	Terro02_EngSpk	Yeah, cabrón.	
+enemy/VO_Terro03_EngSpk_1Man_Response1	EngSpk_1Man_Response1	approved	Terro03_EngSpk	Yeah, cabrón.	
+enemy/VO_Terro04_EngSpk_1Man_Response1	EngSpk_1Man_Response1	approved	Terro04_EngSpk	Yeah, cabrón.	
+enemy/VO_Terro01_EngSpk_1Man_Response2	EngSpk_1Man_Response2	approved	Terro01_EngSpk	I'm going.	
+enemy/VO_Terro02_EngSpk_1Man_Response2	EngSpk_1Man_Response2	approved	Terro02_EngSpk	I'm going.	
+enemy/VO_Terro03_EngSpk_1Man_Response2	EngSpk_1Man_Response2	approved	Terro03_EngSpk	I'm going.	
+enemy/VO_Terro04_EngSpk_1Man_Response2	EngSpk_1Man_Response2	approved	Terro04_EngSpk	I'm going.	
+enemy/VO_Terro01_EngSpk_1Man_Response3	EngSpk_1Man_Response3	approved	Terro01_EngSpk	On my way.	
+enemy/VO_Terro02_EngSpk_1Man_Response3	EngSpk_1Man_Response3	approved	Terro02_EngSpk	On my way.	
+enemy/VO_Terro03_EngSpk_1Man_Response3	EngSpk_1Man_Response3	approved	Terro03_EngSpk	On my way.	
+enemy/VO_Terro04_EngSpk_1Man_Response3	EngSpk_1Man_Response3	approved	Terro04_EngSpk	On my way.	
+enemy/VO_Terro01_EngSpk_2Men_Order1	EngSpk_2Men_Order1	approved	Terro01_EngSpk	Check it out and take someone with you.	
+enemy/VO_Terro02_EngSpk_2Men_Order1	EngSpk_2Men_Order1	approved	Terro02_EngSpk	Check it out and take someone with you.	
+enemy/VO_Terro03_EngSpk_2Men_Order1	EngSpk_2Men_Order1	approved	Terro03_EngSpk	Check it out and take someone with you.	
+enemy/VO_Terro04_EngSpk_2Men_Order1	EngSpk_2Men_Order1	approved	Terro04_EngSpk	Check it out and take someone with you.	
+enemy/VO_Terro01_EngSpk_2Men_Order2	EngSpk_2Men_Order2	approved	Terro01_EngSpk	I want two of you to go.	
+enemy/VO_Terro02_EngSpk_2Men_Order2	EngSpk_2Men_Order2	approved	Terro02_EngSpk	I want two of you to go.	
+enemy/VO_Terro03_EngSpk_2Men_Order2	EngSpk_2Men_Order2	approved	Terro03_EngSpk	I want two of you to go.	
+enemy/VO_Terro04_EngSpk_2Men_Order2	EngSpk_2Men_Order2	approved	Terro04_EngSpk	I want two of you to go.	
+enemy/VO_Terro01_EngSpk_2Men_Order3	EngSpk_2Men_Order3	approved	Terro01_EngSpk	Two of you, check it out.	
+enemy/VO_Terro02_EngSpk_2Men_Order3	EngSpk_2Men_Order3	approved	Terro02_EngSpk	Two of you, check it out.	
+enemy/VO_Terro03_EngSpk_2Men_Order3	EngSpk_2Men_Order3	approved	Terro03_EngSpk	Two of you, check it out.	
+enemy/VO_Terro04_EngSpk_2Men_Order3	EngSpk_2Men_Order3	approved	Terro04_EngSpk	Two of you, check it out.	
+enemy/VO_Terro01_EngSpk_2Men_Response1A	EngSpk_2Men_Response1A	approved	Terro01_EngSpk	Come on, you're with me.	
+enemy/VO_Terro02_EngSpk_2Men_Response1A	EngSpk_2Men_Response1A	approved	Terro02_EngSpk	Come on, you're with me.	
+enemy/VO_Terro03_EngSpk_2Men_Response1A	EngSpk_2Men_Response1A	approved	Terro03_EngSpk	Come on, you're with me.	
+enemy/VO_Terro04_EngSpk_2Men_Response1A	EngSpk_2Men_Response1A	approved	Terro04_EngSpk	Come on, you're with me.	
+enemy/VO_Terro01_EngSpk_2Men_Response1B	EngSpk_2Men_Response1B	approved	Terro01_EngSpk	Sure thing.	
+enemy/VO_Terro02_EngSpk_2Men_Response1B	EngSpk_2Men_Response1B	approved	Terro02_EngSpk	Sure thing.	
+enemy/VO_Terro03_EngSpk_2Men_Response1B	EngSpk_2Men_Response1B	approved	Terro03_EngSpk	Sure thing.	
+enemy/VO_Terro04_EngSpk_2Men_Response1B	EngSpk_2Men_Response1B	approved	Terro04_EngSpk	Sure thing.	
+enemy/VO_Terro01_EngSpk_2Men_Response2A	EngSpk_2Men_Response2A	approved	Terro01_EngSpk	You heard him.	
+enemy/VO_Terro02_EngSpk_2Men_Response2A	EngSpk_2Men_Response2A	approved	Terro02_EngSpk	You heard him.	
+enemy/VO_Terro03_EngSpk_2Men_Response2A	EngSpk_2Men_Response2A	approved	Terro03_EngSpk	You heard him.	
+enemy/VO_Terro04_EngSpk_2Men_Response2A	EngSpk_2Men_Response2A	approved	Terro04_EngSpk	You heard him.	
+enemy/VO_Terro01_EngSpk_2Men_Response2B	EngSpk_2Men_Response2B	approved	Terro01_EngSpk	Let's go!	
+enemy/VO_Terro02_EngSpk_2Men_Response2B	EngSpk_2Men_Response2B	approved	Terro02_EngSpk	Let's go!	
+enemy/VO_Terro03_EngSpk_2Men_Response2B	EngSpk_2Men_Response2B	approved	Terro03_EngSpk	Let's go!	
+enemy/VO_Terro04_EngSpk_2Men_Response2B	EngSpk_2Men_Response2B	approved	Terro04_EngSpk	Let's go!	
+enemy/VO_Terro01_EngSpk_2Men_Response3A	EngSpk_2Men_Response3A	approved	Terro01_EngSpk	You got my back?	
+enemy/VO_Terro02_EngSpk_2Men_Response3A	EngSpk_2Men_Response3A	approved	Terro02_EngSpk	You got my back?	
+enemy/VO_Terro03_EngSpk_2Men_Response3A	EngSpk_2Men_Response3A	approved	Terro03_EngSpk	You got my back?	
+enemy/VO_Terro04_EngSpk_2Men_Response3A	EngSpk_2Men_Response3A	approved	Terro04_EngSpk	You got my back?	
+enemy/VO_Terro01_EngSpk_2Men_Response3B	EngSpk_2Men_Response3B	approved	Terro01_EngSpk	I got your back.	
+enemy/VO_Terro02_EngSpk_2Men_Response3B	EngSpk_2Men_Response3B	approved	Terro02_EngSpk	I got your back.	
+enemy/VO_Terro03_EngSpk_2Men_Response3B	EngSpk_2Men_Response3B	approved	Terro03_EngSpk	I got your back.	
+enemy/VO_Terro04_EngSpk_2Men_Response3B	EngSpk_2Men_Response3B	approved	Terro04_EngSpk	I got your back.	
+enemy/VO_Terro01_EngSpk_AlertIncoming_137_CH1	EngSpk_AlertIncoming_137_CH1	approved	Terro01_EngSpk	Hey, what's happening? Someone talk to me!	
+enemy/VO_Terro02_EngSpk_AlertIncoming_137_CH1	EngSpk_AlertIncoming_137_CH1	approved	Terro02_EngSpk	Hey, what's happening? Someone talk to me!	
+enemy/VO_Terro03_EngSpk_AlertIncoming_137_CH1	EngSpk_AlertIncoming_137_CH1	approved	Terro03_EngSpk	Hey, what's happening? Someone talk to me!	
+enemy/VO_Terro04_EngSpk_AlertIncoming_137_CH1	EngSpk_AlertIncoming_137_CH1	approved	Terro04_EngSpk	Hey, what's happening? Someone talk to me!	
+enemy/VO_Terro01_EngSpk_AlertIncoming_138_CH1	EngSpk_AlertIncoming_138_CH1	approved	Terro01_EngSpk	We got nothing here, but something's happening.	
+enemy/VO_Terro02_EngSpk_AlertIncoming_138_CH1	EngSpk_AlertIncoming_138_CH1	approved	Terro02_EngSpk	We got nothing here, but something's happening.	
+enemy/VO_Terro03_EngSpk_AlertIncoming_138_CH1	EngSpk_AlertIncoming_138_CH1	approved	Terro03_EngSpk	We got nothing here, but something's happening.	
+enemy/VO_Terro04_EngSpk_AlertIncoming_138_CH1	EngSpk_AlertIncoming_138_CH1	approved	Terro04_EngSpk	We got nothing here, but something's happening.	
+enemy/VO_Terro01_EngSpk_AlertIncoming_139_CH2	EngSpk_AlertIncoming_139_CH2	approved	Terro01_EngSpk	You there? Everyone, we got incoming!	
+enemy/VO_Terro02_EngSpk_AlertIncoming_139_CH2	EngSpk_AlertIncoming_139_CH2	approved	Terro02_EngSpk	You there? Everyone, we got incoming!	
+enemy/VO_Terro03_EngSpk_AlertIncoming_139_CH2	EngSpk_AlertIncoming_139_CH2	approved	Terro03_EngSpk	You there? Everyone, we got incoming!	
+enemy/VO_Terro04_EngSpk_AlertIncoming_139_CH2	EngSpk_AlertIncoming_139_CH2	approved	Terro04_EngSpk	You there? Everyone, we got incoming!	
+enemy/VO_Terro01_EngSpk_AlertIncoming_140_CH2	EngSpk_AlertIncoming_140_CH2	approved	Terro01_EngSpk	Got it!	
+enemy/VO_Terro02_EngSpk_AlertIncoming_140_CH2	EngSpk_AlertIncoming_140_CH2	approved	Terro02_EngSpk	Got it!	
+enemy/VO_Terro03_EngSpk_AlertIncoming_140_CH2	EngSpk_AlertIncoming_140_CH2	approved	Terro03_EngSpk	Got it!	
+enemy/VO_Terro04_EngSpk_AlertIncoming_140_CH2	EngSpk_AlertIncoming_140_CH2	approved	Terro04_EngSpk	Got it!	
+enemy/VO_Terro01_EngSpk_AlertIncoming_141_CH3	EngSpk_AlertIncoming_141_CH3	approved	Terro01_EngSpk	Heads up, police are here.	
+enemy/VO_Terro02_EngSpk_AlertIncoming_141_CH3	EngSpk_AlertIncoming_141_CH3	approved	Terro02_EngSpk	Heads up, police are here.	
+enemy/VO_Terro03_EngSpk_AlertIncoming_141_CH3	EngSpk_AlertIncoming_141_CH3	approved	Terro03_EngSpk	Heads up, police are here.	
+enemy/VO_Terro04_EngSpk_AlertIncoming_141_CH3	EngSpk_AlertIncoming_141_CH3	approved	Terro04_EngSpk	Heads up, police are here.	
+enemy/VO_Terro01_EngSpk_AlertIncoming_142_CH3	EngSpk_AlertIncoming_142_CH3	approved	Terro01_EngSpk	You sure? Shit!	
+enemy/VO_Terro02_EngSpk_AlertIncoming_142_CH3	EngSpk_AlertIncoming_142_CH3	approved	Terro02_EngSpk	You sure? Shit!	
+enemy/VO_Terro03_EngSpk_AlertIncoming_142_CH3	EngSpk_AlertIncoming_142_CH3	approved	Terro03_EngSpk	You sure? Shit!	
+enemy/VO_Terro04_EngSpk_AlertIncoming_142_CH3	EngSpk_AlertIncoming_142_CH3	approved	Terro04_EngSpk	You sure? Shit!	
+enemy/VO_Terro01_EngSpk_AlertIncoming_143_CH4	EngSpk_AlertIncoming_143_CH4	approved	Terro01_EngSpk	Shit, trouble! Get off your asses.	
+enemy/VO_Terro02_EngSpk_AlertIncoming_143_CH4	EngSpk_AlertIncoming_143_CH4	approved	Terro02_EngSpk	Shit, trouble! Get off your asses.	
+enemy/VO_Terro03_EngSpk_AlertIncoming_143_CH4	EngSpk_AlertIncoming_143_CH4	approved	Terro03_EngSpk	Shit, trouble! Get off your asses.	
+enemy/VO_Terro04_EngSpk_AlertIncoming_143_CH4	EngSpk_AlertIncoming_143_CH4	approved	Terro04_EngSpk	Shit, trouble! Get off your asses.	
+enemy/VO_Terro01_EngSpk_AlertIncoming_144_CH4	EngSpk_AlertIncoming_144_CH4	approved	Terro01_EngSpk	We're ready here!	
+enemy/VO_Terro02_EngSpk_AlertIncoming_144_CH4	EngSpk_AlertIncoming_144_CH4	approved	Terro02_EngSpk	We're ready here!	
+enemy/VO_Terro03_EngSpk_AlertIncoming_144_CH4	EngSpk_AlertIncoming_144_CH4	approved	Terro03_EngSpk	We're ready here!	
+enemy/VO_Terro04_EngSpk_AlertIncoming_144_CH4	EngSpk_AlertIncoming_144_CH4	approved	Terro04_EngSpk	We're ready here!	
+enemy/VO_Terro01_EngSpk_Blinded_R_r0	enemy/VO_Terro01_EngSpk_Blinded_R_r0	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Blinded_R_r1	enemy/VO_Terro01_EngSpk_Blinded_R_r1	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Blinded_R_r2	enemy/VO_Terro01_EngSpk_Blinded_R_r2	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Bp_CommandInvestig_CH1_2	EngSpk_Bp_CommandInvestig_CH1_2	approved	Terro01_EngSpk	On it.	
+enemy/VO_Terro02_EngSpk_Bp_CommandInvestig_CH1_2	EngSpk_Bp_CommandInvestig_CH1_2	approved	Terro02_EngSpk	On it.	
+enemy/VO_Terro03_EngSpk_Bp_CommandInvestig_CH1_2	EngSpk_Bp_CommandInvestig_CH1_2	approved	Terro03_EngSpk	On it.	
+enemy/VO_Terro04_EngSpk_Bp_CommandInvestig_CH1_2	EngSpk_Bp_CommandInvestig_CH1_2	approved	Terro04_EngSpk	On it.	
+enemy/VO_Terro01_EngSpk_Bp_CommandInvestig_CH2_2	EngSpk_Bp_CommandInvestig_CH2_2	approved	Terro01_EngSpk	Roger.	
+enemy/VO_Terro02_EngSpk_Bp_CommandInvestig_CH2_2	EngSpk_Bp_CommandInvestig_CH2_2	approved	Terro02_EngSpk	Roger.	
+enemy/VO_Terro03_EngSpk_Bp_CommandInvestig_CH2_2	EngSpk_Bp_CommandInvestig_CH2_2	approved	Terro03_EngSpk	Roger.	
+enemy/VO_Terro04_EngSpk_Bp_CommandInvestig_CH2_2	EngSpk_Bp_CommandInvestig_CH2_2	approved	Terro04_EngSpk	Roger.	
+enemy/VO_Terro01_EngSpk_Bp_CommandInvestig_CH3_2	EngSpk_Bp_CommandInvestig_CH3_2	approved	Terro01_EngSpk	Moving.	
+enemy/VO_Terro02_EngSpk_Bp_CommandInvestig_CH3_2	EngSpk_Bp_CommandInvestig_CH3_2	approved	Terro02_EngSpk	Moving.	
+enemy/VO_Terro03_EngSpk_Bp_CommandInvestig_CH3_2	EngSpk_Bp_CommandInvestig_CH3_2	approved	Terro03_EngSpk	Moving.	
+enemy/VO_Terro04_EngSpk_Bp_CommandInvestig_CH3_2	EngSpk_Bp_CommandInvestig_CH3_2	approved	Terro04_EngSpk	Moving.	
+enemy/VO_Terro01_EngSpk_Bp_CommandInvestig_CH4_2	EngSpk_Bp_CommandInvestig_CH4_2	approved	Terro01_EngSpk	Right.	
+enemy/VO_Terro02_EngSpk_Bp_CommandInvestig_CH4_2	EngSpk_Bp_CommandInvestig_CH4_2	approved	Terro02_EngSpk	Right.	
+enemy/VO_Terro03_EngSpk_Bp_CommandInvestig_CH4_2	EngSpk_Bp_CommandInvestig_CH4_2	approved	Terro03_EngSpk	Right.	
+enemy/VO_Terro04_EngSpk_Bp_CommandInvestig_CH4_2	EngSpk_Bp_CommandInvestig_CH4_2	approved	Terro04_EngSpk	Right.	
+enemy/VO_Terro01_EngSpk_Bp_CommandInvestig_CH5_2	EngSpk_Bp_CommandInvestig_CH5_2	approved	Terro01_EngSpk	Checking on it.	
+enemy/VO_Terro02_EngSpk_Bp_CommandInvestig_CH5_2	EngSpk_Bp_CommandInvestig_CH5_2	approved	Terro02_EngSpk	Checking on it.	
+enemy/VO_Terro03_EngSpk_Bp_CommandInvestig_CH5_2	EngSpk_Bp_CommandInvestig_CH5_2	approved	Terro03_EngSpk	Checking on it.	
+enemy/VO_Terro04_EngSpk_Bp_CommandInvestig_CH5_2	EngSpk_Bp_CommandInvestig_CH5_2	approved	Terro04_EngSpk	Checking on it.	
+enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r0	enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r0	approved	Terro01_EngSpk	They got him!	
+enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r1	enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r1	approved	Terro01_EngSpk	Man! He's dead!	
+enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r2	enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r2	approved	Terro01_EngSpk	Casualty!	
+enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r3	enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r3	approved	Terro01_EngSpk	Man down!	
+enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r4	enemy/VO_Terro01_EngSpk_Bp_Panic_ElitLeadDead_R_r4	approved	Terro01_EngSpk	He's hit!	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH01_1	EngSpk_Bp_SmallTalk_CH01_1	approved	Terro01_EngSpk	Hear the one about the woman in church?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_1	enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_1#	approved	Terro02_EngSpk	Hear the one about the woman in the church?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH01_1	EngSpk_Bp_SmallTalk_CH01_1	approved	Terro03_EngSpk	Hear the one about the woman in church?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_1	enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_1#	approved	Terro04_EngSpk	Hear the one about the woman in the church?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH01_2	EngSpk_Bp_SmallTalk_CH01_2	approved	Terro01_EngSpk	Is that the one with the French priest?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_2	EngSpk_Bp_SmallTalk_CH01_2	approved	Terro02_EngSpk	Is that the one with the French priest?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH01_2	EngSpk_Bp_SmallTalk_CH01_2	approved	Terro03_EngSpk	Is that the one with the French priest?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_2	EngSpk_Bp_SmallTalk_CH01_2	approved	Terro04_EngSpk	Is that the one with the French priest?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH01_3	EngSpk_Bp_SmallTalk_CH01_3	approved	Terro01_EngSpk	No, no.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_3	EngSpk_Bp_SmallTalk_CH01_3	approved	Terro02_EngSpk	No, no.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH01_3	EngSpk_Bp_SmallTalk_CH01_3	approved	Terro03_EngSpk	No, no.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_3	EngSpk_Bp_SmallTalk_CH01_3	approved	Terro04_EngSpk	No, no.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH01_4	EngSpk_Bp_SmallTalk_CH01_4	approved	Terro01_EngSpk	Oh, not the one with the big shaft of light coming down the church and...	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_4	EngSpk_Bp_SmallTalk_CH01_4	approved	Terro02_EngSpk	Oh, not the one with the big shaft of light coming down the church and...	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH01_4	EngSpk_Bp_SmallTalk_CH01_4	approved	Terro03_EngSpk	Oh, not the one with the big shaft of light coming down the church and...	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_4	EngSpk_Bp_SmallTalk_CH01_4	approved	Terro04_EngSpk	Oh, not the one with the big shaft of light coming down the church and...	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH01_5	EngSpk_Bp_SmallTalk_CH01_5	approved	Terro01_EngSpk	No, not that one either.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_5	EngSpk_Bp_SmallTalk_CH01_5	approved	Terro02_EngSpk	No, not that one either.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH01_5	EngSpk_Bp_SmallTalk_CH01_5	approved	Terro03_EngSpk	No, not that one either.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_5	EngSpk_Bp_SmallTalk_CH01_5	approved	Terro04_EngSpk	No, not that one either.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH01_6	EngSpk_Bp_SmallTalk_CH01_6	approved	Terro01_EngSpk	Is it the one with the virgin?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_6	EngSpk_Bp_SmallTalk_CH01_6	approved	Terro02_EngSpk	Is it the one with the virgin?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH01_6	EngSpk_Bp_SmallTalk_CH01_6	approved	Terro03_EngSpk	Is it the one with the virgin?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_6	EngSpk_Bp_SmallTalk_CH01_6	approved	Terro04_EngSpk	Is it the one with the virgin?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH01_7	EngSpk_Bp_SmallTalk_CH01_7	approved	Terro01_EngSpk	No, no, it's the... shit!	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_7	EngSpk_Bp_SmallTalk_CH01_7	approved	Terro02_EngSpk	No, no, it's the... shit!	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH01_7	EngSpk_Bp_SmallTalk_CH01_7	approved	Terro03_EngSpk	No, no, it's the... shit!	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_7	EngSpk_Bp_SmallTalk_CH01_7	approved	Terro04_EngSpk	No, no, it's the... shit!	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH01_8	EngSpk_Bp_SmallTalk_CH01_8	approved	Terro01_EngSpk	What?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_8	EngSpk_Bp_SmallTalk_CH01_8	approved	Terro02_EngSpk	What?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH01_8	EngSpk_Bp_SmallTalk_CH01_8	approved	Terro03_EngSpk	What?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_8	EngSpk_Bp_SmallTalk_CH01_8	approved	Terro04_EngSpk	What?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH01_9	EngSpk_Bp_SmallTalk_CH01_9	approved	Terro01_EngSpk	I forgot which one it was.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH01_9	EngSpk_Bp_SmallTalk_CH01_9	approved	Terro02_EngSpk	I forgot which one it was.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH01_9	EngSpk_Bp_SmallTalk_CH01_9	approved	Terro03_EngSpk	I forgot which one it was.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH01_9	EngSpk_Bp_SmallTalk_CH01_9	approved	Terro04_EngSpk	I forgot which one it was.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_1	EngSpk_Bp_SmallTalk_CH03_1	approved	Terro01_EngSpk	Man, why are we helping coyotes attack our own country?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_1	EngSpk_Bp_SmallTalk_CH03_1	approved	Terro02_EngSpk	Man, why are we helping coyotes attack our own country?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_1	EngSpk_Bp_SmallTalk_CH03_1	approved	Terro03_EngSpk	Man, why are we helping coyotes attack our own country?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_1	enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_1#	approved	Terro04_EngSpk	Man, why are we helping the coyotes attack our own country?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_2	enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_2#	approved	Terro01_EngSpk	Hey, don't tell me you're growing a conscience now.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_2	EngSpk_Bp_SmallTalk_CH03_2	approved	Terro02_EngSpk	Don't tell me you're growing a conscience now.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_2	EngSpk_Bp_SmallTalk_CH03_2	approved	Terro03_EngSpk	Don't tell me you're growing a conscience now.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_2	EngSpk_Bp_SmallTalk_CH03_2	approved	Terro04_EngSpk	Don't tell me you're growing a conscience now.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_3	EngSpk_Bp_SmallTalk_CH03_3	approved	Terro01_EngSpk	Seriously, I've already earned my horns. I shot a judge, clipped a nun with my truck once. Believe it or not, I even ate puppy meat overseas. But I never thought I'd see the day when I'd become a traitor to my own country.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_3	EngSpk_Bp_SmallTalk_CH03_3	approved	Terro02_EngSpk	Seriously, I've already earned my horns. I shot a judge, clipped a nun with my truck once. Believe it or not, I even ate puppy meat overseas. But I never thought I'd see the day when I'd become a traitor to my own country.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_3	EngSpk_Bp_SmallTalk_CH03_3	approved	Terro03_EngSpk	Seriously, I've already earned my horns. I shot a judge, clipped a nun with my truck once. Believe it or not, I even ate puppy meat overseas. But I never thought I'd see the day when I'd become a traitor to my own country.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_3	EngSpk_Bp_SmallTalk_CH03_3	approved	Terro04_EngSpk	Seriously, I've already earned my horns. I shot a judge, clipped a nun with my truck once. Believe it or not, I even ate puppy meat overseas. But I never thought I'd see the day when I'd become a traitor to my own country.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_4	EngSpk_Bp_SmallTalk_CH03_4	approved	Terro01_EngSpk	You lost your desk job because of your ADD. Your wife left you for a car dealer because you lost your job and she took the kids with her. Your insurance won't cover you anymore, but you still have to pay taxes. Why the hell would you be waving a flag anyway? Uncle Sam?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_4	EngSpk_Bp_SmallTalk_CH03_4	approved	Terro02_EngSpk	You lost your desk job because of your ADD. Your wife left you for a car dealer because you lost your job and she took the kids with her. Your insurance won't cover you anymore, but you still have to pay taxes. Why the hell would you be waving a flag anyway? Uncle Sam?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_4	EngSpk_Bp_SmallTalk_CH03_4	approved	Terro03_EngSpk	You lost your desk job because of your ADD. Your wife left you for a car dealer because you lost your job and she took the kids with her. Your insurance won't cover you anymore, but you still have to pay taxes. Why the hell would you be waving a flag anyway? Uncle Sam?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_4	EngSpk_Bp_SmallTalk_CH03_4	approved	Terro04_EngSpk	You lost your desk job because of your ADD. Your wife left you for a car dealer because you lost your job and she took the kids with her. Your insurance won't cover you anymore, but you still have to pay taxes. Why the hell would you be waving a flag anyway? Uncle Sam?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_5	EngSpk_Bp_SmallTalk_CH03_5	approved	Terro01_EngSpk	Jesus, that was uncalled for. Fuck you.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_5	EngSpk_Bp_SmallTalk_CH03_5	approved	Terro02_EngSpk	Jesus, that was uncalled for. Fuck you.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_5	EngSpk_Bp_SmallTalk_CH03_5	approved	Terro03_EngSpk	Jesus, that was uncalled for. Fuck you.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_5	EngSpk_Bp_SmallTalk_CH03_5	approved	Terro04_EngSpk	Jesus, that was uncalled for. Fuck you.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_6	EngSpk_Bp_SmallTalk_CH03_6	approved	Terro01_EngSpk	No, fuck you!	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_6	EngSpk_Bp_SmallTalk_CH03_6	approved	Terro02_EngSpk	No, fuck you!	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_6	EngSpk_Bp_SmallTalk_CH03_6	approved	Terro03_EngSpk	No, fuck you!	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_6	EngSpk_Bp_SmallTalk_CH03_6	approved	Terro04_EngSpk	No, fuck you!	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_7	EngSpk_Bp_SmallTalk_CH03_7	approved	Terro01_EngSpk	Ha ha ha ha ha.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_7	EngSpk_Bp_SmallTalk_CH03_7	approved	Terro02_EngSpk	Ha ha ha ha ha.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_7	EngSpk_Bp_SmallTalk_CH03_7	approved	Terro03_EngSpk	Ha ha ha ha ha.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_7	EngSpk_Bp_SmallTalk_CH03_7	approved	Terro04_EngSpk	Ha ha ha ha ha.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH03_8	EngSpk_Bp_SmallTalk_CH03_8	approved	Terro01_EngSpk	Haha. Seriously, you kill me.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH03_8	EngSpk_Bp_SmallTalk_CH03_8	approved	Terro02_EngSpk	Haha. Seriously, you kill me.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH03_8	EngSpk_Bp_SmallTalk_CH03_8	approved	Terro03_EngSpk	Haha. Seriously, you kill me.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH03_8	EngSpk_Bp_SmallTalk_CH03_8	approved	Terro04_EngSpk	Haha. Seriously, you kill me.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH04_1	EngSpk_Bp_SmallTalk_CH04_1	approved	Terro01_EngSpk	You kidding me? I killed at least a hundred. You?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH04_1	EngSpk_Bp_SmallTalk_CH04_1	approved	Terro02_EngSpk	You kidding me? I killed at least a hundred. You?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH04_1	EngSpk_Bp_SmallTalk_CH04_1	approved	Terro03_EngSpk	You kidding me? I killed at least a hundred. You?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH04_1	EngSpk_Bp_SmallTalk_CH04_1	approved	Terro04_EngSpk	You kidding me? I killed at least a hundred. You?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH04_2	EngSpk_Bp_SmallTalk_CH04_2	approved	Terro01_EngSpk	Uh let me see. 255. No, six.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH04_2	EngSpk_Bp_SmallTalk_CH04_2	approved	Terro02_EngSpk	Uh let me see. 255. No, six.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH04_2	EngSpk_Bp_SmallTalk_CH04_2	approved	Terro03_EngSpk	Uh let me see. 255. No, six.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH04_2	EngSpk_Bp_SmallTalk_CH04_2	approved	Terro04_EngSpk	Uh let me see. 255. No, six.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH04_3	EngSpk_Bp_SmallTalk_CH04_3	approved	Terro01_EngSpk	Two hundred and fif- Man, you're shitting me, right?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH04_3	EngSpk_Bp_SmallTalk_CH04_3	approved	Terro02_EngSpk	Two hundred and fif- Man, you're shitting me, right?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH04_3	EngSpk_Bp_SmallTalk_CH04_3	approved	Terro03_EngSpk	Two hundred and fif- Man, you're shitting me, right?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH04_3	EngSpk_Bp_SmallTalk_CH04_3	approved	Terro04_EngSpk	Two hundred and fif- Man, you're shitting me, right?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH04_4	EngSpk_Bp_SmallTalk_CH04_4	approved	Terro01_EngSpk	Haha, just kidding. I only got one and he died because I tripped and fell on him.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH04_4	EngSpk_Bp_SmallTalk_CH04_4	approved	Terro02_EngSpk	Haha, just kidding. I only got one and he died because I tripped and fell on him.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH04_4	EngSpk_Bp_SmallTalk_CH04_4	approved	Terro03_EngSpk	Haha, just kidding. I only got one and he died because I tripped and fell on him.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH04_4	EngSpk_Bp_SmallTalk_CH04_4	approved	Terro04_EngSpk	Haha, just kidding. I only got one and he died because I tripped and fell on him.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH04_5	EngSpk_Bp_SmallTalk_CH04_5	approved	Terro01_EngSpk	And that killed him?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH04_5	EngSpk_Bp_SmallTalk_CH04_5	approved	Terro02_EngSpk	And that killed him?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH04_5	EngSpk_Bp_SmallTalk_CH04_5	approved	Terro03_EngSpk	And that killed him?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH04_5	EngSpk_Bp_SmallTalk_CH04_5	approved	Terro04_EngSpk	And that killed him?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH04_6	EngSpk_Bp_SmallTalk_CH04_6	approved	Terro01_EngSpk	No, but the fall from the 50th floor did.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH04_6	EngSpk_Bp_SmallTalk_CH04_6	approved	Terro02_EngSpk	No, but the fall from the 50th floor did.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH04_6	EngSpk_Bp_SmallTalk_CH04_6	approved	Terro03_EngSpk	No, but the fall from the 50th floor did.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH04_6	EngSpk_Bp_SmallTalk_CH04_6	approved	Terro04_EngSpk	No, but the fall from the 50th floor did.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH04_7	EngSpk_Bp_SmallTalk_CH04_7	approved	Terro01_EngSpk	Now that's some death.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH04_7	EngSpk_Bp_SmallTalk_CH04_7	approved	Terro02_EngSpk	Now that's some death.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH04_7	EngSpk_Bp_SmallTalk_CH04_7	approved	Terro03_EngSpk	Now that's some death.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH04_7	EngSpk_Bp_SmallTalk_CH04_7	approved	Terro04_EngSpk	Now that's some death.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH04_8	EngSpk_Bp_SmallTalk_CH04_8	approved	Terro01_EngSpk	Whatever works, right?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH04_8	EngSpk_Bp_SmallTalk_CH04_8	approved	Terro02_EngSpk	Whatever works, right?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH04_8	EngSpk_Bp_SmallTalk_CH04_8	approved	Terro03_EngSpk	Whatever works, right?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH04_8	EngSpk_Bp_SmallTalk_CH04_8	approved	Terro04_EngSpk	Whatever works, right?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_1	EngSpk_Bp_SmallTalk_CH05_1	approved	Terro01_EngSpk	So what do you make of these Cabreros?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_1	EngSpk_Bp_SmallTalk_CH05_1	approved	Terro02_EngSpk	So what do you make of these Cabreros?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_1	EngSpk_Bp_SmallTalk_CH05_1	approved	Terro03_EngSpk	So what do you make of these Cabreros?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_1	EngSpk_Bp_SmallTalk_CH05_1	approved	Terro04_EngSpk	So what do you make of these Cabreros?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_2	EngSpk_Bp_SmallTalk_CH05_2	approved	Terro01_EngSpk	Cold bastards.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_2	EngSpk_Bp_SmallTalk_CH05_2	approved	Terro02_EngSpk	Cold bastards.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_2	EngSpk_Bp_SmallTalk_CH05_2	approved	Terro03_EngSpk	Cold bastards.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_2	EngSpk_Bp_SmallTalk_CH05_2	approved	Terro04_EngSpk	Cold bastards.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_3	EngSpk_Bp_SmallTalk_CH05_3	approved	Terro01_EngSpk	Miguel is, yeah. Seems a bit spoiled too.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_3	EngSpk_Bp_SmallTalk_CH05_3	approved	Terro02_EngSpk	Miguel is, yeah. Seems a bit spoiled too.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_3	EngSpk_Bp_SmallTalk_CH05_3	approved	Terro03_EngSpk	Miguel is, yeah. Seems a bit spoiled too.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_3	EngSpk_Bp_SmallTalk_CH05_3	approved	Terro04_EngSpk	Miguel is, yeah. Seems a bit spoiled too.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_4	EngSpk_Bp_SmallTalk_CH05_4	approved	Terro01_EngSpk	Miguel's more talk than action. Alvarez is the one who scares me. He seems very calm, but I guarantee you, that's a man on the verge of snapping.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_4	EngSpk_Bp_SmallTalk_CH05_4	approved	Terro02_EngSpk	Miguel's more talk than action. Alvarez is the one who scares me. He seems very calm, but I guarantee you, that's a man on the verge of snapping.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_4	EngSpk_Bp_SmallTalk_CH05_4	approved	Terro03_EngSpk	Miguel's more talk than action. Alvarez is the one who scares me. He seems very calm, but I guarantee you, that's a man on the verge of snapping.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_4	EngSpk_Bp_SmallTalk_CH05_4	approved	Terro04_EngSpk	Miguel's more talk than action. Alvarez is the one who scares me. He seems very calm, but I guarantee you, that's a man on the verge of snapping.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_5	EngSpk_Bp_SmallTalk_CH05_5	approved	Terro01_EngSpk	I'm beginning to wonder about their men too. Some of them seem very experienced, but some of the others look terrified.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_5	EngSpk_Bp_SmallTalk_CH05_5	approved	Terro02_EngSpk	I'm beginning to wonder about their men too. Some of them seem very experienced, but some of the others look terrified.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_5	EngSpk_Bp_SmallTalk_CH05_5	approved	Terro03_EngSpk	I'm beginning to wonder about their men too. Some of them seem very experienced, but some of the others look terrified.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_5	EngSpk_Bp_SmallTalk_CH05_5	approved	Terro04_EngSpk	I'm beginning to wonder about their men too. Some of them seem very experienced, but some of the others look terrified.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_6	EngSpk_Bp_SmallTalk_CH05_6	approved	Terro01_EngSpk	You didn't know? They aren't all coyotes.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_6	EngSpk_Bp_SmallTalk_CH05_6	approved	Terro02_EngSpk	You didn't know? They aren't all coyotes.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_6	EngSpk_Bp_SmallTalk_CH05_6	approved	Terro03_EngSpk	You didn't know? They aren't all coyotes.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_6	EngSpk_Bp_SmallTalk_CH05_6	approved	Terro04_EngSpk	You didn't know? They aren't all coyotes.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_7	EngSpk_Bp_SmallTalk_CH05_7	approved	Terro01_EngSpk	Really?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_7	EngSpk_Bp_SmallTalk_CH05_7	approved	Terro02_EngSpk	Really?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_7	EngSpk_Bp_SmallTalk_CH05_7	approved	Terro03_EngSpk	Really?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_7	EngSpk_Bp_SmallTalk_CH05_7	approved	Terro04_EngSpk	Really?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_8	EngSpk_Bp_SmallTalk_CH05_8	approved	Terro01_EngSpk	The Cabreros smuggle whole families across the border, sometimes at no cost. But there is a cost. Sure, the family will be set up in a new home with better opportunities, but the fathers, and sometimes the sons, will get a call.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_8	EngSpk_Bp_SmallTalk_CH05_8	approved	Terro02_EngSpk	The Cabreros smuggle whole families across the border, sometimes at no cost. But there is a cost. Sure, the family will be set up in a new home with better opportunities, but the fathers, and sometimes the sons, will get a call.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_8	EngSpk_Bp_SmallTalk_CH05_8	approved	Terro03_EngSpk	The Cabreros smuggle whole families across the border, sometimes at no cost. But there is a cost. Sure, the family will be set up in a new home with better opportunities, but the fathers, and sometimes the sons, will get a call.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_8	EngSpk_Bp_SmallTalk_CH05_8	approved	Terro04_EngSpk	The Cabreros smuggle whole families across the border, sometimes at no cost. But there is a cost. Sure, the family will be set up in a new home with better opportunities, but the fathers, and sometimes the sons, will get a call.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_9	EngSpk_Bp_SmallTalk_CH05_9	approved	Terro01_EngSpk	Wait, some of them are here with us?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_9	EngSpk_Bp_SmallTalk_CH05_9	approved	Terro02_EngSpk	Wait, some of them are here with us?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_9	EngSpk_Bp_SmallTalk_CH05_9	approved	Terro03_EngSpk	Wait, some of them are here with us?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_9	EngSpk_Bp_SmallTalk_CH05_9	approved	Terro04_EngSpk	Wait, some of them are here with us?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_10	EngSpk_Bp_SmallTalk_CH05_10	approved	Terro01_EngSpk	Exactly.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_10	EngSpk_Bp_SmallTalk_CH05_10	approved	Terro02_EngSpk	Exactly.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_10	EngSpk_Bp_SmallTalk_CH05_10	approved	Terro03_EngSpk	Exactly.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_10	EngSpk_Bp_SmallTalk_CH05_10	approved	Terro04_EngSpk	Exactly.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH05_11	EngSpk_Bp_SmallTalk_CH05_11	approved	Terro01_EngSpk	That is fucked up.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH05_11	EngSpk_Bp_SmallTalk_CH05_11	approved	Terro02_EngSpk	That is fucked up.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH05_11	EngSpk_Bp_SmallTalk_CH05_11	approved	Terro03_EngSpk	That is fucked up.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH05_11	EngSpk_Bp_SmallTalk_CH05_11	approved	Terro04_EngSpk	That is fucked up.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH09_1	EngSpk_Bp_SmallTalk_CH09_1	approved	Terro01_EngSpk	I do like the money, but I'm thinking we made a really stupid call.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH09_1	EngSpk_Bp_SmallTalk_CH09_1	approved	Terro02_EngSpk	I do like the money, but I'm thinking we made a really stupid call.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH09_1	enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH09_1#	approved	Terro03_EngSpk	I do like the money, but I'm thinking we made a real stupid call.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH09_1	EngSpk_Bp_SmallTalk_CH09_1	approved	Terro04_EngSpk	I do like the money, but I'm thinking we made a really stupid call.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH09_2	EngSpk_Bp_SmallTalk_CH09_2	approved	Terro01_EngSpk	Why?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH09_2	EngSpk_Bp_SmallTalk_CH09_2	approved	Terro02_EngSpk	Why?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH09_2	EngSpk_Bp_SmallTalk_CH09_2	approved	Terro03_EngSpk	Why?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH09_2	EngSpk_Bp_SmallTalk_CH09_2	approved	Terro04_EngSpk	Why?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH09_3	EngSpk_Bp_SmallTalk_CH09_3	approved	Terro01_EngSpk	This is a job we might not walk away from.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH09_3	EngSpk_Bp_SmallTalk_CH09_3	approved	Terro02_EngSpk	This is a job we might not walk away from.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH09_3	EngSpk_Bp_SmallTalk_CH09_3	approved	Terro03_EngSpk	This is a job we might not walk away from.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH09_3	EngSpk_Bp_SmallTalk_CH09_3	approved	Terro04_EngSpk	This is a job we might not walk away from.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH09_4	EngSpk_Bp_SmallTalk_CH09_4	approved	Terro01_EngSpk	Don't be so negative, man.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH09_4	EngSpk_Bp_SmallTalk_CH09_4	approved	Terro02_EngSpk	Don't be so negative, man.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH09_4	EngSpk_Bp_SmallTalk_CH09_4	approved	Terro03_EngSpk	Don't be so negative, man.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH09_4	EngSpk_Bp_SmallTalk_CH09_4	approved	Terro04_EngSpk	Don't be so negative, man.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH09_5	EngSpk_Bp_SmallTalk_CH09_5	approved	Terro01_EngSpk	These guys are openly attacking another country. And not just any country. They're attacking the United States. You don't usually walk away from that.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH09_5	EngSpk_Bp_SmallTalk_CH09_5	approved	Terro02_EngSpk	These guys are openly attacking another country. And not just any country. They're attacking the United States. You don't usually walk away from that.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH09_5	EngSpk_Bp_SmallTalk_CH09_5	approved	Terro03_EngSpk	These guys are openly attacking another country. And not just any country. They're attacking the United States. You don't usually walk away from that.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH09_5	EngSpk_Bp_SmallTalk_CH09_5	approved	Terro04_EngSpk	These guys are openly attacking another country. And not just any country. They're attacking the United States. You don't usually walk away from that.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH09_6	EngSpk_Bp_SmallTalk_CH09_6	approved	Terro01_EngSpk	Best not to think about it. Think about what you're gonna do with the cash when it's done. What happens, happens.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH09_6	EngSpk_Bp_SmallTalk_CH09_6	approved	Terro02_EngSpk	Best not to think about it. Think about what you're gonna do with the cash when it's done. What happens, happens.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH09_6	EngSpk_Bp_SmallTalk_CH09_6	approved	Terro03_EngSpk	Best not to think about it. Think about what you're gonna do with the cash when it's done. What happens, happens.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH09_6	EngSpk_Bp_SmallTalk_CH09_6	approved	Terro04_EngSpk	Best not to think about it. Think about what you're gonna do with the cash when it's done. What happens, happens.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH12_1	EngSpk_Bp_SmallTalk_CH12_1	approved	Terro01_EngSpk	What's our window?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH12_1	EngSpk_Bp_SmallTalk_CH12_1	approved	Terro02_EngSpk	What's our window?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH12_1	EngSpk_Bp_SmallTalk_CH12_1	approved	Terro03_EngSpk	What's our window?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH12_1	EngSpk_Bp_SmallTalk_CH12_1	approved	Terro04_EngSpk	What's our window?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH12_2	EngSpk_Bp_SmallTalk_CH12_2	approved	Terro01_EngSpk	25 minutes.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH12_2	EngSpk_Bp_SmallTalk_CH12_2	approved	Terro02_EngSpk	25 minutes.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH12_2	EngSpk_Bp_SmallTalk_CH12_2	approved	Terro03_EngSpk	25 minutes.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH12_2	EngSpk_Bp_SmallTalk_CH12_2	approved	Terro04_EngSpk	25 minutes.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH12_3	EngSpk_Bp_SmallTalk_CH12_3	approved	Terro01_EngSpk	And that's enough?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH12_3	EngSpk_Bp_SmallTalk_CH12_3	approved	Terro02_EngSpk	And that's enough?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH12_3	EngSpk_Bp_SmallTalk_CH12_3	approved	Terro03_EngSpk	And that's enough?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH12_3	EngSpk_Bp_SmallTalk_CH12_3	approved	Terro04_EngSpk	And that's enough?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH12_4	EngSpk_Bp_SmallTalk_CH12_4	approved	Terro01_EngSpk	I sure hope so.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH12_4	EngSpk_Bp_SmallTalk_CH12_4	approved	Terro02_EngSpk	I sure hope so.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH12_4	EngSpk_Bp_SmallTalk_CH12_4	approved	Terro03_EngSpk	I sure hope so.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH12_4	EngSpk_Bp_SmallTalk_CH12_4	approved	Terro04_EngSpk	I sure hope so.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH12_5	EngSpk_Bp_SmallTalk_CH12_5	approved	Terro01_EngSpk	We'll have to keep an eye on those coyotes. They don't have enough training.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH12_5	EngSpk_Bp_SmallTalk_CH12_5	approved	Terro02_EngSpk	We'll have to keep an eye on those coyotes. They don't have enough training.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH12_5	EngSpk_Bp_SmallTalk_CH12_5	approved	Terro03_EngSpk	We'll have to keep an eye on those coyotes. They don't have enough training.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH12_5	EngSpk_Bp_SmallTalk_CH12_5	approved	Terro04_EngSpk	We'll have to keep an eye on those coyotes. They don't have enough training.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH12_6	EngSpk_Bp_SmallTalk_CH12_6	approved	Terro01_EngSpk	I know, this morning I saw one trying to shave with an electric shaver as he was sitting next to the C4 charges.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH12_6	EngSpk_Bp_SmallTalk_CH12_6	approved	Terro02_EngSpk	I know, this morning I saw one trying to shave with an electric shaver as he was sitting next to the C4 charges.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH12_6	EngSpk_Bp_SmallTalk_CH12_6	approved	Terro03_EngSpk	I know, this morning I saw one trying to shave with an electric shaver as he was sitting next to the C4 charges.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH12_6	EngSpk_Bp_SmallTalk_CH12_6	approved	Terro04_EngSpk	I know, this morning I saw one trying to shave with an electric shaver as he was sitting next to the C4 charges.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH12_7	EngSpk_Bp_SmallTalk_CH12_7	approved	Terro01_EngSpk	That's just the kind of shit I'm talking about. They could fuck it all up for us.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH12_7	EngSpk_Bp_SmallTalk_CH12_7	approved	Terro02_EngSpk	That's just the kind of shit I'm talking about. They could fuck it all up for us.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH12_7	EngSpk_Bp_SmallTalk_CH12_7	approved	Terro03_EngSpk	That's just the kind of shit I'm talking about. They could fuck it all up for us.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH12_7	EngSpk_Bp_SmallTalk_CH12_7	approved	Terro04_EngSpk	That's just the kind of shit I'm talking about. They could fuck it all up for us.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH12_8	EngSpk_Bp_SmallTalk_CH12_8	approved	Terro01_EngSpk	But they're paying, right?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH12_8	EngSpk_Bp_SmallTalk_CH12_8	approved	Terro02_EngSpk	But they're paying, right?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH12_8	EngSpk_Bp_SmallTalk_CH12_8	approved	Terro03_EngSpk	But they're paying, right?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH12_8	EngSpk_Bp_SmallTalk_CH12_8	approved	Terro04_EngSpk	But they're paying, right?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH12_9	EngSpk_Bp_SmallTalk_CH12_9	approved	Terro01_EngSpk	What can you do? We'll just have to hope everything goes alright.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH12_9	EngSpk_Bp_SmallTalk_CH12_9	approved	Terro02_EngSpk	What can you do? We'll just have to hope everything goes alright.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH12_9	EngSpk_Bp_SmallTalk_CH12_9	approved	Terro03_EngSpk	What can you do? We'll just have to hope everything goes alright.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH12_9	EngSpk_Bp_SmallTalk_CH12_9	approved	Terro04_EngSpk	What can you do? We'll just have to hope everything goes alright.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH13_1	EngSpk_Bp_SmallTalk_CH13_1	approved	Terro01_EngSpk	Man, this place is boring.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH13_1	EngSpk_Bp_SmallTalk_CH13_1	approved	Terro02_EngSpk	Man, this place is boring.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH13_1	EngSpk_Bp_SmallTalk_CH13_1	approved	Terro03_EngSpk	Man, this place is boring.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_1	EngSpk_Bp_SmallTalk_CH13_1	approved	Terro04_EngSpk	Man, this place is boring.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH13_2	EngSpk_Bp_SmallTalk_CH13_2	approved	Terro01_EngSpk	Tell me about it.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH13_2	EngSpk_Bp_SmallTalk_CH13_2	approved	Terro02_EngSpk	Tell me about it.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH13_2	EngSpk_Bp_SmallTalk_CH13_2	approved	Terro03_EngSpk	Tell me about it.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_2	EngSpk_Bp_SmallTalk_CH13_2	approved	Terro04_EngSpk	Tell me about it.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH13_3	EngSpk_Bp_SmallTalk_CH13_3	approved	Terro01_EngSpk	I should have brought something with me, like a deck of cards or something.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH13_3	EngSpk_Bp_SmallTalk_CH13_3	approved	Terro02_EngSpk	I should have brought something with me, like a deck of cards or something.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH13_3	EngSpk_Bp_SmallTalk_CH13_3	approved	Terro03_EngSpk	I should have brought something with me, like a deck of cards or something.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_3	EngSpk_Bp_SmallTalk_CH13_3	approved	Terro04_EngSpk	I should have brought something with me, like a deck of cards or something.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH13_4	EngSpk_Bp_SmallTalk_CH13_4	approved	Terro01_EngSpk	What's your game?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH13_4	EngSpk_Bp_SmallTalk_CH13_4	approved	Terro02_EngSpk	What's your game?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH13_4	EngSpk_Bp_SmallTalk_CH13_4	approved	Terro03_EngSpk	What's your game?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_4	EngSpk_Bp_SmallTalk_CH13_4	approved	Terro04_EngSpk	What's your game?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH13_5	EngSpk_Bp_SmallTalk_CH13_5	approved	Terro01_EngSpk	Patangoma, the Chaos Creatures.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH13_5	EngSpk_Bp_SmallTalk_CH13_5	approved	Terro02_EngSpk	Patangoma, the Chaos Creatures.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH13_5	EngSpk_Bp_SmallTalk_CH13_5	approved	Terro03_EngSpk	Patangoma, the Chaos Creatures.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_5	EngSpk_Bp_SmallTalk_CH13_5	approved	Terro04_EngSpk	Patangoma, the Chaos Creatures.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH13_6	EngSpk_Bp_SmallTalk_CH13_6	approved	Terro01_EngSpk	Huh? What the fuck?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH13_6	EngSpk_Bp_SmallTalk_CH13_6	approved	Terro02_EngSpk	Huh? What the fuck?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH13_6	EngSpk_Bp_SmallTalk_CH13_6	approved	Terro03_EngSpk	Huh? What the fuck?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_6	enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_6#	approved	Terro04_EngSpk	What the fuck?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH13_7	EngSpk_Bp_SmallTalk_CH13_7	approved	Terro01_EngSpk	You should play. I'm always looking to trade my rare Patangoma for others if they make my deck stronger.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH13_7	EngSpk_Bp_SmallTalk_CH13_7	approved	Terro02_EngSpk	You should play. I'm always looking to trade my rare Patangoma for others if they make my deck stronger.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH13_7	EngSpk_Bp_SmallTalk_CH13_7	approved	Terro03_EngSpk	You should play. I'm always looking to trade my rare Patangoma for others if they make my deck stronger.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_7	enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_7#	approved	Terro04_EngSpk	You should play. I'm always looking to trade my rare Patangoma with others. If it makes my deck stronger.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH13_8	EngSpk_Bp_SmallTalk_CH13_8	approved	Terro01_EngSpk	Shut up, man. You're embarrassing me.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH13_8	EngSpk_Bp_SmallTalk_CH13_8	approved	Terro02_EngSpk	Shut up, man. You're embarrassing me.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH13_8	EngSpk_Bp_SmallTalk_CH13_8	approved	Terro03_EngSpk	Shut up, man. You're embarrassing me.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH13_8	EngSpk_Bp_SmallTalk_CH13_8	approved	Terro04_EngSpk	Shut up, man. You're embarrassing me.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_1	EngSpk_Bp_SmallTalk_CH17_1	approved	Terro01_EngSpk	I saw one of those Mexicans sniffing coke on the job.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_1	EngSpk_Bp_SmallTalk_CH17_1	approved	Terro02_EngSpk	I saw one of those Mexicans sniffing coke on the job.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_1	EngSpk_Bp_SmallTalk_CH17_1	approved	Terro03_EngSpk	I saw one of those Mexicans sniffing coke on the job.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_1	EngSpk_Bp_SmallTalk_CH17_1	approved	Terro04_EngSpk	I saw one of those Mexicans sniffing coke on the job.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_2	EngSpk_Bp_SmallTalk_CH17_2	approved	Terro01_EngSpk	They're gonna fuck the whole mission up.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_2	EngSpk_Bp_SmallTalk_CH17_2	approved	Terro02_EngSpk	They're gonna fuck the whole mission up.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_2	EngSpk_Bp_SmallTalk_CH17_2	approved	Terro03_EngSpk	They're gonna fuck the whole mission up.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_2	EngSpk_Bp_SmallTalk_CH17_2	approved	Terro04_EngSpk	They're gonna fuck the whole mission up.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_3	EngSpk_Bp_SmallTalk_CH17_3	approved	Terro01_EngSpk	Hmm.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_3	EngSpk_Bp_SmallTalk_CH17_3	approved	Terro02_EngSpk	Hmm.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_3	EngSpk_Bp_SmallTalk_CH17_3	approved	Terro03_EngSpk	Hmm.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_3	EngSpk_Bp_SmallTalk_CH17_3	approved	Terro04_EngSpk	Hmm.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_4	enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_4#	approved	Terro01_EngSpk	That face. He gave some to you, didn't he?	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_4	enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_4#	approved	Terro02_EngSpk	What? That face. He gave you some, didn't he?	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_4	EngSpk_Bp_SmallTalk_CH17_4	approved	Terro03_EngSpk	What? That face. He gave some to you, didn't he?	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_4	enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_4#	approved	Terro04_EngSpk	That face. He gave you some, didn't he?	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_5	EngSpk_Bp_SmallTalk_CH17_5	approved	Terro01_EngSpk	I never touched the stuff, I don't even know what it smells like. I guess he felt bad because I saw him and decided to share.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_5	EngSpk_Bp_SmallTalk_CH17_5	approved	Terro02_EngSpk	I never touched the stuff, I don't even know what it smells like. I guess he felt bad because I saw him and decided to share.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_5	EngSpk_Bp_SmallTalk_CH17_5	approved	Terro03_EngSpk	I never touched the stuff, I don't even know what it smells like. I guess he felt bad because I saw him and decided to share.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_5	enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_5#	approved	Terro04_EngSpk	I never touched the stuff. I don't even know what it smells like. I guess he felt bad because I saw him and he decided to share.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_6	EngSpk_Bp_SmallTalk_CH17_6	approved	Terro01_EngSpk	Are you out of your freaking mind? That shit'll kill ya. You take a sniff of that, you might as well put a bullet through your head.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_6	EngSpk_Bp_SmallTalk_CH17_6	approved	Terro02_EngSpk	Are you out of your freaking mind? That shit'll kill ya. You take a sniff of that, you might as well put a bullet through your head.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_6	EngSpk_Bp_SmallTalk_CH17_6	approved	Terro03_EngSpk	Are you out of your freaking mind? That shit'll kill ya. You take a sniff of that, you might as well put a bullet through your head.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_6	EngSpk_Bp_SmallTalk_CH17_6	approved	Terro04_EngSpk	Are you out of your freaking mind? That shit'll kill ya. You take a sniff of that, you might as well put a bullet through your head.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_7	EngSpk_Bp_SmallTalk_CH17_7	approved	Terro01_EngSpk	I was thinking of selling it.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_7	EngSpk_Bp_SmallTalk_CH17_7	approved	Terro02_EngSpk	I was thinking of selling it.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_7	EngSpk_Bp_SmallTalk_CH17_7	approved	Terro03_EngSpk	I was thinking of selling it.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_7	enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_7#	approved	Terro04_EngSpk	I was thinking about selling it.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_8	EngSpk_Bp_SmallTalk_CH17_8	approved	Terro01_EngSpk	How much would you sell it for? I mean, if you were gonna sell it.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_8	EngSpk_Bp_SmallTalk_CH17_8	approved	Terro02_EngSpk	How much would you sell it for? I mean, if you were gonna sell it.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_8	EngSpk_Bp_SmallTalk_CH17_8	approved	Terro03_EngSpk	How much would you sell it for? I mean, if you were gonna sell it.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_8	EngSpk_Bp_SmallTalk_CH17_8	approved	Terro04_EngSpk	How much would you sell it for? I mean, if you were gonna sell it.	
+enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_9	enemy/VO_Terro01_EngSpk_Bp_SmallTalk_CH17_9#	approved	Terro01_EngSpk	I don't know, really.	
+enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_9	enemy/VO_Terro02_EngSpk_Bp_SmallTalk_CH17_9#	approved	Terro02_EngSpk	Uh... don't know, really.	
+enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_9	enemy/VO_Terro03_EngSpk_Bp_SmallTalk_CH17_9#	approved	Terro03_EngSpk	Uh... don't know, really.	
+enemy/VO_Terro04_EngSpk_Bp_SmallTalk_CH17_9	EngSpk_Bp_SmallTalk_CH17_9	approved	Terro04_EngSpk	Huh? Don't know really.	
+enemy/VO_Terro01_EngSpk_BpL_CommandInvestig_CH1_1	EngSpk_BpL_CommandInvestig_CH1_1	approved	Terro01_EngSpk	You, go check it out.	
+enemy/VO_Terro02_EngSpk_BpL_CommandInvestig_CH1_1	EngSpk_BpL_CommandInvestig_CH1_1	approved	Terro02_EngSpk	You, go check it out.	
+enemy/VO_Terro03_EngSpk_BpL_CommandInvestig_CH1_1	EngSpk_BpL_CommandInvestig_CH1_1	approved	Terro03_EngSpk	You, go check it out.	
+enemy/VO_Terro04_EngSpk_BpL_CommandInvestig_CH1_1	EngSpk_BpL_CommandInvestig_CH1_1	approved	Terro04_EngSpk	You, go check it out.	
+enemy/VO_Terro01_EngSpk_BpL_CommandInvestig_CH2_1	EngSpk_BpL_CommandInvestig_CH2_1	approved	Terro01_EngSpk	You, look into it.	
+enemy/VO_Terro02_EngSpk_BpL_CommandInvestig_CH2_1	EngSpk_BpL_CommandInvestig_CH2_1	approved	Terro02_EngSpk	You, look into it.	
+enemy/VO_Terro03_EngSpk_BpL_CommandInvestig_CH2_1	EngSpk_BpL_CommandInvestig_CH2_1	approved	Terro03_EngSpk	You, look into it.	
+enemy/VO_Terro04_EngSpk_BpL_CommandInvestig_CH2_1	EngSpk_BpL_CommandInvestig_CH2_1	approved	Terro04_EngSpk	You, look into it.	
+enemy/VO_Terro01_EngSpk_BpL_CommandInvestig_CH3_1	EngSpk_BpL_CommandInvestig_CH3_1	approved	Terro01_EngSpk	Secure that area.	
+enemy/VO_Terro02_EngSpk_BpL_CommandInvestig_CH3_1	EngSpk_BpL_CommandInvestig_CH3_1	approved	Terro02_EngSpk	Secure that area.	
+enemy/VO_Terro03_EngSpk_BpL_CommandInvestig_CH3_1	EngSpk_BpL_CommandInvestig_CH3_1	approved	Terro03_EngSpk	Secure that area.	
+enemy/VO_Terro04_EngSpk_BpL_CommandInvestig_CH3_1	EngSpk_BpL_CommandInvestig_CH3_1	approved	Terro04_EngSpk	Secure that area.	
+enemy/VO_Terro01_EngSpk_BpL_CommandInvestig_CH4_1	EngSpk_BpL_CommandInvestig_CH4_1	approved	Terro01_EngSpk	Check that side.	
+enemy/VO_Terro02_EngSpk_BpL_CommandInvestig_CH4_1	EngSpk_BpL_CommandInvestig_CH4_1	approved	Terro02_EngSpk	Check that side.	
+enemy/VO_Terro03_EngSpk_BpL_CommandInvestig_CH4_1	EngSpk_BpL_CommandInvestig_CH4_1	approved	Terro03_EngSpk	Check that side.	
+enemy/VO_Terro04_EngSpk_BpL_CommandInvestig_CH4_1	EngSpk_BpL_CommandInvestig_CH4_1	approved	Terro04_EngSpk	Check that side.	
+enemy/VO_Terro01_EngSpk_BpL_CommandInvestig_CH5_1	EngSpk_BpL_CommandInvestig_CH5_1	approved	Terro01_EngSpk	We've got movement.	
+enemy/VO_Terro02_EngSpk_BpL_CommandInvestig_CH5_1	EngSpk_BpL_CommandInvestig_CH5_1	approved	Terro02_EngSpk	We've got movement.	
+enemy/VO_Terro03_EngSpk_BpL_CommandInvestig_CH5_1	EngSpk_BpL_CommandInvestig_CH5_1	approved	Terro03_EngSpk	We've got movement.	
+enemy/VO_Terro04_EngSpk_BpL_CommandInvestig_CH5_1	EngSpk_BpL_CommandInvestig_CH5_1	approved	Terro04_EngSpk	We've got movement.	
+enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r0	enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r0	approved	Terro01_EngSpk	Take them down!	
+enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r1	enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r1	approved	Terro01_EngSpk	Aim for their leader!	
+enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r2	enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r2	approved	Terro01_EngSpk	Control your shots. Make each one count.	
+enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r3	enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r3	approved	Terro01_EngSpk	Shoot them!	
+enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r4	enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r4	approved	Terro01_EngSpk	Don't give 'em clear shots!	
+enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r5	enemy/VO_Terro01_EngSpk_BpL_CommandShoot_R_r5	approved	Terro01_EngSpk	Aim for the heads!	
+enemy/VO_Terro01_EngSpk_BpL_CommandSuppress_01	EngSpk_BpL_CommandSuppress_01	approved	Terro01_EngSpk	Suppress them!	
+enemy/VO_Terro02_EngSpk_BpL_CommandSuppress_01	EngSpk_BpL_CommandSuppress_01	approved	Terro02_EngSpk	Suppress them!	
+enemy/VO_Terro03_EngSpk_BpL_CommandSuppress_01	EngSpk_BpL_CommandSuppress_01	approved	Terro03_EngSpk	Suppress them!	
+enemy/VO_Terro04_EngSpk_BpL_CommandSuppress_01	enemy/VO_Terro04_EngSpk_BpL_CommandSuppress_01#	approved	Terro04_EngSpk	Suppress 'em!	
+enemy/VO_Terro01_EngSpk_BpL_CommandSuppress_02	EngSpk_BpL_CommandSuppress_02	approved	Terro01_EngSpk	Spray their positions!	
+enemy/VO_Terro02_EngSpk_BpL_CommandSuppress_02	EngSpk_BpL_CommandSuppress_02	approved	Terro02_EngSpk	Spray their positions!	
+enemy/VO_Terro03_EngSpk_BpL_CommandSuppress_02	EngSpk_BpL_CommandSuppress_02	approved	Terro03_EngSpk	Spray their positions!	
+enemy/VO_Terro04_EngSpk_BpL_CommandSuppress_02	EngSpk_BpL_CommandSuppress_02	approved	Terro04_EngSpk	Spray their positions!	
+enemy/VO_Terro01_EngSpk_BpL_CommandSuppress_03	EngSpk_BpL_CommandSuppress_03	approved	Terro01_EngSpk	Keep firing!	
+enemy/VO_Terro02_EngSpk_BpL_CommandSuppress_03	EngSpk_BpL_CommandSuppress_03	approved	Terro02_EngSpk	Keep firing!	
+enemy/VO_Terro03_EngSpk_BpL_CommandSuppress_03	EngSpk_BpL_CommandSuppress_03	approved	Terro03_EngSpk	Keep firing!	
+enemy/VO_Terro04_EngSpk_BpL_CommandSuppress_03	EngSpk_BpL_CommandSuppress_03	approved	Terro04_EngSpk	Keep firing!	
+enemy/VO_Terro01_EngSpk_BpL_CommandSuppress_04	EngSpk_BpL_CommandSuppress_04	approved	Terro01_EngSpk	Push them back!	
+enemy/VO_Terro02_EngSpk_BpL_CommandSuppress_04	EngSpk_BpL_CommandSuppress_04	approved	Terro02_EngSpk	Push them back!	
+enemy/VO_Terro03_EngSpk_BpL_CommandSuppress_04	EngSpk_BpL_CommandSuppress_04	approved	Terro03_EngSpk	Push them back!	
+enemy/VO_Terro04_EngSpk_BpL_CommandSuppress_04	EngSpk_BpL_CommandSuppress_04	approved	Terro04_EngSpk	Push them back!	
+enemy/VO_Terro01_EngSpk_BpL_CommandSuppress_05	EngSpk_BpL_CommandSuppress_05	approved	Terro01_EngSpk	I want full fire on those targets.	
+enemy/VO_Terro02_EngSpk_BpL_CommandSuppress_05	EngSpk_BpL_CommandSuppress_05	approved	Terro02_EngSpk	I want full fire on those targets.	
+enemy/VO_Terro03_EngSpk_BpL_CommandSuppress_05	EngSpk_BpL_CommandSuppress_05	approved	Terro03_EngSpk	I want full fire on those targets.	
+enemy/VO_Terro04_EngSpk_BpL_CommandSuppress_05	EngSpk_BpL_CommandSuppress_05	approved	Terro04_EngSpk	I want full fire on those targets.	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFlash_1	EngSpk_BpL_CommandThrwFlash_1	approved	Terro01_EngSpk	Flash them!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFlash_1	EngSpk_BpL_CommandThrwFlash_1	approved	Terro02_EngSpk	Flash them!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFlash_1	EngSpk_BpL_CommandThrwFlash_1	approved	Terro03_EngSpk	Flash them!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFlash_1	EngSpk_BpL_CommandThrwFlash_1	approved	Terro04_EngSpk	Flash them!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFlash_2	EngSpk_BpL_CommandThrwFlash_2	approved	Terro01_EngSpk	Blind them!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFlash_2	EngSpk_BpL_CommandThrwFlash_2	approved	Terro02_EngSpk	Blind them!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFlash_2	EngSpk_BpL_CommandThrwFlash_2	approved	Terro03_EngSpk	Blind them!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFlash_2	EngSpk_BpL_CommandThrwFlash_2	approved	Terro04_EngSpk	Blind them!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFlash_3	EngSpk_BpL_CommandThrwFlash_3	approved	Terro01_EngSpk	Use your flash grenades!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFlash_3	EngSpk_BpL_CommandThrwFlash_3	approved	Terro02_EngSpk	Use your flash grenades!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFlash_3	EngSpk_BpL_CommandThrwFlash_3	approved	Terro03_EngSpk	Use your flash grenades!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFlash_3	EngSpk_BpL_CommandThrwFlash_3	approved	Terro04_EngSpk	Use your flash grenades!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFlash_4	EngSpk_BpL_CommandThrwFlash_4	approved	Terro01_EngSpk	Use a flashbang!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFlash_4	EngSpk_BpL_CommandThrwFlash_4	approved	Terro02_EngSpk	Use a flashbang!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFlash_4	EngSpk_BpL_CommandThrwFlash_4	approved	Terro03_EngSpk	Use a flashbang!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFlash_4	EngSpk_BpL_CommandThrwFlash_4	approved	Terro04_EngSpk	Use a flashbang!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFlash_5	EngSpk_BpL_CommandThrwFlash_5	approved	Terro01_EngSpk	I want a flashbang on that target.	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFlash_5	EngSpk_BpL_CommandThrwFlash_5	approved	Terro02_EngSpk	I want a flashbang on that target.	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFlash_5	EngSpk_BpL_CommandThrwFlash_5	approved	Terro03_EngSpk	I want a flashbang on that target.	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFlash_5	EngSpk_BpL_CommandThrwFlash_5	approved	Terro04_EngSpk	I want a flashbang on that target.	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFrag_1	EngSpk_BpL_CommandThrwFrag_1	approved	Terro01_EngSpk	Toss a frag!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFrag_1	EngSpk_BpL_CommandThrwFrag_1	approved	Terro02_EngSpk	Toss a frag!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFrag_1	EngSpk_BpL_CommandThrwFrag_1	approved	Terro03_EngSpk	Toss a frag!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFrag_1	EngSpk_BpL_CommandThrwFrag_1	approved	Terro04_EngSpk	Toss a frag!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFrag_2	EngSpk_BpL_CommandThrwFrag_2	approved	Terro01_EngSpk	Frag them!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFrag_2	EngSpk_BpL_CommandThrwFrag_2	approved	Terro02_EngSpk	Frag them!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFrag_2	EngSpk_BpL_CommandThrwFrag_2	approved	Terro03_EngSpk	Frag them!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFrag_2	EngSpk_BpL_CommandThrwFrag_2	approved	Terro04_EngSpk	Frag them!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFrag_3	EngSpk_BpL_CommandThrwFrag_3	approved	Terro01_EngSpk	Blast their location!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFrag_3	EngSpk_BpL_CommandThrwFrag_3	approved	Terro02_EngSpk	Blast their location!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFrag_3	EngSpk_BpL_CommandThrwFrag_3	approved	Terro03_EngSpk	Blast their location!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFrag_3	EngSpk_BpL_CommandThrwFrag_3	approved	Terro04_EngSpk	Blast their location!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFrag_4	EngSpk_BpL_CommandThrwFrag_4	approved	Terro01_EngSpk	Hit them with a grenade!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFrag_4	EngSpk_BpL_CommandThrwFrag_4	approved	Terro02_EngSpk	Hit them with a grenade!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFrag_4	EngSpk_BpL_CommandThrwFrag_4	approved	Terro03_EngSpk	Hit them with a grenade!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFrag_4	EngSpk_BpL_CommandThrwFrag_4	approved	Terro04_EngSpk	Hit them with a grenade!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwFrag_5	EngSpk_BpL_CommandThrwFrag_5	approved	Terro01_EngSpk	I want them fragged!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwFrag_5	EngSpk_BpL_CommandThrwFrag_5	approved	Terro02_EngSpk	I want them fragged!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwFrag_5	EngSpk_BpL_CommandThrwFrag_5	approved	Terro03_EngSpk	I want them fragged!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwFrag_5	EngSpk_BpL_CommandThrwFrag_5	approved	Terro04_EngSpk	I want them fragged!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwSmoke_1	EngSpk_BpL_CommandThrwSmoke_1	approved	Terro01_EngSpk	Smoke 'em so we can retreat!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwSmoke_1	EngSpk_BpL_CommandThrwSmoke_1	approved	Terro02_EngSpk	Smoke 'em so we can retreat!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwSmoke_1	EngSpk_BpL_CommandThrwSmoke_1	approved	Terro03_EngSpk	Smoke 'em so we can retreat!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwSmoke_1	EngSpk_BpL_CommandThrwSmoke_1	approved	Terro04_EngSpk	Smoke 'em so we can retreat!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwSmoke_2	EngSpk_BpL_CommandThrwSmoke_2	approved	Terro01_EngSpk	Smoke 'em, then suppress.	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwSmoke_2	EngSpk_BpL_CommandThrwSmoke_2	approved	Terro02_EngSpk	Smoke 'em, then suppress.	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwSmoke_2	EngSpk_BpL_CommandThrwSmoke_2	approved	Terro03_EngSpk	Smoke 'em, then suppress.	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwSmoke_2	EngSpk_BpL_CommandThrwSmoke_2	approved	Terro04_EngSpk	Smoke 'em, then suppress.	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwSmoke_3	EngSpk_BpL_CommandThrwSmoke_3	approved	Terro01_EngSpk	Put up a smoke wall, now!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwSmoke_3	EngSpk_BpL_CommandThrwSmoke_3	approved	Terro02_EngSpk	Put up a smoke wall, now!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwSmoke_3	EngSpk_BpL_CommandThrwSmoke_3	approved	Terro03_EngSpk	Put up a smoke wall, now!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwSmoke_3	EngSpk_BpL_CommandThrwSmoke_3	approved	Terro04_EngSpk	Put up a smoke wall, now!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwSmoke_4	EngSpk_BpL_CommandThrwSmoke_4	approved	Terro01_EngSpk	Smoke out!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwSmoke_4	EngSpk_BpL_CommandThrwSmoke_4	approved	Terro02_EngSpk	Smoke out!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwSmoke_4	EngSpk_BpL_CommandThrwSmoke_4	approved	Terro03_EngSpk	Smoke out!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwSmoke_4	EngSpk_BpL_CommandThrwSmoke_4	approved	Terro04_EngSpk	Smoke out!	
+enemy/VO_Terro01_EngSpk_BpL_CommandThrwSmoke_5	EngSpk_BpL_CommandThrwSmoke_5	approved	Terro01_EngSpk	Smoke screen!	
+enemy/VO_Terro02_EngSpk_BpL_CommandThrwSmoke_5	EngSpk_BpL_CommandThrwSmoke_5	approved	Terro02_EngSpk	Smoke screen!	
+enemy/VO_Terro03_EngSpk_BpL_CommandThrwSmoke_5	EngSpk_BpL_CommandThrwSmoke_5	approved	Terro03_EngSpk	Smoke screen!	
+enemy/VO_Terro04_EngSpk_BpL_CommandThrwSmoke_5	EngSpk_BpL_CommandThrwSmoke_5	approved	Terro04_EngSpk	Smoke screen!	
+enemy/VO_Terro01_EngSpk_BpL_RequestReinf_CH1_1	EngSpk_BpL_RequestReinf_CH1_1	approved	Terro01_EngSpk	We need more men!	
+enemy/VO_Terro02_EngSpk_BpL_RequestReinf_CH1_1	EngSpk_BpL_RequestReinf_CH1_1	approved	Terro02_EngSpk	We need more men!	
+enemy/VO_Terro03_EngSpk_BpL_RequestReinf_CH1_1	EngSpk_BpL_RequestReinf_CH1_1	approved	Terro03_EngSpk	We need more men!	
+enemy/VO_Terro04_EngSpk_BpL_RequestReinf_CH1_1	EngSpk_BpL_RequestReinf_CH1_1	approved	Terro04_EngSpk	We need more men!	
+enemy/VO_Terro01_EngSpk_BpL_RequestReinf_CH2_1	EngSpk_BpL_RequestReinf_CH2_1	approved	Terro01_EngSpk	Send more men!	
+enemy/VO_Terro02_EngSpk_BpL_RequestReinf_CH2_1	EngSpk_BpL_RequestReinf_CH2_1	approved	Terro02_EngSpk	Send more men!	
+enemy/VO_Terro03_EngSpk_BpL_RequestReinf_CH2_1	EngSpk_BpL_RequestReinf_CH2_1	approved	Terro03_EngSpk	Send more men!	
+enemy/VO_Terro04_EngSpk_BpL_RequestReinf_CH2_1	EngSpk_BpL_RequestReinf_CH2_1	approved	Terro04_EngSpk	Send more men!	
+enemy/VO_Terro01_EngSpk_BpL_RequestReinf_CH3_1	EngSpk_BpL_RequestReinf_CH3_1	approved	Terro01_EngSpk	Where's the support?	
+enemy/VO_Terro02_EngSpk_BpL_RequestReinf_CH3_1	EngSpk_BpL_RequestReinf_CH3_1	approved	Terro02_EngSpk	Where's the support?	
+enemy/VO_Terro03_EngSpk_BpL_RequestReinf_CH3_1	EngSpk_BpL_RequestReinf_CH3_1	approved	Terro03_EngSpk	Where's the support?	
+enemy/VO_Terro04_EngSpk_BpL_RequestReinf_CH3_1	EngSpk_BpL_RequestReinf_CH3_1	approved	Terro04_EngSpk	Where's the support?	
+enemy/VO_Terro01_EngSpk_BpL_RequestReinf_CH4_1	EngSpk_BpL_RequestReinf_CH4_1	approved	Terro01_EngSpk	I said we need more troops!	
+enemy/VO_Terro02_EngSpk_BpL_RequestReinf_CH4_1	EngSpk_BpL_RequestReinf_CH4_1	approved	Terro02_EngSpk	I said we need more troops!	
+enemy/VO_Terro03_EngSpk_BpL_RequestReinf_CH4_1	EngSpk_BpL_RequestReinf_CH4_1	approved	Terro03_EngSpk	I said we need more troops!	
+enemy/VO_Terro04_EngSpk_BpL_RequestReinf_CH4_1	EngSpk_BpL_RequestReinf_CH4_1	approved	Terro04_EngSpk	I said we need more troops!	
+enemy/VO_Terro01_EngSpk_BpL_RequestReinf_CH5_1	EngSpk_BpL_RequestReinf_CH5_1	approved	Terro01_EngSpk	We need reinforcements now!	
+enemy/VO_Terro02_EngSpk_BpL_RequestReinf_CH5_1	EngSpk_BpL_RequestReinf_CH5_1	approved	Terro02_EngSpk	We need reinforcements now!	
+enemy/VO_Terro03_EngSpk_BpL_RequestReinf_CH5_1	EngSpk_BpL_RequestReinf_CH5_1	approved	Terro03_EngSpk	We need reinforcements now!	
+enemy/VO_Terro04_EngSpk_BpL_RequestReinf_CH5_1	EngSpk_BpL_RequestReinf_CH5_1	approved	Terro04_EngSpk	We need reinforcements now!	
+enemy/VO_Terro01_EngSpk_BpL_RequestReinf_CH6_1	EngSpk_BpL_RequestReinf_CH6_1	approved	Terro01_EngSpk	We need backup.	
+enemy/VO_Terro01_EngSpk_Burned_R_r0	enemy/VO_Terro01_EngSpk_Burned_R_r0	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Burned_R_r1	enemy/VO_Terro01_EngSpk_Burned_R_r1	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Burned_R_r2	enemy/VO_Terro01_EngSpk_Burned_R_r2	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Casino02_001	EngSpk_Casino02_001	approved	Terro01_EngSpk	Hey, you know what the cops are doing?	
+enemy/VO_Terro02_EngSpk_Casino02_001	EngSpk_Casino02_001	approved	Terro02_EngSpk	Hey, you know what the cops are doing?	
+enemy/VO_Terro03_EngSpk_Casino02_001	EngSpk_Casino02_001	approved	Terro03_EngSpk	Hey, you know what the cops are doing?	
+enemy/VO_Terro04_EngSpk_Casino02_001	EngSpk_Casino02_001	approved	Terro04_EngSpk	Hey, you know what the cops are doing?	
+enemy/VO_Terro01_EngSpk_Casino02_002	EngSpk_Casino02_002	approved	Terro01_EngSpk	Still hanging back, but don't go looking out any windows. They got snipers.	
+enemy/VO_Terro02_EngSpk_Casino02_002	EngSpk_Casino02_002	approved	Terro02_EngSpk	Still hanging back, but don't go looking out any windows. They got snipers.	
+enemy/VO_Terro03_EngSpk_Casino02_002	EngSpk_Casino02_002	approved	Terro03_EngSpk	Still hanging back, but don't go looking out any windows. They got snipers.	
+enemy/VO_Terro04_EngSpk_Casino02_002	EngSpk_Casino02_002	approved	Terro04_EngSpk	Still hanging back, but don't go looking out any windows. They got snipers.	
+enemy/VO_Terro01_EngSpk_Casino02_003	EngSpk_Casino02_003	approved	Terro01_EngSpk	What are they waiting for?	
+enemy/VO_Terro02_EngSpk_Casino02_003	EngSpk_Casino02_003	approved	Terro02_EngSpk	What are they waiting for?	
+enemy/VO_Terro03_EngSpk_Casino02_003	EngSpk_Casino02_003	approved	Terro03_EngSpk	What are they waiting for?	
+enemy/VO_Terro04_EngSpk_Casino02_003	EngSpk_Casino02_003	approved	Terro04_EngSpk	What are they waiting for?	
+enemy/VO_Terro01_EngSpk_Casino02_004	EngSpk_Casino02_004	approved	Terro01_EngSpk	Emilio said they'd be slow.	
+enemy/VO_Terro02_EngSpk_Casino02_004	EngSpk_Casino02_004	approved	Terro02_EngSpk	Emilio said they'd be slow.	
+enemy/VO_Terro03_EngSpk_Casino02_004	EngSpk_Casino02_004	approved	Terro03_EngSpk	Emilio said they'd be slow.	
+enemy/VO_Terro04_EngSpk_Casino02_004	EngSpk_Casino02_004	approved	Terro04_EngSpk	Emilio said they'd be slow.	
+enemy/VO_Terro01_EngSpk_Casino02_005	EngSpk_Casino02_005	approved	Terro01_EngSpk	How's he know that?	
+enemy/VO_Terro02_EngSpk_Casino02_005	EngSpk_Casino02_005	approved	Terro02_EngSpk	How's he know that?	
+enemy/VO_Terro03_EngSpk_Casino02_005	EngSpk_Casino02_005	approved	Terro03_EngSpk	How's he know that?	
+enemy/VO_Terro04_EngSpk_Casino02_005	EngSpk_Casino02_005	approved	Terro04_EngSpk	How's he know that?	
+enemy/VO_Terro01_EngSpk_Casino02_006	EngSpk_Casino02_006	approved	Terro01_EngSpk	What he said was that the cops, federales and military are going to be fighting for control. The cops can't control what's happening, so they'll use the federales. The federales don't want the military involved, but they can't control us either.	
+enemy/VO_Terro02_EngSpk_Casino02_006	EngSpk_Casino02_006	approved	Terro02_EngSpk	What he said was that the cops, federales and military are going to be fighting for control. The cops can't control what's happening, so they'll use the federales. The federales don't want the military involved, but they can't control us either.	
+enemy/VO_Terro03_EngSpk_Casino02_006	EngSpk_Casino02_006	approved	Terro03_EngSpk	What he said was that the cops, federales and military are going to be fighting for control. The cops can't control what's happening, so they'll use the federales. The federales don't want the military involved, but they can't control us either.	
+enemy/VO_Terro04_EngSpk_Casino02_006	EngSpk_Casino02_006	approved	Terro04_EngSpk	What he said was that the cops, federales and military are going to be fighting for control. The cops can't control what's happening, so they'll use the federales. The federales don't want the military involved, but they can't control us either.	
+enemy/VO_Terro01_EngSpk_Casino02_007	EngSpk_Casino02_007	approved	Terro01_EngSpk	So while they're busy tripping over each other...	
+enemy/VO_Terro02_EngSpk_Casino02_007	EngSpk_Casino02_007	approved	Terro02_EngSpk	So while they're busy tripping over each other...	
+enemy/VO_Terro03_EngSpk_Casino02_007	EngSpk_Casino02_007	approved	Terro03_EngSpk	So while they're busy tripping over each other...	
+enemy/VO_Terro04_EngSpk_Casino02_007	EngSpk_Casino02_007	approved	Terro04_EngSpk	So while they're busy tripping over each other...	
+enemy/VO_Terro01_EngSpk_Casino02_008	EngSpk_Casino02_008	approved	Terro01_EngSpk	They can't stop us.	
+enemy/VO_Terro02_EngSpk_Casino02_008	EngSpk_Casino02_008	approved	Terro02_EngSpk	They can't stop us.	
+enemy/VO_Terro03_EngSpk_Casino02_008	EngSpk_Casino02_008	approved	Terro03_EngSpk	They can't stop us.	
+enemy/VO_Terro04_EngSpk_Casino02_008	EngSpk_Casino02_008	approved	Terro04_EngSpk	They can't stop us.	
+enemy/VO_Terro01_EngSpk_Casino02_009	EngSpk_Casino02_009	approved	Terro01_EngSpk	Nice.	
+enemy/VO_Terro02_EngSpk_Casino02_009	EngSpk_Casino02_009	approved	Terro02_EngSpk	Nice.	
+enemy/VO_Terro03_EngSpk_Casino02_009	EngSpk_Casino02_009	approved	Terro03_EngSpk	Nice.	
+enemy/VO_Terro04_EngSpk_Casino02_009	EngSpk_Casino02_009	approved	Terro04_EngSpk	Nice.	
+enemy/VO_Terro01_EngSpk_Casino03_001	EngSpk_Casino03_001	approved	Terro01_EngSpk	We got what we need. What are we waiting for?	
+enemy/VO_Terro02_EngSpk_Casino03_001	EngSpk_Casino03_001	approved	Terro02_EngSpk	We got what we need. What are we waiting for?	
+enemy/VO_Terro03_EngSpk_Casino03_001	EngSpk_Casino03_001	approved	Terro03_EngSpk	We got what we need. What are we waiting for?	
+enemy/VO_Terro04_EngSpk_Casino03_001	EngSpk_Casino03_001	approved	Terro04_EngSpk	We got what we need. What are we waiting for?	
+enemy/VO_Terro01_EngSpk_Casino03_002	EngSpk_Casino03_002	approved	Terro01_EngSpk	For those idiots to secure their location.	
+enemy/VO_Terro02_EngSpk_Casino03_002	EngSpk_Casino03_002	approved	Terro02_EngSpk	For those idiots to secure their location.	
+enemy/VO_Terro03_EngSpk_Casino03_002	EngSpk_Casino03_002	approved	Terro03_EngSpk	For those idiots to secure their location.	
+enemy/VO_Terro04_EngSpk_Casino03_002	EngSpk_Casino03_002	approved	Terro04_EngSpk	For those idiots to secure their location.	
+enemy/VO_Terro01_EngSpk_Casino03_003	EngSpk_Casino03_003	approved	Terro01_EngSpk	Oh yeah, them. Who are they?	
+enemy/VO_Terro02_EngSpk_Casino03_003	EngSpk_Casino03_003	approved	Terro02_EngSpk	Oh yeah, them. Who are they?	
+enemy/VO_Terro03_EngSpk_Casino03_003	EngSpk_Casino03_003	approved	Terro03_EngSpk	Oh yeah, them. Who are they?	
+enemy/VO_Terro04_EngSpk_Casino03_003	EngSpk_Casino03_003	approved	Terro04_EngSpk	Oh yeah, them. Who are they?	
+enemy/VO_Terro01_EngSpk_Casino03_004	EngSpk_Casino03_004	approved	Terro01_EngSpk	You think they're gonna tell me?	
+enemy/VO_Terro02_EngSpk_Casino03_004	EngSpk_Casino03_004	approved	Terro02_EngSpk	You think they're gonna tell me?	
+enemy/VO_Terro03_EngSpk_Casino03_004	EngSpk_Casino03_004	approved	Terro03_EngSpk	You think they're gonna tell me?	
+enemy/VO_Terro04_EngSpk_Casino03_004	EngSpk_Casino03_004	approved	Terro04_EngSpk	You think they're gonna tell me?	
+enemy/VO_Terro01_EngSpk_Casino03_005	EngSpk_Casino03_005	approved	Terro01_EngSpk	But these guys, they're like...	
+enemy/VO_Terro02_EngSpk_Casino03_005	EngSpk_Casino03_005	approved	Terro02_EngSpk	But these guys, they're like...	
+enemy/VO_Terro03_EngSpk_Casino03_005	EngSpk_Casino03_005	approved	Terro03_EngSpk	But these guys, they're like...	
+enemy/VO_Terro04_EngSpk_Casino03_005	EngSpk_Casino03_005	approved	Terro04_EngSpk	But these guys, they're like...	
+enemy/VO_Terro01_EngSpk_Casino03_006	EngSpk_Casino03_006	approved	Terro01_EngSpk	Shh!	
+enemy/VO_Terro02_EngSpk_Casino03_006	EngSpk_Casino03_006	approved	Terro02_EngSpk	Shh!	
+enemy/VO_Terro03_EngSpk_Casino03_006	EngSpk_Casino03_006	approved	Terro03_EngSpk	Shh!	
+enemy/VO_Terro04_EngSpk_Casino03_006	EngSpk_Casino03_006	approved	Terro04_EngSpk	Shh!	
+enemy/VO_Terro01_EngSpk_Casino03_007	EngSpk_Casino03_007	approved	Terro01_EngSpk	What? There's nobody else here.	
+enemy/VO_Terro02_EngSpk_Casino03_007	EngSpk_Casino03_007	approved	Terro02_EngSpk	What? There's nobody else here.	
+enemy/VO_Terro03_EngSpk_Casino03_007	EngSpk_Casino03_007	approved	Terro03_EngSpk	What? There's nobody else here.	
+enemy/VO_Terro04_EngSpk_Casino03_007	EngSpk_Casino03_007	approved	Terro04_EngSpk	What? There's nobody else here.	
+enemy/VO_Terro01_EngSpk_Casino03_008	EngSpk_Casino03_008	approved	Terro01_EngSpk	The police might be listening. They got shit like laser mics. So keep your mouth shut.	
+enemy/VO_Terro02_EngSpk_Casino03_008	EngSpk_Casino03_008	approved	Terro02_EngSpk	The police might be listening. They got shit like laser mics. So keep your mouth shut.	
+enemy/VO_Terro03_EngSpk_Casino03_008	EngSpk_Casino03_008	approved	Terro03_EngSpk	The police might be listening. They got shit like laser mics. So keep your mouth shut.	
+enemy/VO_Terro04_EngSpk_Casino03_008	EngSpk_Casino03_008	approved	Terro04_EngSpk	The police might be listening. They got shit like laser mics. So keep your mouth shut.	
+enemy/VO_Terro01_EngSpk_Casino03_009	EngSpk_Casino03_009	approved	Terro01_EngSpk	Okay, but you talked about them first.	
+enemy/VO_Terro02_EngSpk_Casino03_009	EngSpk_Casino03_009	approved	Terro02_EngSpk	Okay, but you talked about them first.	
+enemy/VO_Terro03_EngSpk_Casino03_009	EngSpk_Casino03_009	approved	Terro03_EngSpk	Okay, but you talked about them first.	
+enemy/VO_Terro04_EngSpk_Casino03_009	EngSpk_Casino03_009	approved	Terro04_EngSpk	Okay, but you talked about them first.	
+enemy/VO_Terro01_EngSpk_Casino03_010	EngSpk_Casino03_010	approved	Terro01_EngSpk	Fine, now we both shut up.	
+enemy/VO_Terro02_EngSpk_Casino03_010	EngSpk_Casino03_010	approved	Terro02_EngSpk	Fine, now we both shut up.	
+enemy/VO_Terro03_EngSpk_Casino03_010	EngSpk_Casino03_010	approved	Terro03_EngSpk	Fine, now we both shut up.	
+enemy/VO_Terro04_EngSpk_Casino03_010	EngSpk_Casino03_010	approved	Terro04_EngSpk	Fine, now we both shut up.	
+enemy/VO_Terro01_EngSpk_Casino04_001	EngSpk_Casino04_001	approved	Terro01_EngSpk	I'm running low on ammo.	
+enemy/VO_Terro02_EngSpk_Casino04_001	EngSpk_Casino04_001	approved	Terro02_EngSpk	I'm running low on ammo.	
+enemy/VO_Terro03_EngSpk_Casino04_001	EngSpk_Casino04_001	approved	Terro03_EngSpk	I'm running low on ammo.	
+enemy/VO_Terro04_EngSpk_Casino04_001	EngSpk_Casino04_001	approved	Terro04_EngSpk	I'm running low on ammo.	
+enemy/VO_Terro01_EngSpk_Casino04_002	EngSpk_Casino04_002	approved	Terro01_EngSpk	I told you not to waste your shots. You should stop executing people.	
+enemy/VO_Terro02_EngSpk_Casino04_002	EngSpk_Casino04_002	approved	Terro02_EngSpk	I told you not to waste your shots. You should stop executing people.	
+enemy/VO_Terro03_EngSpk_Casino04_002	enemy/VO_Terro03_EngSpk_Casino04_002#	approved	Terro03_EngSpk	I told you not to waste your fucking shots. You should stop executing people.	
+enemy/VO_Terro04_EngSpk_Casino04_002	EngSpk_Casino04_002	approved	Terro04_EngSpk	I told you not to waste your shots. You should stop executing people.	
+enemy/VO_Terro01_EngSpk_Casino04_003	EngSpk_Casino04_003	approved	Terro01_EngSpk	Fuck that! How many times are we gonna get this chance? This is what we trained for!	
+enemy/VO_Terro02_EngSpk_Casino04_003	EngSpk_Casino04_003	approved	Terro02_EngSpk	Fuck that! How many times are we gonna get this chance? This is what we trained for!	
+enemy/VO_Terro03_EngSpk_Casino04_003	enemy/VO_Terro03_EngSpk_Casino04_003#	approved	Terro03_EngSpk	Fuck that. How many times are we gonna get this chance? This is what we train for.	
+enemy/VO_Terro04_EngSpk_Casino04_003	enemy/VO_Terro04_EngSpk_Casino04_003#	approved	Terro04_EngSpk	Fuck that. How many times are we gonna get this chance? This is what we train for.	
+enemy/VO_Terro01_EngSpk_Casino04_004	EngSpk_Casino04_004	approved	Terro01_EngSpk	To rob casinos?	
+enemy/VO_Terro02_EngSpk_Casino04_004	EngSpk_Casino04_004	approved	Terro02_EngSpk	To rob casinos?	
+enemy/VO_Terro03_EngSpk_Casino04_004	EngSpk_Casino04_004	approved	Terro03_EngSpk	To rob casinos?	
+enemy/VO_Terro04_EngSpk_Casino04_004	EngSpk_Casino04_004	approved	Terro04_EngSpk	To rob casinos?	
+enemy/VO_Terro01_EngSpk_Casino04_005	enemy/VO_Terro01_EngSpk_Casino04_005#	approved	Terro01_EngSpk	Maybe that's what you're doing. But me, I'm doing this for Lenin, for Marx, for Che.	
+enemy/VO_Terro02_EngSpk_Casino04_005	EngSpk_Casino04_005	approved	Terro02_EngSpk	Maybe that's what you're doing, but me, I'm doing this for Lenin, for Marx, and for Che.	
+enemy/VO_Terro03_EngSpk_Casino04_005	EngSpk_Casino04_005	approved	Terro03_EngSpk	Maybe that's what you're doing, but me, I'm doing this for Lenin, for Marx, and for Che.	
+enemy/VO_Terro04_EngSpk_Casino04_005	EngSpk_Casino04_005	approved	Terro04_EngSpk	Maybe that's what you're doing, but me, I'm doing this for Lenin, for Marx, and for Che.	
+enemy/VO_Terro01_EngSpk_Casino04_006	EngSpk_Casino04_006	approved	Terro01_EngSpk	Don't tell me you still believe all that shit those Russian advisors taught you.	
+enemy/VO_Terro02_EngSpk_Casino04_006	EngSpk_Casino04_006	approved	Terro02_EngSpk	Don't tell me you still believe all that shit those Russian advisors taught you.	
+enemy/VO_Terro03_EngSpk_Casino04_006	EngSpk_Casino04_006	approved	Terro03_EngSpk	Don't tell me you still believe all that shit those Russian advisors taught you.	
+enemy/VO_Terro04_EngSpk_Casino04_006	EngSpk_Casino04_006	approved	Terro04_EngSpk	Don't tell me you still believe all that shit those Russian advisors taught you.	
+enemy/VO_Terro01_EngSpk_Casino04_007	EngSpk_Casino04_007	approved	Terro01_EngSpk	It isn't shit. I believe in the workers' struggles. That's why I'm here, to strike at the heart of capitalism.	
+enemy/VO_Terro02_EngSpk_Casino04_007	EngSpk_Casino04_007	approved	Terro02_EngSpk	It isn't shit. I believe in the workers' struggles. That's why I'm here, to strike at the heart of capitalism.	
+enemy/VO_Terro03_EngSpk_Casino04_007	EngSpk_Casino04_007	approved	Terro03_EngSpk	It isn't shit. I believe in the workers' struggles. That's why I'm here, to strike at the heart of capitalism.	
+enemy/VO_Terro04_EngSpk_Casino04_007	EngSpk_Casino04_007	approved	Terro04_EngSpk	It isn't shit. I believe in the workers' struggles. That's why I'm here, to strike at the heart of capitalism.	
+enemy/VO_Terro01_EngSpk_Casino04_008	EngSpk_Casino04_008	approved	Terro01_EngSpk	Right. So you just gonna give the struggling workers your part of the money we stole?	
+enemy/VO_Terro02_EngSpk_Casino04_008	EngSpk_Casino04_008	approved	Terro02_EngSpk	Right. So you just gonna give the struggling workers your part of the money we stole?	
+enemy/VO_Terro03_EngSpk_Casino04_008	EngSpk_Casino04_008	approved	Terro03_EngSpk	Right. So you just gonna give the struggling workers your part of the money we stole?	
+enemy/VO_Terro04_EngSpk_Casino04_008	EngSpk_Casino04_008	approved	Terro04_EngSpk	Right. So you just gonna give the struggling workers your part of the money we stole?	
+enemy/VO_Terro01_EngSpk_Casino04_009	EngSpk_Casino04_009	approved	Terro01_EngSpk	No, I'm gonna use the money to move to Havana.	
+enemy/VO_Terro02_EngSpk_Casino04_009	EngSpk_Casino04_009	approved	Terro02_EngSpk	No, I'm gonna use the money to move to Havana.	
+enemy/VO_Terro03_EngSpk_Casino04_009	EngSpk_Casino04_009	approved	Terro03_EngSpk	No, I'm gonna use the money to move to Havana.	
+enemy/VO_Terro04_EngSpk_Casino04_009	EngSpk_Casino04_009	approved	Terro04_EngSpk	No, I'm gonna use the money to move to Havana.	
+enemy/VO_Terro01_EngSpk_Casino04_010	EngSpk_Casino04_010	approved	Terro01_EngSpk	Ah yes, the workers' paradise, where you need money to go and live.	
+enemy/VO_Terro02_EngSpk_Casino04_010	EngSpk_Casino04_010	approved	Terro02_EngSpk	Ah yes, the workers' paradise, where you need money to go and live.	
+enemy/VO_Terro03_EngSpk_Casino04_010	EngSpk_Casino04_010	approved	Terro03_EngSpk	Ah yes, the workers' paradise, where you need money to go and live.	
+enemy/VO_Terro04_EngSpk_Casino04_010	EngSpk_Casino04_010	approved	Terro04_EngSpk	Ah yes, the workers' paradise, where you need money to go and live.	
+enemy/VO_Terro01_EngSpk_Casino04_011	EngSpk_Casino04_011	approved	Terro01_EngSpk	Enough. I'm sorry you no longer believe in the cause, but I won't let you insult it. Say one more word and I'll shoot you myself.	
+enemy/VO_Terro02_EngSpk_Casino04_011	EngSpk_Casino04_011	approved	Terro02_EngSpk	Enough. I'm sorry you no longer believe in the cause, but I won't let you insult it. Say one more word and I'll shoot you myself.	
+enemy/VO_Terro03_EngSpk_Casino04_011	EngSpk_Casino04_011	approved	Terro03_EngSpk	Enough. I'm sorry you no longer believe in the cause, but I won't let you insult it. Say one more word and I'll shoot you myself.	
+enemy/VO_Terro04_EngSpk_Casino04_011	EngSpk_Casino04_011	approved	Terro04_EngSpk	Enough. I'm sorry you no longer believe in the cause, but I won't let you insult it. Say one more word and I'll shoot you myself.	
+enemy/VO_Terro01_EngSpk_Casino04_012	EngSpk_Casino04_012	approved	Terro01_EngSpk	Fine, but don't ask me to share my ammunition. I'm not communist.	
+enemy/VO_Terro02_EngSpk_Casino04_012	enemy/VO_Terro02_EngSpk_Casino04_012#	approved	Terro02_EngSpk	Fine, but don't ask me to share my ammunition. I'm not a communist.	
+enemy/VO_Terro03_EngSpk_Casino04_012	EngSpk_Casino04_012	approved	Terro03_EngSpk	Fine, but don't ask me to share my ammunition. I'm not communist.	
+enemy/VO_Terro04_EngSpk_Casino04_012	EngSpk_Casino04_012	approved	Terro04_EngSpk	Fine, but don't ask me to share my ammunition. I'm not communist.	
+enemy/VO_Terro01_EngSpk_Casino05_001	EngSpk_Casino05_001	approved	Terro01_EngSpk	Hey, how the fuck we getting out of here? The cops got us surrounded.	
+enemy/VO_Terro02_EngSpk_Casino05_001	enemy/VO_Terro02_EngSpk_Casino05_001#	approved	Terro02_EngSpk	Hey, how the fuck we gonna get outta here? The cops got us surrounded.	
+enemy/VO_Terro03_EngSpk_Casino05_001	EngSpk_Casino05_001	approved	Terro03_EngSpk	Hey, how the fuck we getting out of here? The cops got us surrounded.	
+enemy/VO_Terro04_EngSpk_Casino05_001	EngSpk_Casino05_001	approved	Terro04_EngSpk	Hey, how the fuck we getting out of here? The cops got us surrounded.	
+enemy/VO_Terro01_EngSpk_Casino05_002	EngSpk_Casino05_002	approved	Terro01_EngSpk	HQ said they'll take care of it.	
+enemy/VO_Terro02_EngSpk_Casino05_002	EngSpk_Casino05_002	approved	Terro02_EngSpk	HQ said they'll take care of it.	
+enemy/VO_Terro03_EngSpk_Casino05_002	enemy/VO_Terro03_EngSpk_Casino05_002#	approved	Terro03_EngSpk	HQ said they'd take care of it.	
+enemy/VO_Terro04_EngSpk_Casino05_002	EngSpk_Casino05_002	approved	Terro04_EngSpk	HQ said they'll take care of it.	
+enemy/VO_Terro01_EngSpk_Casino05_003	EngSpk_Casino05_003	approved	Terro01_EngSpk	How? The armored vans were our only way out.	
+enemy/VO_Terro02_EngSpk_Casino05_003	EngSpk_Casino05_003	approved	Terro02_EngSpk	How? The armored vans were our only way out.	
+enemy/VO_Terro03_EngSpk_Casino05_003	EngSpk_Casino05_003	approved	Terro03_EngSpk	How? The armored vans were our only way out.	
+enemy/VO_Terro04_EngSpk_Casino05_003	EngSpk_Casino05_003	approved	Terro04_EngSpk	How? The armored vans were our only way out.	
+enemy/VO_Terro01_EngSpk_Casino05_004	EngSpk_Casino05_004	approved	Terro01_EngSpk	We'll get more. Don't panic.	
+enemy/VO_Terro02_EngSpk_Casino05_004	EngSpk_Casino05_004	approved	Terro02_EngSpk	We'll get more. Don't panic.	
+enemy/VO_Terro03_EngSpk_Casino05_004	EngSpk_Casino05_004	approved	Terro03_EngSpk	We'll get more. Don't panic.	
+enemy/VO_Terro04_EngSpk_Casino05_004	EngSpk_Casino05_004	approved	Terro04_EngSpk	We'll get more. Don't panic.	
+enemy/VO_Terro01_EngSpk_Casino05_005	EngSpk_Casino05_005	approved	Terro01_EngSpk	I'm not panicking, I'm pissed. This always fucking happens. We never have a fucking backup plan.	
+enemy/VO_Terro02_EngSpk_Casino05_005	EngSpk_Casino05_005	approved	Terro02_EngSpk	I'm not panicking, I'm pissed. This always fucking happens. We never have a fucking backup plan.	
+enemy/VO_Terro03_EngSpk_Casino05_005	EngSpk_Casino05_005	approved	Terro03_EngSpk	I'm not panicking, I'm pissed. This always fucking happens. We never have a fucking backup plan.	
+enemy/VO_Terro04_EngSpk_Casino05_005	EngSpk_Casino05_005	approved	Terro04_EngSpk	I'm not panicking, I'm pissed. This always fucking happens. We never have a fucking backup plan.	
+enemy/VO_Terro01_EngSpk_Casino05_006	enemy/VO_Terro01_EngSpk_Casino05_006#	approved	Terro01_EngSpk	We always manage. You're here, right? How many times did you escape shit?	
+enemy/VO_Terro02_EngSpk_Casino05_006	EngSpk_Casino05_006	approved	Terro02_EngSpk	But we always manage. You're here, right? How many times did you escape shit?	
+enemy/VO_Terro03_EngSpk_Casino05_006	EngSpk_Casino05_006	approved	Terro03_EngSpk	But we always manage. You're here, right? How many times did you escape shit?	
+enemy/VO_Terro04_EngSpk_Casino05_006	EngSpk_Casino05_006	approved	Terro04_EngSpk	But we always manage. You're here, right? How many times did you escape shit?	
+enemy/VO_Terro01_EngSpk_Casino05_007	EngSpk_Casino05_007	approved	Terro01_EngSpk	That's the point. Too many fucking times I have to escape shit.	
+enemy/VO_Terro02_EngSpk_Casino05_007	EngSpk_Casino05_007	approved	Terro02_EngSpk	That's the point. Too many fucking times I have to escape shit.	
+enemy/VO_Terro03_EngSpk_Casino05_007	enemy/VO_Terro03_EngSpk_Casino05_007#	approved	Terro03_EngSpk	That's the point. How many fucking times do I have to escape shit?	
+enemy/VO_Terro04_EngSpk_Casino05_007	EngSpk_Casino05_007	approved	Terro04_EngSpk	That's the point. Too many fucking times I have to escape shit.	
+enemy/VO_Terro01_EngSpk_Casino05_008	EngSpk_Casino05_008	approved	Terro01_EngSpk	If you're looking for a safe job man, then go work at a bank or something.	
+enemy/VO_Terro02_EngSpk_Casino05_008	EngSpk_Casino05_008	approved	Terro02_EngSpk	If you're looking for a safe job man, then go work at a bank or something.	
+enemy/VO_Terro03_EngSpk_Casino05_008	enemy/VO_Terro03_EngSpk_Casino05_008#	approved	Terro03_EngSpk	If you're looking for a safe job, man, then go work at a fucking bank or something.	
+enemy/VO_Terro04_EngSpk_Casino05_008	enemy/VO_Terro04_EngSpk_Casino05_008#	approved	Terro04_EngSpk	If you're looking for a safe job, man, then go work for a bank or something.	
+enemy/VO_Terro01_EngSpk_Casino05_009	EngSpk_Casino05_009	approved	Terro01_EngSpk	Trust me, if I could be somewhere else right now, I would be.	
+enemy/VO_Terro02_EngSpk_Casino05_009	EngSpk_Casino05_009	approved	Terro02_EngSpk	Trust me, if I could be somewhere else right now, I would be.	
+enemy/VO_Terro03_EngSpk_Casino05_009	EngSpk_Casino05_009	approved	Terro03_EngSpk	Trust me, if I could be somewhere else right now, I would be.	
+enemy/VO_Terro04_EngSpk_Casino05_009	EngSpk_Casino05_009	approved	Terro04_EngSpk	Trust me, if I could be somewhere else right now, I would be.	
+enemy/VO_Terro01_EngSpk_Dantes01_001	EngSpk_Dantes01_001	approved	Terro01_EngSpk	You hear? We're preparing for evac.	
+enemy/VO_Terro02_EngSpk_Dantes01_001	EngSpk_Dantes01_001	approved	Terro02_EngSpk	You hear? We're preparing for evac.	
+enemy/VO_Terro03_EngSpk_Dantes01_001	EngSpk_Dantes01_001	approved	Terro03_EngSpk	You hear? We're preparing for evac.	
+enemy/VO_Terro04_EngSpk_Dantes01_001	EngSpk_Dantes01_001	approved	Terro04_EngSpk	You hear? We're preparing for evac.	
+enemy/VO_Terro01_EngSpk_Dantes01_002	EngSpk_Dantes01_002	approved	Terro01_EngSpk	Already?	
+enemy/VO_Terro02_EngSpk_Dantes01_002	EngSpk_Dantes01_002	approved	Terro02_EngSpk	Already?	
+enemy/VO_Terro03_EngSpk_Dantes01_002	EngSpk_Dantes01_002	approved	Terro03_EngSpk	Already?	
+enemy/VO_Terro04_EngSpk_Dantes01_002	EngSpk_Dantes01_002	approved	Terro04_EngSpk	Already?	
+enemy/VO_Terro01_EngSpk_Dantes01_003	EngSpk_Dantes01_003	approved	Terro01_EngSpk	Yeah, entire timetable's fucked up. It's now or never.	
+enemy/VO_Terro02_EngSpk_Dantes01_003	EngSpk_Dantes01_003	approved	Terro02_EngSpk	Yeah, entire timetable's fucked up. It's now or never.	
+enemy/VO_Terro03_EngSpk_Dantes01_003	EngSpk_Dantes01_003	approved	Terro03_EngSpk	Yeah, entire timetable's fucked up. It's now or never.	
+enemy/VO_Terro04_EngSpk_Dantes01_003	EngSpk_Dantes01_003	approved	Terro04_EngSpk	Yeah, entire timetable's fucked up. It's now or never.	
+enemy/VO_Terro01_EngSpk_Dantes01_004	EngSpk_Dantes01_004	approved	Terro01_EngSpk	How much time we got left?	
+enemy/VO_Terro02_EngSpk_Dantes01_004	EngSpk_Dantes01_004	approved	Terro02_EngSpk	How much time we got left?	
+enemy/VO_Terro03_EngSpk_Dantes01_004	EngSpk_Dantes01_004	approved	Terro03_EngSpk	How much time we got left?	
+enemy/VO_Terro04_EngSpk_Dantes01_004	EngSpk_Dantes01_004	approved	Terro04_EngSpk	How much time we got left?	
+enemy/VO_Terro01_EngSpk_Dantes01_005	EngSpk_Dantes01_005	approved	Terro01_EngSpk	An hour or two, not longer. You ready?	
+enemy/VO_Terro02_EngSpk_Dantes01_005	EngSpk_Dantes01_005	approved	Terro02_EngSpk	An hour or two, not longer. You ready?	
+enemy/VO_Terro03_EngSpk_Dantes01_005	EngSpk_Dantes01_005	approved	Terro03_EngSpk	An hour or two, not longer. You ready?	
+enemy/VO_Terro04_EngSpk_Dantes01_005	EngSpk_Dantes01_005	approved	Terro04_EngSpk	An hour or two, not longer. You ready?	
+enemy/VO_Terro01_EngSpk_Dantes01_006	EngSpk_Dantes01_006	approved	Terro01_EngSpk	I'm always prepped for a fast evac. I got everything I need in my kit.	
+enemy/VO_Terro02_EngSpk_Dantes01_006	EngSpk_Dantes01_006	approved	Terro02_EngSpk	I'm always prepped for a fast evac. I got everything I need in my kit.	
+enemy/VO_Terro03_EngSpk_Dantes01_006	enemy/VO_Terro03_EngSpk_Dantes01_006#	approved	Terro03_EngSpk	I'm always prepared for a fast evac. I got everything I need in my kit.	
+enemy/VO_Terro04_EngSpk_Dantes01_006	EngSpk_Dantes01_006	approved	Terro04_EngSpk	I'm always prepped for a fast evac. I got everything I need in my kit.	
+enemy/VO_Terro01_EngSpk_Dantes01_007	EngSpk_Dantes01_007	approved	Terro01_EngSpk	Same here.	
+enemy/VO_Terro02_EngSpk_Dantes01_007	EngSpk_Dantes01_007	approved	Terro02_EngSpk	Same here.	
+enemy/VO_Terro03_EngSpk_Dantes01_007	EngSpk_Dantes01_007	approved	Terro03_EngSpk	Same here.	
+enemy/VO_Terro04_EngSpk_Dantes01_007	EngSpk_Dantes01_007	approved	Terro04_EngSpk	Same here.	
+enemy/VO_Terro01_EngSpk_Dantes01_008	EngSpk_Dantes01_008	approved	Terro01_EngSpk	Listen, it was good serving with you.	
+enemy/VO_Terro02_EngSpk_Dantes01_008	EngSpk_Dantes01_008	approved	Terro02_EngSpk	Listen, it was good serving with you.	
+enemy/VO_Terro03_EngSpk_Dantes01_008	EngSpk_Dantes01_008	approved	Terro03_EngSpk	Listen, it was good serving with you.	
+enemy/VO_Terro04_EngSpk_Dantes01_008	EngSpk_Dantes01_008	approved	Terro04_EngSpk	Listen, it was good serving with you.	
+enemy/VO_Terro01_EngSpk_Dantes01_009	enemy/VO_Terro01_EngSpk_Dantes01_009#	approved	Terro01_EngSpk	Same here. When this is done, look me up. I can get you more work.	
+enemy/VO_Terro02_EngSpk_Dantes01_009	EngSpk_Dantes01_009	approved	Terro02_EngSpk	Same here. When this is done, you look me up. I can get you more work.	
+enemy/VO_Terro03_EngSpk_Dantes01_009	EngSpk_Dantes01_009	approved	Terro03_EngSpk	Same here. When this is done, you look me up. I can get you more work.	
+enemy/VO_Terro04_EngSpk_Dantes01_009	EngSpk_Dantes01_009	approved	Terro04_EngSpk	Same here. When this is done, you look me up. I can get you more work.	
+enemy/VO_Terro01_EngSpk_Dantes01_010	EngSpk_Dantes01_010	approved	Terro01_EngSpk	Sounds good. Thanks.	
+enemy/VO_Terro02_EngSpk_Dantes01_010	EngSpk_Dantes01_010	approved	Terro02_EngSpk	Sounds good. Thanks.	
+enemy/VO_Terro03_EngSpk_Dantes01_010	EngSpk_Dantes01_010	approved	Terro03_EngSpk	Sounds good. Thanks.	
+enemy/VO_Terro04_EngSpk_Dantes01_010	EngSpk_Dantes01_010	approved	Terro04_EngSpk	Sounds good. Thanks.	
+enemy/VO_Terro01_EngSpk_Dantes01_011	EngSpk_Dantes01_011	approved	Terro01_EngSpk	It's all good.	
+enemy/VO_Terro02_EngSpk_Dantes01_011	EngSpk_Dantes01_011	approved	Terro02_EngSpk	It's all good.	
+enemy/VO_Terro03_EngSpk_Dantes01_011	EngSpk_Dantes01_011	approved	Terro03_EngSpk	It's all good.	
+enemy/VO_Terro04_EngSpk_Dantes01_011	EngSpk_Dantes01_011	approved	Terro04_EngSpk	It's all good.	
+enemy/VO_Terro01_EngSpk_Dantes03_001	EngSpk_Dantes03_001	approved	Terro01_EngSpk	Goodbye, Vegas!	
+enemy/VO_Terro02_EngSpk_Dantes03_001	EngSpk_Dantes03_001	approved	Terro02_EngSpk	Goodbye, Vegas!	
+enemy/VO_Terro03_EngSpk_Dantes03_001	EngSpk_Dantes03_001	approved	Terro03_EngSpk	Goodbye, Vegas!	
+enemy/VO_Terro04_EngSpk_Dantes03_001	EngSpk_Dantes03_001	approved	Terro04_EngSpk	Goodbye, Vegas!	
+enemy/VO_Terro01_EngSpk_Dantes03_002	EngSpk_Dantes03_002	approved	Terro01_EngSpk	We're not out of here yet. One last thing to take care of.	
+enemy/VO_Terro02_EngSpk_Dantes03_002	EngSpk_Dantes03_002	approved	Terro02_EngSpk	We're not out of here yet. One last thing to take care of.	
+enemy/VO_Terro03_EngSpk_Dantes03_002	EngSpk_Dantes03_002	approved	Terro03_EngSpk	We're not out of here yet. One last thing to take care of.	
+enemy/VO_Terro04_EngSpk_Dantes03_002	EngSpk_Dantes03_002	approved	Terro04_EngSpk	We're not out of here yet. One last thing to take care of.	
+enemy/VO_Terro01_EngSpk_Dantes03_003	EngSpk_Dantes03_003	approved	Terro01_EngSpk	Not for me. I am done. I'm on the first wave out of here.	
+enemy/VO_Terro02_EngSpk_Dantes03_003	enemy/VO_Terro02_EngSpk_Dantes03_003#	approved	Terro02_EngSpk	Not for me. I'm done. I'm on the first wave outta here.	
+enemy/VO_Terro03_EngSpk_Dantes03_003	EngSpk_Dantes03_003	approved	Terro03_EngSpk	Not for me. I am done. I'm on the first wave out of here.	
+enemy/VO_Terro04_EngSpk_Dantes03_003	EngSpk_Dantes03_003	approved	Terro04_EngSpk	Not for me. I am done. I'm on the first wave out of here.	
+enemy/VO_Terro01_EngSpk_Dantes03_004	EngSpk_Dantes03_004	approved	Terro01_EngSpk	You're lucky. What's next?	
+enemy/VO_Terro02_EngSpk_Dantes03_004	EngSpk_Dantes03_004	approved	Terro02_EngSpk	You're lucky. What's next?	
+enemy/VO_Terro03_EngSpk_Dantes03_004	EngSpk_Dantes03_004	approved	Terro03_EngSpk	You're lucky. What's next?	
+enemy/VO_Terro04_EngSpk_Dantes03_004	EngSpk_Dantes03_004	approved	Terro04_EngSpk	You're lucky. What's next?	
+enemy/VO_Terro01_EngSpk_Dantes03_005	EngSpk_Dantes03_005	approved	Terro01_EngSpk	Sorry, can't say. My employer likes to remain below the radar.	
+enemy/VO_Terro02_EngSpk_Dantes03_005	EngSpk_Dantes03_005	approved	Terro02_EngSpk	Sorry, can't say. My employer likes to remain below the radar.	
+enemy/VO_Terro03_EngSpk_Dantes03_005	EngSpk_Dantes03_005	approved	Terro03_EngSpk	Sorry, can't say. My employer likes to remain below the radar.	
+enemy/VO_Terro04_EngSpk_Dantes03_005	EngSpk_Dantes03_005	approved	Terro04_EngSpk	Sorry, can't say. My employer likes to remain below the radar.	
+enemy/VO_Terro01_EngSpk_Dantes03_006	EngSpk_Dantes03_006	approved	Terro01_EngSpk	Your employer? Aren't you working for Irena?	
+enemy/VO_Terro02_EngSpk_Dantes03_006	EngSpk_Dantes03_006	approved	Terro02_EngSpk	Your employer? Aren't you working for Irena?	
+enemy/VO_Terro03_EngSpk_Dantes03_006	EngSpk_Dantes03_006	approved	Terro03_EngSpk	Your employer? Aren't you working for Irena?	
+enemy/VO_Terro04_EngSpk_Dantes03_006	EngSpk_Dantes03_006	approved	Terro04_EngSpk	Your employer? Aren't you working for Irena?	
+enemy/VO_Terro01_EngSpk_Dantes03_007	EngSpk_Dantes03_007	approved	Terro01_EngSpk	Like I said, I can't say.	
+enemy/VO_Terro02_EngSpk_Dantes03_007	EngSpk_Dantes03_007	approved	Terro02_EngSpk	Like I said, I can't say.	
+enemy/VO_Terro03_EngSpk_Dantes03_007	EngSpk_Dantes03_007	approved	Terro03_EngSpk	Like I said, I can't say.	
+enemy/VO_Terro04_EngSpk_Dantes03_007	EngSpk_Dantes03_007	approved	Terro04_EngSpk	Like I said, I can't say.	
+enemy/VO_Terro01_EngSpk_Dantes03_008	enemy/VO_Terro01_EngSpk_Dantes03_008#	approved	Terro01_EngSpk	So your employer... is he looking for new talent?	
+enemy/VO_Terro02_EngSpk_Dantes03_008	EngSpk_Dantes03_008	approved	Terro02_EngSpk	So your employer, he looking for new talent?	
+enemy/VO_Terro03_EngSpk_Dantes03_008	EngSpk_Dantes03_008	approved	Terro03_EngSpk	So your employer, he looking for new talent?	
+enemy/VO_Terro04_EngSpk_Dantes03_008	EngSpk_Dantes03_008	approved	Terro04_EngSpk	So your employer, he looking for new talent?	
+enemy/VO_Terro01_EngSpk_Dantes03_009	EngSpk_Dantes03_009	approved	Terro01_EngSpk	I could find out. After this shift, give me your coordinates. If he's interested, he'll contact you.	
+enemy/VO_Terro02_EngSpk_Dantes03_009	EngSpk_Dantes03_009	approved	Terro02_EngSpk	I could find out. After this shift, give me your coordinates. If he's interested, he'll contact you.	
+enemy/VO_Terro03_EngSpk_Dantes03_009	EngSpk_Dantes03_009	approved	Terro03_EngSpk	I could find out. After this shift, give me your coordinates. If he's interested, he'll contact you.	
+enemy/VO_Terro04_EngSpk_Dantes03_009	EngSpk_Dantes03_009	approved	Terro04_EngSpk	I could find out. After this shift, give me your coordinates. If he's interested, he'll contact you.	
+enemy/VO_Terro01_EngSpk_Dantes03_010	EngSpk_Dantes03_010	approved	Terro01_EngSpk	Great, thanks.	
+enemy/VO_Terro02_EngSpk_Dantes03_010	EngSpk_Dantes03_010	approved	Terro02_EngSpk	Great, thanks.	
+enemy/VO_Terro03_EngSpk_Dantes03_010	EngSpk_Dantes03_010	approved	Terro03_EngSpk	Great, thanks.	
+enemy/VO_Terro04_EngSpk_Dantes03_010	EngSpk_Dantes03_010	approved	Terro04_EngSpk	Great, thanks.	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_219_CH1	EngSpk_DefensiveFiring_219_CH1	approved	Terro01_EngSpk	They're here!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_219_CH1	EngSpk_DefensiveFiring_219_CH1	approved	Terro02_EngSpk	They're here!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_219_CH1	EngSpk_DefensiveFiring_219_CH1	approved	Terro03_EngSpk	They're here!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_219_CH1	EngSpk_DefensiveFiring_219_CH1	approved	Terro04_EngSpk	They're here!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_220_CH1	EngSpk_DefensiveFiring_220_CH1	approved	Terro01_EngSpk	Shit!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_220_CH1	EngSpk_DefensiveFiring_220_CH1	approved	Terro02_EngSpk	Shit!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_220_CH1	EngSpk_DefensiveFiring_220_CH1	approved	Terro03_EngSpk	Shit!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_220_CH1	EngSpk_DefensiveFiring_220_CH1	approved	Terro04_EngSpk	Shit!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_221_CH1	EngSpk_DefensiveFiring_221_CH1	approved	Terro01_EngSpk	Fire back!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_221_CH1	EngSpk_DefensiveFiring_221_CH1	approved	Terro02_EngSpk	Fire back!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_221_CH1	EngSpk_DefensiveFiring_221_CH1	approved	Terro03_EngSpk	Fire back!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_221_CH1	EngSpk_DefensiveFiring_221_CH1	approved	Terro04_EngSpk	Fire back!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_224_CH2	EngSpk_DefensiveFiring_224_CH2	approved	Terro01_EngSpk	Keep your head down!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_224_CH2	EngSpk_DefensiveFiring_224_CH2	approved	Terro02_EngSpk	Keep your head down!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_224_CH2	EngSpk_DefensiveFiring_224_CH2	approved	Terro03_EngSpk	Keep your head down!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_224_CH2	EngSpk_DefensiveFiring_224_CH2	approved	Terro04_EngSpk	Keep your head down!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_225_CH2	EngSpk_DefensiveFiring_225_CH2	approved	Terro01_EngSpk	Shut up and run!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_225_CH2	EngSpk_DefensiveFiring_225_CH2	approved	Terro02_EngSpk	Shut up and run!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_225_CH2	EngSpk_DefensiveFiring_225_CH2	approved	Terro03_EngSpk	Shut up and run!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_225_CH2	EngSpk_DefensiveFiring_225_CH2	approved	Terro04_EngSpk	Shut up and run!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_226_CH2	EngSpk_DefensiveFiring_226_CH2	approved	Terro01_EngSpk	Out of my way!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_226_CH2	EngSpk_DefensiveFiring_226_CH2	approved	Terro02_EngSpk	Out of my way!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_226_CH2	EngSpk_DefensiveFiring_226_CH2	approved	Terro03_EngSpk	Out of my way!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_226_CH2	EngSpk_DefensiveFiring_226_CH2	approved	Terro04_EngSpk	Out of my way!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_229_CH3	EngSpk_DefensiveFiring_229_CH3	approved	Terro01_EngSpk	I'm under fire!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_229_CH3	EngSpk_DefensiveFiring_229_CH3	approved	Terro02_EngSpk	I'm under fire!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_229_CH3	EngSpk_DefensiveFiring_229_CH3	approved	Terro03_EngSpk	I'm under fire!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_229_CH3	EngSpk_DefensiveFiring_229_CH3	approved	Terro04_EngSpk	I'm under fire!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_230_CH3	EngSpk_DefensiveFiring_230_CH3	approved	Terro01_EngSpk	Fire back!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_230_CH3	EngSpk_DefensiveFiring_230_CH3	approved	Terro02_EngSpk	Fire back!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_230_CH3	EngSpk_DefensiveFiring_230_CH3	approved	Terro03_EngSpk	Fire back!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_230_CH3	EngSpk_DefensiveFiring_230_CH3	approved	Terro04_EngSpk	Fire back!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_231_CH3	EngSpk_DefensiveFiring_231_CH3	approved	Terro01_EngSpk	Move! Move!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_231_CH3	EngSpk_DefensiveFiring_231_CH3	approved	Terro02_EngSpk	Move! Move!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_231_CH3	EngSpk_DefensiveFiring_231_CH3	approved	Terro03_EngSpk	Move! Move!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_231_CH3	EngSpk_DefensiveFiring_231_CH3	approved	Terro04_EngSpk	Move! Move!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_234_CH4	EngSpk_DefensiveFiring_234_CH4	approved	Terro01_EngSpk	Take cover!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_234_CH4	EngSpk_DefensiveFiring_234_CH4	approved	Terro02_EngSpk	Take cover!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_234_CH4	EngSpk_DefensiveFiring_234_CH4	approved	Terro03_EngSpk	Take cover!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_234_CH4	EngSpk_DefensiveFiring_234_CH4	approved	Terro04_EngSpk	Take cover!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_235_CH4	EngSpk_DefensiveFiring_235_CH4	approved	Terro01_EngSpk	Shit, thanks!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_235_CH4	EngSpk_DefensiveFiring_235_CH4	approved	Terro02_EngSpk	Shit, thanks!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_235_CH4	EngSpk_DefensiveFiring_235_CH4	approved	Terro03_EngSpk	Shit, thanks!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_235_CH4	EngSpk_DefensiveFiring_235_CH4	approved	Terro04_EngSpk	Shit, thanks!	
+enemy/VO_Terro01_EngSpk_DefensiveFiring_236_CH4	EngSpk_DefensiveFiring_236_CH4	approved	Terro01_EngSpk	Someone, cover me!	
+enemy/VO_Terro02_EngSpk_DefensiveFiring_236_CH4	EngSpk_DefensiveFiring_236_CH4	approved	Terro02_EngSpk	Someone, cover me!	
+enemy/VO_Terro03_EngSpk_DefensiveFiring_236_CH4	EngSpk_DefensiveFiring_236_CH4	approved	Terro03_EngSpk	Someone, cover me!	
+enemy/VO_Terro04_EngSpk_DefensiveFiring_236_CH4	EngSpk_DefensiveFiring_236_CH4	approved	Terro04_EngSpk	Someone, cover me!	
+enemy/VO_Terro01_EngSpk_DefToOff_251_CH1	EngSpk_DefToOff_251_CH1	approved	Terro01_EngSpk	Kill them!	
+enemy/VO_Terro02_EngSpk_DefToOff_251_CH1	EngSpk_DefToOff_251_CH1	approved	Terro02_EngSpk	Kill them!	
+enemy/VO_Terro03_EngSpk_DefToOff_251_CH1	EngSpk_DefToOff_251_CH1	approved	Terro03_EngSpk	Kill them!	
+enemy/VO_Terro04_EngSpk_DefToOff_251_CH1	EngSpk_DefToOff_251_CH1	approved	Terro04_EngSpk	Kill them!	
+enemy/VO_Terro01_EngSpk_DefToOff_252_CH1	EngSpk_DefToOff_252_CH1	approved	Terro01_EngSpk	About time!	
+enemy/VO_Terro02_EngSpk_DefToOff_252_CH1	EngSpk_DefToOff_252_CH1	approved	Terro02_EngSpk	About time!	
+enemy/VO_Terro03_EngSpk_DefToOff_252_CH1	EngSpk_DefToOff_252_CH1	approved	Terro03_EngSpk	About time!	
+enemy/VO_Terro04_EngSpk_DefToOff_252_CH1	EngSpk_DefToOff_252_CH1	approved	Terro04_EngSpk	About time!	
+enemy/VO_Terro01_EngSpk_DefToOff_253_CH1	EngSpk_DefToOff_253_CH1	approved	Terro01_EngSpk	No shit!	
+enemy/VO_Terro02_EngSpk_DefToOff_253_CH1	EngSpk_DefToOff_253_CH1	approved	Terro02_EngSpk	No shit!	
+enemy/VO_Terro03_EngSpk_DefToOff_253_CH1	EngSpk_DefToOff_253_CH1	approved	Terro03_EngSpk	No shit!	
+enemy/VO_Terro04_EngSpk_DefToOff_253_CH1	EngSpk_DefToOff_253_CH1	approved	Terro04_EngSpk	No shit!	
 other/VO_Disp_RequestFromEliteLead_CH1_2	other/VO_Disp_RequestFromEliteLead_CH1_2	approved	Dispatcher	Incoming.	
 other/VO_Disp_RequestFromEliteLead_CH2_2	other/VO_Disp_RequestFromEliteLead_CH2_2	approved	Dispatcher	Hold on to your position. I'll send them in.	
 other/VO_Disp_RequestFromEliteLead_CH3_2	other/VO_Disp_RequestFromEliteLead_CH3_2	approved	Dispatcher	Archway.	
@@ -4548,7 +5378,3 @@ other/Play_VO_M02_O02_S02_01_05MICH	other/Play_VO_M02_O02_S02_01_05MICH	approved
 other/Play_VO_M03_O05_S01_01_01MICH	other/Play_VO_M03_O05_S01_01_01MICH	approved	Michael	Looks like our van.	
 other/Play_VO_M03_O06_S01_01_09MICH	other/Play_VO_M03_O06_S01_01_09MICH	approved	Michael	On it! Now get back!	
 other/Play_Seq_ServiceInterrupted	other/Play_Seq_ServiceInterrupted	approved	Announcement	We apologize for the temporary disruption of service. We will restore operations as soon as possible.	
-player/VO_Harlan_CaughtInExplosion	player/VO_Harlan_CaughtInExplosion	wordless	Bishop		
-player/VO_Harlan_F_CaughtInExplosion	player/VO_Harlan_F_CaughtInExplosion	wordless	Bishop		
-player/VO_Harlan_F_G_CaughtInExplosion	player/VO_Harlan_F_G_CaughtInExplosion	wordless	Bishop		
-player/VO_Harlan_G_CaughtInExplosion	player/VO_Harlan_G_CaughtInExplosion	wordless	Bishop		
