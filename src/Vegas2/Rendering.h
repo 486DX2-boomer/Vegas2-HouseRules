@@ -122,8 +122,9 @@ inline constexpr uint64_t ShrinkHash = 0x37d452c223f8f4cdull;  // FNV-1a 64 of t
 //
 //     velocity = clamp((position - previous position) / 2 * VelocityScale, -MaxVelocity, MaxVelocity)
 //
-// in texture coordinates. VelocityScale is 1 for the world, 0.25 for characters and 0.0005 for the
-// first-person weapon and arms, which so stay sharp. The post-processing then averages 6 samples
+// in texture coordinates. VelocityScale is 1 for the world and 0.25 or 0.0005 for some skinned meshes; the
+// first-person weapon's is 0.25. The weapon stays sharp because it moves along with its own camera, whose
+// previous matrix the view keeps, too (SetPreviousView). The post-processing then averages 6 samples
 // from the pixel to 5/6 of velocity * MotionBlurAmount away. The menu's motion blur option is the
 // shader's MOTIONBLUR; MaxVelocity and MotionBlurAmount are the R6PostProcessParam's
 // m_fMotionBlurMaxVelocity and m_fMotionBlurBlurAmount, which levels set per area: 0.15 - 0.25 and
@@ -161,8 +162,19 @@ inline constexpr const char* SetSkinnedMeshSig =
 inline constexpr const char* SetMeshSig =
     "83 EC 10 53 8B 5C 24 1C 56 8B 74 24 1C 8B 46 08 83 F8 FF 57 74 15 8B 0D ?? ?? ?? ?? 8B 11 6A 04 53 50";
 inline constexpr int SetMeshCount = 2;
+inline constexpr size_t SetMeshDeviceAddr = 24;  // in SetMeshSig: the address of the IDirect3DDevice9 pointer
+// In parameters: the vertex shader register of the previous matrix (int), -1 if the shader has none.
+inline constexpr size_t SkinnedPreviousRegister = 0x34;
+inline constexpr size_t MeshPreviousRegister = 0x60;
 typedef void(__thiscall* SetMesh_t)(void* factory, void* parameters, const float* localToWorld,
                                     const float* worldToLocal, void*, void*, const float* previousLocalToWorld);
+
+// Sets the camera's previous matrix, the world's or the first-person weapon's: a method of the depth pass's
+// vertex shaders. Just before the draw of a first-person mesh, after its SetMesh, it is called with 1, and
+// right after the draw with 0.
+inline constexpr const char* SetPreviousViewSig =
+    "83 EC 18 56 57 8B 7C 24 24 57 8B F1 E8 ?? ?? ?? ?? 85 FF 8B 0D ?? ?? ?? ?? 0F 84 C6 00 00 00 D9 81 50 01 00 00";
+typedef void(__thiscall* SetPreviousView_t)(void* shader, int firstPerson);
 }  // namespace Vegas2::Rendering::MotionBlur
 
 // Reflection cube maps: shiny materials sample one along the reflected view direction. The Desert

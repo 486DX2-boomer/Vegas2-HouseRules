@@ -242,7 +242,8 @@ still follow their hands every frame.
 **Motion blur** (`src/Features/MotionBlurFix.h`). The game blurs by how far things moved on the
 screen since the previous frame, so the blur shrinks as the frame rate rises: the same turn blurs by
 6.4 pixels at 30 fps and by about half a pixel at 400. The fix gives the game the camera's position
-from 1/30 s ago as the previous one, and extends the movement of moving objects to match.
+from 1/30 s ago as the previous one, and extends the movement of moving objects to match. The
+first-person gun has a camera of its own and keeps the game's values, so it stays sharp.
 
 **Ambient occlusion** (`src/Features/AmbientOcclusion.h`). Drawn between the lit scene and the fog, into
 the game's own scene target, from the depth pass the game already makes. It compares the directions from

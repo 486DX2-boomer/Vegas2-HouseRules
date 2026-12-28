@@ -10,6 +10,9 @@
 //                 mouse moves the view by uneven steps.
 //   moving meshes The game gives each mesh its previous matrix, too. Hooks extend its movement
 //                 since the last frame to 1/30 s, or a mesh moving along with the camera would blur.
+//   the gun       The first-person gun and arms have a camera of their own, which keeps the game's
+//                 previous matrix, so their meshes have to keep theirs. Only at the draw does the game
+//                 tell that a mesh is first-person: a hook there puts the mesh's own matrix back.
 //
 // At 30 FPS and below, only Strength applies. The rest is the game's own: the menu's motion blur
 // option, the strength each level sets, the sharp first-person weapon. Strength multiplies the game's
@@ -38,20 +41,24 @@ public:
         using namespace Vegas2::Rendering::MotionBlur;
         uint8_t* depthPass = FindUnique(m, DrawDepthPassSig);
         uint8_t* skinned = FindUnique(m, SetSkinnedMeshSig);
+        uint8_t* previousView = FindUnique(m, SetPreviousViewSig);
         uint8_t* mesh[SetMeshCount];
-        if (!depthPass || !skinned || !FindExactly(m, SetMeshSig, mesh, SetMeshCount))
+        if (!depthPass || !skinned || !previousView || !FindExactly(m, SetMeshSig, mesh, SetMeshCount))
         {
-            Log("motion blur: signature not found (depth pass %p, skinned mesh %p), fix disabled", depthPass, skinned);
+            Log("motion blur: signature not found (depth pass %p, skinned mesh %p, previous view %p), fix disabled",
+                depthPass, skinned, previousView);
             return false;
         }
         s_view = *(uint8_t***)(depthPass + DrawDepthPassViewAddr);
+        s_device = *(IDirect3DDevice9***)(mesh[0] + SetMeshDeviceAddr);
         LARGE_INTEGER frequency;
         QueryPerformanceFrequency(&frequency);
         s_secondsPerTick = 1.0 / frequency.QuadPart;
         if (!s_depthPass.Create(depthPass, (void*)&DrawDepthPass, "depth pass") ||
             !s_setMesh[0].Create(mesh[0], (void*)&SetMesh<0>, "mesh matrices 1") ||
             !s_setMesh[1].Create(mesh[1], (void*)&SetMesh<1>, "mesh matrices 2") ||
-            !s_setMesh[2].Create(skinned, (void*)&SetMesh<2>, "skinned mesh matrices"))
+            !s_setMesh[2].Create(skinned, (void*)&SetMesh<2>, "skinned mesh matrices") ||
+            !s_previousView.Create(previousView, (void*)&SetPreviousView, "previous view"))
         {
             Remove();
             return false;
@@ -61,7 +68,7 @@ public:
 
     bool Enable()
     {
-        bool ok = s_depthPass.Enable();
+        bool ok = s_previousView.Enable() && s_depthPass.Enable();
         for (auto& hook : s_setMesh)
             ok = ok && hook.Enable();
         if (!ok)
@@ -74,6 +81,7 @@ public:
         for (auto& hook : s_setMesh)
             hook.Disable();
         s_depthPass.Disable();
+        s_previousView.Disable();
     }
 
     void Remove()
@@ -81,6 +89,7 @@ public:
         for (auto& hook : s_setMesh)
             hook.Remove();
         s_depthPass.Remove();
+        s_previousView.Remove();
     }
 
     // For the last depth pass: how many frames the camera's previous matrix goes back (1 = the game's
@@ -118,6 +127,7 @@ private:
         s_inPass = true;
         s_depthPass.Original()(renderer);
         s_inPass = false;
+        s_extended = false;
         memcpy(previous, original, sizeof(original));
     }
 
@@ -161,13 +171,27 @@ private:
                                    const float* worldToLocal, void* a, void* b, const float* previous)
     {
         float extended[16];
+        s_extended = false;
         if (previous && s_inPass && memcmp(previous, localToWorld, sizeof(extended)) != 0)
         {
             for (int i = 0; i < 16; i++)
                 extended[i] = (float)(localToWorld[i] + (previous[i] - localToWorld[i]) * s_frames);
+            using namespace Vegas2::Rendering::MotionBlur;
+            memcpy(s_ownPrevious, previous, sizeof(s_ownPrevious));
+            s_previousRegister =
+                *(const int*)((const uint8_t*)parameters + (Index == 2 ? SkinnedPreviousRegister : MeshPreviousRegister));
+            s_extended = true;
             previous = extended;
         }
         s_setMesh[Index].Original()(factory, parameters, localToWorld, worldToLocal, a, b, previous);
+    }
+
+    // Called with firstPerson = 1 between a first-person mesh's SetMesh and its draw.
+    static void __fastcall SetPreviousView(void* shader, void*, int firstPerson)
+    {
+        s_previousView.Original()(shader, firstPerson);
+        if (firstPerson && s_extended && s_previousRegister >= 0 && *s_device)
+            (*s_device)->SetVertexShaderConstantF(s_previousRegister, s_ownPrevious, 4);
     }
 
     static inline uint8_t** s_view;  // where the game keeps the current view
@@ -175,9 +199,15 @@ private:
     static inline Entry s_history[HistorySize];
     static inline int s_newest, s_count;
     static inline bool s_inPass;
+    static inline IDirect3DDevice9** s_device;
+    // The last mesh set, if its movement was extended: the game's own previous matrix, and its register.
+    static inline bool s_extended;
+    static inline float s_ownPrevious[16];
+    static inline int s_previousRegister;
 
     static inline FunctionHook<Vegas2::Rendering::MotionBlur::DrawDepthPass_t> s_depthPass;
     static inline FunctionHook<Vegas2::Rendering::MotionBlur::SetMesh_t> s_setMesh[3];
+    static inline FunctionHook<Vegas2::Rendering::MotionBlur::SetPreviousView_t> s_previousView;
 };
 
 namespace MotionBlurFixDetail
