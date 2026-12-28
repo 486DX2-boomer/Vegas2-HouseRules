@@ -4547,3 +4547,8 @@ other/VO_Disp_RequestFromEliteLead_CH5_2	other/VO_Disp_RequestFromEliteLead_CH5_
 other/Play_VO_M02_O02_S02_01_05MICH	other/Play_VO_M02_O02_S02_01_05MICH	approved	Michael	Fire in the hole!	
 other/Play_VO_M03_O05_S01_01_01MICH	other/Play_VO_M03_O05_S01_01_01MICH	approved	Michael	Looks like our van.	
 other/Play_VO_M03_O06_S01_01_09MICH	other/Play_VO_M03_O06_S01_01_09MICH	approved	Michael	On it! Now get back!	
+other/Play_Seq_ServiceInterrupted	other/Play_Seq_ServiceInterrupted	approved	Announcement	We apologize for the temporary disruption of service. We will restore operations as soon as possible.	
+player/VO_Harlan_CaughtInExplosion	player/VO_Harlan_CaughtInExplosion	wordless	Bishop		
+player/VO_Harlan_F_CaughtInExplosion	player/VO_Harlan_F_CaughtInExplosion	wordless	Bishop		
+player/VO_Harlan_F_G_CaughtInExplosion	player/VO_Harlan_F_G_CaughtInExplosion	wordless	Bishop		
+player/VO_Harlan_G_CaughtInExplosion	player/VO_Harlan_G_CaughtInExplosion	wordless	Bishop		
