@@ -133,7 +133,7 @@ inline constexpr float LetterSpacing = 2.5f / 1440;  // added after every letter
 inline constexpr uint8_t Color[3] = { 185, 200, 216 };
 inline constexpr float ShadowOffset = 3 / 1440.0f;  // right and down
 inline constexpr float ShadowOpacity = 0.62f;       // black
-inline constexpr float PanelOpacity = 0.5f;         // black
+inline constexpr float PanelOpacity = 0.4f;         // black; the average of the game's own boxes (PanelFade)
 inline constexpr float PanelRadius = 26 / 1440.0f;
 inline constexpr float PanelEdge = 3 / 1440.0f;  // width of its soft rim
 inline constexpr float PadX = 31 / 1440.0f, PadTop = 9 / 1440.0f, PadBottom = 11 / 1440.0f;
@@ -153,3 +153,14 @@ inline constexpr size_t PathLength = 0x52;  // u8, then the path
 inline constexpr size_t CountAfterPath = 0x1E;
 inline constexpr size_t GlyphSize = 25;
 }  // namespace Vegas2::Hud::FontSheet
+
+// How opaque the black boxes behind the ROE and the ammo counter are, measured on the screen against a plain
+// wall: a dark line of fixed thickness along the top, then a fade over part of the box's height.
+namespace Vegas2::Hud::PanelFade
+{
+inline constexpr float Top = 0.515f, Bottom = 0.355f;
+inline constexpr float End = 0.7f;    // of the box's height, where the fade reaches Bottom
+inline constexpr float Curve = 1.5f;  // exponent
+inline constexpr float Line = 0.2f;   // added at the top edge
+inline constexpr float LineHeight = 5 / 1440.0f;
+}  // namespace Vegas2::Hud::PanelFade

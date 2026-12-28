@@ -1045,6 +1045,18 @@ private:
         DeleteDC(dc);
     }
 
+    // Soft: the panel fades from the top down, like the game's own.
+    static float PanelOpacity(float y, float height, float edge, float screen)
+    {
+        namespace Fade = Vegas2::Hud::PanelFade;
+        if (!s_soft)
+            return HudLook::PanelOpacity;
+        const float left = (std::max)(0.0f, 1 - y / (height * Fade::End)),
+                    line = 1 - (std::max)(0.0f, y - edge) / (screen * Fade::LineHeight);
+        return Fade::Bottom + (Fade::Top - Fade::Bottom) * powf(left, Fade::Curve) +
+               Fade::Line * (std::max)(0.0f, line);
+    }
+
     // The text over its shadow over the panel, as premultiplied alpha.
     static void UploadHud(IDirect3DDevice9* device, Caption& caption, const std::vector<float>& ink, int w, int h,
                           float screen)
@@ -1058,13 +1070,14 @@ private:
         for (int y = 0; y < h; y++)
         {
             uint32_t* out = (uint32_t*)((uint8_t*)locked.pBits + (size_t)y * locked.Pitch);
+            const float opacity = PanelOpacity(y + 0.5f, (float)h, edge, screen);
             for (int x = 0; x < w; x++)
             {
                 // How far this pixel is inside the rounded rectangle.
                 const float dx = (std::max)(radius - (std::min)(x + 0.5f, w - x - 0.5f), 0.0f),
                             dy = (std::max)(radius - (std::min)(y + 0.5f, h - y - 0.5f), 0.0f),
                             inside = radius - sqrtf(dx * dx + dy * dy);
-                const float panel = HudLook::PanelOpacity * (std::max)(0.0f, (std::min)(inside / edge, 1.0f)),
+                const float panel = opacity * (std::max)(0.0f, (std::min)(inside / edge, 1.0f)),
                             t = (std::min)(ink[(size_t)y * w + x], 1.0f),
                             s = x < shadow || y < shadow
                                     ? 0.0f
