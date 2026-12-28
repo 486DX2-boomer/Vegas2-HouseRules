@@ -128,7 +128,8 @@ static CoverControl     g_coverControl;
 static GamepadControl   g_gamepadControl;
 #endif
 
-// Each listed once, RearSightBlur before OpticsRework (see OpticsRework.h). Features in HouseRules.ini order: player-facing ones, then (after the mod's
+// Each listed once, RearSightBlur before OpticsRework (see OpticsRework.h) and after MotionBlurFix, whose Strength
+// it has to see. Features in HouseRules.ini order: player-facing ones, then (after the mod's
 // own settings) the debug ones.
 static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_motionBlurFix, &g_filmGrain,
                                        &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework, &g_ambientOcclusion,

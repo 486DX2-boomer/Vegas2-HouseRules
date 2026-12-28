@@ -258,7 +258,8 @@ depth pass (`src/Features/SceneDepth.h`), so a wall close by is never taken for 
 scale that same number, so there is one strength setting. The blurred parts are spread in a layer of their
 own over the sharp scene, so their edges are soft too. The game never draws what the gun hides, so the scene
 behind those edges is filled in from the colors around them, and the real background eases into
-that, except around the aiming point, so the gun's outline doesn't show in it. It costs about 0.9 ms a frame while aiming (`Style=Simple` about 0.5), at
+that, except around the aiming point, so the gun's outline doesn't show in it. The game's motion blur would
+stop at that outline as well, so while aiming, the mod blurs the background behind the gun in its place. It costs about 1.1 ms a frame while aiming and turning (`Style=Simple` about 0.6), at
 2560x1440 on the development PC.
 
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45

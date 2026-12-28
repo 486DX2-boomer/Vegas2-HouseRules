@@ -75,6 +75,7 @@ struct Targets
     IDirect3DTexture9* fill[FillLevels];
 };
 inline Targets g_targets;
+inline float g_lens[4];  // LensBlur.hlsli's lens, of the last Draw
 
 inline void ReleaseTargets()
 {
@@ -153,6 +154,7 @@ inline void Draw(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     // c0 = one pixel of a w x h texture, c1 = LensBlur.hlsli's lens.
     float constants[8] = { 0, 0, 0, 0, Vegas2::Rendering::DepthPass::DepthScale, strength * RadiusScale * half,
                            (std::min)(MaxRadius * half, MaxLensRadius), 0 };
+    memcpy(g_lens, constants + 4, sizeof(g_lens));
     auto texelOf = [&](UINT width, UINT height) {
         constants[0] = 1.0f / width;
         constants[1] = 1.0f / height;

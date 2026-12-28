@@ -19,7 +19,9 @@
 //   composite  blends that layer into the scene's color target, except where a scope's reticle
 //              was drawn
 //
-// The post-processing then runs as usual on the result, and the HUD is drawn after it. Reticles
+// The post-processing then runs as usual on the result, and the HUD is drawn after it. Only its motion
+// blur would end at the gun's sharp outline, a line in the middle of the soft edge, so just before it
+// RearSightMotion.hlsl blurs the background behind the layer in its place, by as much. Reticles
 // are masked by drawing each reticle draw a second time, with the game's own shader, into a mask
 // target. The game draws the scene multisampled and resolves it into a texture, so the mask is
 // drawn into a multisampled surface like the scene's and resolved too.
@@ -43,6 +45,7 @@
 #include "../Shaders/RearSightComposite.ps.h"
 #include "../Shaders/RearSightFocus.ps.h"
 #include "../Shaders/RearSightGather.ps.h"
+#include "../Shaders/RearSightMotion.ps.h"
 #include "../Shaders/RearSightPrepare.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "HeldScope.h"
@@ -110,7 +113,7 @@ inline bool g_heat;                     // the last post-processing was heat vis
 // Created on first use and kept: shaders and declarations survive device resets.
 struct Programs
 {
-    IDirect3DPixelShader9 *focus, *prepare, *gather, *composite;
+    IDirect3DPixelShader9 *focus, *prepare, *gather, *composite, *motion;
     bool failed;
 };
 inline Programs g_programs;
@@ -127,12 +130,14 @@ struct Targets
                                      // the layer, as native D3D9 needs for two targets at once)
     IDirect3DTexture9* layer;        // half size: the near layer
     IDirect3DTexture9* mask;         // full size: reticle coverage in alpha
+    IDirect3DTexture9* copy;         // full size: the scene, for the motion blur to read
     IDirect3DSurface9* maskSamples;  // the same, multisampled like the scene, when it is
     D3DMULTISAMPLE_TYPE samples;
     DWORD sampleQuality;
     IDirect3DStateBlock9* state;
     int current;                     // which focus is this frame's
     bool maskDrawn, focusValid;
+    bool layered;                    // a layer was laid over this frame's scene
 };
 inline Targets g_targets;
 
@@ -146,6 +151,7 @@ inline void ReleaseTargets()
     SafeRelease(t.radius);
     SafeRelease(t.layer);
     SafeRelease(t.mask);
+    SafeRelease(t.copy);
     SafeRelease(t.maskSamples);
     SafeRelease(t.state);
     t = {};
@@ -161,7 +167,8 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
                FAILED(d.CreatePixelShader((const DWORD*)RearSightFocusPS, &p.focus)) ||
                FAILED(d.CreatePixelShader((const DWORD*)RearSightPreparePS, &p.prepare)) ||
                FAILED(d.CreatePixelShader((const DWORD*)RearSightGatherPS, &p.gather)) ||
-               FAILED(d.CreatePixelShader((const DWORD*)RearSightCompositePS, &p.composite));
+               FAILED(d.CreatePixelShader((const DWORD*)RearSightCompositePS, &p.composite)) ||
+               FAILED(d.CreatePixelShader((const DWORD*)RearSightMotionPS, &p.motion));
     if (p.failed)
         Warn("rear sight blur: couldn't create its shaders, the sights stay sharp");
     return !p.failed;
@@ -198,6 +205,7 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.radius) &&
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.layer) &&
               CreateTarget(device, w, h, D3DFMT_A8R8G8B8, &t.mask) &&
+              CreateTarget(device, w, h, D3DFMT_A8R8G8B8, &t.copy) &&
               SUCCEEDED(device->CreateStateBlock(D3DSBT_ALL, &t.state));
     if (!ok)
     {
@@ -234,6 +242,7 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     device->SetPixelShaderConstantF(0, focus, 3);
     Pass(d, g_programs.focus, 1, 1);
     t.focusValid = true;
+    t.layered = true;
 
     if (g_style == Lens)
     {
@@ -442,16 +451,65 @@ inline void BlurFrame(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase
 #ifdef HOUSERULES_DEBUG_TOOLS
             g_reticleMasked = g_targets.maskDrawn;
 #endif
-            if (g_targets.maskDrawn)
-            {
-                Clear(d.device, g_targets.mask);
-                if (g_targets.maskSamples)
-                    Clear(d.device, g_targets.maskSamples);
-                g_targets.maskDrawn = false;
-            }
             saved.Restore(d);
         }
     }
+}
+
+// Just before the post-processing draw: its motion blur, for the background only. True if it was done, and
+// the game's has to be left out. amount is the game's MotionBlurAmount.
+inline bool BlurMotion(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase, const float amount[4])
+{
+    Targets& t = g_targets;
+    IDirect3DTexture9* depth = SceneDepth::Get();
+    IDirect3DBaseTexture9* velocity = nullptr;
+    d.device->GetTexture(Vegas2::Rendering::PostProcess::DepthSampler, &velocity);
+    const bool on = velocity && velocity == depth;  // or the menu's motion blur option is off
+    SafeRelease(velocity);
+    if (!on || !sceneBase || sceneBase->GetType() != D3DRTYPE_TEXTURE)
+        return false;
+    IDirect3DTexture9* scene = (IDirect3DTexture9*)sceneBase;
+    IDirect3DSurface9 *from = nullptr, *to = nullptr;
+    const bool copied = SUCCEEDED(scene->GetSurfaceLevel(0, &from)) && SUCCEEDED(t.copy->GetSurfaceLevel(0, &to)) &&
+                        SUCCEEDED(d.device->StretchRect(from, nullptr, to, nullptr, D3DTEXF_NONE));
+    SafeRelease(from);
+    SafeRelease(to);
+    if (!copied)
+        return false;
+
+    const bool lens = g_style == Lens && LensBlur::g_targets.smoothed;
+    float constants[8] = { amount[0], amount[1], 0, 0 };
+    memcpy(constants + 4, LensBlur::g_lens, sizeof(LensBlur::g_lens));
+    if (!lens)
+        constants[5] = 0;
+    SavedState saved(d.device);
+    saved.Capture(t.state);
+    SetCommonState(d.device);
+    SetTarget(d.device, 1, nullptr);
+    SetTarget(d.device, 0, scene);
+    SetSampler(d.device, 0, t.copy, true);
+    SetSampler(d.device, 1, lens ? LensBlur::g_targets.smoothed : t.layer, true);
+    SetSampler(d.device, 2, t.mask, false);
+    SetSampler(d.device, 3, t.focus[t.current], false);
+    SetSampler(d.device, 4, depth, false);
+    d.device->SetPixelShaderConstantF(0, constants, 2);
+    d.device->SetRenderState(D3DRS_COLORWRITEENABLE,
+                             D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE);
+    Pass(d, g_programs.motion, t.width, t.height);
+    saved.Restore(d);
+    return true;
+}
+
+// Empties the reticle mask for the next frame.
+inline void ClearMask(const D3D9Draws::Draw& d)
+{
+    SavedState saved(d.device);
+    saved.Capture(g_targets.state);
+    Clear(d.device, g_targets.mask);
+    if (g_targets.maskSamples)
+        Clear(d.device, g_targets.maskSamples);
+    g_targets.maskDrawn = false;
+    saved.Restore(d);
 }
 
 // The game's draw that makes a small copy of the scene, or of a bigger copy.
@@ -472,9 +530,11 @@ inline HRESULT ShrinkDraw(const D3D9Draws::Draw& d)
 }
 
 // The game's post-processing draw.
-inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat)
+inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat, UINT amountRegister)
 {
     g_heat = heat;
+    bool motionDone = false;
+    float amount[4];
     using namespace Vegas2::Rendering;
     if (!g_enabled)
     {
@@ -490,6 +550,11 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat)
         if (!g_blurredEarly)
             BlurFrame(d, scene, SceneDepth::Get());
         g_scene = scene;
+        if (g_targets.layered && SUCCEEDED(d.device->GetPixelShaderConstantF(amountRegister, amount, 1)))
+            motionDone = BlurMotion(d, scene, amount);
+        g_targets.layered = false;
+        if (g_targets.maskDrawn && g_targets.state)
+            ClearMask(d);
         SafeRelease(scene);
     }
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -497,17 +562,21 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat)
         Report(d.device);
 #endif
     g_blurredEarly = false;
-    return d.Original();
+    if (!motionDone)
+        return d.Original();
+    const float none[4] = {};
+    d.device->SetPixelShaderConstantF(amountRegister, none, 1);
+    HRESULT hr = d.Original();
+    d.device->SetPixelShaderConstantF(amountRegister, amount, 1);
+    return hr;
 }
 
-inline HRESULT NormalPostDraw(const D3D9Draws::Draw& d)
+// For one of PostProcess::Shaders.
+template <int Index>
+inline HRESULT PostDraw(const D3D9Draws::Draw& d)
 {
-    return PostDraw(d, false);
-}
-
-inline HRESULT HeatPostDraw(const D3D9Draws::Draw& d)
-{
-    return PostDraw(d, true);
+    using namespace Vegas2::Rendering::PostProcess;
+    return PostDraw(d, Shaders[Index].hash == ThermalVision.hash, Shaders[Index].motionBlurAmount);
 }
 
 // The surface to draw the mask into, like the game's target (desc): multisampled or not.
@@ -608,11 +677,11 @@ public:
         using namespace Vegas2;
         if (!SceneDepth::Install())
             return false;
-        for (const Rendering::PostProcess::Shader& s : Rendering::PostProcess::Shaders)
-            D3D9Draws::Register(s.size, s.hash,
-                                s.hash == Rendering::PostProcess::ThermalVision.hash
-                                    ? &RearSightBlurDetail::HeatPostDraw
-                                    : &RearSightBlurDetail::NormalPostDraw);
+        const Rendering::PostProcess::Shader* s = Rendering::PostProcess::Shaders;
+        static_assert(sizeof(Rendering::PostProcess::Shaders) / sizeof(*s) == 3, "one handler per shader");
+        D3D9Draws::Register(s[0].size, s[0].hash, &RearSightBlurDetail::PostDraw<0>);
+        D3D9Draws::Register(s[1].size, s[1].hash, &RearSightBlurDetail::PostDraw<1>);
+        D3D9Draws::Register(s[2].size, s[2].hash, &RearSightBlurDetail::PostDraw<2>);
         D3D9Draws::Register(Rendering::PostProcess::ShrinkSize, Rendering::PostProcess::ShrinkHash,
                             &RearSightBlurDetail::ShrinkDraw);
         D3D9Draws::Register(Weapons::Gadgets::Scopes::ReticlePixelShader::Size,
