@@ -1105,21 +1105,21 @@ squad/VO_Gabriel_Ambush_2_Filtered_p1	squad/VO_Gabriel_Ambush_2_Filtered_p0	appr
 squad/VO_Gabriel_Blinded_1_Filtered	squad/VO_Gabriel_Blinded_1_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Blinded_2_Filtered	squad/VO_Gabriel_Blinded_2_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Blinded_3_Filtered	squad/VO_Gabriel_Blinded_3_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Blinded_15	squad/VO_Gabriel_Blinded_15	wordless	Gabriel		
-squad/VO_Gabriel_Blinded_23	squad/VO_Gabriel_Blinded_23	wordless	Gabriel		
-squad/VO_Gabriel_Blinded_31	squad/VO_Gabriel_Blinded_31	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_1	squad/VO_Gabriel_Blinded_1	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_2	squad/VO_Gabriel_Blinded_2	wordless	Gabriel		
+squad/VO_Gabriel_Blinded_3	squad/VO_Gabriel_Blinded_3	wordless	Gabriel		
 squad/VO_Gabriel_Burn_1_Filtered	squad/VO_Gabriel_Burn_1_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Burn_2_Filtered	squad/VO_Gabriel_Burn_2_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Burn_3_Filtered	squad/VO_Gabriel_Burn_3_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Burn_15	squad/VO_Gabriel_Burn_15	wordless	Gabriel		
-squad/VO_Gabriel_Burn_23	squad/VO_Gabriel_Burn_23	wordless	Gabriel		
-squad/VO_Gabriel_Burn_31	squad/VO_Gabriel_Burn_31	wordless	Gabriel		
+squad/VO_Gabriel_Burn_1	squad/VO_Gabriel_Burn_1	wordless	Gabriel		
+squad/VO_Gabriel_Burn_2	squad/VO_Gabriel_Burn_2	wordless	Gabriel		
+squad/VO_Gabriel_Burn_3	squad/VO_Gabriel_Burn_3	wordless	Gabriel		
 squad/VO_Gabriel_CaughtInExplosion_1_Filtered	squad/VO_Gabriel_CaughtInExplosion_1_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_CaughtInExplosion_2_Filtered	squad/VO_Gabriel_CaughtInExplosion_2_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_CaughtInExplosion_3_Filtered	squad/VO_Gabriel_CaughtInExplosion_3_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_CaughtInExplosion_15	squad/VO_Gabriel_CaughtInExplosion_15	wordless	Gabriel		
-squad/VO_Gabriel_CaughtInExplosion_23	squad/VO_Gabriel_CaughtInExplosion_23	wordless	Gabriel		
-squad/VO_Gabriel_CaughtInExplosion_31	squad/VO_Gabriel_CaughtInExplosion_31	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_1	squad/VO_Gabriel_CaughtInExplosion_1	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_2	squad/VO_Gabriel_CaughtInExplosion_2	wordless	Gabriel		
+squad/VO_Gabriel_CaughtInExplosion_3	squad/VO_Gabriel_CaughtInExplosion_3	wordless	Gabriel		
 squad/VO_Gabriel_ChopperFastRope_1_Filtered_p0	squad/VO_Gabriel_ChopperFastRope_1_Filtered_p0	approved	Gabriel	Forgot how to use the fast rope, huh?	Doesn't sound like Gabriel's voice actor (Elias Toufexis.) This is probably unused/placeholder
 squad/VO_Gabriel_ChopperFastRope_1_Filtered_p1	squad/VO_Gabriel_ChopperFastRope_1_Filtered_p0	approved	Gabriel	Forgot how to use the fast rope, huh?	Doesn't sound like Gabriel's voice actor (Elias Toufexis.) This is probably unused/placeholder
 squad/VO_Gabriel_ChopperFastRope_2_Filtered_p0	squad/VO_Gabriel_ChopperFastRope_2_Filtered_p0	approved	Gabriel	You fast-roping down, or not?	
@@ -1175,11 +1175,11 @@ squad/VO_Gabriel_Dying_7_Filtered	squad/VO_Gabriel_Dying_7_Filtered	wordless	Gab
 squad/VO_Gabriel_Dying_8_Filtered	squad/VO_Gabriel_Dying_8_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Dying_9_Filtered	squad/VO_Gabriel_Dying_9_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Dying_10_Filtered	squad/VO_Gabriel_Dying_10_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Dying_55	squad/VO_Gabriel_Dying_55	wordless	Gabriel		
-squad/VO_Gabriel_Dying_63	squad/VO_Gabriel_Dying_63	wordless	Gabriel		
-squad/VO_Gabriel_Dying_71	squad/VO_Gabriel_Dying_71	wordless	Gabriel		
-squad/VO_Gabriel_Dying_79	squad/VO_Gabriel_Dying_79	wordless	Gabriel		
-squad/VO_Gabriel_Dying_87	squad/VO_Gabriel_Dying_87	wordless	Gabriel		
+squad/VO_Gabriel_Dying_6	squad/VO_Gabriel_Dying_6	wordless	Gabriel		
+squad/VO_Gabriel_Dying_7	squad/VO_Gabriel_Dying_7	wordless	Gabriel		
+squad/VO_Gabriel_Dying_8	squad/VO_Gabriel_Dying_8	wordless	Gabriel		
+squad/VO_Gabriel_Dying_9	squad/VO_Gabriel_Dying_9	wordless	Gabriel		
+squad/VO_Gabriel_Dying_10	squad/VO_Gabriel_Dying_10	wordless	Gabriel		
 squad/VO_Gabriel_EnemyFlanked_1_Filtered_p0	squad/VO_Gabriel_EnemyFlanked_1_Filtered_p0	approved	Gabriel	They're flanking us!	
 squad/VO_Gabriel_EnemyFlanked_1_Filtered_p1	squad/VO_Gabriel_EnemyFlanked_1_Filtered_p0	approved	Gabriel	They're flanking us!	
 squad/VO_Gabriel_EnemyFlanked_2_Filtered_p0	squad/VO_Gabriel_EnemyFlanked_2_Filtered_p0	approved	Gabriel	We're being flanked!	
@@ -1209,9 +1209,9 @@ squad/VO_Gabriel_FriendlyKill_2_Filtered_p1	squad/VO_Gabriel_FriendlyKill_2_Filt
 squad/VO_Gabriel_GasChoking_4_Filtered	squad/VO_Gabriel_GasChoking_4_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_GasChoking_5_Filtered	squad/VO_Gabriel_GasChoking_5_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_GasChoking_6_Filtered	squad/VO_Gabriel_GasChoking_6_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_GasChoking_39	squad/VO_Gabriel_GasChoking_39	wordless	Gabriel		
-squad/VO_Gabriel_GasChoking_47	squad/VO_Gabriel_GasChoking_47	wordless	Gabriel		
-squad/VO_Gabriel_GasChoking_55	squad/VO_Gabriel_GasChoking_55	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_4	squad/VO_Gabriel_GasChoking_4	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_5	squad/VO_Gabriel_GasChoking_5	wordless	Gabriel		
+squad/VO_Gabriel_GasChoking_6	squad/VO_Gabriel_GasChoking_6	wordless	Gabriel		
 squad/VO_Gabriel_GasOrder_1_Filtered_p0	squad/VO_Gabriel_GasOrder_1_Filtered_p0	approved	Gabriel	Gas out.	Gas grenade? probably a cut feature
 squad/VO_Gabriel_GasOrder_1_Filtered_p1	squad/VO_Gabriel_GasOrder_1_Filtered_p0	approved	Gabriel	Gas out.	Gas grenade? probably a cut feature
 squad/VO_Gabriel_GenAffirmative_1_Filtered_p0	squad/VO_Gabriel_GenAffirmative_1_Filtered_p0	approved	Gabriel	Got it.	
@@ -1420,8 +1420,8 @@ squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	squad/VO_Gabriel_SpotTangoEngage
 squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p1	squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	approved	Gabriel	Engaging Tango.	
 squad/VO_Gabriel_Struggling_5_Filtered	squad/VO_Gabriel_Struggling_5_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Struggling_6_Filtered	squad/VO_Gabriel_Struggling_6_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_Struggling_47	squad/VO_Gabriel_Struggling_47	wordless	Gabriel		
-squad/VO_Gabriel_Struggling_55	squad/VO_Gabriel_Struggling_55	wordless	Gabriel		
+squad/VO_Gabriel_Struggling_5	squad/VO_Gabriel_Struggling_5	wordless	Gabriel		
+squad/VO_Gabriel_Struggling_6	squad/VO_Gabriel_Struggling_6	wordless	Gabriel		
 squad/VO_Gabriel_TakeCover_1_Filtered_p0	squad/VO_Gabriel_TakeCover_1_Filtered_p0	approved	Gabriel	Taking cover.	
 squad/VO_Gabriel_TakeCover_1_Filtered_p1	squad/VO_Gabriel_TakeCover_1_Filtered_p0	approved	Gabriel	Taking cover.	
 squad/VO_Gabriel_TakingFire_1_Filtered_p0	squad/VO_Gabriel_TakingFire_1_Filtered_p0	approved	Gabriel	Under fire.	
@@ -1479,9 +1479,9 @@ squad/VO_Gabriel_WindowUnder_1_Filtered_p1	squad/VO_Gabriel_WindowUnder_1_Filter
 squad/VO_Gabriel_WoundedGunfire_1_Filtered	squad/VO_Gabriel_WoundedGunfire_1_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_WoundedGunfire_2_Filtered	squad/VO_Gabriel_WoundedGunfire_2_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_WoundedGunfire_3_Filtered	squad/VO_Gabriel_WoundedGunfire_3_Filtered	wordless	Gabriel		
-squad/VO_Gabriel_WoundedGunfire_15	squad/VO_Gabriel_WoundedGunfire_15	wordless	Gabriel		
-squad/VO_Gabriel_WoundedGunfire_23	squad/VO_Gabriel_WoundedGunfire_23	wordless	Gabriel		
-squad/VO_Gabriel_WoundedGunfire_31	squad/VO_Gabriel_WoundedGunfire_31	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_1	squad/VO_Gabriel_WoundedGunfire_1	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_2	squad/VO_Gabriel_WoundedGunfire_2	wordless	Gabriel		
+squad/VO_Gabriel_WoundedGunfire_3	squad/VO_Gabriel_WoundedGunfire_3	wordless	Gabriel		
 squad/VO_Jung_Advance_1_Filtered_p0	squad/VO_Jung_Advance_1_Filtered_p0	approved	Jung	Moving.	
 squad/VO_Jung_Advance_1_Filtered_p1	squad/VO_Jung_Advance_1_Filtered_p0	approved	Jung	Moving.	
 squad/VO_Jung_Ambush_1_Filtered_p0	squad/VO_Jung_Ambush_1_Filtered_p0	approved	Jung	It's an ambush!	
@@ -1491,21 +1491,21 @@ squad/VO_Jung_Ambush_2_Filtered_p1	squad/VO_Jung_Ambush_2_Filtered_p0	approved	J
 squad/VO_Jung_Blinded_1_Filtered	squad/VO_Jung_Blinded_1_Filtered	wordless	Jung		
 squad/VO_Jung_Blinded_2_Filtered	squad/VO_Jung_Blinded_2_Filtered	wordless	Jung		
 squad/VO_Jung_Blinded_3_Filtered	squad/VO_Jung_Blinded_3_Filtered	wordless	Jung		
-squad/VO_Jung_Blinded_15	squad/VO_Jung_Blinded_15	wordless	Jung		
-squad/VO_Jung_Blinded_23	squad/VO_Jung_Blinded_23	wordless	Jung		
-squad/VO_Jung_Blinded_31	squad/VO_Jung_Blinded_31	wordless	Jung		
+squad/VO_Jung_Blinded_1	squad/VO_Jung_Blinded_1	wordless	Jung		
+squad/VO_Jung_Blinded_2	squad/VO_Jung_Blinded_2	wordless	Jung		
+squad/VO_Jung_Blinded_3	squad/VO_Jung_Blinded_3	wordless	Jung		
 squad/VO_Jung_Burn_1_Filtered	squad/VO_Jung_Burn_1_Filtered	wordless	Jung		
 squad/VO_Jung_Burn_2_Filtered	squad/VO_Jung_Burn_2_Filtered	wordless	Jung		
 squad/VO_Jung_Burn_3_Filtered	squad/VO_Jung_Burn_3_Filtered	wordless	Jung		
-squad/VO_Jung_Burn_15	squad/VO_Jung_Burn_15	wordless	Jung		
-squad/VO_Jung_Burn_23	squad/VO_Jung_Burn_23	wordless	Jung		
-squad/VO_Jung_Burn_31	squad/VO_Jung_Burn_31	wordless	Jung		
+squad/VO_Jung_Burn_1	squad/VO_Jung_Burn_1	wordless	Jung		
+squad/VO_Jung_Burn_2	squad/VO_Jung_Burn_2	wordless	Jung		
+squad/VO_Jung_Burn_3	squad/VO_Jung_Burn_3	wordless	Jung		
 squad/VO_Jung_CaughtInExplosion_1_Filtered	squad/VO_Jung_CaughtInExplosion_1_Filtered	wordless	Jung		
 squad/VO_Jung_CaughtInExplosion_2_Filtered	squad/VO_Jung_CaughtInExplosion_2_Filtered	wordless	Jung		
 squad/VO_Jung_CaughtInExplosion_3_Filtered	squad/VO_Jung_CaughtInExplosion_3_Filtered	wordless	Jung		
-squad/VO_Jung_CaughtInExplosion_15	squad/VO_Jung_CaughtInExplosion_15	wordless	Jung		
-squad/VO_Jung_CaughtInExplosion_23	squad/VO_Jung_CaughtInExplosion_23	wordless	Jung		
-squad/VO_Jung_CaughtInExplosion_31	squad/VO_Jung_CaughtInExplosion_31	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_1	squad/VO_Jung_CaughtInExplosion_1	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_2	squad/VO_Jung_CaughtInExplosion_2	wordless	Jung		
+squad/VO_Jung_CaughtInExplosion_3	squad/VO_Jung_CaughtInExplosion_3	wordless	Jung		
 squad/VO_Jung_ChopperFastRope_1_Filtered_p0	squad/VO_Jung_ChopperFastRope_1_Filtered_p0	approved	Jung	This is it, Bishop. Back in action.	Doesn't sound like Jung, may be placeholder
 squad/VO_Jung_ChopperFastRope_2_Filtered_p0	squad/VO_Jung_ChopperFastRope_2_Filtered_p0	approved	Jung	Right behind you, Bishop!	
 squad/VO_Jung_ChopperFastRope_3_Filtered_p0	squad/VO_Jung_ChopperFastRope_3_Filtered_p0	approved	Jung	Down the rope, Bishop. We're waiting.	
@@ -1551,11 +1551,11 @@ squad/VO_Jung_Dying_7_Filtered	squad/VO_Jung_Dying_7_Filtered	wordless	Jung
 squad/VO_Jung_Dying_8_Filtered	squad/VO_Jung_Dying_8_Filtered	wordless	Jung		
 squad/VO_Jung_Dying_9_Filtered	squad/VO_Jung_Dying_9_Filtered	wordless	Jung		
 squad/VO_Jung_Dying_10_Filtered	squad/VO_Jung_Dying_10_Filtered	wordless	Jung		
-squad/VO_Jung_Dying_55	squad/VO_Jung_Dying_55	wordless	Jung		
-squad/VO_Jung_Dying_63	squad/VO_Jung_Dying_63	wordless	Jung		
-squad/VO_Jung_Dying_71	squad/VO_Jung_Dying_71	wordless	Jung		
-squad/VO_Jung_Dying_79	squad/VO_Jung_Dying_79	wordless	Jung		
-squad/VO_Jung_Dying_87	squad/VO_Jung_Dying_87	wordless	Jung		
+squad/VO_Jung_Dying_6	squad/VO_Jung_Dying_6	wordless	Jung		
+squad/VO_Jung_Dying_7	squad/VO_Jung_Dying_7	wordless	Jung		
+squad/VO_Jung_Dying_8	squad/VO_Jung_Dying_8	wordless	Jung		
+squad/VO_Jung_Dying_9	squad/VO_Jung_Dying_9	wordless	Jung		
+squad/VO_Jung_Dying_10	squad/VO_Jung_Dying_10	wordless	Jung		
 squad/VO_Jung_EnemyFlanked_1_Filtered_p0	squad/VO_Jung_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us!	
 squad/VO_Jung_EnemyFlanked_1_Filtered_p1	squad/VO_Jung_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us!	
 squad/VO_Jung_EnemyFlanked_2_Filtered_p0	squad/VO_Jung_EnemyFlanked_2_Filtered_p0	approved	Jung	We're being flanked.	
@@ -1597,21 +1597,21 @@ squad/VO_Jung_G_Ambush_2_Filtered_p1	squad/VO_Jung_G_Ambush_2_Filtered_p0	approv
 squad/VO_Jung_G_Blinded_1_Filtered	squad/VO_Jung_G_Blinded_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_Blinded_2_Filtered	squad/VO_Jung_G_Blinded_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_Blinded_3_Filtered	squad/VO_Jung_G_Blinded_3_Filtered	wordless	Jung		
-squad/VO_Jung_G_Blinded_15	squad/VO_Jung_G_Blinded_15	wordless	Jung		
-squad/VO_Jung_G_Blinded_23	squad/VO_Jung_G_Blinded_23	wordless	Jung		
-squad/VO_Jung_G_Blinded_31	squad/VO_Jung_G_Blinded_31	wordless	Jung		
+squad/VO_Jung_G_Blinded_1	squad/VO_Jung_G_Blinded_1	wordless	Jung		
+squad/VO_Jung_G_Blinded_2	squad/VO_Jung_G_Blinded_2	wordless	Jung		
+squad/VO_Jung_G_Blinded_3	squad/VO_Jung_G_Blinded_3	wordless	Jung		
 squad/VO_Jung_G_Burn_1_Filtered	squad/VO_Jung_G_Burn_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_Burn_2_Filtered	squad/VO_Jung_G_Burn_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_Burn_3_Filtered	squad/VO_Jung_G_Burn_3_Filtered	wordless	Jung		
-squad/VO_Jung_G_Burn_15	squad/VO_Jung_G_Burn_15	wordless	Jung		
-squad/VO_Jung_G_Burn_23	squad/VO_Jung_G_Burn_23	wordless	Jung		
-squad/VO_Jung_G_Burn_31	squad/VO_Jung_G_Burn_31	wordless	Jung		
+squad/VO_Jung_G_Burn_1	squad/VO_Jung_G_Burn_1	wordless	Jung		
+squad/VO_Jung_G_Burn_2	squad/VO_Jung_G_Burn_2	wordless	Jung		
+squad/VO_Jung_G_Burn_3	squad/VO_Jung_G_Burn_3	wordless	Jung		
 squad/VO_Jung_G_CaughtInExplosion_1_Filtered	squad/VO_Jung_G_CaughtInExplosion_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_CaughtInExplosion_2_Filtered	squad/VO_Jung_G_CaughtInExplosion_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_CaughtInExplosion_3_Filtered	squad/VO_Jung_G_CaughtInExplosion_3_Filtered	wordless	Jung		
-squad/VO_Jung_G_CaughtInExplosion_15	squad/VO_Jung_G_CaughtInExplosion_15	wordless	Jung		
-squad/VO_Jung_G_CaughtInExplosion_23	squad/VO_Jung_G_CaughtInExplosion_23	wordless	Jung		
-squad/VO_Jung_G_CaughtInExplosion_31	squad/VO_Jung_G_CaughtInExplosion_31	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_1	squad/VO_Jung_G_CaughtInExplosion_1	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_2	squad/VO_Jung_G_CaughtInExplosion_2	wordless	Jung		
+squad/VO_Jung_G_CaughtInExplosion_3	squad/VO_Jung_G_CaughtInExplosion_3	wordless	Jung		
 squad/VO_Jung_G_ChopperFastRope_1_Filtered_p0	squad/VO_Jung_G_ChopperFastRope_1_Filtered_p0	approved	Jung	This is it, Bishop. Back in action!	
 squad/VO_Jung_G_ChopperFastRope_2_Filtered_p0	squad/VO_Jung_G_ChopperFastRope_2_Filtered_p0	approved	Jung	Right behind you, Bishop.	
 squad/VO_Jung_G_ChopperFastRope_3_Filtered_p0	squad/VO_Jung_G_ChopperFastRope_3_Filtered_p0	approved	Jung	Down the rope, Bishop. We're waiting.	
@@ -1657,11 +1657,11 @@ squad/VO_Jung_G_Dying_7_Filtered	squad/VO_Jung_G_Dying_7_Filtered	wordless	Jung
 squad/VO_Jung_G_Dying_8_Filtered	squad/VO_Jung_G_Dying_8_Filtered	wordless	Jung		
 squad/VO_Jung_G_Dying_9_Filtered	squad/VO_Jung_G_Dying_9_Filtered	wordless	Jung		
 squad/VO_Jung_G_Dying_10_Filtered	squad/VO_Jung_G_Dying_10_Filtered	wordless	Jung		
-squad/VO_Jung_G_Dying_55	squad/VO_Jung_G_Dying_55	wordless	Jung		
-squad/VO_Jung_G_Dying_63	squad/VO_Jung_G_Dying_63	wordless	Jung		
-squad/VO_Jung_G_Dying_71	squad/VO_Jung_G_Dying_71	wordless	Jung		
-squad/VO_Jung_G_Dying_79	squad/VO_Jung_G_Dying_79	wordless	Jung		
-squad/VO_Jung_G_Dying_87	squad/VO_Jung_G_Dying_87	wordless	Jung		
+squad/VO_Jung_G_Dying_6	squad/VO_Jung_G_Dying_6	wordless	Jung		
+squad/VO_Jung_G_Dying_7	squad/VO_Jung_G_Dying_7	wordless	Jung		
+squad/VO_Jung_G_Dying_8	squad/VO_Jung_G_Dying_8	wordless	Jung		
+squad/VO_Jung_G_Dying_9	squad/VO_Jung_G_Dying_9	wordless	Jung		
+squad/VO_Jung_G_Dying_10	squad/VO_Jung_G_Dying_10	wordless	Jung		
 squad/VO_Jung_G_EnemyFlanked_1_Filtered_p0	squad/VO_Jung_G_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us.	
 squad/VO_Jung_G_EnemyFlanked_1_Filtered_p1	squad/VO_Jung_G_EnemyFlanked_1_Filtered_p0	approved	Jung	They're flanking us.	
 squad/VO_Jung_G_EnemyFlanked_2_Filtered_p0	squad/VO_Jung_G_EnemyFlanked_2_Filtered_p0	approved	Jung	We're being flanked.	
@@ -1699,9 +1699,9 @@ squad/VO_Jung_G_GabrielKilled_1_Filtered_p1	squad/VO_Jung_G_GabrielKilled_1_Filt
 squad/VO_Jung_G_GasChoking_1_Filtered	squad/VO_Jung_G_GasChoking_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_GasChoking_2_Filtered	squad/VO_Jung_G_GasChoking_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_GasChoking_3_Filtered	squad/VO_Jung_G_GasChoking_3_Filtered	wordless	Jung		
-squad/VO_Jung_G_GasChoking_15	squad/VO_Jung_G_GasChoking_15	wordless	Jung		
-squad/VO_Jung_G_GasChoking_23	squad/VO_Jung_G_GasChoking_23	wordless	Jung		
-squad/VO_Jung_G_GasChoking_31	squad/VO_Jung_G_GasChoking_31	wordless	Jung		
+squad/VO_Jung_G_GasChoking_1	squad/VO_Jung_G_GasChoking_1	wordless	Jung		
+squad/VO_Jung_G_GasChoking_2	squad/VO_Jung_G_GasChoking_2	wordless	Jung		
+squad/VO_Jung_G_GasChoking_3	squad/VO_Jung_G_GasChoking_3	wordless	Jung		
 squad/VO_Jung_G_GasOrder_1_Filtered_p0	squad/VO_Jung_G_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
 squad/VO_Jung_G_GasOrder_1_Filtered_p1	squad/VO_Jung_G_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
 squad/VO_Jung_G_GenAffirmative_1_Filtered_p0	squad/VO_Jung_G_GenAffirmative_1_Filtered_p0	approved	Jung	Copy that.	
@@ -1926,9 +1926,9 @@ squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_G_SpotTangoEngaged_
 squad/VO_Jung_G_Struggling_1_Filtered	squad/VO_Jung_G_Struggling_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_Struggling_2_Filtered	squad/VO_Jung_G_Struggling_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_Struggling_3_Filtered	squad/VO_Jung_G_Struggling_3_Filtered	wordless	Jung		
-squad/VO_Jung_G_Struggling_15	squad/VO_Jung_G_Struggling_15	wordless	Jung		
-squad/VO_Jung_G_Struggling_23	squad/VO_Jung_G_Struggling_23	wordless	Jung		
-squad/VO_Jung_G_Struggling_31	squad/VO_Jung_G_Struggling_31	wordless	Jung		
+squad/VO_Jung_G_Struggling_1	squad/VO_Jung_G_Struggling_1	wordless	Jung		
+squad/VO_Jung_G_Struggling_2	squad/VO_Jung_G_Struggling_2	wordless	Jung		
+squad/VO_Jung_G_Struggling_3	squad/VO_Jung_G_Struggling_3	wordless	Jung		
 squad/VO_Jung_G_TakeCover_1_Filtered_p0	squad/VO_Jung_G_TakeCover_1_Filtered_p0	approved	Jung	Down. Down.	
 squad/VO_Jung_G_TakeCover_1_Filtered_p1	squad/VO_Jung_G_TakeCover_1_Filtered_p0	approved	Jung	Down. Down.	
 squad/VO_Jung_G_TakeCover_2_Filtered_p0	squad/VO_Jung_G_TakeCover_2_Filtered_p0	approved	Jung	Taking cover.	
@@ -1989,17 +1989,17 @@ squad/VO_Jung_G_WindowUnder_1_Filtered_p1	squad/VO_Jung_G_WindowUnder_1_Filtered
 squad/VO_Jung_G_WoundedGunfire_1_Filtered	squad/VO_Jung_G_WoundedGunfire_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_WoundedGunfire_2_Filtered	squad/VO_Jung_G_WoundedGunfire_2_Filtered	wordless	Jung		
 squad/VO_Jung_G_WoundedGunfire_3_Filtered	squad/VO_Jung_G_WoundedGunfire_3_Filtered	wordless	Jung		
-squad/VO_Jung_G_WoundedGunfire_15	squad/VO_Jung_G_WoundedGunfire_15	wordless	Jung		
-squad/VO_Jung_G_WoundedGunfire_23	squad/VO_Jung_G_WoundedGunfire_23	wordless	Jung		
-squad/VO_Jung_G_WoundedGunfire_31	squad/VO_Jung_G_WoundedGunfire_31	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_1	squad/VO_Jung_G_WoundedGunfire_1	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_2	squad/VO_Jung_G_WoundedGunfire_2	wordless	Jung		
+squad/VO_Jung_G_WoundedGunfire_3	squad/VO_Jung_G_WoundedGunfire_3	wordless	Jung		
 squad/VO_Jung_GabrielKilled_1_Filtered_p0	squad/VO_Jung_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
 squad/VO_Jung_GabrielKilled_1_Filtered_p1	squad/VO_Jung_GabrielKilled_1_Filtered_p0	approved	Jung	Man down.	
 squad/VO_Jung_GasChoking_1_Filtered	squad/VO_Jung_GasChoking_1_Filtered	wordless	Jung		
 squad/VO_Jung_GasChoking_2_Filtered	squad/VO_Jung_GasChoking_2_Filtered	wordless	Jung		
 squad/VO_Jung_GasChoking_3_Filtered	squad/VO_Jung_GasChoking_3_Filtered	wordless	Jung		
-squad/VO_Jung_GasChoking_15	squad/VO_Jung_GasChoking_15	wordless	Jung		
-squad/VO_Jung_GasChoking_23	squad/VO_Jung_GasChoking_23	wordless	Jung		
-squad/VO_Jung_GasChoking_31	squad/VO_Jung_GasChoking_31	wordless	Jung		
+squad/VO_Jung_GasChoking_1	squad/VO_Jung_GasChoking_1	wordless	Jung		
+squad/VO_Jung_GasChoking_2	squad/VO_Jung_GasChoking_2	wordless	Jung		
+squad/VO_Jung_GasChoking_3	squad/VO_Jung_GasChoking_3	wordless	Jung		
 squad/VO_Jung_GasOrder_1_Filtered_p0	squad/VO_Jung_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
 squad/VO_Jung_GasOrder_1_Filtered_p1	squad/VO_Jung_GasOrder_1_Filtered_p0	approved	Jung	Gas out.	
 squad/VO_Jung_GenAffirmative_1_Filtered_p0	squad/VO_Jung_GenAffirmative_1_Filtered_p0	approved	Jung	Copy that.	
@@ -2227,9 +2227,9 @@ squad/VO_Jung_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_SpotTangoEngaged_2_Fi
 squad/VO_Jung_Struggling_1_Filtered	squad/VO_Jung_Struggling_1_Filtered	wordless	Jung		
 squad/VO_Jung_Struggling_2_Filtered	squad/VO_Jung_Struggling_2_Filtered	wordless	Jung		
 squad/VO_Jung_Struggling_3_Filtered	squad/VO_Jung_Struggling_3_Filtered	wordless	Jung		
-squad/VO_Jung_Struggling_15	squad/VO_Jung_Struggling_15	wordless	Jung		
-squad/VO_Jung_Struggling_23	squad/VO_Jung_Struggling_23	wordless	Jung		
-squad/VO_Jung_Struggling_31	squad/VO_Jung_Struggling_31	wordless	Jung		
+squad/VO_Jung_Struggling_1	squad/VO_Jung_Struggling_1	wordless	Jung		
+squad/VO_Jung_Struggling_2	squad/VO_Jung_Struggling_2	wordless	Jung		
+squad/VO_Jung_Struggling_3	squad/VO_Jung_Struggling_3	wordless	Jung		
 squad/VO_Jung_TakeCover_1_Filtered_p0	squad/VO_Jung_TakeCover_1_Filtered_p0	approved	Jung	Down, down.	
 squad/VO_Jung_TakeCover_1_Filtered_p1	squad/VO_Jung_TakeCover_1_Filtered_p0	approved	Jung	Down, down.	
 squad/VO_Jung_TakeCover_2_Filtered_p0	squad/VO_Jung_TakeCover_2_Filtered_p0	approved	Jung	Taking cover.	
@@ -2290,9 +2290,9 @@ squad/VO_Jung_WindowUnder_1_Filtered_p1	squad/VO_Jung_WindowUnder_1_Filtered_p0	
 squad/VO_Jung_WoundedGunfire_1_Filtered	squad/VO_Jung_WoundedGunfire_1_Filtered	wordless	Jung		
 squad/VO_Jung_WoundedGunfire_2_Filtered	squad/VO_Jung_WoundedGunfire_2_Filtered	wordless	Jung		
 squad/VO_Jung_WoundedGunfire_3_Filtered	squad/VO_Jung_WoundedGunfire_3_Filtered	wordless	Jung		
-squad/VO_Jung_WoundedGunfire_15	squad/VO_Jung_WoundedGunfire_15	wordless	Jung		
-squad/VO_Jung_WoundedGunfire_23	squad/VO_Jung_WoundedGunfire_23	wordless	Jung		
-squad/VO_Jung_WoundedGunfire_31	squad/VO_Jung_WoundedGunfire_31	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_1	squad/VO_Jung_WoundedGunfire_1	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_2	squad/VO_Jung_WoundedGunfire_2	wordless	Jung		
+squad/VO_Jung_WoundedGunfire_3	squad/VO_Jung_WoundedGunfire_3	wordless	Jung		
 squad/VO_Logan_014x_FX	squad/VO_Logan_014x_FX	approved	Logan	Inbound.	
 squad/VO_Logan_205_FX	squad/VO_Logan_205_FX	approved	Logan	Frag out.	
 squad/VO_Logan_254_FX	squad/VO_Logan_254_FX	approved	Logan	Show them how it's done.	
@@ -2328,36 +2328,36 @@ squad/VO_Logan_Blinded_3_Filtered	squad/VO_Logan_Blinded_3_Filtered	wordless	Log
 squad/VO_Logan_Blinded_4_Filtered	squad/VO_Logan_Blinded_4_Filtered	wordless	Logan		
 squad/VO_Logan_Blinded_5_Filtered	squad/VO_Logan_Blinded_5_Filtered	wordless	Logan		
 squad/VO_Logan_Blinded_6_Filtered	squad/VO_Logan_Blinded_6_Filtered	wordless	Logan		
-squad/VO_Logan_Blinded_15	squad/VO_Logan_Blinded_15	wordless	Logan		
-squad/VO_Logan_Blinded_23	squad/VO_Logan_Blinded_23	wordless	Logan		
-squad/VO_Logan_Blinded_31	squad/VO_Logan_Blinded_31	wordless	Logan		
-squad/VO_Logan_Blinded_39	squad/VO_Logan_Blinded_39	wordless	Logan		
-squad/VO_Logan_Blinded_47	squad/VO_Logan_Blinded_47	wordless	Logan		
-squad/VO_Logan_Blinded_55	squad/VO_Logan_Blinded_55	wordless	Logan		
+squad/VO_Logan_Blinded_1	squad/VO_Logan_Blinded_1	wordless	Logan		
+squad/VO_Logan_Blinded_2	squad/VO_Logan_Blinded_2	wordless	Logan		
+squad/VO_Logan_Blinded_3	squad/VO_Logan_Blinded_3	wordless	Logan		
+squad/VO_Logan_Blinded_4	squad/VO_Logan_Blinded_4	wordless	Logan		
+squad/VO_Logan_Blinded_5	squad/VO_Logan_Blinded_5	wordless	Logan		
+squad/VO_Logan_Blinded_6	squad/VO_Logan_Blinded_6	wordless	Logan		
 squad/VO_Logan_Burn_1_Filtered	squad/VO_Logan_Burn_1_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_2_Filtered	squad/VO_Logan_Burn_2_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_3_Filtered	squad/VO_Logan_Burn_3_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_4_Filtered	squad/VO_Logan_Burn_4_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_5_Filtered	squad/VO_Logan_Burn_5_Filtered	wordless	Logan		
 squad/VO_Logan_Burn_6_Filtered	squad/VO_Logan_Burn_6_Filtered	wordless	Logan		
-squad/VO_Logan_Burn_15	squad/VO_Logan_Burn_15	wordless	Logan		
-squad/VO_Logan_Burn_23	squad/VO_Logan_Burn_23	wordless	Logan		
-squad/VO_Logan_Burn_31	squad/VO_Logan_Burn_31	wordless	Logan		
-squad/VO_Logan_Burn_39	squad/VO_Logan_Burn_39	wordless	Logan		
-squad/VO_Logan_Burn_47	squad/VO_Logan_Burn_47	wordless	Logan		
-squad/VO_Logan_Burn_55	squad/VO_Logan_Burn_55	wordless	Logan		
+squad/VO_Logan_Burn_1	squad/VO_Logan_Burn_1	wordless	Logan		
+squad/VO_Logan_Burn_2	squad/VO_Logan_Burn_2	wordless	Logan		
+squad/VO_Logan_Burn_3	squad/VO_Logan_Burn_3	wordless	Logan		
+squad/VO_Logan_Burn_4	squad/VO_Logan_Burn_4	wordless	Logan		
+squad/VO_Logan_Burn_5	squad/VO_Logan_Burn_5	wordless	Logan		
+squad/VO_Logan_Burn_6	squad/VO_Logan_Burn_6	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_1_Filtered	squad/VO_Logan_CaughtInExplosion_1_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_2_Filtered	squad/VO_Logan_CaughtInExplosion_2_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_3_Filtered	squad/VO_Logan_CaughtInExplosion_3_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_4_Filtered	squad/VO_Logan_CaughtInExplosion_4_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_5_Filtered	squad/VO_Logan_CaughtInExplosion_5_Filtered	wordless	Logan		
 squad/VO_Logan_CaughtInExplosion_6_Filtered	squad/VO_Logan_CaughtInExplosion_6_Filtered	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_15	squad/VO_Logan_CaughtInExplosion_15	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_23	squad/VO_Logan_CaughtInExplosion_23	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_31	squad/VO_Logan_CaughtInExplosion_31	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_39	squad/VO_Logan_CaughtInExplosion_39	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_47	squad/VO_Logan_CaughtInExplosion_47	wordless	Logan		
-squad/VO_Logan_CaughtInExplosion_55	squad/VO_Logan_CaughtInExplosion_55	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_1	squad/VO_Logan_CaughtInExplosion_1	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_2	squad/VO_Logan_CaughtInExplosion_2	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_3	squad/VO_Logan_CaughtInExplosion_3	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_4	squad/VO_Logan_CaughtInExplosion_4	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_5	squad/VO_Logan_CaughtInExplosion_5	wordless	Logan		
+squad/VO_Logan_CaughtInExplosion_6	squad/VO_Logan_CaughtInExplosion_6	wordless	Logan		
 squad/VO_Logan_ChopperFastRope_1_Filtered_p0	squad/VO_Logan_ChopperFastRope_1_Filtered_p0	approved	Logan	Waiting on you.	
 squad/VO_Logan_ChopperFastRope_1_Filtered_p1	squad/VO_Logan_ChopperFastRope_1_Filtered_p0	approved	Logan	Waiting on you.	
 squad/VO_Logan_ChopperFastRope_2_Filtered_p0	squad/VO_Logan_ChopperFastRope_2_Filtered_p0	approved	Logan	Are we just gonna sit here?	
@@ -2417,16 +2417,16 @@ squad/VO_Logan_Dying_7_Filtered	squad/VO_Logan_Dying_7_Filtered	wordless	Logan
 squad/VO_Logan_Dying_8_Filtered	squad/VO_Logan_Dying_8_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_9_Filtered	squad/VO_Logan_Dying_9_Filtered	wordless	Logan		
 squad/VO_Logan_Dying_10_Filtered	squad/VO_Logan_Dying_10_Filtered	wordless	Logan		
-squad/VO_Logan_Dying_15	squad/VO_Logan_Dying_15	wordless	Logan		
-squad/VO_Logan_Dying_23	squad/VO_Logan_Dying_23	wordless	Logan		
-squad/VO_Logan_Dying_31	squad/VO_Logan_Dying_31	wordless	Logan		
-squad/VO_Logan_Dying_39	squad/VO_Logan_Dying_39	wordless	Logan		
-squad/VO_Logan_Dying_47	squad/VO_Logan_Dying_47	wordless	Logan		
-squad/VO_Logan_Dying_55	squad/VO_Logan_Dying_55	wordless	Logan		
-squad/VO_Logan_Dying_63	squad/VO_Logan_Dying_63	wordless	Logan		
-squad/VO_Logan_Dying_71	squad/VO_Logan_Dying_71	wordless	Logan		
-squad/VO_Logan_Dying_79	squad/VO_Logan_Dying_79	wordless	Logan		
-squad/VO_Logan_Dying_87	squad/VO_Logan_Dying_87	wordless	Logan		
+squad/VO_Logan_Dying_1	squad/VO_Logan_Dying_1	wordless	Logan		
+squad/VO_Logan_Dying_2	squad/VO_Logan_Dying_2	wordless	Logan		
+squad/VO_Logan_Dying_3	squad/VO_Logan_Dying_3	wordless	Logan		
+squad/VO_Logan_Dying_4	squad/VO_Logan_Dying_4	wordless	Logan		
+squad/VO_Logan_Dying_5	squad/VO_Logan_Dying_5	wordless	Logan		
+squad/VO_Logan_Dying_6	squad/VO_Logan_Dying_6	wordless	Logan		
+squad/VO_Logan_Dying_7	squad/VO_Logan_Dying_7	wordless	Logan		
+squad/VO_Logan_Dying_8	squad/VO_Logan_Dying_8	wordless	Logan		
+squad/VO_Logan_Dying_9	squad/VO_Logan_Dying_9	wordless	Logan		
+squad/VO_Logan_Dying_10	squad/VO_Logan_Dying_10	wordless	Logan		
 squad/VO_Logan_Dying_Filtered	squad/VO_Logan_Dying_Filtered	wordless	Logan		
 squad/VO_Logan_EnemyFireBomb_1_Filtered_p0	squad/VO_Logan_EnemyFireBomb_1_Filtered_p0	approved	Logan	Firebomb!	
 squad/VO_Logan_EnemyFireBomb_1_Filtered_p1	squad/VO_Logan_EnemyFireBomb_1_Filtered_p0	approved	Logan	Firebomb!	
@@ -2463,12 +2463,12 @@ squad/VO_Logan_GasChocking_3_Filtered	squad/VO_Logan_GasChocking_3_Filtered	word
 squad/VO_Logan_GasChocking_4_Filtered	squad/VO_Logan_GasChocking_4_Filtered	wordless	Logan		
 squad/VO_Logan_GasChocking_5_Filtered	squad/VO_Logan_GasChocking_5_Filtered	wordless	Logan		
 squad/VO_Logan_GasChocking_6_Filtered	squad/VO_Logan_GasChocking_6_Filtered	wordless	Logan		
-squad/VO_Logan_GasChocking_15	squad/VO_Logan_GasChocking_15	wordless	Logan		
-squad/VO_Logan_GasChocking_23	squad/VO_Logan_GasChocking_23	wordless	Logan		
-squad/VO_Logan_GasChocking_31	squad/VO_Logan_GasChocking_31	wordless	Logan		
-squad/VO_Logan_GasChocking_39	squad/VO_Logan_GasChocking_39	wordless	Logan		
-squad/VO_Logan_GasChocking_47	squad/VO_Logan_GasChocking_47	wordless	Logan		
-squad/VO_Logan_GasChocking_55	squad/VO_Logan_GasChocking_55	wordless	Logan		
+squad/VO_Logan_GasChocking_1	squad/VO_Logan_GasChocking_1	wordless	Logan		
+squad/VO_Logan_GasChocking_2	squad/VO_Logan_GasChocking_2	wordless	Logan		
+squad/VO_Logan_GasChocking_3	squad/VO_Logan_GasChocking_3	wordless	Logan		
+squad/VO_Logan_GasChocking_4	squad/VO_Logan_GasChocking_4	wordless	Logan		
+squad/VO_Logan_GasChocking_5	squad/VO_Logan_GasChocking_5	wordless	Logan		
+squad/VO_Logan_GasChocking_6	squad/VO_Logan_GasChocking_6	wordless	Logan		
 squad/VO_Logan_GasOrder_1_Filtered_p0	squad/VO_Logan_GasOrder_1_Filtered_p0	approved	Logan	Gas out.	
 squad/VO_Logan_GasOrder_1_Filtered_p1	squad/VO_Logan_GasOrder_1_Filtered_p0	approved	Logan	Gas out.	
 squad/VO_Logan_GenAffirmative_1_Filtered_p0	squad/VO_Logan_GenAffirmative_1_Filtered_p0	approved	Logan	Copy that.	
@@ -2730,12 +2730,12 @@ squad/VO_Logan_Struggling_3_Filtered	squad/VO_Logan_Struggling_3_Filtered	wordle
 squad/VO_Logan_Struggling_4_Filtered	squad/VO_Logan_Struggling_4_Filtered	wordless	Logan		
 squad/VO_Logan_Struggling_5_Filtered	squad/VO_Logan_Struggling_5_Filtered	wordless	Logan		
 squad/VO_Logan_Struggling_6_Filtered	squad/VO_Logan_Struggling_6_Filtered	wordless	Logan		
-squad/VO_Logan_Struggling_15	squad/VO_Logan_Struggling_15	wordless	Logan		
-squad/VO_Logan_Struggling_23	squad/VO_Logan_Struggling_23	wordless	Logan		
-squad/VO_Logan_Struggling_31	squad/VO_Logan_Struggling_31	wordless	Logan		
-squad/VO_Logan_Struggling_39	squad/VO_Logan_Struggling_39	wordless	Logan		
-squad/VO_Logan_Struggling_47	squad/VO_Logan_Struggling_47	wordless	Logan		
-squad/VO_Logan_Struggling_55	squad/VO_Logan_Struggling_55	wordless	Logan		
+squad/VO_Logan_Struggling_1	squad/VO_Logan_Struggling_1	wordless	Logan		
+squad/VO_Logan_Struggling_2	squad/VO_Logan_Struggling_2	wordless	Logan		
+squad/VO_Logan_Struggling_3	squad/VO_Logan_Struggling_3	wordless	Logan		
+squad/VO_Logan_Struggling_4	squad/VO_Logan_Struggling_4	wordless	Logan		
+squad/VO_Logan_Struggling_5	squad/VO_Logan_Struggling_5	wordless	Logan		
+squad/VO_Logan_Struggling_6	squad/VO_Logan_Struggling_6	wordless	Logan		
 squad/VO_Logan_TakeCover_1_Filtered_p0	squad/VO_Logan_TakeCover_1_Filtered_p0	approved	Logan	Taking cover.	
 squad/VO_Logan_TakeCover_1_Filtered_p1	squad/VO_Logan_TakeCover_1_Filtered_p0	approved	Logan	Taking cover.	
 squad/VO_Logan_TakingFire_1_Filtered_p0	squad/VO_Logan_TakingFire_1_Filtered_p0	approved	Logan	Under fire!	
@@ -2800,12 +2800,12 @@ squad/VO_Logan_WoundedGunfire_3_Filtered	squad/VO_Logan_WoundedGunfire_3_Filtere
 squad/VO_Logan_WoundedGunfire_4_Filtered	squad/VO_Logan_WoundedGunfire_4_Filtered	wordless	Logan		
 squad/VO_Logan_WoundedGunfire_5_Filtered	squad/VO_Logan_WoundedGunfire_5_Filtered	wordless	Logan		
 squad/VO_Logan_WoundedGunfire_6_Filtered	squad/VO_Logan_WoundedGunfire_6_Filtered	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_15	squad/VO_Logan_WoundedGunfire_15	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_23	squad/VO_Logan_WoundedGunfire_23	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_31	squad/VO_Logan_WoundedGunfire_31	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_39	squad/VO_Logan_WoundedGunfire_39	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_47	squad/VO_Logan_WoundedGunfire_47	wordless	Logan		
-squad/VO_Logan_WoundedGunfire_55	squad/VO_Logan_WoundedGunfire_55	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_1	squad/VO_Logan_WoundedGunfire_1	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_2	squad/VO_Logan_WoundedGunfire_2	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_3	squad/VO_Logan_WoundedGunfire_3	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_4	squad/VO_Logan_WoundedGunfire_4	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_5	squad/VO_Logan_WoundedGunfire_5	wordless	Logan		
+squad/VO_Logan_WoundedGunfire_6	squad/VO_Logan_WoundedGunfire_6	wordless	Logan		
 squad/VO_Michael_Advance_1_Filtered_p0	squad/VO_Michael_Advance_1_Filtered_p0	approved	Michael	Advancing.	
 squad/VO_Michael_Advance_1_Filtered_p1	squad/VO_Michael_Advance_1_Filtered_p0	approved	Michael	Advancing.	
 squad/VO_Michael_Ambush_1_Filtered_p0	squad/VO_Michael_Ambush_1_Filtered_p0	approved	Michael	Hell, they're on us!	
@@ -2815,21 +2815,21 @@ squad/VO_Michael_Ambush_2_Filtered_p1	squad/VO_Michael_Ambush_2_Filtered_p0	appr
 squad/VO_Michael_Blinded_23_Filtered	squad/VO_Michael_Blinded_23_Filtered	wordless	Michael		
 squad/VO_Michael_Blinded_24_Filtered	squad/VO_Michael_Blinded_24_Filtered	wordless	Michael		
 squad/VO_Michael_Blinded_27_Filtered	squad/VO_Michael_Blinded_27_Filtered	wordless	Michael		
-squad/VO_Michael_Blinded_191	squad/VO_Michael_Blinded_191	wordless	Michael		
-squad/VO_Michael_Blinded_199	squad/VO_Michael_Blinded_199	wordless	Michael		
-squad/VO_Michael_Blinded_223	squad/VO_Michael_Blinded_223	wordless	Michael		
+squad/VO_Michael_Blinded_23	squad/VO_Michael_Blinded_23	wordless	Michael		
+squad/VO_Michael_Blinded_24	squad/VO_Michael_Blinded_24	wordless	Michael		
+squad/VO_Michael_Blinded_27	squad/VO_Michael_Blinded_27	wordless	Michael		
 squad/VO_Michael_Burn_17_Filtered	squad/VO_Michael_Burn_17_Filtered	wordless	Michael		
 squad/VO_Michael_Burn_18_Filtered	squad/VO_Michael_Burn_18_Filtered	wordless	Michael		
 squad/VO_Michael_Burn_19_Filtered	squad/VO_Michael_Burn_19_Filtered	wordless	Michael		
-squad/VO_Michael_Burn_143	squad/VO_Michael_Burn_143	wordless	Michael		
-squad/VO_Michael_Burn_151	squad/VO_Michael_Burn_151	wordless	Michael		
-squad/VO_Michael_Burn_159	squad/VO_Michael_Burn_159	wordless	Michael		
+squad/VO_Michael_Burn_17	squad/VO_Michael_Burn_17	wordless	Michael		
+squad/VO_Michael_Burn_18	squad/VO_Michael_Burn_18	wordless	Michael		
+squad/VO_Michael_Burn_19	squad/VO_Michael_Burn_19	wordless	Michael		
 squad/VO_Michael_CaughtInExplosion_29_Filtered	squad/VO_Michael_CaughtInExplosion_29_Filtered	wordless	Michael		
 squad/VO_Michael_CaughtInExplosion_30_Filtered	squad/VO_Michael_CaughtInExplosion_30_Filtered	wordless	Michael		
 squad/VO_Michael_CaughtInExplosion_31_Filtered	squad/VO_Michael_CaughtInExplosion_31_Filtered	wordless	Michael		
-squad/VO_Michael_CaughtInExplosion_239	squad/VO_Michael_CaughtInExplosion_239	wordless	Michael		
-squad/VO_Michael_CaughtInExplosion_247	squad/VO_Michael_CaughtInExplosion_247	wordless	Michael		
-squad/VO_Michael_CaughtInExplosion_255	squad/VO_Michael_CaughtInExplosion_255	wordless	Michael		
+squad/VO_Michael_CaughtInExplosion_29	squad/VO_Michael_CaughtInExplosion_29	wordless	Michael		
+squad/VO_Michael_CaughtInExplosion_30	squad/VO_Michael_CaughtInExplosion_30	wordless	Michael		
+squad/VO_Michael_CaughtInExplosion_31	squad/VO_Michael_CaughtInExplosion_31	wordless	Michael		
 squad/VO_Michael_ChopperFastRope_1_Filtered_p0	squad/VO_Michael_ChopperFastRope_1_Filtered_p0	approved	Michael	Just like old times, huh?	
 squad/VO_Michael_ChopperFastRope_2_Filtered_p0	squad/VO_Michael_ChopperFastRope_2_Filtered_p0	approved	Michael	Zip zip, down the rope, boss.	
 squad/VO_Michael_ChopperFastRope_3_Filtered_p0	squad/VO_Michael_ChopperFastRope_3_Filtered_p0	approved	Michael	Last one down gets to defuse whatever bomb we encounter.	
@@ -2926,21 +2926,21 @@ squad/VO_Michael_G_Ambush_2_Filtered_p1	squad/VO_Michael_G_Ambush_2_Filtered_p0	
 squad/VO_Michael_G_Blinded_23_Filtered	squad/VO_Michael_G_Blinded_23_Filtered	approved	Michael	I can't see!	
 squad/VO_Michael_G_Blinded_24_Filtered	squad/VO_Michael_G_Blinded_24_Filtered	wordless	Michael		
 squad/VO_Michael_G_Blinded_27_Filtered	squad/VO_Michael_G_Blinded_27_Filtered	wordless	Michael		
-squad/VO_Michael_G_Blinded_191	squad/VO_Michael_G_Blinded_191	wordless	Michael		
-squad/VO_Michael_G_Blinded_199	squad/VO_Michael_G_Blinded_199	wordless	Michael		
-squad/VO_Michael_G_Blinded_223	squad/VO_Michael_G_Blinded_223	wordless	Michael		
+squad/VO_Michael_G_Blinded_23	squad/VO_Michael_G_Blinded_23	wordless	Michael		
+squad/VO_Michael_G_Blinded_24	squad/VO_Michael_G_Blinded_24	wordless	Michael		
+squad/VO_Michael_G_Blinded_27	squad/VO_Michael_G_Blinded_27	wordless	Michael		
 squad/VO_Michael_G_Burn_17_Filtered	squad/VO_Michael_G_Burn_17_Filtered	wordless	Michael		
 squad/VO_Michael_G_Burn_18_Filtered	squad/VO_Michael_G_Burn_18_Filtered	wordless	Michael		
 squad/VO_Michael_G_Burn_19_Filtered	squad/VO_Michael_G_Burn_19_Filtered	wordless	Michael		
-squad/VO_Michael_G_Burn_143	squad/VO_Michael_G_Burn_143	wordless	Michael		
-squad/VO_Michael_G_Burn_151	squad/VO_Michael_G_Burn_151	wordless	Michael		
-squad/VO_Michael_G_Burn_159	squad/VO_Michael_G_Burn_159	wordless	Michael		
+squad/VO_Michael_G_Burn_17	squad/VO_Michael_G_Burn_17	wordless	Michael		
+squad/VO_Michael_G_Burn_18	squad/VO_Michael_G_Burn_18	wordless	Michael		
+squad/VO_Michael_G_Burn_19	squad/VO_Michael_G_Burn_19	wordless	Michael		
 squad/VO_Michael_G_CaughtInExplosion_29_Filtered	squad/VO_Michael_G_CaughtInExplosion_29_Filtered	wordless	Michael		
 squad/VO_Michael_G_CaughtInExplosion_30_Filtered	squad/VO_Michael_G_CaughtInExplosion_30_Filtered	wordless	Michael		
 squad/VO_Michael_G_CaughtInExplosion_31_Filtered	squad/VO_Michael_G_CaughtInExplosion_31_Filtered	wordless	Michael		
-squad/VO_Michael_G_CaughtInExplosion_239	squad/VO_Michael_G_CaughtInExplosion_239	wordless	Michael		
-squad/VO_Michael_G_CaughtInExplosion_247	squad/VO_Michael_G_CaughtInExplosion_247	wordless	Michael		
-squad/VO_Michael_G_CaughtInExplosion_255	squad/VO_Michael_G_CaughtInExplosion_255	wordless	Michael		
+squad/VO_Michael_G_CaughtInExplosion_29	squad/VO_Michael_G_CaughtInExplosion_29	wordless	Michael		
+squad/VO_Michael_G_CaughtInExplosion_30	squad/VO_Michael_G_CaughtInExplosion_30	wordless	Michael		
+squad/VO_Michael_G_CaughtInExplosion_31	squad/VO_Michael_G_CaughtInExplosion_31	wordless	Michael		
 squad/VO_Michael_G_ChopperFastRope_1_Filtered_p0	squad/VO_Michael_G_ChopperFastRope_1_Filtered_p0	approved	Michael	Just like old times, huh?	
 squad/VO_Michael_G_ChopperFastRope_2_Filtered_p0	squad/VO_Michael_G_ChopperFastRope_2_Filtered_p0	approved	Michael	Zip zip, down the rope, boss.	
 squad/VO_Michael_G_ChopperFastRope_3_Filtered_p0	squad/VO_Michael_G_ChopperFastRope_3_Filtered_p0	approved	Michael	Last one down gets to defuse whatever bomb we encounter.	
@@ -3033,9 +3033,9 @@ squad/VO_Michael_G_GabrielKilled_1_Filtered_p1	squad/VO_Michael_G_GabrielKilled_
 squad/VO_Michael_G_GasChoking_35_Filtered	squad/VO_Michael_G_GasChoking_35_Filtered	wordless	Michael		
 squad/VO_Michael_G_GasChoking_36_Filtered	squad/VO_Michael_G_GasChoking_36_Filtered	wordless	Michael		
 squad/VO_Michael_G_GasChoking_37_Filtered	squad/VO_Michael_G_GasChoking_37_Filtered	wordless	Michael		
-squad/VO_Michael_G_GasChoking_287	squad/VO_Michael_G_GasChoking_287	wordless	Michael		
-squad/VO_Michael_G_GasChoking_295	squad/VO_Michael_G_GasChoking_295	wordless	Michael		
-squad/VO_Michael_G_GasChoking_303	squad/VO_Michael_G_GasChoking_303	wordless	Michael		
+squad/VO_Michael_G_GasChoking_35	squad/VO_Michael_G_GasChoking_35	wordless	Michael		
+squad/VO_Michael_G_GasChoking_36	squad/VO_Michael_G_GasChoking_36	wordless	Michael		
+squad/VO_Michael_G_GasChoking_37	squad/VO_Michael_G_GasChoking_37	wordless	Michael		
 squad/VO_Michael_G_GasOrder_1_Filtered_p0	squad/VO_Michael_G_GasOrder_1_Filtered_p0	approved	Michael	Gas out!	
 squad/VO_Michael_G_GasOrder_1_Filtered_p1	squad/VO_Michael_G_GasOrder_1_Filtered_p0	approved	Michael	Gas out!	
 squad/VO_Michael_G_GenAffirmative_1_Filtered_p0	squad/VO_Michael_G_GenAffirmative_1_Filtered_p0	approved	Michael	Copy that.	
@@ -3284,9 +3284,9 @@ squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p1	squad/VO_Michael_G_SpotTangoEn
 squad/VO_Michael_G_Struggling_47_Filtered	squad/VO_Michael_G_Struggling_47_Filtered	wordless	Michael		
 squad/VO_Michael_G_Struggling_48_Filtered	squad/VO_Michael_G_Struggling_48_Filtered	wordless	Michael		
 squad/VO_Michael_G_Struggling_49_Filtered	squad/VO_Michael_G_Struggling_49_Filtered	wordless	Michael		
-squad/VO_Michael_G_Struggling_383	squad/VO_Michael_G_Struggling_383	wordless	Michael		
-squad/VO_Michael_G_Struggling_391	squad/VO_Michael_G_Struggling_391	wordless	Michael		
-squad/VO_Michael_G_Struggling_399	squad/VO_Michael_G_Struggling_399	wordless	Michael		
+squad/VO_Michael_G_Struggling_47	squad/VO_Michael_G_Struggling_47	wordless	Michael		
+squad/VO_Michael_G_Struggling_48	squad/VO_Michael_G_Struggling_48	wordless	Michael		
+squad/VO_Michael_G_Struggling_49	squad/VO_Michael_G_Struggling_49	wordless	Michael		
 squad/VO_Michael_G_TakeCover_1_Filtered_p0	squad/VO_Michael_G_TakeCover_1_Filtered_p0	approved	Michael	Taking cover.	
 squad/VO_Michael_G_TakeCover_1_Filtered_p1	squad/VO_Michael_G_TakeCover_1_Filtered_p0	approved	Michael	Taking cover.	
 squad/VO_Michael_G_TakingFire_1_Filtered_p0	squad/VO_Michael_G_TakingFire_1_Filtered_p0	approved	Michael	Taking fire!	
@@ -3347,17 +3347,17 @@ squad/VO_Michael_G_WindowUnder_1_Filtered_p0	squad/VO_Michael_G_WindowUnder_1_Fi
 squad/VO_Michael_G_WindowUnder_1_Filtered_p1	squad/VO_Michael_G_WindowUnder_1_Filtered_p0	approved	Michael	I'm under the window.	
 squad/VO_Michael_G_WoundedGunfire_11_Filtered	squad/VO_Michael_G_WoundedGunfire_11_Filtered	wordless	Michael		
 squad/VO_Michael_G_WoundedGunfire_13_Filtered	squad/VO_Michael_G_WoundedGunfire_13_Filtered	wordless	Michael		
-squad/VO_Michael_G_WoundedGunfire_95	squad/VO_Michael_G_WoundedGunfire_95	wordless	Michael		
-squad/VO_Michael_G_WoundedGunfire_103	squad/VO_Michael_G_WoundedGunfire_103	wordless	Michael		
-squad/VO_Michael_G_WoundedGunfire_111	squad/VO_Michael_G_WoundedGunfire_111	wordless	Michael		
+squad/VO_Michael_G_WoundedGunfire_11	squad/VO_Michael_G_WoundedGunfire_11	wordless	Michael		
+squad/VO_Michael_G_WoundedGunfire_12	squad/VO_Michael_G_WoundedGunfire_12	wordless	Michael		
+squad/VO_Michael_G_WoundedGunfire_13	squad/VO_Michael_G_WoundedGunfire_13	wordless	Michael		
 squad/VO_Michael_GabrielKilled_1_Filtered_p0	squad/VO_Michael_GabrielKilled_1_Filtered_p0	approved	Michael	Gabe's down!	Probably unused? Don't think there's a section where Gabe and Michael are squadmates at the same time
 squad/VO_Michael_GabrielKilled_1_Filtered_p1	squad/VO_Michael_GabrielKilled_1_Filtered_p0	approved	Michael	Gabe's down!	Probably unused? Don't think there's a section where Gabe and Michael are squadmates at the same time
 squad/VO_Michael_GasChoking_35_Filtered	squad/VO_Michael_GasChoking_35_Filtered	wordless	Michael		
 squad/VO_Michael_GasChoking_36_Filtered	squad/VO_Michael_GasChoking_36_Filtered	wordless	Michael		
 squad/VO_Michael_GasChoking_37_Filtered	squad/VO_Michael_GasChoking_37_Filtered	wordless	Michael		
-squad/VO_Michael_GasChoking_287	squad/VO_Michael_GasChoking_287	wordless	Michael		
-squad/VO_Michael_GasChoking_295	squad/VO_Michael_GasChoking_295	wordless	Michael		
-squad/VO_Michael_GasChoking_303	squad/VO_Michael_GasChoking_303	wordless	Michael		
+squad/VO_Michael_GasChoking_35	squad/VO_Michael_GasChoking_35	wordless	Michael		
+squad/VO_Michael_GasChoking_36	squad/VO_Michael_GasChoking_36	wordless	Michael		
+squad/VO_Michael_GasChoking_37	squad/VO_Michael_GasChoking_37	wordless	Michael		
 squad/VO_Michael_GasOrder_1_Filtered_p0	squad/VO_Michael_GasOrder_1_Filtered_p0	approved	Michael	Gas out!	
 squad/VO_Michael_GasOrder_1_Filtered_p1	squad/VO_Michael_GasOrder_1_Filtered_p0	approved	Michael	Gas out!	
 squad/VO_Michael_GenAffirmative_1_Filtered_p0	squad/VO_Michael_GenAffirmative_1_Filtered_p0	approved	Michael	Copy that.	
@@ -3605,9 +3605,9 @@ squad/VO_Michael_SpotTangoEngaged_2_Filtered_p1	squad/VO_Michael_SpotTangoEngage
 squad/VO_Michael_Struggling_47_Filtered	squad/VO_Michael_Struggling_47_Filtered	wordless	Michael		
 squad/VO_Michael_Struggling_48_Filtered	squad/VO_Michael_Struggling_48_Filtered	wordless	Michael		
 squad/VO_Michael_Struggling_49_Filtered	squad/VO_Michael_Struggling_49_Filtered	wordless	Michael		
-squad/VO_Michael_Struggling_383	squad/VO_Michael_Struggling_383	wordless	Michael		
-squad/VO_Michael_Struggling_391	squad/VO_Michael_Struggling_391	wordless	Michael		
-squad/VO_Michael_Struggling_399	squad/VO_Michael_Struggling_399	wordless	Michael		
+squad/VO_Michael_Struggling_47	squad/VO_Michael_Struggling_47	wordless	Michael		
+squad/VO_Michael_Struggling_48	squad/VO_Michael_Struggling_48	wordless	Michael		
+squad/VO_Michael_Struggling_49	squad/VO_Michael_Struggling_49	wordless	Michael		
 squad/VO_Michael_TakeCover_1_Filtered_p0	squad/VO_Michael_TakeCover_1_Filtered_p0	approved	Michael	Taking cover.	
 squad/VO_Michael_TakeCover_1_Filtered_p1	squad/VO_Michael_TakeCover_1_Filtered_p0	approved	Michael	Taking cover.	
 squad/VO_Michael_TakingFire_1_Filtered_p0	squad/VO_Michael_TakingFire_1_Filtered_p0	approved	Michael	Taking fire!	
@@ -3668,9 +3668,9 @@ squad/VO_Michael_WindowUnder_1_Filtered_p0	squad/VO_Michael_WindowUnder_1_Filter
 squad/VO_Michael_WindowUnder_1_Filtered_p1	squad/VO_Michael_WindowUnder_1_Filtered_p0	approved	Michael	I'm under the window.	
 squad/VO_Michael_WoundedGunfire_11_Filtered	squad/VO_Michael_WoundedGunfire_11_Filtered	wordless	Michael		
 squad/VO_Michael_WoundedGunfire_13_Filtered	squad/VO_Michael_WoundedGunfire_13_Filtered	wordless	Michael		
-squad/VO_Michael_WoundedGunfire_95	squad/VO_Michael_WoundedGunfire_95	wordless	Michael		
-squad/VO_Michael_WoundedGunfire_103	squad/VO_Michael_WoundedGunfire_103	wordless	Michael		
-squad/VO_Michael_WoundedGunfire_111	squad/VO_Michael_WoundedGunfire_111	wordless	Michael		
+squad/VO_Michael_WoundedGunfire_11	squad/VO_Michael_WoundedGunfire_11	wordless	Michael		
+squad/VO_Michael_WoundedGunfire_12	squad/VO_Michael_WoundedGunfire_12	wordless	Michael		
+squad/VO_Michael_WoundedGunfire_13	squad/VO_Michael_WoundedGunfire_13	wordless	Michael		
 player/VO_Harlan_Advance_p0r0	player/VO_Harlan_Advance_p0r0	approved	Bishop	Forward.	
 player/VO_Harlan_F_Advance_p0r0	player/VO_Harlan_Advance_p0r0	approved	Bishop	Forward.	
 player/VO_Harlan_Advance_p0r1	player/VO_Harlan_Advance_p0r1	approved	Bishop	Advance.	
@@ -4539,11 +4539,11 @@ player/VO_Harlan_WoundedGunfire_r1	player/VO_Harlan_WoundedGunfire_r1	wordless	B
 player/VO_Harlan_WoundedGunfire_r2	player/VO_Harlan_WoundedGunfire_r2	wordless	Bishop		
 player/VO_Harlan_F_WoundedGunfire_r2	player/VO_Harlan_WoundedGunfire_r2	wordless	Bishop		
 player/VO_Harlan_WoundedGunfire_r3	player/VO_Harlan_WoundedGunfire_r3	wordless	Bishop		
-other/VO_Disp_RequestFromEliteLead_CH1_23	other/VO_Disp_RequestFromEliteLead_CH1_23	approved	Dispatcher	Incoming.	
-other/VO_Disp_RequestFromEliteLead_CH2_23	other/VO_Disp_RequestFromEliteLead_CH2_23	approved	Dispatcher	Hold on to your position. I'll send them in.	
-other/VO_Disp_RequestFromEliteLead_CH3_23	other/VO_Disp_RequestFromEliteLead_CH3_23	approved	Dispatcher	Archway.	
-other/VO_Disp_RequestFromEliteLead_CH4_23	other/VO_Disp_RequestFromEliteLead_CH4_23	approved	Dispatcher	They're inbound.	
-other/VO_Disp_RequestFromEliteLead_CH5_23	other/VO_Disp_RequestFromEliteLead_CH5_23	approved	Dispatcher	Sending them in.	
+other/VO_Disp_RequestFromEliteLead_CH1_2	other/VO_Disp_RequestFromEliteLead_CH1_2	approved	Dispatcher	Incoming.	
+other/VO_Disp_RequestFromEliteLead_CH2_2	other/VO_Disp_RequestFromEliteLead_CH2_2	approved	Dispatcher	Hold on to your position. I'll send them in.	
+other/VO_Disp_RequestFromEliteLead_CH3_2	other/VO_Disp_RequestFromEliteLead_CH3_2	approved	Dispatcher	Archway.	
+other/VO_Disp_RequestFromEliteLead_CH4_2	other/VO_Disp_RequestFromEliteLead_CH4_2	approved	Dispatcher	They're inbound.	
+other/VO_Disp_RequestFromEliteLead_CH5_2	other/VO_Disp_RequestFromEliteLead_CH5_2	approved	Dispatcher	Sending them in.	
 other/Play_VO_M02_O02_S02_01_05MICH	other/Play_VO_M02_O02_S02_01_05MICH	approved	Michael	Fire in the hole!	
 other/Play_VO_M03_O05_S01_01_01MICH	other/Play_VO_M03_O05_S01_01_01MICH	approved	Michael	Looks like our van.	
 other/Play_VO_M03_O06_S01_01_09MICH	other/Play_VO_M03_O06_S01_01_09MICH	approved	Michael	On it! Now get back!	
