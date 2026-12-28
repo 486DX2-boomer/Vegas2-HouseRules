@@ -3671,6 +3671,874 @@ squad/VO_Michael_WoundedGunfire_13_Filtered	squad/VO_Michael_WoundedGunfire_13_F
 squad/VO_Michael_WoundedGunfire_95	squad/VO_Michael_WoundedGunfire_95	wordless	Michael		
 squad/VO_Michael_WoundedGunfire_103	squad/VO_Michael_WoundedGunfire_103	wordless	Michael		
 squad/VO_Michael_WoundedGunfire_111	squad/VO_Michael_WoundedGunfire_111	wordless	Michael		
+player/VO_Harlan_Advance_p0r0	player/VO_Harlan_Advance_p0r0	approved	Bishop	Forward.	
+player/VO_Harlan_F_Advance_p0r0	player/VO_Harlan_Advance_p0r0	approved	Bishop	Forward.	
+player/VO_Harlan_Advance_p0r1	player/VO_Harlan_Advance_p0r1	approved	Bishop	Advance.	
+player/VO_Harlan_F_Advance_p0r1	player/VO_Harlan_Advance_p0r1	approved	Bishop	Advance.	
+player/VO_Harlan_Advance_p1r0	player/VO_Harlan_Advance_p1r0	approved	Bishop	Forward.	
+player/VO_Harlan_F_Advance_p1r0	player/VO_Harlan_Advance_p1r0	approved	Bishop	Forward.	
+player/VO_Harlan_Advance_p1r1	player/VO_Harlan_Advance_p1r1	approved	Bishop	Advance.	
+player/VO_Harlan_F_Advance_p1r1	player/VO_Harlan_Advance_p1r1	approved	Bishop	Advance.	
+player/VO_Harlan_Blinded_r0	player/VO_Harlan_Blinded_r0	wordless	Bishop		
+player/VO_Harlan_Blinded_r1	player/VO_Harlan_Blinded_r1	wordless	Bishop		
+player/VO_Harlan_Blinded_r2	player/VO_Harlan_Blinded_r2	wordless	Bishop		
+player/VO_Harlan_Blinded_r3	player/VO_Harlan_Blinded_r3	wordless	Bishop		
+player/VO_Harlan_Burned_r0	player/VO_Harlan_Burned_r0	wordless	Bishop		
+player/VO_Harlan_Burned_r1	player/VO_Harlan_Burned_r1	wordless	Bishop		
+player/VO_Harlan_Burned_r2	player/VO_Harlan_Burned_r2	wordless	Bishop		
+player/VO_Harlan_DoorBreachPlace_p0r0	player/VO_Harlan_DoorBreachPlace_p0r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_F_DoorBreachPlace_p0r0	player/VO_Harlan_DoorBreachPlace_p0r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_DoorBreachPlace_p1r0	player/VO_Harlan_DoorBreachPlace_p1r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_F_DoorBreachPlace_p1r0	player/VO_Harlan_DoorBreachPlace_p1r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_DoorFlashClear_p0r0	player/VO_Harlan_DoorFlashClear_p0r0	approved	Bishop	Flash and clear.	
+player/VO_Harlan_F_DoorFlashClear_p0r0	player/VO_Harlan_DoorFlashClear_p0r0	approved	Bishop	Flash and clear.	
+player/VO_Harlan_DoorFlashClear_p1r0	player/VO_Harlan_DoorFlashClear_p1r0	approved	Bishop	Flash and clear.	
+player/VO_Harlan_F_DoorFlashClear_p1r0	player/VO_Harlan_DoorFlashClear_p1r0	approved	Bishop	Flash and clear.	
+player/VO_Harlan_DoorFragClear_p0r0	player/VO_Harlan_DoorFragClear_p0r0	approved	Bishop	Frag and clear.	
+player/VO_Harlan_F_DoorFragClear_p0r0	player/VO_Harlan_DoorFragClear_p0r0	approved	Bishop	Frag and clear.	
+player/VO_Harlan_DoorFragClear_p1r0	player/VO_Harlan_DoorFragClear_p1r0	approved	Bishop	Frag and clear.	
+player/VO_Harlan_F_DoorFragClear_p1r0	player/VO_Harlan_DoorFragClear_p1r0	approved	Bishop	Frag and clear.	
+player/VO_Harlan_DoorOpenClear_p0r0	player/VO_Harlan_DoorOpenClear_p0r0	approved	Bishop	Open and clear.	
+player/VO_Harlan_F_DoorOpenClear_p0r0	player/VO_Harlan_DoorOpenClear_p0r0	approved	Bishop	Open and clear.	
+player/VO_Harlan_DoorOpenClear_p1r0	player/VO_Harlan_DoorOpenClear_p1r0	approved	Bishop	Open and clear.	
+player/VO_Harlan_F_DoorOpenClear_p1r0	player/VO_Harlan_DoorOpenClear_p1r0	approved	Bishop	Open and clear.	
+player/VO_Harlan_DoorStack_p0r0	player/VO_Harlan_DoorStack_p0r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_F_DoorStack_p0r0	player/VO_Harlan_DoorStack_p0r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_DoorStack_p0r1	player/VO_Harlan_DoorStack_p0r1	approved	Bishop	Stack up.	
+player/VO_Harlan_F_DoorStack_p0r1	player/VO_Harlan_DoorStack_p0r1	approved	Bishop	Stack up.	
+player/VO_Harlan_DoorStack_p1r0	player/VO_Harlan_DoorStack_p1r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_F_DoorStack_p1r0	player/VO_Harlan_DoorStack_p1r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_DoorStack_p1r1	player/VO_Harlan_DoorStack_p1r1	approved	Bishop	Stack up.	
+player/VO_Harlan_F_DoorStack_p1r1	player/VO_Harlan_DoorStack_p1r1	approved	Bishop	Stack up.	
+player/VO_Harlan_Dying_r0	player/VO_Harlan_Dying_r0	wordless	Bishop		
+player/VO_Harlan_F_Dying_r0	player/VO_Harlan_Dying_r0	wordless	Bishop		
+player/VO_Harlan_Dying_r1	player/VO_Harlan_Dying_r1	wordless	Bishop		
+player/VO_Harlan_F_Dying_r1	player/VO_Harlan_Dying_r1	wordless	Bishop		
+player/VO_Harlan_Dying_r2	player/VO_Harlan_Dying_r2	wordless	Bishop		
+player/VO_Harlan_Dying_r3	player/VO_Harlan_Dying_r3	wordless	Bishop		
+player/VO_Harlan_Dying_r4	player/VO_Harlan_Dying_r4	wordless	Bishop		
+player/VO_Harlan_F_Blinded_r0	player/VO_Harlan_F_Blinded_r0	wordless	Bishop		
+player/VO_Harlan_F_Blinded_r1	player/VO_Harlan_F_Blinded_r1	wordless	Bishop		
+player/VO_Harlan_F_Blinded_r2	player/VO_Harlan_F_Blinded_r2	wordless	Bishop		
+player/VO_Harlan_F_Blinded_r3	player/VO_Harlan_F_Blinded_r3	wordless	Bishop		
+player/VO_Harlan_F_Burned_r0	player/VO_Harlan_F_Burned_r0	wordless	Bishop		
+player/VO_Harlan_F_Burned_r1	player/VO_Harlan_F_Burned_r1	wordless	Bishop		
+player/VO_Harlan_F_Burned_r2	player/VO_Harlan_F_Burned_r2	wordless	Bishop		
+player/VO_Harlan_F_Dying_r2	player/VO_Harlan_F_Dying_r2	wordless	Bishop		
+player/VO_Harlan_F_Dying_r3	player/VO_Harlan_F_Dying_r3	wordless	Bishop		
+player/VO_Harlan_F_Dying_r4	player/VO_Harlan_F_Dying_r4	wordless	Bishop		
+player/VO_Harlan_F_G_Advance_p0r0	player/VO_Harlan_G_Advance_p0r0	approved	Bishop	Forward.	
+player/VO_Harlan_G_Advance_p0r0	player/VO_Harlan_G_Advance_p0r0	approved	Bishop	Forward.	
+player/VO_Harlan_F_G_Advance_p0r1	player/VO_Harlan_F_G_Advance_p0r1	approved	Bishop	Advance.	
+player/VO_Harlan_F_G_Advance_p1r0	player/VO_Harlan_G_Advance_p1r0	approved	Bishop	Forward.	
+player/VO_Harlan_G_Advance_p1r0	player/VO_Harlan_G_Advance_p1r0	approved	Bishop	Forward.	
+player/VO_Harlan_F_G_Advance_p1r1	player/VO_Harlan_G_Advance_p1r1	approved	Bishop	Advance.	
+player/VO_Harlan_G_Advance_p1r1	player/VO_Harlan_G_Advance_p1r1	approved	Bishop	Advance.	
+player/VO_Harlan_F_G_Blinded_r0	player/VO_Harlan_F_G_Blinded_r0	wordless	Bishop		
+player/VO_Harlan_F_G_Blinded_r1	player/VO_Harlan_F_G_Blinded_r1	wordless	Bishop		
+player/VO_Harlan_F_G_Blinded_r2	player/VO_Harlan_F_G_Blinded_r2	wordless	Bishop		
+player/VO_Harlan_F_G_Blinded_r3	player/VO_Harlan_F_G_Blinded_r3	wordless	Bishop		
+player/VO_Harlan_F_G_Burned_r0	player/VO_Harlan_F_G_Burned_r0	wordless	Bishop		
+player/VO_Harlan_F_G_Burned_r1	player/VO_Harlan_F_G_Burned_r1	wordless	Bishop		
+player/VO_Harlan_F_G_Burned_r2	player/VO_Harlan_F_G_Burned_r2	wordless	Bishop		
+player/VO_Harlan_F_G_DoorBreachPlace_p0r0	player/VO_Harlan_G_DoorBreachPlace_p0r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_G_DoorBreachPlace_p0r0	player/VO_Harlan_G_DoorBreachPlace_p0r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_F_G_DoorBreachPlace_p1r0	player/VO_Harlan_G_DoorBreachPlace_p1r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_G_DoorBreachPlace_p1r0	player/VO_Harlan_G_DoorBreachPlace_p1r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_F_G_DoorFlashClear_p0r0	player/VO_Harlan_G_DoorFlashClear_p0r0	approved	Bishop	Flash and clear.	
+player/VO_Harlan_G_DoorFlashClear_p0r0	player/VO_Harlan_G_DoorFlashClear_p0r0	approved	Bishop	Flash and clear.	
+player/VO_Harlan_F_G_DoorFlashClear_p1r0	player/VO_Harlan_G_DoorFlashClear_p1r0	approved	Bishop	Flash and clear!	
+player/VO_Harlan_G_DoorFlashClear_p1r0	player/VO_Harlan_G_DoorFlashClear_p1r0	approved	Bishop	Flash and clear!	
+player/VO_Harlan_F_G_DoorFragClear_p0r0	player/VO_Harlan_G_DoorFragClear_p0r0	approved	Bishop	Frag and clear.	
+player/VO_Harlan_G_DoorFragClear_p0r0	player/VO_Harlan_G_DoorFragClear_p0r0	approved	Bishop	Frag and clear.	
+player/VO_Harlan_F_G_DoorFragClear_p1r0	player/VO_Harlan_G_DoorFragClear_p1r0	approved	Bishop	Frag and clear.	
+player/VO_Harlan_G_DoorFragClear_p1r0	player/VO_Harlan_G_DoorFragClear_p1r0	approved	Bishop	Frag and clear.	
+player/VO_Harlan_F_G_DoorOpenClear_p0r0	player/VO_Harlan_G_DoorOpenClear_p0r0	approved	Bishop	Open and clear.	
+player/VO_Harlan_G_DoorOpenClear_p0r0	player/VO_Harlan_G_DoorOpenClear_p0r0	approved	Bishop	Open and clear.	
+player/VO_Harlan_F_G_DoorOpenClear_p1r0	player/VO_Harlan_G_DoorOpenClear_p1r0	approved	Bishop	Open and clear!	
+player/VO_Harlan_G_DoorOpenClear_p1r0	player/VO_Harlan_G_DoorOpenClear_p1r0	approved	Bishop	Open and clear!	
+player/VO_Harlan_F_G_DoorStack_p0r0	player/VO_Harlan_G_DoorStack_p0r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_G_DoorStack_p0r0	player/VO_Harlan_G_DoorStack_p0r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_F_G_DoorStack_p0r1	player/VO_Harlan_G_DoorStack_p0r1	approved	Bishop	Stack up!	
+player/VO_Harlan_G_DoorStack_p0r1	player/VO_Harlan_G_DoorStack_p0r1	approved	Bishop	Stack up!	
+player/VO_Harlan_F_G_DoorStack_p1r0	player/VO_Harlan_G_DoorStack_p1r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_G_DoorStack_p1r0	player/VO_Harlan_G_DoorStack_p1r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_F_G_DoorStack_p1r1	player/VO_Harlan_G_DoorStack_p1r1	approved	Bishop	Stack up.	
+player/VO_Harlan_G_DoorStack_p1r1	player/VO_Harlan_G_DoorStack_p1r1	approved	Bishop	Stack up.	
+player/VO_Harlan_F_G_Dying_r0	player/VO_Harlan_F_G_Dying_r0	wordless	Bishop		
+player/VO_Harlan_F_G_Dying_r1	player/VO_Harlan_G_Dying_r1	wordless	Bishop		
+player/VO_Harlan_G_Dying_r1	player/VO_Harlan_G_Dying_r1	wordless	Bishop		
+player/VO_Harlan_F_G_Dying_r2	player/VO_Harlan_F_G_Dying_r2	wordless	Bishop		
+player/VO_Harlan_F_G_Dying_r3	player/VO_Harlan_F_G_Dying_r3	wordless	Bishop		
+player/VO_Harlan_F_G_Dying_r4	player/VO_Harlan_F_G_Dying_r4	wordless	Bishop		
+player/VO_Harlan_F_G_GasChoking_r0	player/VO_Harlan_F_G_GasChoking_r0	wordless	Bishop		
+player/VO_Harlan_F_G_GasChoking_r1	player/VO_Harlan_F_G_GasChoking_r1	wordless	Bishop		
+player/VO_Harlan_F_G_GasChoking_r2	player/VO_Harlan_F_G_GasChoking_r2	wordless	Bishop		
+player/VO_Harlan_F_G_GasOrder_p0r0	player/VO_Harlan_F_G_GasOrder_p0r0	approved	Bishop	Gas!	
+player/VO_Harlan_F_G_GasOrder_p1r0	player/VO_Harlan_G_GasOrder_p1r0	approved	Bishop	Gas.	
+player/VO_Harlan_G_GasOrder_p1r0	player/VO_Harlan_G_GasOrder_p1r0	approved	Bishop	Gas.	
+player/VO_Harlan_F_G_Hold_p0r0	player/VO_Harlan_G_Hold_p0r0	approved	Bishop	Hold.	
+player/VO_Harlan_G_Hold_p0r0	player/VO_Harlan_G_Hold_p0r0	approved	Bishop	Hold.	
+player/VO_Harlan_F_G_Hold_p0r1	player/VO_Harlan_G_Hold_p0r1	approved	Bishop	Hold position.	
+player/VO_Harlan_G_Hold_p0r1	player/VO_Harlan_G_Hold_p0r1	approved	Bishop	Hold position.	
+player/VO_Harlan_F_G_Hold_p0r2	player/VO_Harlan_G_Hold_p0r2	approved	Bishop	Stay put.	
+player/VO_Harlan_G_Hold_p0r2	player/VO_Harlan_G_Hold_p0r2	approved	Bishop	Stay put.	
+player/VO_Harlan_F_G_Hold_p1r0	player/VO_Harlan_G_Hold_p1r0	approved	Bishop	Stay put.	
+player/VO_Harlan_G_Hold_p1r0	player/VO_Harlan_G_Hold_p1r0	approved	Bishop	Stay put.	
+player/VO_Harlan_F_G_Hold_p1r1	player/VO_Harlan_G_Hold_p1r1	approved	Bishop	Hold position.	
+player/VO_Harlan_G_Hold_p1r1	player/VO_Harlan_G_Hold_p1r1	approved	Bishop	Hold position.	
+player/VO_Harlan_F_G_Hold_p1r2	player/VO_Harlan_G_Hold_p1r2	approved	Bishop	Hold!	
+player/VO_Harlan_G_Hold_p1r2	player/VO_Harlan_G_Hold_p1r2	approved	Bishop	Hold!	
+player/VO_Harlan_F_G_HostFollow_p0r0	player/VO_Harlan_F_G_HostFollow_p0r0	approved	Bishop	Follow me.	
+player/VO_Harlan_F_G_HostFollow_p0r1	player/VO_Harlan_F_G_HostFollow_p0r1	approved	Bishop	Stay on me.	
+player/VO_Harlan_F_G_HostFollow_p0r2	player/VO_Harlan_F_G_HostFollow_p0r2	approved	Bishop	Stick with me.	
+player/VO_Harlan_F_G_HostFollow_p0r3	player/VO_Harlan_F_G_HostFollow_p0r3	approved	Bishop	You're with me.	
+player/VO_Harlan_F_G_HostFollow_p1r0	player/VO_Harlan_G_HostFollow_p1r0	approved	Bishop	Follow me!	
+player/VO_Harlan_G_HostFollow_p1r0	player/VO_Harlan_G_HostFollow_p1r0	approved	Bishop	Follow me!	
+player/VO_Harlan_F_G_HostFollow_p1r1	player/VO_Harlan_G_HostFollow_p1r1	approved	Bishop	Stay on me!	
+player/VO_Harlan_G_HostFollow_p1r1	player/VO_Harlan_G_HostFollow_p1r1	approved	Bishop	Stay on me!	
+player/VO_Harlan_F_G_HostFollow_p1r2	player/VO_Harlan_G_HostFollow_p1r2	approved	Bishop	Stick with me!	
+player/VO_Harlan_G_HostFollow_p1r2	player/VO_Harlan_G_HostFollow_p1r2	approved	Bishop	Stick with me!	
+player/VO_Harlan_F_G_HostFollow_p1r3	player/VO_Harlan_G_HostFollow_p1r3	approved	Bishop	You're with me.	
+player/VO_Harlan_G_HostFollow_p1r3	player/VO_Harlan_G_HostFollow_p1r3	approved	Bishop	You're with me.	
+player/VO_Harlan_F_G_HostFollowTeam_p0r0	player/VO_Harlan_G_HostFollowTeam_p0r0	approved	Bishop	Follow us.	
+player/VO_Harlan_G_HostFollowTeam_p0r0	player/VO_Harlan_G_HostFollowTeam_p0r0	approved	Bishop	Follow us.	
+player/VO_Harlan_F_G_HostFollowTeam_p0r1	player/VO_Harlan_G_HostFollowTeam_p0r1	approved	Bishop	Stay on us.	
+player/VO_Harlan_G_HostFollowTeam_p0r1	player/VO_Harlan_G_HostFollowTeam_p0r1	approved	Bishop	Stay on us.	
+player/VO_Harlan_F_G_HostFollowTeam_p0r2	player/VO_Harlan_G_HostFollowTeam_p0r2	approved	Bishop	Stick with us.	
+player/VO_Harlan_G_HostFollowTeam_p0r2	player/VO_Harlan_G_HostFollowTeam_p0r2	approved	Bishop	Stick with us.	
+player/VO_Harlan_F_G_HostFollowTeam_p0r3	player/VO_Harlan_G_HostFollowTeam_p0r3	approved	Bishop	You're with us.	
+player/VO_Harlan_G_HostFollowTeam_p0r3	player/VO_Harlan_G_HostFollowTeam_p0r3	approved	Bishop	You're with us.	
+player/VO_Harlan_F_G_HostFollowTeam_p1r0	player/VO_Harlan_G_HostFollowTeam_p1r0	approved	Bishop	Follow us.	
+player/VO_Harlan_G_HostFollowTeam_p1r0	player/VO_Harlan_G_HostFollowTeam_p1r0	approved	Bishop	Follow us.	
+player/VO_Harlan_F_G_HostFollowTeam_p1r1	player/VO_Harlan_G_HostFollowTeam_p1r1	approved	Bishop	Stay on us!	
+player/VO_Harlan_G_HostFollowTeam_p1r1	player/VO_Harlan_G_HostFollowTeam_p1r1	approved	Bishop	Stay on us!	
+player/VO_Harlan_F_G_HostFollowTeam_p1r2	player/VO_Harlan_G_HostFollowTeam_p1r2	approved	Bishop	Stick with us!	
+player/VO_Harlan_G_HostFollowTeam_p1r2	player/VO_Harlan_G_HostFollowTeam_p1r2	approved	Bishop	Stick with us!	
+player/VO_Harlan_F_G_HostFollowTeam_p1r3	player/VO_Harlan_G_HostFollowTeam_p1r3	approved	Bishop	You're with us.	
+player/VO_Harlan_G_HostFollowTeam_p1r3	player/VO_Harlan_G_HostFollowTeam_p1r3	approved	Bishop	You're with us.	
+player/VO_Harlan_F_G_HostHold_p0r0	player/VO_Harlan_G_HostHold_p0r0	approved	Bishop	Hold.	
+player/VO_Harlan_G_HostHold_p0r0	player/VO_Harlan_G_HostHold_p0r0	approved	Bishop	Hold.	
+player/VO_Harlan_F_G_HostHold_p0r1	player/VO_Harlan_G_HostHold_p0r1	approved	Bishop	Wait here.	
+player/VO_Harlan_G_HostHold_p0r1	player/VO_Harlan_G_HostHold_p0r1	approved	Bishop	Wait here.	
+player/VO_Harlan_F_G_HostHold_p0r2	player/VO_Harlan_G_HostHold_p0r2	approved	Bishop	Don't move.	
+player/VO_Harlan_G_HostHold_p0r2	player/VO_Harlan_G_HostHold_p0r2	approved	Bishop	Don't move.	
+player/VO_Harlan_F_G_HostHold_p0r3	player/VO_Harlan_G_HostHold_p0r3	approved	Bishop	Don't budge.	
+player/VO_Harlan_G_HostHold_p0r3	player/VO_Harlan_G_HostHold_p0r3	approved	Bishop	Don't budge.	
+player/VO_Harlan_F_G_HostHold_p0r4	player/VO_Harlan_G_HostHold_p0r4	approved	Bishop	Stay put.	
+player/VO_Harlan_G_HostHold_p0r4	player/VO_Harlan_G_HostHold_p0r4	approved	Bishop	Stay put.	
+player/VO_Harlan_F_G_HostHold_p1r0	player/VO_Harlan_G_HostHold_p1r0	approved	Bishop	Hold!	
+player/VO_Harlan_G_HostHold_p1r0	player/VO_Harlan_G_HostHold_p1r0	approved	Bishop	Hold!	
+player/VO_Harlan_F_G_HostHold_p1r1	player/VO_Harlan_F_G_HostHold_p1r1	approved	Bishop	Wait here!	
+player/VO_Harlan_F_G_HostHold_p1r2	player/VO_Harlan_G_HostHold_p1r2	approved	Bishop	Don't move.	
+player/VO_Harlan_G_HostHold_p1r2	player/VO_Harlan_G_HostHold_p1r2	approved	Bishop	Don't move.	
+player/VO_Harlan_F_G_HostHold_p1r3	player/VO_Harlan_G_HostHold_p1r3	approved	Bishop	Don't budge!	
+player/VO_Harlan_G_HostHold_p1r3	player/VO_Harlan_G_HostHold_p1r3	approved	Bishop	Don't budge!	
+player/VO_Harlan_F_G_HostHold_p1r4	player/VO_Harlan_G_HostHold_p1r4	approved	Bishop	Stay put!	
+player/VO_Harlan_G_HostHold_p1r4	player/VO_Harlan_G_HostHold_p1r4	approved	Bishop	Stay put!	
+player/VO_Harlan_F_G_LadderClimbDown_p0r0	player/VO_Harlan_G_LadderClimbDown_p0r0	approved	Bishop	Down the ladder.	
+player/VO_Harlan_G_LadderClimbDown_p0r0	player/VO_Harlan_G_LadderClimbDown_p0r0	approved	Bishop	Down the ladder.	
+player/VO_Harlan_F_G_LadderClimbDown_p0r1	player/VO_Harlan_G_LadderClimbDown_p0r1	approved	Bishop	Climb down the ladder.	
+player/VO_Harlan_G_LadderClimbDown_p0r1	player/VO_Harlan_G_LadderClimbDown_p0r1	approved	Bishop	Climb down the ladder.	
+player/VO_Harlan_F_G_LadderClimbDown_p0r2	player/VO_Harlan_G_LadderClimbDown_p0r2	approved	Bishop	Ladder.	
+player/VO_Harlan_G_LadderClimbDown_p0r2	player/VO_Harlan_G_LadderClimbDown_p0r2	approved	Bishop	Ladder.	
+player/VO_Harlan_F_G_LadderClimbDown_p1r0	player/VO_Harlan_G_LadderClimbDown_p1r0	approved	Bishop	Down the ladder.	
+player/VO_Harlan_G_LadderClimbDown_p1r0	player/VO_Harlan_G_LadderClimbDown_p1r0	approved	Bishop	Down the ladder.	
+player/VO_Harlan_F_G_LadderClimbDown_p1r1	player/VO_Harlan_G_LadderClimbDown_p1r1	approved	Bishop	Climb down the ladder.	
+player/VO_Harlan_G_LadderClimbDown_p1r1	player/VO_Harlan_G_LadderClimbDown_p1r1	approved	Bishop	Climb down the ladder.	
+player/VO_Harlan_F_G_LadderClimbDown_p1r2	player/VO_Harlan_G_LadderClimbDown_p1r2	approved	Bishop	Ladder.	
+player/VO_Harlan_G_LadderClimbDown_p1r2	player/VO_Harlan_G_LadderClimbDown_p1r2	approved	Bishop	Ladder.	
+player/VO_Harlan_F_G_LadderClimbUp_p0r0	player/VO_Harlan_G_LadderClimbUp_p0r0	approved	Bishop	Up the ladder.	
+player/VO_Harlan_G_LadderClimbUp_p0r0	player/VO_Harlan_G_LadderClimbUp_p0r0	approved	Bishop	Up the ladder.	
+player/VO_Harlan_F_G_LadderClimbUp_p0r1	player/VO_Harlan_G_LadderClimbUp_p0r1	approved	Bishop	Climb the ladder.	
+player/VO_Harlan_G_LadderClimbUp_p0r1	player/VO_Harlan_G_LadderClimbUp_p0r1	approved	Bishop	Climb the ladder.	
+player/VO_Harlan_F_G_LadderClimbUp_p0r2	player/VO_Harlan_G_LadderClimbUp_p0r2	approved	Bishop	Use the ladder.	
+player/VO_Harlan_G_LadderClimbUp_p0r2	player/VO_Harlan_G_LadderClimbUp_p0r2	approved	Bishop	Use the ladder.	
+player/VO_Harlan_F_G_LadderClimbUp_p1r0	player/VO_Harlan_G_LadderClimbUp_p1r0	approved	Bishop	Up the ladder.	
+player/VO_Harlan_G_LadderClimbUp_p1r0	player/VO_Harlan_G_LadderClimbUp_p1r0	approved	Bishop	Up the ladder.	
+player/VO_Harlan_F_G_LadderClimbUp_p1r1	player/VO_Harlan_G_LadderClimbUp_p1r1	approved	Bishop	Climb the ladder.	
+player/VO_Harlan_G_LadderClimbUp_p1r1	player/VO_Harlan_G_LadderClimbUp_p1r1	approved	Bishop	Climb the ladder.	
+player/VO_Harlan_F_G_LadderClimbUp_p1r2	player/VO_Harlan_G_LadderClimbUp_p1r2	approved	Bishop	Use the ladder.	
+player/VO_Harlan_G_LadderClimbUp_p1r2	player/VO_Harlan_G_LadderClimbUp_p1r2	approved	Bishop	Use the ladder.	
+player/VO_Harlan_F_G_MateRevived_p0r0	player/VO_Harlan_G_MateRevived_p0r0	approved	Bishop	There. That should do it.	
+player/VO_Harlan_G_MateRevived_p0r0	player/VO_Harlan_G_MateRevived_p0r0	approved	Bishop	There. That should do it.	
+player/VO_Harlan_F_G_MateRevived_p0r1	player/VO_Harlan_G_MateRevived_p0r1	approved	Bishop	That was close.	
+player/VO_Harlan_G_MateRevived_p0r1	player/VO_Harlan_G_MateRevived_p0r1	approved	Bishop	That was close.	
+player/VO_Harlan_F_G_MateRevived_p1r0	player/VO_Harlan_G_MateRevived_p1r0	approved	Bishop	That was close.	
+player/VO_Harlan_G_MateRevived_p1r0	player/VO_Harlan_G_MateRevived_p1r0	approved	Bishop	That was close.	
+player/VO_Harlan_F_G_MateRevived_p1r1	player/VO_Harlan_G_MateRevived_p1r1	approved	Bishop	There. That should do it.	
+player/VO_Harlan_G_MateRevived_p1r1	player/VO_Harlan_G_MateRevived_p1r1	approved	Bishop	There. That should do it.	
+player/VO_Harlan_F_G_Move_p0r0	player/VO_Harlan_G_Move_p0r0	approved	Bishop	Go.	
+player/VO_Harlan_G_Move_p0r0	player/VO_Harlan_G_Move_p0r0	approved	Bishop	Go.	
+player/VO_Harlan_F_G_Move_p0r1	player/VO_Harlan_G_Move_p0r1	approved	Bishop	Go, go.	
+player/VO_Harlan_G_Move_p0r1	player/VO_Harlan_G_Move_p0r1	approved	Bishop	Go, go.	
+player/VO_Harlan_F_G_Move_p0r2	player/VO_Harlan_G_Move_p0r2	approved	Bishop	Go, go, go.	
+player/VO_Harlan_G_Move_p0r2	player/VO_Harlan_G_Move_p0r2	approved	Bishop	Go, go, go.	
+player/VO_Harlan_F_G_Move_p0r3	player/VO_Harlan_F_G_Move_p0r3	approved	Bishop	Hustle.	
+player/VO_Harlan_F_G_Move_p0r4	player/VO_Harlan_G_Move_p0r4	approved	Bishop	Double time.	
+player/VO_Harlan_G_Move_p0r4	player/VO_Harlan_G_Move_p0r4	approved	Bishop	Double time.	
+player/VO_Harlan_F_G_Move_p1r0	player/VO_Harlan_G_Move_p1r0	approved	Bishop	Double time.	
+player/VO_Harlan_G_Move_p1r0	player/VO_Harlan_G_Move_p1r0	approved	Bishop	Double time.	
+player/VO_Harlan_F_G_Move_p1r1	player/VO_Harlan_G_Move_p1r1	approved	Bishop	Hustle.	
+player/VO_Harlan_G_Move_p1r1	player/VO_Harlan_G_Move_p1r1	approved	Bishop	Hustle.	
+player/VO_Harlan_F_G_Move_p1r2	player/VO_Harlan_G_Move_p1r2	approved	Bishop	Go, go, go!	
+player/VO_Harlan_G_Move_p1r2	player/VO_Harlan_G_Move_p1r2	approved	Bishop	Go, go, go!	
+player/VO_Harlan_F_G_Move_p1r3	player/VO_Harlan_G_Move_p1r3	approved	Bishop	Go, go!	
+player/VO_Harlan_G_Move_p1r3	player/VO_Harlan_G_Move_p1r3	approved	Bishop	Go, go!	
+player/VO_Harlan_F_G_Move_p1r4	player/VO_Harlan_G_Move_p1r4	approved	Bishop	Go!	
+player/VO_Harlan_G_Move_p1r4	player/VO_Harlan_G_Move_p1r4	approved	Bishop	Go!	
+player/VO_Harlan_F_G_NightVision_p0r0	player/VO_Harlan_F_G_NightVision_p0r0	approved	Bishop	Go to NVGs.	
+player/VO_Harlan_F_G_NightVision_p0r1	player/VO_Harlan_G_NightVision_p0r1	approved	Bishop	Turn on night vision.	
+player/VO_Harlan_G_NightVision_p0r1	player/VO_Harlan_G_NightVision_p0r1	approved	Bishop	Turn on night vision.	
+player/VO_Harlan_F_G_NightVision_p0r2	player/VO_Harlan_G_NightVision_p0r2	approved	Bishop	NVG on.	
+player/VO_Harlan_G_NightVision_p0r2	player/VO_Harlan_G_NightVision_p0r2	approved	Bishop	NVG on.	
+player/VO_Harlan_F_G_NightVision_p0r3	player/VO_Harlan_G_NightVision_p0r3	approved	Bishop	Go to night vision.	
+player/VO_Harlan_G_NightVision_p0r3	player/VO_Harlan_G_NightVision_p0r3	approved	Bishop	Go to night vision.	
+player/VO_Harlan_F_G_NightVision_p1r0	player/VO_Harlan_G_NightVision_p1r0	approved	Bishop	Go to NVG.	
+player/VO_Harlan_G_NightVision_p1r0	player/VO_Harlan_G_NightVision_p1r0	approved	Bishop	Go to NVG.	
+player/VO_Harlan_F_G_NightVision_p1r1	player/VO_Harlan_G_NightVision_p1r1	approved	Bishop	Turn on night vision.	
+player/VO_Harlan_G_NightVision_p1r1	player/VO_Harlan_G_NightVision_p1r1	approved	Bishop	Turn on night vision.	
+player/VO_Harlan_F_G_NightVision_p1r2	player/VO_Harlan_G_NightVision_p1r2	approved	Bishop	NVG on.	
+player/VO_Harlan_G_NightVision_p1r2	player/VO_Harlan_G_NightVision_p1r2	approved	Bishop	NVG on.	
+player/VO_Harlan_F_G_NightVision_p1r3	player/VO_Harlan_G_NightVision_p1r3	approved	Bishop	Go to night vision.	
+player/VO_Harlan_G_NightVision_p1r3	player/VO_Harlan_G_NightVision_p1r3	approved	Bishop	Go to night vision.	
+player/VO_Harlan_F_G_OrderFlash_p0r0	player/VO_Harlan_G_OrderFlash_p0r0	approved	Bishop	Flashbang!	
+player/VO_Harlan_G_OrderFlash_p0r0	player/VO_Harlan_G_OrderFlash_p0r0	approved	Bishop	Flashbang!	
+player/VO_Harlan_F_G_OrderFlash_p0r1	player/VO_Harlan_G_OrderFlash_p0r1	approved	Bishop	Flash, now!	
+player/VO_Harlan_G_OrderFlash_p0r1	player/VO_Harlan_G_OrderFlash_p0r1	approved	Bishop	Flash, now!	
+player/VO_Harlan_F_G_OrderFlash_p0r2	player/VO_Harlan_G_OrderFlash_p0r2	approved	Bishop	Flash.	
+player/VO_Harlan_G_OrderFlash_p0r2	player/VO_Harlan_G_OrderFlash_p0r2	approved	Bishop	Flash.	
+player/VO_Harlan_F_G_OrderFlash_p1r0	player/VO_Harlan_G_OrderFlash_p1r0	approved	Bishop	Flashbang!	
+player/VO_Harlan_G_OrderFlash_p1r0	player/VO_Harlan_G_OrderFlash_p1r0	approved	Bishop	Flashbang!	
+player/VO_Harlan_F_G_OrderFlash_p1r1	player/VO_Harlan_G_OrderFlash_p1r1	approved	Bishop	Flash, now!	
+player/VO_Harlan_G_OrderFlash_p1r1	player/VO_Harlan_G_OrderFlash_p1r1	approved	Bishop	Flash, now!	
+player/VO_Harlan_F_G_OrderFlash_p1r2	player/VO_Harlan_G_OrderFlash_p1r2	approved	Bishop	Flash!	
+player/VO_Harlan_G_OrderFlash_p1r2	player/VO_Harlan_G_OrderFlash_p1r2	approved	Bishop	Flash!	
+player/VO_Harlan_F_G_OrderFrag_p0r0	player/VO_Harlan_G_OrderFrag_p0r0	approved	Bishop	Grenade, there.	
+player/VO_Harlan_G_OrderFrag_p0r0	player/VO_Harlan_G_OrderFrag_p0r0	approved	Bishop	Grenade, there.	
+player/VO_Harlan_F_G_OrderFrag_p0r1	player/VO_Harlan_G_OrderFrag_p0r1	approved	Bishop	Frag out!	
+player/VO_Harlan_G_OrderFrag_p0r1	player/VO_Harlan_G_OrderFrag_p0r1	approved	Bishop	Frag out!	
+player/VO_Harlan_F_G_OrderFrag_p0r2	player/VO_Harlan_F_G_OrderFrag_p0r2	approved	Bishop	Frag.	
+player/VO_Harlan_F_G_OrderFrag_p1r0	player/VO_Harlan_G_OrderFrag_p1r0	approved	Bishop	Grenade, there!	
+player/VO_Harlan_G_OrderFrag_p1r0	player/VO_Harlan_G_OrderFrag_p1r0	approved	Bishop	Grenade, there!	
+player/VO_Harlan_F_G_OrderFrag_p1r1	player/VO_Harlan_G_OrderFrag_p1r1	approved	Bishop	Frag out!	
+player/VO_Harlan_G_OrderFrag_p1r1	player/VO_Harlan_G_OrderFrag_p1r1	approved	Bishop	Frag out!	
+player/VO_Harlan_F_G_OrderFrag_p1r2	player/VO_Harlan_F_G_OrderFrag_p1r2	approved	Bishop	Frag!	
+player/VO_Harlan_F_G_OrderSmoke_p0r0	player/VO_Harlan_G_OrderSmoke_p0r0	approved	Bishop	Deploy smoke.	
+player/VO_Harlan_G_OrderSmoke_p0r0	player/VO_Harlan_G_OrderSmoke_p0r0	approved	Bishop	Deploy smoke.	
+player/VO_Harlan_F_G_OrderSmoke_p0r1	player/VO_Harlan_G_OrderSmoke_p0r1	approved	Bishop	Smoke, there.	
+player/VO_Harlan_G_OrderSmoke_p0r1	player/VO_Harlan_G_OrderSmoke_p0r1	approved	Bishop	Smoke, there.	
+player/VO_Harlan_F_G_OrderSmoke_p0r2	player/VO_Harlan_G_OrderSmoke_p0r2	approved	Bishop	Smoke.	
+player/VO_Harlan_G_OrderSmoke_p0r2	player/VO_Harlan_G_OrderSmoke_p0r2	approved	Bishop	Smoke.	
+player/VO_Harlan_F_G_OrderSmoke_p1r0	player/VO_Harlan_G_OrderSmoke_p1r0	approved	Bishop	Deploy smoke!	
+player/VO_Harlan_G_OrderSmoke_p1r0	player/VO_Harlan_G_OrderSmoke_p1r0	approved	Bishop	Deploy smoke!	
+player/VO_Harlan_F_G_OrderSmoke_p1r1	player/VO_Harlan_G_OrderSmoke_p1r1	approved	Bishop	Smoke, there.	
+player/VO_Harlan_G_OrderSmoke_p1r1	player/VO_Harlan_G_OrderSmoke_p1r1	approved	Bishop	Smoke, there.	
+player/VO_Harlan_F_G_OrderSmoke_p1r2	player/VO_Harlan_G_OrderSmoke_p1r2	approved	Bishop	Smoke!	
+player/VO_Harlan_G_OrderSmoke_p1r2	player/VO_Harlan_G_OrderSmoke_p1r2	approved	Bishop	Smoke!	
+player/VO_Harlan_F_G_Regroup_p0r0	player/VO_Harlan_G_Regroup_p0r0	approved	Bishop	Regroup.	
+player/VO_Harlan_G_Regroup_p0r0	player/VO_Harlan_G_Regroup_p0r0	approved	Bishop	Regroup.	
+player/VO_Harlan_F_G_Regroup_p0r1	player/VO_Harlan_G_Regroup_p0r1	approved	Bishop	Get over here.	
+player/VO_Harlan_G_Regroup_p0r1	player/VO_Harlan_G_Regroup_p0r1	approved	Bishop	Get over here.	
+player/VO_Harlan_F_G_Regroup_p0r2	player/VO_Harlan_G_Regroup_p0r2	approved	Bishop	On me.	
+player/VO_Harlan_G_Regroup_p0r2	player/VO_Harlan_G_Regroup_p0r2	approved	Bishop	On me.	
+player/VO_Harlan_F_G_Regroup_p0r3	player/VO_Harlan_G_Regroup_p0r3	approved	Bishop	Fall in.	
+player/VO_Harlan_G_Regroup_p0r3	player/VO_Harlan_G_Regroup_p0r3	approved	Bishop	Fall in.	
+player/VO_Harlan_F_G_Regroup_p0r4	player/VO_Harlan_G_Regroup_p0r4	approved	Bishop	To me.	
+player/VO_Harlan_G_Regroup_p0r4	player/VO_Harlan_G_Regroup_p0r4	approved	Bishop	To me.	
+player/VO_Harlan_F_G_Regroup_p0r5	player/VO_Harlan_G_Regroup_p0r5	approved	Bishop	Back on me.	
+player/VO_Harlan_G_Regroup_p0r5	player/VO_Harlan_G_Regroup_p0r5	approved	Bishop	Back on me.	
+player/VO_Harlan_F_G_Regroup_p0r6	player/VO_Harlan_G_Regroup_p0r6	approved	Bishop	Over here.	
+player/VO_Harlan_G_Regroup_p0r6	player/VO_Harlan_G_Regroup_p0r6	approved	Bishop	Over here.	
+player/VO_Harlan_F_G_Regroup_p1r0	player/VO_Harlan_G_Regroup_p1r0	approved	Bishop	Over here!	
+player/VO_Harlan_G_Regroup_p1r0	player/VO_Harlan_G_Regroup_p1r0	approved	Bishop	Over here!	
+player/VO_Harlan_F_G_Regroup_p1r1	player/VO_Harlan_G_Regroup_p1r1	approved	Bishop	Back on me.	
+player/VO_Harlan_G_Regroup_p1r1	player/VO_Harlan_G_Regroup_p1r1	approved	Bishop	Back on me.	
+player/VO_Harlan_F_G_Regroup_p1r2	player/VO_Harlan_G_Regroup_p1r2	approved	Bishop	To me.	
+player/VO_Harlan_G_Regroup_p1r2	player/VO_Harlan_G_Regroup_p1r2	approved	Bishop	To me.	
+player/VO_Harlan_F_G_Regroup_p1r3	player/VO_Harlan_G_Regroup_p1r3	approved	Bishop	Fall in.	
+player/VO_Harlan_G_Regroup_p1r3	player/VO_Harlan_G_Regroup_p1r3	approved	Bishop	Fall in.	
+player/VO_Harlan_F_G_Regroup_p1r4	player/VO_Harlan_G_Regroup_p1r4	approved	Bishop	On me.	
+player/VO_Harlan_G_Regroup_p1r4	player/VO_Harlan_G_Regroup_p1r4	approved	Bishop	On me.	
+player/VO_Harlan_F_G_Regroup_p1r5	player/VO_Harlan_G_Regroup_p1r5	approved	Bishop	Get over here.	
+player/VO_Harlan_G_Regroup_p1r5	player/VO_Harlan_G_Regroup_p1r5	approved	Bishop	Get over here.	
+player/VO_Harlan_F_G_Regroup_p1r6	player/VO_Harlan_G_Regroup_p1r6	approved	Bishop	Regroup.	
+player/VO_Harlan_G_Regroup_p1r6	player/VO_Harlan_G_Regroup_p1r6	approved	Bishop	Regroup.	
+player/VO_Harlan_F_G_ReqSuppressFire_p0r0	player/VO_Harlan_G_ReqSuppressFire_p0r0	approved	Bishop	Cover that area.	
+player/VO_Harlan_G_ReqSuppressFire_p0r0	player/VO_Harlan_G_ReqSuppressFire_p0r0	approved	Bishop	Cover that area.	
+player/VO_Harlan_F_G_ReqSuppressFire_p0r1	player/VO_Harlan_G_ReqSuppressFire_p0r1	approved	Bishop	Suppress that area.	
+player/VO_Harlan_G_ReqSuppressFire_p0r1	player/VO_Harlan_G_ReqSuppressFire_p0r1	approved	Bishop	Suppress that area.	
+player/VO_Harlan_F_G_ReqSuppressFire_p1r0	player/VO_Harlan_G_ReqSuppressFire_p1r0	approved	Bishop	Cover that area.	
+player/VO_Harlan_G_ReqSuppressFire_p1r0	player/VO_Harlan_G_ReqSuppressFire_p1r0	approved	Bishop	Cover that area.	
+player/VO_Harlan_F_G_ReqSuppressFire_p1r1	player/VO_Harlan_G_ReqSuppressFire_p1r1	approved	Bishop	Suppress that area.	
+player/VO_Harlan_G_ReqSuppressFire_p1r1	player/VO_Harlan_G_ReqSuppressFire_p1r1	approved	Bishop	Suppress that area.	
+player/VO_Harlan_F_G_Revive_p0r0	player/VO_Harlan_G_Revive_p0r0	approved	Bishop	Help him up!	
+player/VO_Harlan_G_Revive_p0r0	player/VO_Harlan_G_Revive_p0r0	approved	Bishop	Help him up!	
+player/VO_Harlan_F_G_Revive_p0r1	player/VO_Harlan_G_Revive_p0r1	approved	Bishop	Take care of them.	
+player/VO_Harlan_G_Revive_p0r1	player/VO_Harlan_G_Revive_p0r1	approved	Bishop	Take care of them.	
+player/VO_Harlan_F_G_Revive_p0r2	player/VO_Harlan_G_Revive_p0r2	approved	Bishop	Patch him up!	
+player/VO_Harlan_G_Revive_p0r2	player/VO_Harlan_G_Revive_p0r2	approved	Bishop	Patch him up!	
+player/VO_Harlan_F_G_Revive_p0r3	player/VO_Harlan_F_G_Revive_p0r3	approved	Bishop	See to him.	
+player/VO_Harlan_F_G_Revive_p1r0	player/VO_Harlan_G_Revive_p1r0	approved	Bishop	Help him up.	
+player/VO_Harlan_G_Revive_p1r0	player/VO_Harlan_G_Revive_p1r0	approved	Bishop	Help him up.	
+player/VO_Harlan_F_G_Revive_p1r1	player/VO_Harlan_G_Revive_p1r1	approved	Bishop	Take care of him.	
+player/VO_Harlan_G_Revive_p1r1	player/VO_Harlan_G_Revive_p1r1	approved	Bishop	Take care of him.	
+player/VO_Harlan_F_G_Revive_p1r2	player/VO_Harlan_G_Revive_p1r2	approved	Bishop	Patch him up.	
+player/VO_Harlan_G_Revive_p1r2	player/VO_Harlan_G_Revive_p1r2	approved	Bishop	Patch him up.	
+player/VO_Harlan_F_G_Revive_p1r3	player/VO_Harlan_G_Revive_p1r3	approved	Bishop	See to him.	
+player/VO_Harlan_G_Revive_p1r3	player/VO_Harlan_G_Revive_p1r3	approved	Bishop	See to him.	
+player/VO_Harlan_F_G_ROE_Assault_p0r0	player/VO_Harlan_G_ROE_Assault_p0r0	approved	Bishop	Weapons free!	
+player/VO_Harlan_G_ROE_Assault_p0r0	player/VO_Harlan_G_ROE_Assault_p0r0	approved	Bishop	Weapons free!	
+player/VO_Harlan_F_G_ROE_Assault_p0r1	player/VO_Harlan_G_ROE_Assault_p0r1	approved	Bishop	You are weapons free!	
+player/VO_Harlan_G_ROE_Assault_p0r1	player/VO_Harlan_G_ROE_Assault_p0r1	approved	Bishop	You are weapons free!	
+player/VO_Harlan_F_G_ROE_Assault_p0r2	player/VO_Harlan_G_ROE_Assault_p0r2	approved	Bishop	Fire at will.	
+player/VO_Harlan_G_ROE_Assault_p0r2	player/VO_Harlan_G_ROE_Assault_p0r2	approved	Bishop	Fire at will.	
+player/VO_Harlan_F_G_ROE_Assault_p1r0	player/VO_Harlan_G_ROE_Assault_p1r0	approved	Bishop	Weapons free.	
+player/VO_Harlan_G_ROE_Assault_p1r0	player/VO_Harlan_G_ROE_Assault_p1r0	approved	Bishop	Weapons free.	
+player/VO_Harlan_F_G_ROE_Assault_p1r1	player/VO_Harlan_G_ROE_Assault_p1r1	approved	Bishop	You are weapons free.	
+player/VO_Harlan_G_ROE_Assault_p1r1	player/VO_Harlan_G_ROE_Assault_p1r1	approved	Bishop	You are weapons free.	
+player/VO_Harlan_F_G_ROE_Assault_p1r2	player/VO_Harlan_G_ROE_Assault_p1r2	approved	Bishop	Fire at will.	
+player/VO_Harlan_G_ROE_Assault_p1r2	player/VO_Harlan_G_ROE_Assault_p1r2	approved	Bishop	Fire at will.	
+player/VO_Harlan_F_G_ROE_Infiltration_p0r0	player/VO_Harlan_G_ROE_Infiltration_p0r0	approved	Bishop	Check your fire!	
+player/VO_Harlan_G_ROE_Infiltration_p0r0	player/VO_Harlan_G_ROE_Infiltration_p0r0	approved	Bishop	Check your fire!	
+player/VO_Harlan_F_G_ROE_Infiltration_p0r1	player/VO_Harlan_G_ROE_Infiltration_p0r1	approved	Bishop	Return fire only!	
+player/VO_Harlan_G_ROE_Infiltration_p0r1	player/VO_Harlan_G_ROE_Infiltration_p0r1	approved	Bishop	Return fire only!	
+player/VO_Harlan_F_G_ROE_Infiltration_p1r0	player/VO_Harlan_G_ROE_Infiltration_p1r0	approved	Bishop	Check your fire.	
+player/VO_Harlan_G_ROE_Infiltration_p1r0	player/VO_Harlan_G_ROE_Infiltration_p1r0	approved	Bishop	Check your fire.	
+player/VO_Harlan_F_G_ROE_Infiltration_p1r1	player/VO_Harlan_G_ROE_Infiltration_p1r1	approved	Bishop	Return fire only.	
+player/VO_Harlan_G_ROE_Infiltration_p1r1	player/VO_Harlan_G_ROE_Infiltration_p1r1	approved	Bishop	Return fire only.	
+player/VO_Harlan_F_G_RopeClimbDown_p0r0	player/VO_Harlan_G_RopeClimbDown_p0r0	approved	Bishop	Go down.	
+player/VO_Harlan_G_RopeClimbDown_p0r0	player/VO_Harlan_G_RopeClimbDown_p0r0	approved	Bishop	Go down.	
+player/VO_Harlan_F_G_RopeClimbDown_p0r1	player/VO_Harlan_G_RopeClimbDown_p0r1	approved	Bishop	Move down.	
+player/VO_Harlan_G_RopeClimbDown_p0r1	player/VO_Harlan_G_RopeClimbDown_p0r1	approved	Bishop	Move down.	
+player/VO_Harlan_F_G_RopeClimbDown_p0r2	player/VO_Harlan_G_RopeClimbDown_p0r2	approved	Bishop	Down.	
+player/VO_Harlan_G_RopeClimbDown_p0r2	player/VO_Harlan_G_RopeClimbDown_p0r2	approved	Bishop	Down.	
+player/VO_Harlan_F_G_RopeClimbDown_p0r3	player/VO_Harlan_G_RopeClimbDown_p0r3	approved	Bishop	Climb down.	
+player/VO_Harlan_G_RopeClimbDown_p0r3	player/VO_Harlan_G_RopeClimbDown_p0r3	approved	Bishop	Climb down.	
+player/VO_Harlan_F_G_RopeClimbDown_p1r0	player/VO_Harlan_G_RopeClimbDown_p1r0	approved	Bishop	Go down!	
+player/VO_Harlan_G_RopeClimbDown_p1r0	player/VO_Harlan_G_RopeClimbDown_p1r0	approved	Bishop	Go down!	
+player/VO_Harlan_F_G_RopeClimbDown_p1r1	player/VO_Harlan_G_RopeClimbDown_p1r1	approved	Bishop	Move down!	
+player/VO_Harlan_G_RopeClimbDown_p1r1	player/VO_Harlan_G_RopeClimbDown_p1r1	approved	Bishop	Move down!	
+player/VO_Harlan_F_G_RopeClimbDown_p1r2	player/VO_Harlan_G_RopeClimbDown_p1r2	approved	Bishop	Down.	
+player/VO_Harlan_G_RopeClimbDown_p1r2	player/VO_Harlan_G_RopeClimbDown_p1r2	approved	Bishop	Down.	
+player/VO_Harlan_F_G_RopeClimbDown_p1r3	player/VO_Harlan_G_RopeClimbDown_p1r3	approved	Bishop	Climb down!	
+player/VO_Harlan_G_RopeClimbDown_p1r3	player/VO_Harlan_G_RopeClimbDown_p1r3	approved	Bishop	Climb down!	
+player/VO_Harlan_F_G_RopeClimbUp_p0r0	player/VO_Harlan_F_G_RopeClimbUp_p0r0	approved	Bishop	Climb.	
+player/VO_Harlan_F_G_RopeClimbUp_p0r1	player/VO_Harlan_G_RopeClimbUp_p0r1	approved	Bishop	Go up.	
+player/VO_Harlan_G_RopeClimbUp_p0r1	player/VO_Harlan_G_RopeClimbUp_p0r1	approved	Bishop	Go up.	
+player/VO_Harlan_F_G_RopeClimbUp_p0r2	player/VO_Harlan_G_RopeClimbUp_p0r2	approved	Bishop	Climb up.	
+player/VO_Harlan_G_RopeClimbUp_p0r2	player/VO_Harlan_G_RopeClimbUp_p0r2	approved	Bishop	Climb up.	
+player/VO_Harlan_F_G_RopeClimbUp_p1r0	player/VO_Harlan_G_RopeClimbUp_p1r0	approved	Bishop	Climb!	
+player/VO_Harlan_G_RopeClimbUp_p1r0	player/VO_Harlan_G_RopeClimbUp_p1r0	approved	Bishop	Climb!	
+player/VO_Harlan_F_G_RopeClimbUp_p1r1	player/VO_Harlan_G_RopeClimbUp_p1r1	approved	Bishop	Go up.	
+player/VO_Harlan_G_RopeClimbUp_p1r1	player/VO_Harlan_G_RopeClimbUp_p1r1	approved	Bishop	Go up.	
+player/VO_Harlan_F_G_RopeClimbUp_p1r2	player/VO_Harlan_G_RopeClimbUp_p1r2	approved	Bishop	Climb up!	
+player/VO_Harlan_G_RopeClimbUp_p1r2	player/VO_Harlan_G_RopeClimbUp_p1r2	approved	Bishop	Climb up!	
+player/VO_Harlan_F_G_RopeUse_p0r0	player/VO_Harlan_G_RopeUse_p0r0	approved	Bishop	Break out the rope.	
+player/VO_Harlan_G_RopeUse_p0r0	player/VO_Harlan_G_RopeUse_p0r0	approved	Bishop	Break out the rope.	
+player/VO_Harlan_F_G_RopeUse_p0r1	player/VO_Harlan_G_RopeUse_p0r1	approved	Bishop	Knot up.	
+player/VO_Harlan_G_RopeUse_p0r1	player/VO_Harlan_G_RopeUse_p0r1	approved	Bishop	Knot up.	
+player/VO_Harlan_F_G_RopeUse_p0r2	player/VO_Harlan_G_RopeUse_p0r2	approved	Bishop	Use the rope.	
+player/VO_Harlan_G_RopeUse_p0r2	player/VO_Harlan_G_RopeUse_p0r2	approved	Bishop	Use the rope.	
+player/VO_Harlan_F_G_RopeUse_p0r3	player/VO_Harlan_G_RopeUse_p0r3	approved	Bishop	Rope.	
+player/VO_Harlan_G_RopeUse_p0r3	player/VO_Harlan_G_RopeUse_p0r3	approved	Bishop	Rope.	
+player/VO_Harlan_F_G_RopeUse_p1r0	player/VO_Harlan_G_RopeUse_p1r0	approved	Bishop	Break out the rope.	
+player/VO_Harlan_G_RopeUse_p1r0	player/VO_Harlan_G_RopeUse_p1r0	approved	Bishop	Break out the rope.	
+player/VO_Harlan_F_G_RopeUse_p1r1	player/VO_Harlan_G_RopeUse_p1r1	approved	Bishop	Knot up.	
+player/VO_Harlan_G_RopeUse_p1r1	player/VO_Harlan_G_RopeUse_p1r1	approved	Bishop	Knot up.	
+player/VO_Harlan_F_G_RopeUse_p1r2	player/VO_Harlan_G_RopeUse_p1r2	approved	Bishop	Use the rope.	
+player/VO_Harlan_G_RopeUse_p1r2	player/VO_Harlan_G_RopeUse_p1r2	approved	Bishop	Use the rope.	
+player/VO_Harlan_F_G_RopeUse_p1r3	player/VO_Harlan_G_RopeUse_p1r3	approved	Bishop	Rope!	
+player/VO_Harlan_G_RopeUse_p1r3	player/VO_Harlan_G_RopeUse_p1r3	approved	Bishop	Rope!	
+player/VO_Harlan_F_G_SuppressorOff_p0r0	player/VO_Harlan_G_SuppressorOff_p0r0	approved	Bishop	Go loud.	
+player/VO_Harlan_G_SuppressorOff_p0r0	player/VO_Harlan_G_SuppressorOff_p0r0	approved	Bishop	Go loud.	
+player/VO_Harlan_F_G_SuppressorOff_p0r1	player/VO_Harlan_G_SuppressorOff_p0r1	approved	Bishop	Sound suppressors off!	
+player/VO_Harlan_G_SuppressorOff_p0r1	player/VO_Harlan_G_SuppressorOff_p0r1	approved	Bishop	Sound suppressors off!	
+player/VO_Harlan_F_G_SuppressorOff_p1r0	player/VO_Harlan_G_SuppressorOff_p1r0	approved	Bishop	Go loud.	
+player/VO_Harlan_G_SuppressorOff_p1r0	player/VO_Harlan_G_SuppressorOff_p1r0	approved	Bishop	Go loud.	
+player/VO_Harlan_F_G_SuppressorOff_p1r1	player/VO_Harlan_G_SuppressorOff_p1r1	approved	Bishop	Sound suppressors off.	
+player/VO_Harlan_G_SuppressorOff_p1r1	player/VO_Harlan_G_SuppressorOff_p1r1	approved	Bishop	Sound suppressors off.	
+player/VO_Harlan_F_G_SuppressorOn_p0r0	player/VO_Harlan_G_SuppressorOn_p0r0	approved	Bishop	Go silent.	
+player/VO_Harlan_G_SuppressorOn_p0r0	player/VO_Harlan_G_SuppressorOn_p0r0	approved	Bishop	Go silent.	
+player/VO_Harlan_F_G_SuppressorOn_p0r1	player/VO_Harlan_G_SuppressorOn_p0r1	approved	Bishop	Sound suppressors on!	
+player/VO_Harlan_G_SuppressorOn_p0r1	player/VO_Harlan_G_SuppressorOn_p0r1	approved	Bishop	Sound suppressors on!	
+player/VO_Harlan_F_G_SuppressorOn_p1r0	player/VO_Harlan_G_SuppressorOn_p1r0	approved	Bishop	Go silent.	
+player/VO_Harlan_G_SuppressorOn_p1r0	player/VO_Harlan_G_SuppressorOn_p1r0	approved	Bishop	Go silent.	
+player/VO_Harlan_F_G_SuppressorOn_p1r1	player/VO_Harlan_G_SuppressorOn_p1r1	approved	Bishop	Sound suppressors on.	
+player/VO_Harlan_G_SuppressorOn_p1r1	player/VO_Harlan_G_SuppressorOn_p1r1	approved	Bishop	Sound suppressors on.	
+player/VO_Harlan_F_G_TaggingOne_p0r0	player/VO_Harlan_G_TaggingOne_p0r0	approved	Bishop	Take him out first.	
+player/VO_Harlan_G_TaggingOne_p0r0	player/VO_Harlan_G_TaggingOne_p0r0	approved	Bishop	Take him out first.	
+player/VO_Harlan_F_G_TaggingOne_p0r1	player/VO_Harlan_G_TaggingOne_p0r1	approved	Bishop	Target him, priority one.	
+player/VO_Harlan_G_TaggingOne_p0r1	player/VO_Harlan_G_TaggingOne_p0r1	approved	Bishop	Target him, priority one.	
+player/VO_Harlan_F_G_TaggingOne_p0r2	player/VO_Harlan_G_TaggingOne_p0r2	approved	Bishop	He's priority one.	
+player/VO_Harlan_G_TaggingOne_p0r2	player/VO_Harlan_G_TaggingOne_p0r2	approved	Bishop	He's priority one.	
+player/VO_Harlan_F_G_TaggingOne_p1r0	player/VO_Harlan_G_TaggingOne_p1r0	approved	Bishop	Take him out first.	
+player/VO_Harlan_G_TaggingOne_p1r0	player/VO_Harlan_G_TaggingOne_p1r0	approved	Bishop	Take him out first.	
+player/VO_Harlan_F_G_TaggingOne_p1r1	player/VO_Harlan_G_TaggingOne_p1r1	approved	Bishop	Target him. Priority one.	
+player/VO_Harlan_G_TaggingOne_p1r1	player/VO_Harlan_G_TaggingOne_p1r1	approved	Bishop	Target him. Priority one.	
+player/VO_Harlan_F_G_TaggingOne_p1r2	player/VO_Harlan_G_TaggingOne_p1r2	approved	Bishop	He's priority one.	
+player/VO_Harlan_G_TaggingOne_p1r2	player/VO_Harlan_G_TaggingOne_p1r2	approved	Bishop	He's priority one.	
+player/VO_Harlan_F_G_TaggingTwo_p0r0	player/VO_Harlan_G_TaggingTwo_p0r0	approved	Bishop	Take him out second!	
+player/VO_Harlan_G_TaggingTwo_p0r0	player/VO_Harlan_G_TaggingTwo_p0r0	approved	Bishop	Take him out second!	
+player/VO_Harlan_F_G_TaggingTwo_p0r1	player/VO_Harlan_G_TaggingTwo_p0r1	approved	Bishop	Target him, priority two.	
+player/VO_Harlan_G_TaggingTwo_p0r1	player/VO_Harlan_G_TaggingTwo_p0r1	approved	Bishop	Target him, priority two.	
+player/VO_Harlan_F_G_TaggingTwo_p0r2	player/VO_Harlan_G_TaggingTwo_p0r2	approved	Bishop	He's priority two!	
+player/VO_Harlan_G_TaggingTwo_p0r2	player/VO_Harlan_G_TaggingTwo_p0r2	approved	Bishop	He's priority two!	
+player/VO_Harlan_F_G_TaggingTwo_p1r0	player/VO_Harlan_G_TaggingTwo_p1r0	approved	Bishop	Take him out second.	
+player/VO_Harlan_G_TaggingTwo_p1r0	player/VO_Harlan_G_TaggingTwo_p1r0	approved	Bishop	Take him out second.	
+player/VO_Harlan_F_G_TaggingTwo_p1r1	player/VO_Harlan_G_TaggingTwo_p1r1	approved	Bishop	Target him, priority 2.	
+player/VO_Harlan_G_TaggingTwo_p1r1	player/VO_Harlan_G_TaggingTwo_p1r1	approved	Bishop	Target him, priority 2.	
+player/VO_Harlan_F_G_TaggingTwo_p1r2	player/VO_Harlan_G_TaggingTwo_p1r2	approved	Bishop	He's priority two.	
+player/VO_Harlan_G_TaggingTwo_p1r2	player/VO_Harlan_G_TaggingTwo_p1r2	approved	Bishop	He's priority two.	
+player/VO_Harlan_F_G_TakeCover_p0r0	player/VO_Harlan_G_TakeCover_p0r0	approved	Bishop	Cover.	sounds unused
+player/VO_Harlan_G_TakeCover_p0r0	player/VO_Harlan_G_TakeCover_p0r0	approved	Bishop	Cover.	sounds unused
+player/VO_Harlan_F_G_TakeCover_p0r1	player/VO_Harlan_G_TakeCover_p0r1	approved	Bishop	Heads down.	sounds unused
+player/VO_Harlan_G_TakeCover_p0r1	player/VO_Harlan_G_TakeCover_p0r1	approved	Bishop	Heads down.	sounds unused
+player/VO_Harlan_F_G_TakeCover_p0r2	player/VO_Harlan_G_TakeCover_p0r2	approved	Bishop	Take cover.	
+player/VO_Harlan_G_TakeCover_p0r2	player/VO_Harlan_G_TakeCover_p0r2	approved	Bishop	Take cover.	
+player/VO_Harlan_F_G_TakeCover_p1r0	player/VO_Harlan_G_TakeCover_p1r0	approved	Bishop	Cover!	
+player/VO_Harlan_G_TakeCover_p1r0	player/VO_Harlan_G_TakeCover_p1r0	approved	Bishop	Cover!	
+player/VO_Harlan_F_G_TakeCover_p1r1	player/VO_Harlan_G_TakeCover_p1r1	approved	Bishop	Heads down!	
+player/VO_Harlan_G_TakeCover_p1r1	player/VO_Harlan_G_TakeCover_p1r1	approved	Bishop	Heads down!	
+player/VO_Harlan_F_G_TakeCover_p1r2	player/VO_Harlan_G_TakeCover_p1r2	approved	Bishop	Take cover!	
+player/VO_Harlan_G_TakeCover_p1r2	player/VO_Harlan_G_TakeCover_p1r2	approved	Bishop	Take cover!	
+player/VO_Harlan_F_G_ThermalOn_p0r0	player/VO_Harlan_G_ThermalOn_p0r0	approved	Bishop	Hit thermals!	
+player/VO_Harlan_G_ThermalOn_p0r0	player/VO_Harlan_G_ThermalOn_p0r0	approved	Bishop	Hit thermals!	
+player/VO_Harlan_F_G_ThermalOn_p0r1	player/VO_Harlan_G_ThermalOn_p0r1	approved	Bishop	Go thermal!	
+player/VO_Harlan_G_ThermalOn_p0r1	player/VO_Harlan_G_ThermalOn_p0r1	approved	Bishop	Go thermal!	
+player/VO_Harlan_F_G_ThermalOn_p0r2	player/VO_Harlan_G_ThermalOn_p0r2	approved	Bishop	Thermal's on!	
+player/VO_Harlan_G_ThermalOn_p0r2	player/VO_Harlan_G_ThermalOn_p0r2	approved	Bishop	Thermal's on!	
+player/VO_Harlan_F_G_ThermalOn_p0r3	player/VO_Harlan_G_ThermalOn_p0r3	approved	Bishop	Go to thermal!	
+player/VO_Harlan_G_ThermalOn_p0r3	player/VO_Harlan_G_ThermalOn_p0r3	approved	Bishop	Go to thermal!	
+player/VO_Harlan_F_G_ThermalOn_p1r0	player/VO_Harlan_G_ThermalOn_p1r0	approved	Bishop	Hit thermals.	
+player/VO_Harlan_G_ThermalOn_p1r0	player/VO_Harlan_G_ThermalOn_p1r0	approved	Bishop	Hit thermals.	
+player/VO_Harlan_F_G_ThermalOn_p1r1	player/VO_Harlan_G_ThermalOn_p1r1	approved	Bishop	Go thermal.	
+player/VO_Harlan_G_ThermalOn_p1r1	player/VO_Harlan_G_ThermalOn_p1r1	approved	Bishop	Go thermal.	
+player/VO_Harlan_F_G_ThermalOn_p1r2	player/VO_Harlan_G_ThermalOn_p1r2	approved	Bishop	Thermals on.	
+player/VO_Harlan_G_ThermalOn_p1r2	player/VO_Harlan_G_ThermalOn_p1r2	approved	Bishop	Thermals on.	
+player/VO_Harlan_F_G_ThermalOn_p1r3	player/VO_Harlan_G_ThermalOn_p1r3	approved	Bishop	Go to thermal.	
+player/VO_Harlan_G_ThermalOn_p1r3	player/VO_Harlan_G_ThermalOn_p1r3	approved	Bishop	Go to thermal.	
+player/VO_Harlan_F_G_WindowSmashClear_p0r0	player/VO_Harlan_G_WindowSmashClear_p0r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_G_WindowSmashClear_p0r0	player/VO_Harlan_G_WindowSmashClear_p0r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_F_G_WindowSmashClear_p1r0	player/VO_Harlan_G_WindowSmashClear_p1r0	approved	Bishop	Breach and clear!	
+player/VO_Harlan_G_WindowSmashClear_p1r0	player/VO_Harlan_G_WindowSmashClear_p1r0	approved	Bishop	Breach and clear!	
+player/VO_Harlan_F_G_WindowStack_p0r0	player/VO_Harlan_G_WindowStack_p0r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_G_WindowStack_p0r0	player/VO_Harlan_G_WindowStack_p0r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_F_G_WindowStack_p0r1	player/VO_Harlan_G_WindowStack_p0r1	approved	Bishop	Stack up.	
+player/VO_Harlan_G_WindowStack_p0r1	player/VO_Harlan_G_WindowStack_p0r1	approved	Bishop	Stack up.	
+player/VO_Harlan_F_G_WindowStack_p1r0	player/VO_Harlan_G_WindowStack_p1r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_G_WindowStack_p1r0	player/VO_Harlan_G_WindowStack_p1r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_F_G_WindowStack_p1r1	player/VO_Harlan_G_WindowStack_p1r1	approved	Bishop	Stack up.	
+player/VO_Harlan_G_WindowStack_p1r1	player/VO_Harlan_G_WindowStack_p1r1	approved	Bishop	Stack up.	
+player/VO_Harlan_F_G_WoundedGunfire_r0	player/VO_Harlan_F_G_WoundedGunfire_r0	wordless	Bishop		
+player/VO_Harlan_F_G_WoundedGunfire_r1	player/VO_Harlan_G_WoundedGunfire_r1	wordless	Bishop		
+player/VO_Harlan_G_WoundedGunfire_r1	player/VO_Harlan_G_WoundedGunfire_r1	wordless	Bishop		
+player/VO_Harlan_F_G_WoundedGunfire_r2	player/VO_Harlan_F_G_WoundedGunfire_r2	wordless	Bishop		
+player/VO_Harlan_F_G_WoundedGunfire_r3	player/VO_Harlan_F_G_WoundedGunfire_r3	wordless	Bishop		
+player/VO_Harlan_F_GasChoking_r0	player/VO_Harlan_F_GasChoking_r0	wordless	Bishop		
+player/VO_Harlan_F_GasChoking_r1	player/VO_Harlan_F_GasChoking_r1	wordless	Bishop		
+player/VO_Harlan_F_GasChoking_r2	player/VO_Harlan_F_GasChoking_r2	wordless	Bishop		
+player/VO_Harlan_F_GasOrder_p0r0	player/VO_Harlan_F_GasOrder_p0r0	approved	Bishop	Gas.	
+player/VO_Harlan_F_GasOrder_p1r0	player/VO_Harlan_F_GasOrder_p1r0	approved	Bishop	Gas.	
+player/VO_Harlan_F_HostFollow_p1r0	player/VO_Harlan_F_HostFollow_p1r0	approved	Bishop	Stick with me!	
+player/VO_Harlan_F_OrderFrag_p0r0	player/VO_Harlan_F_OrderFrag_p0r0	approved	Bishop	Frag out!	
+player/VO_Harlan_F_OrderFrag_p0r1	player/VO_Harlan_F_OrderFrag_p0r1	approved	Bishop	Grenade, there.	
+player/VO_Harlan_F_OrderFrag_p0r2	player/VO_Harlan_F_OrderFrag_p0r2	approved	Bishop	Frag.	
+player/VO_Harlan_F_OrderFrag_p1r0	player/VO_Harlan_F_OrderFrag_p1r0	approved	Bishop	Frag out!	
+player/VO_Harlan_F_OrderFrag_p1r1	player/VO_Harlan_F_OrderFrag_p1r1	approved	Bishop	Grenade, there!	
+player/VO_Harlan_F_OrderFrag_p1r2	player/VO_Harlan_F_OrderFrag_p1r2	approved	Bishop	Frag!	
+player/VO_Harlan_F_OrderSmoke_p0r2	player/VO_Harlan_F_OrderSmoke_p0r2	approved	Bishop	Smoke.	
+player/VO_Harlan_F_OrderSmoke_p1r2	player/VO_Harlan_F_OrderSmoke_p1r2	approved	Bishop	Smoke!	
+player/VO_Harlan_F_Revive_p0r3	player/VO_Harlan_F_Revive_p0r3	approved	Bishop	See to him.	
+player/VO_Harlan_F_WoundedGunfire_r0	player/VO_Harlan_F_WoundedGunfire_r0	wordless	Bishop		
+player/VO_Harlan_F_WoundedGunfire_r1	player/VO_Harlan_F_WoundedGunfire_r1	wordless	Bishop		
+player/VO_Harlan_F_WoundedGunfire_r3	player/VO_Harlan_F_WoundedGunfire_r3	wordless	Bishop		
+player/VO_Harlan_G_Advance_p0r1	player/VO_Harlan_G_Advance_p0r1	approved	Bishop	Advance.	
+player/VO_Harlan_G_Blinded_r0	player/VO_Harlan_G_Blinded_r0	wordless	Bishop		
+player/VO_Harlan_G_Blinded_r1	player/VO_Harlan_G_Blinded_r1	wordless	Bishop		
+player/VO_Harlan_G_Blinded_r2	player/VO_Harlan_G_Blinded_r2	wordless	Bishop		
+player/VO_Harlan_G_Blinded_r3	player/VO_Harlan_G_Blinded_r3	wordless	Bishop		
+player/VO_Harlan_G_Burned_r0	player/VO_Harlan_G_Burned_r0	wordless	Bishop		
+player/VO_Harlan_G_Burned_r1	player/VO_Harlan_G_Burned_r1	wordless	Bishop		
+player/VO_Harlan_G_Burned_r2	player/VO_Harlan_G_Burned_r2	wordless	Bishop		
+player/VO_Harlan_G_Dying_r0	player/VO_Harlan_G_Dying_r0	wordless	Bishop		
+player/VO_Harlan_G_Dying_r2	player/VO_Harlan_G_Dying_r2	wordless	Bishop		
+player/VO_Harlan_G_Dying_r3	player/VO_Harlan_G_Dying_r3	wordless	Bishop		
+player/VO_Harlan_G_Dying_r4	player/VO_Harlan_G_Dying_r4	wordless	Bishop		
+player/VO_Harlan_G_GasChoking_r0	player/VO_Harlan_G_GasChoking_r0	wordless	Bishop		
+player/VO_Harlan_G_GasChoking_r1	player/VO_Harlan_G_GasChoking_r1	wordless	Bishop		
+player/VO_Harlan_G_GasChoking_r2	player/VO_Harlan_G_GasChoking_r2	wordless	Bishop		
+player/VO_Harlan_G_GasOrder_p0r0	player/VO_Harlan_G_GasOrder_p0r0	approved	Bishop	Gas.	
+player/VO_Harlan_G_HostFollow_p0r0	player/VO_Harlan_G_HostFollow_p0r0	approved	Bishop	Stay on me.	
+player/VO_Harlan_G_HostFollow_p0r1	player/VO_Harlan_G_HostFollow_p0r1	approved	Bishop	Stick with me.	
+player/VO_Harlan_G_HostFollow_p0r2	player/VO_Harlan_G_HostFollow_p0r2	approved	Bishop	You're with me.	
+player/VO_Harlan_G_HostFollow_p0r3	player/VO_Harlan_G_HostFollow_p0r3	approved	Bishop	Follow me.	
+player/VO_Harlan_G_Move_p0r3	player/VO_Harlan_G_Move_p0r3	approved	Bishop	Hustle.	
+player/VO_Harlan_G_NightVision_p0r0	player/VO_Harlan_G_NightVision_p0r0	approved	Bishop	Go to NVG.	
+player/VO_Harlan_G_OrderFrag_p0r2	player/VO_Harlan_G_OrderFrag_p0r2	approved	Bishop	Frag.	
+player/VO_Harlan_G_OrderFrag_p1r2	player/VO_Harlan_G_OrderFrag_p1r2	approved	Bishop	Frag.	
+player/VO_Harlan_G_Revive_p0r3	player/VO_Harlan_G_Revive_p0r3	approved	Bishop	See to him.	
+player/VO_Harlan_G_RopeClimbUp_p0r0	player/VO_Harlan_G_RopeClimbUp_p0r0	approved	Bishop	Climb.	
+player/VO_Harlan_G_WoundedGunfire_r0	player/VO_Harlan_G_WoundedGunfire_r0	wordless	Bishop		
+player/VO_Harlan_G_WoundedGunfire_r2	player/VO_Harlan_G_WoundedGunfire_r2	wordless	Bishop		
+player/VO_Harlan_G_WoundedGunfire_r3	player/VO_Harlan_G_WoundedGunfire_r3	wordless	Bishop		
+player/VO_Harlan_GasChoking_r0	player/VO_Harlan_GasChoking_r0	wordless	Bishop		
+player/VO_Harlan_GasChoking_r1	player/VO_Harlan_GasChoking_r1	wordless	Bishop		
+player/VO_Harlan_GasChoking_r2	player/VO_Harlan_GasChoking_r2	wordless	Bishop		
+player/VO_Harlan_GasOrder_p0r0	player/VO_Harlan_GasOrder_p0r0	approved	Bishop	Gas!	
+player/VO_Harlan_GasOrder_p1r0	player/VO_Harlan_GasOrder_p1r0	approved	Bishop	Gas.	
+player/VO_Harlan_Hold_p0r0	player/VO_Harlan_Hold_p0r0	approved	Bishop	Hold.	
+player/VO_Harlan_F_Hold_p0r0	player/VO_Harlan_Hold_p0r0	approved	Bishop	Hold.	
+player/VO_Harlan_Hold_p0r1	player/VO_Harlan_Hold_p0r1	approved	Bishop	Hold position.	
+player/VO_Harlan_F_Hold_p0r1	player/VO_Harlan_Hold_p0r1	approved	Bishop	Hold position.	
+player/VO_Harlan_Hold_p0r2	player/VO_Harlan_Hold_p0r2	approved	Bishop	Stay put.	
+player/VO_Harlan_F_Hold_p0r2	player/VO_Harlan_Hold_p0r2	approved	Bishop	Stay put.	
+player/VO_Harlan_Hold_p1r0	player/VO_Harlan_Hold_p1r0	approved	Bishop	Stay put.	
+player/VO_Harlan_F_Hold_p1r0	player/VO_Harlan_Hold_p1r0	approved	Bishop	Stay put.	
+player/VO_Harlan_Hold_p1r1	player/VO_Harlan_Hold_p1r1	approved	Bishop	Hold position.	
+player/VO_Harlan_F_Hold_p1r1	player/VO_Harlan_Hold_p1r1	approved	Bishop	Hold position.	
+player/VO_Harlan_Hold_p1r2	player/VO_Harlan_Hold_p1r2	approved	Bishop	Hold.	
+player/VO_Harlan_F_Hold_p1r2	player/VO_Harlan_Hold_p1r2	approved	Bishop	Hold.	
+player/VO_Harlan_HostFollow_p0r0	player/VO_Harlan_HostFollow_p0r0	approved	Bishop	Follow me.	
+player/VO_Harlan_F_HostFollow_p0r0	player/VO_Harlan_HostFollow_p0r0	approved	Bishop	Follow me.	
+player/VO_Harlan_HostFollow_p0r1	player/VO_Harlan_HostFollow_p0r1	approved	Bishop	Stay on me.	
+player/VO_Harlan_F_HostFollow_p0r1	player/VO_Harlan_HostFollow_p0r1	approved	Bishop	Stay on me.	
+player/VO_Harlan_HostFollow_p0r2	player/VO_Harlan_HostFollow_p0r2	approved	Bishop	Stick with me.	
+player/VO_Harlan_F_HostFollow_p0r2	player/VO_Harlan_HostFollow_p0r2	approved	Bishop	Stick with me.	
+player/VO_Harlan_HostFollow_p0r3	player/VO_Harlan_HostFollow_p0r3	approved	Bishop	You're with me.	
+player/VO_Harlan_F_HostFollow_p0r3	player/VO_Harlan_HostFollow_p0r3	approved	Bishop	You're with me.	
+player/VO_Harlan_HostFollow_p1r0	player/VO_Harlan_HostFollow_p1r0	approved	Bishop	Follow me!	
+player/VO_Harlan_HostFollow_p1r1	player/VO_Harlan_HostFollow_p1r1	approved	Bishop	Stay on me.	
+player/VO_Harlan_F_HostFollow_p1r1	player/VO_Harlan_HostFollow_p1r1	approved	Bishop	Stay on me.	
+player/VO_Harlan_HostFollow_p1r2	player/VO_Harlan_HostFollow_p1r2	approved	Bishop	Stick with me.	
+player/VO_Harlan_HostFollow_p1r3	player/VO_Harlan_HostFollow_p1r3	approved	Bishop	You're with me.	
+player/VO_Harlan_F_HostFollow_p1r3	player/VO_Harlan_HostFollow_p1r3	approved	Bishop	You're with me.	
+player/VO_Harlan_HostFollowTeam_p0r0	player/VO_Harlan_HostFollowTeam_p0r0	approved	Bishop	Follow us.	
+player/VO_Harlan_F_HostFollowTeam_p0r0	player/VO_Harlan_HostFollowTeam_p0r0	approved	Bishop	Follow us.	
+player/VO_Harlan_HostFollowTeam_p0r1	player/VO_Harlan_HostFollowTeam_p0r1	approved	Bishop	Stay on us.	
+player/VO_Harlan_F_HostFollowTeam_p0r1	player/VO_Harlan_HostFollowTeam_p0r1	approved	Bishop	Stay on us.	
+player/VO_Harlan_HostFollowTeam_p0r2	player/VO_Harlan_HostFollowTeam_p0r2	approved	Bishop	Stick with us.	
+player/VO_Harlan_F_HostFollowTeam_p0r2	player/VO_Harlan_HostFollowTeam_p0r2	approved	Bishop	Stick with us.	
+player/VO_Harlan_HostFollowTeam_p0r3	player/VO_Harlan_HostFollowTeam_p0r3	approved	Bishop	You're with us.	
+player/VO_Harlan_F_HostFollowTeam_p0r3	player/VO_Harlan_HostFollowTeam_p0r3	approved	Bishop	You're with us.	
+player/VO_Harlan_HostFollowTeam_p1r0	player/VO_Harlan_HostFollowTeam_p1r0	approved	Bishop	Follow us.	
+player/VO_Harlan_F_HostFollowTeam_p1r0	player/VO_Harlan_HostFollowTeam_p1r0	approved	Bishop	Follow us.	
+player/VO_Harlan_HostFollowTeam_p1r1	player/VO_Harlan_HostFollowTeam_p1r1	approved	Bishop	Stay on us.	
+player/VO_Harlan_F_HostFollowTeam_p1r1	player/VO_Harlan_HostFollowTeam_p1r1	approved	Bishop	Stay on us.	
+player/VO_Harlan_HostFollowTeam_p1r2	player/VO_Harlan_HostFollowTeam_p1r2	approved	Bishop	Stick with us.	
+player/VO_Harlan_F_HostFollowTeam_p1r2	player/VO_Harlan_HostFollowTeam_p1r2	approved	Bishop	Stick with us.	
+player/VO_Harlan_HostFollowTeam_p1r3	player/VO_Harlan_HostFollowTeam_p1r3	approved	Bishop	You're with us.	
+player/VO_Harlan_F_HostFollowTeam_p1r3	player/VO_Harlan_HostFollowTeam_p1r3	approved	Bishop	You're with us.	
+player/VO_Harlan_HostHold_p0r0	player/VO_Harlan_HostHold_p0r0	approved	Bishop	Hold.	
+player/VO_Harlan_F_HostHold_p0r0	player/VO_Harlan_HostHold_p0r0	approved	Bishop	Hold.	
+player/VO_Harlan_HostHold_p0r1	player/VO_Harlan_HostHold_p0r1	approved	Bishop	Wait here.	
+player/VO_Harlan_F_HostHold_p0r1	player/VO_Harlan_HostHold_p0r1	approved	Bishop	Wait here.	
+player/VO_Harlan_HostHold_p0r2	player/VO_Harlan_HostHold_p0r2	approved	Bishop	Don't move.	
+player/VO_Harlan_F_HostHold_p0r2	player/VO_Harlan_HostHold_p0r2	approved	Bishop	Don't move.	
+player/VO_Harlan_HostHold_p0r3	player/VO_Harlan_HostHold_p0r3	approved	Bishop	Don't budge.	
+player/VO_Harlan_F_HostHold_p0r3	player/VO_Harlan_HostHold_p0r3	approved	Bishop	Don't budge.	
+player/VO_Harlan_HostHold_p0r4	player/VO_Harlan_HostHold_p0r4	approved	Bishop	Stay put.	
+player/VO_Harlan_F_HostHold_p0r4	player/VO_Harlan_HostHold_p0r4	approved	Bishop	Stay put.	
+player/VO_Harlan_HostHold_p1r0	player/VO_Harlan_HostHold_p1r0	approved	Bishop	Hold!	
+player/VO_Harlan_HostHold_p1r1	player/VO_Harlan_HostHold_p1r1	approved	Bishop	Wait here.	
+player/VO_Harlan_HostHold_p1r2	player/VO_Harlan_HostHold_p1r2	approved	Bishop	Don't move.	
+player/VO_Harlan_F_HostHold_p1r2	player/VO_Harlan_HostHold_p1r2	approved	Bishop	Don't move.	
+player/VO_Harlan_HostHold_p1r3	player/VO_Harlan_HostHold_p1r3	approved	Bishop	Don't budge.	
+player/VO_Harlan_F_HostHold_p1r3	player/VO_Harlan_HostHold_p1r3	approved	Bishop	Don't budge.	
+player/VO_Harlan_HostHold_p1r4	player/VO_Harlan_HostHold_p1r4	approved	Bishop	Stay put.	
+player/VO_Harlan_F_HostHold_p1r4	player/VO_Harlan_HostHold_p1r4	approved	Bishop	Stay put.	
+player/VO_Harlan_LadderClimbDown_p0r0	player/VO_Harlan_LadderClimbDown_p0r0	approved	Bishop	Down the ladder.	
+player/VO_Harlan_F_LadderClimbDown_p0r0	player/VO_Harlan_LadderClimbDown_p0r0	approved	Bishop	Down the ladder.	
+player/VO_Harlan_LadderClimbDown_p0r1	player/VO_Harlan_LadderClimbDown_p0r1	approved	Bishop	Climb down the ladder.	
+player/VO_Harlan_F_LadderClimbDown_p0r1	player/VO_Harlan_LadderClimbDown_p0r1	approved	Bishop	Climb down the ladder.	
+player/VO_Harlan_LadderClimbDown_p0r2	player/VO_Harlan_LadderClimbDown_p0r2	approved	Bishop	Ladder.	
+player/VO_Harlan_F_LadderClimbDown_p0r2	player/VO_Harlan_LadderClimbDown_p0r2	approved	Bishop	Ladder.	
+player/VO_Harlan_LadderClimbDown_p1r0	player/VO_Harlan_LadderClimbDown_p1r0	approved	Bishop	Down the ladder.	
+player/VO_Harlan_F_LadderClimbDown_p1r0	player/VO_Harlan_LadderClimbDown_p1r0	approved	Bishop	Down the ladder.	
+player/VO_Harlan_LadderClimbDown_p1r1	player/VO_Harlan_LadderClimbDown_p1r1	approved	Bishop	Climb down the ladder.	
+player/VO_Harlan_F_LadderClimbDown_p1r1	player/VO_Harlan_LadderClimbDown_p1r1	approved	Bishop	Climb down the ladder.	
+player/VO_Harlan_LadderClimbDown_p1r2	player/VO_Harlan_LadderClimbDown_p1r2	approved	Bishop	Ladder.	
+player/VO_Harlan_F_LadderClimbDown_p1r2	player/VO_Harlan_LadderClimbDown_p1r2	approved	Bishop	Ladder.	
+player/VO_Harlan_LadderClimbUp_p0r0	player/VO_Harlan_LadderClimbUp_p0r0	approved	Bishop	Up the ladder.	
+player/VO_Harlan_F_LadderClimbUp_p0r0	player/VO_Harlan_LadderClimbUp_p0r0	approved	Bishop	Up the ladder.	
+player/VO_Harlan_LadderClimbUp_p0r1	player/VO_Harlan_LadderClimbUp_p0r1	approved	Bishop	Climb the ladder.	
+player/VO_Harlan_F_LadderClimbUp_p0r1	player/VO_Harlan_LadderClimbUp_p0r1	approved	Bishop	Climb the ladder.	
+player/VO_Harlan_LadderClimbUp_p0r2	player/VO_Harlan_LadderClimbUp_p0r2	approved	Bishop	Use the ladder.	
+player/VO_Harlan_F_LadderClimbUp_p0r2	player/VO_Harlan_LadderClimbUp_p0r2	approved	Bishop	Use the ladder.	
+player/VO_Harlan_LadderClimbUp_p1r0	player/VO_Harlan_LadderClimbUp_p1r0	approved	Bishop	Up the ladder.	
+player/VO_Harlan_F_LadderClimbUp_p1r0	player/VO_Harlan_LadderClimbUp_p1r0	approved	Bishop	Up the ladder.	
+player/VO_Harlan_LadderClimbUp_p1r1	player/VO_Harlan_LadderClimbUp_p1r1	approved	Bishop	Climb the ladder.	
+player/VO_Harlan_F_LadderClimbUp_p1r1	player/VO_Harlan_LadderClimbUp_p1r1	approved	Bishop	Climb the ladder.	
+player/VO_Harlan_LadderClimbUp_p1r2	player/VO_Harlan_LadderClimbUp_p1r2	approved	Bishop	Use the ladder.	
+player/VO_Harlan_F_LadderClimbUp_p1r2	player/VO_Harlan_LadderClimbUp_p1r2	approved	Bishop	Use the ladder.	
+player/VO_Harlan_MateRevived_p0r0	player/VO_Harlan_MateRevived_p0r0	approved	Bishop	There, that should do it.	
+player/VO_Harlan_F_MateRevived_p0r0	player/VO_Harlan_MateRevived_p0r0	approved	Bishop	There, that should do it.	
+player/VO_Harlan_MateRevived_p0r1	player/VO_Harlan_MateRevived_p0r1	approved	Bishop	That was close.	
+player/VO_Harlan_F_MateRevived_p0r1	player/VO_Harlan_MateRevived_p0r1	approved	Bishop	That was close.	
+player/VO_Harlan_MateRevived_p1r0	player/VO_Harlan_MateRevived_p1r0	approved	Bishop	That was close.	
+player/VO_Harlan_F_MateRevived_p1r0	player/VO_Harlan_MateRevived_p1r0	approved	Bishop	That was close.	
+player/VO_Harlan_MateRevived_p1r1	player/VO_Harlan_MateRevived_p1r1	approved	Bishop	There, that should do it.	
+player/VO_Harlan_F_MateRevived_p1r1	player/VO_Harlan_MateRevived_p1r1	approved	Bishop	There, that should do it.	
+player/VO_Harlan_Move_p0r0	player/VO_Harlan_Move_p0r0	approved	Bishop	Go.	
+player/VO_Harlan_F_Move_p0r0	player/VO_Harlan_Move_p0r0	approved	Bishop	Go.	
+player/VO_Harlan_Move_p0r1	player/VO_Harlan_Move_p0r1	approved	Bishop	Go, go.	
+player/VO_Harlan_F_Move_p0r1	player/VO_Harlan_Move_p0r1	approved	Bishop	Go, go.	
+player/VO_Harlan_Move_p0r2	player/VO_Harlan_Move_p0r2	approved	Bishop	Go, go, go.	
+player/VO_Harlan_F_Move_p0r2	player/VO_Harlan_Move_p0r2	approved	Bishop	Go, go, go.	
+player/VO_Harlan_Move_p0r3	player/VO_Harlan_Move_p0r3	approved	Bishop	Hustle.	
+player/VO_Harlan_F_Move_p0r3	player/VO_Harlan_Move_p0r3	approved	Bishop	Hustle.	
+player/VO_Harlan_Move_p0r4	player/VO_Harlan_Move_p0r4	approved	Bishop	Double time.	
+player/VO_Harlan_F_Move_p0r4	player/VO_Harlan_Move_p0r4	approved	Bishop	Double time.	
+player/VO_Harlan_Move_p1r0	player/VO_Harlan_Move_p1r0	approved	Bishop	Double time.	
+player/VO_Harlan_F_Move_p1r0	player/VO_Harlan_Move_p1r0	approved	Bishop	Double time.	
+player/VO_Harlan_Move_p1r1	player/VO_Harlan_Move_p1r1	approved	Bishop	Hustle.	
+player/VO_Harlan_F_Move_p1r1	player/VO_Harlan_Move_p1r1	approved	Bishop	Hustle.	
+player/VO_Harlan_Move_p1r2	player/VO_Harlan_Move_p1r2	approved	Bishop	Go, go, go!	
+player/VO_Harlan_F_Move_p1r2	player/VO_Harlan_Move_p1r2	approved	Bishop	Go, go, go!	
+player/VO_Harlan_Move_p1r3	player/VO_Harlan_Move_p1r3	approved	Bishop	Go, go!	
+player/VO_Harlan_F_Move_p1r3	player/VO_Harlan_Move_p1r3	approved	Bishop	Go, go!	
+player/VO_Harlan_Move_p1r4	player/VO_Harlan_Move_p1r4	approved	Bishop	Go.	
+player/VO_Harlan_F_Move_p1r4	player/VO_Harlan_Move_p1r4	approved	Bishop	Go.	
+player/VO_Harlan_NightVision_p0r0	player/VO_Harlan_NightVision_p0r0	approved	Bishop	Go to NVG.	
+player/VO_Harlan_F_NightVision_p0r0	player/VO_Harlan_NightVision_p0r0	approved	Bishop	Go to NVG.	
+player/VO_Harlan_NightVision_p0r1	player/VO_Harlan_NightVision_p0r1	approved	Bishop	Turn on night vision.	
+player/VO_Harlan_F_NightVision_p0r1	player/VO_Harlan_NightVision_p0r1	approved	Bishop	Turn on night vision.	
+player/VO_Harlan_NightVision_p0r2	player/VO_Harlan_NightVision_p0r2	approved	Bishop	NVG on.	
+player/VO_Harlan_F_NightVision_p0r2	player/VO_Harlan_NightVision_p0r2	approved	Bishop	NVG on.	
+player/VO_Harlan_NightVision_p0r3	player/VO_Harlan_NightVision_p0r3	approved	Bishop	Go to night vision.	
+player/VO_Harlan_F_NightVision_p0r3	player/VO_Harlan_NightVision_p0r3	approved	Bishop	Go to night vision.	
+player/VO_Harlan_NightVision_p1r0	player/VO_Harlan_NightVision_p1r0	approved	Bishop	Go to NVG.	
+player/VO_Harlan_F_NightVision_p1r0	player/VO_Harlan_NightVision_p1r0	approved	Bishop	Go to NVG.	
+player/VO_Harlan_NightVision_p1r1	player/VO_Harlan_NightVision_p1r1	approved	Bishop	Turn on night vision.	
+player/VO_Harlan_F_NightVision_p1r1	player/VO_Harlan_NightVision_p1r1	approved	Bishop	Turn on night vision.	
+player/VO_Harlan_NightVision_p1r2	player/VO_Harlan_NightVision_p1r2	approved	Bishop	NVG on.	
+player/VO_Harlan_F_NightVision_p1r2	player/VO_Harlan_NightVision_p1r2	approved	Bishop	NVG on.	
+player/VO_Harlan_NightVision_p1r3	player/VO_Harlan_NightVision_p1r3	approved	Bishop	Go to night vision.	
+player/VO_Harlan_F_NightVision_p1r3	player/VO_Harlan_NightVision_p1r3	approved	Bishop	Go to night vision.	
+player/VO_Harlan_OrderFlash_p0r0	player/VO_Harlan_OrderFlash_p0r0	approved	Bishop	Flashbang!	
+player/VO_Harlan_F_OrderFlash_p0r0	player/VO_Harlan_OrderFlash_p0r0	approved	Bishop	Flashbang!	
+player/VO_Harlan_OrderFlash_p0r1	player/VO_Harlan_OrderFlash_p0r1	approved	Bishop	Flash, now!	
+player/VO_Harlan_F_OrderFlash_p0r1	player/VO_Harlan_OrderFlash_p0r1	approved	Bishop	Flash, now!	
+player/VO_Harlan_OrderFlash_p0r2	player/VO_Harlan_OrderFlash_p0r2	approved	Bishop	Flash.	
+player/VO_Harlan_F_OrderFlash_p0r2	player/VO_Harlan_OrderFlash_p0r2	approved	Bishop	Flash.	
+player/VO_Harlan_OrderFlash_p1r0	player/VO_Harlan_OrderFlash_p1r0	approved	Bishop	Flashbang!	
+player/VO_Harlan_F_OrderFlash_p1r0	player/VO_Harlan_OrderFlash_p1r0	approved	Bishop	Flashbang!	
+player/VO_Harlan_OrderFlash_p1r1	player/VO_Harlan_OrderFlash_p1r1	approved	Bishop	Flash, now.	
+player/VO_Harlan_F_OrderFlash_p1r1	player/VO_Harlan_OrderFlash_p1r1	approved	Bishop	Flash, now.	
+player/VO_Harlan_OrderFlash_p1r2	player/VO_Harlan_OrderFlash_p1r2	approved	Bishop	Flash!	
+player/VO_Harlan_F_OrderFlash_p1r2	player/VO_Harlan_OrderFlash_p1r2	approved	Bishop	Flash!	
+player/VO_Harlan_OrderFrag_p0r0	player/VO_Harlan_OrderFrag_p0r0	approved	Bishop	Grenade. There.	
+player/VO_Harlan_OrderFrag_p0r1	player/VO_Harlan_OrderFrag_p0r1	approved	Bishop	Frag out.	
+player/VO_Harlan_OrderFrag_p1r0	player/VO_Harlan_OrderFrag_p1r0	approved	Bishop	Grenade, there.	
+player/VO_Harlan_OrderFrag_p1r1	player/VO_Harlan_OrderFrag_p1r1	approved	Bishop	Frag out!	
+player/VO_Harlan_OrderSmoke_p0r0	player/VO_Harlan_OrderSmoke_p0r0	approved	Bishop	Deploy smoke.	
+player/VO_Harlan_F_OrderSmoke_p0r0	player/VO_Harlan_OrderSmoke_p0r0	approved	Bishop	Deploy smoke.	
+player/VO_Harlan_OrderSmoke_p0r1	player/VO_Harlan_OrderSmoke_p0r1	approved	Bishop	Smoke, there.	
+player/VO_Harlan_F_OrderSmoke_p0r1	player/VO_Harlan_OrderSmoke_p0r1	approved	Bishop	Smoke, there.	
+player/VO_Harlan_OrderSmoke_p1r0	player/VO_Harlan_OrderSmoke_p1r0	approved	Bishop	Deploy smoke!	
+player/VO_Harlan_F_OrderSmoke_p1r0	player/VO_Harlan_OrderSmoke_p1r0	approved	Bishop	Deploy smoke!	
+player/VO_Harlan_OrderSmoke_p1r1	player/VO_Harlan_OrderSmoke_p1r1	approved	Bishop	Smoke, there.	
+player/VO_Harlan_F_OrderSmoke_p1r1	player/VO_Harlan_OrderSmoke_p1r1	approved	Bishop	Smoke, there.	
+player/VO_Harlan_Regroup_p0r0	player/VO_Harlan_Regroup_p0r0	approved	Bishop	Regroup.	
+player/VO_Harlan_F_Regroup_p0r0	player/VO_Harlan_Regroup_p0r0	approved	Bishop	Regroup.	
+player/VO_Harlan_Regroup_p0r1	player/VO_Harlan_Regroup_p0r1	approved	Bishop	Get over here.	
+player/VO_Harlan_F_Regroup_p0r1	player/VO_Harlan_Regroup_p0r1	approved	Bishop	Get over here.	
+player/VO_Harlan_Regroup_p0r2	player/VO_Harlan_Regroup_p0r2	approved	Bishop	On me.	
+player/VO_Harlan_F_Regroup_p0r2	player/VO_Harlan_Regroup_p0r2	approved	Bishop	On me.	
+player/VO_Harlan_Regroup_p0r3	player/VO_Harlan_Regroup_p0r3	approved	Bishop	Fall in.	
+player/VO_Harlan_F_Regroup_p0r3	player/VO_Harlan_Regroup_p0r3	approved	Bishop	Fall in.	
+player/VO_Harlan_Regroup_p0r4	player/VO_Harlan_Regroup_p0r4	approved	Bishop	To me.	
+player/VO_Harlan_F_Regroup_p0r4	player/VO_Harlan_Regroup_p0r4	approved	Bishop	To me.	
+player/VO_Harlan_Regroup_p0r5	player/VO_Harlan_Regroup_p0r5	approved	Bishop	Back on me.	
+player/VO_Harlan_F_Regroup_p0r5	player/VO_Harlan_Regroup_p0r5	approved	Bishop	Back on me.	
+player/VO_Harlan_Regroup_p0r6	player/VO_Harlan_Regroup_p0r6	approved	Bishop	Over here.	
+player/VO_Harlan_F_Regroup_p0r6	player/VO_Harlan_Regroup_p0r6	approved	Bishop	Over here.	
+player/VO_Harlan_Regroup_p1r0	player/VO_Harlan_Regroup_p1r0	approved	Bishop	Over here.	
+player/VO_Harlan_F_Regroup_p1r0	player/VO_Harlan_Regroup_p1r0	approved	Bishop	Over here.	
+player/VO_Harlan_Regroup_p1r1	player/VO_Harlan_Regroup_p1r1	approved	Bishop	Back on me!	
+player/VO_Harlan_F_Regroup_p1r1	player/VO_Harlan_Regroup_p1r1	approved	Bishop	Back on me!	
+player/VO_Harlan_Regroup_p1r2	player/VO_Harlan_Regroup_p1r2	approved	Bishop	To me.	
+player/VO_Harlan_F_Regroup_p1r2	player/VO_Harlan_Regroup_p1r2	approved	Bishop	To me.	
+player/VO_Harlan_Regroup_p1r3	player/VO_Harlan_Regroup_p1r3	approved	Bishop	Fall in.	
+player/VO_Harlan_F_Regroup_p1r3	player/VO_Harlan_Regroup_p1r3	approved	Bishop	Fall in.	
+player/VO_Harlan_Regroup_p1r4	player/VO_Harlan_Regroup_p1r4	approved	Bishop	On me.	
+player/VO_Harlan_F_Regroup_p1r4	player/VO_Harlan_Regroup_p1r4	approved	Bishop	On me.	
+player/VO_Harlan_Regroup_p1r5	player/VO_Harlan_Regroup_p1r5	approved	Bishop	Get over here!	
+player/VO_Harlan_F_Regroup_p1r5	player/VO_Harlan_Regroup_p1r5	approved	Bishop	Get over here!	
+player/VO_Harlan_Regroup_p1r6	player/VO_Harlan_Regroup_p1r6	approved	Bishop	Regroup.	
+player/VO_Harlan_F_Regroup_p1r6	player/VO_Harlan_Regroup_p1r6	approved	Bishop	Regroup.	
+player/VO_Harlan_ReqSuppressFire_p0r0	player/VO_Harlan_ReqSuppressFire_p0r0	approved	Bishop	Cover that area.	
+player/VO_Harlan_F_ReqSuppressFire_p0r0	player/VO_Harlan_ReqSuppressFire_p0r0	approved	Bishop	Cover that area.	
+player/VO_Harlan_ReqSuppressFire_p0r1	player/VO_Harlan_ReqSuppressFire_p0r1	approved	Bishop	Suppress that area.	
+player/VO_Harlan_F_ReqSuppressFire_p0r1	player/VO_Harlan_ReqSuppressFire_p0r1	approved	Bishop	Suppress that area.	
+player/VO_Harlan_ReqSuppressFire_p1r0	player/VO_Harlan_ReqSuppressFire_p1r0	approved	Bishop	Cover that area.	
+player/VO_Harlan_F_ReqSuppressFire_p1r0	player/VO_Harlan_ReqSuppressFire_p1r0	approved	Bishop	Cover that area.	
+player/VO_Harlan_ReqSuppressFire_p1r1	player/VO_Harlan_ReqSuppressFire_p1r1	approved	Bishop	Suppress that area.	
+player/VO_Harlan_F_ReqSuppressFire_p1r1	player/VO_Harlan_ReqSuppressFire_p1r1	approved	Bishop	Suppress that area.	
+player/VO_Harlan_Revive_p0r0	player/VO_Harlan_Revive_p0r0	approved	Bishop	Help him up!	
+player/VO_Harlan_F_Revive_p0r0	player/VO_Harlan_Revive_p0r0	approved	Bishop	Help him up!	
+player/VO_Harlan_Revive_p0r1	player/VO_Harlan_Revive_p0r1	approved	Bishop	Take care of him.	
+player/VO_Harlan_F_Revive_p0r1	player/VO_Harlan_Revive_p0r1	approved	Bishop	Take care of him.	
+player/VO_Harlan_Revive_p0r2	player/VO_Harlan_Revive_p0r2	approved	Bishop	Patch him up.	
+player/VO_Harlan_F_Revive_p0r2	player/VO_Harlan_Revive_p0r2	approved	Bishop	Patch him up.	
+player/VO_Harlan_Revive_p0r3	player/VO_Harlan_Revive_p0r3	approved	Bishop	See to him.	
+player/VO_Harlan_Revive_p1r0	player/VO_Harlan_Revive_p1r0	approved	Bishop	Help him up.	
+player/VO_Harlan_F_Revive_p1r0	player/VO_Harlan_Revive_p1r0	approved	Bishop	Help him up.	
+player/VO_Harlan_Revive_p1r1	player/VO_Harlan_Revive_p1r1	approved	Bishop	Take care of him.	
+player/VO_Harlan_F_Revive_p1r1	player/VO_Harlan_Revive_p1r1	approved	Bishop	Take care of him.	
+player/VO_Harlan_Revive_p1r2	player/VO_Harlan_Revive_p1r2	approved	Bishop	Patch him up.	
+player/VO_Harlan_F_Revive_p1r2	player/VO_Harlan_Revive_p1r2	approved	Bishop	Patch him up.	
+player/VO_Harlan_Revive_p1r3	player/VO_Harlan_Revive_p1r3	approved	Bishop	See to him.	
+player/VO_Harlan_F_Revive_p1r3	player/VO_Harlan_Revive_p1r3	approved	Bishop	See to him.	
+player/VO_Harlan_ROE_Assault_p0r0	player/VO_Harlan_ROE_Assault_p0r0	approved	Bishop	Weapons free!	
+player/VO_Harlan_F_ROE_Assault_p0r0	player/VO_Harlan_ROE_Assault_p0r0	approved	Bishop	Weapons free!	
+player/VO_Harlan_ROE_Assault_p0r1	player/VO_Harlan_ROE_Assault_p0r1	approved	Bishop	You are weapons free.	
+player/VO_Harlan_F_ROE_Assault_p0r1	player/VO_Harlan_ROE_Assault_p0r1	approved	Bishop	You are weapons free.	
+player/VO_Harlan_ROE_Assault_p0r2	player/VO_Harlan_ROE_Assault_p0r2	approved	Bishop	Fire at will.	
+player/VO_Harlan_F_ROE_Assault_p0r2	player/VO_Harlan_ROE_Assault_p0r2	approved	Bishop	Fire at will.	
+player/VO_Harlan_ROE_Assault_p1r0	player/VO_Harlan_ROE_Assault_p1r0	approved	Bishop	Weapons free.	
+player/VO_Harlan_F_ROE_Assault_p1r0	player/VO_Harlan_ROE_Assault_p1r0	approved	Bishop	Weapons free.	
+player/VO_Harlan_ROE_Assault_p1r1	player/VO_Harlan_ROE_Assault_p1r1	approved	Bishop	You are weapons free.	
+player/VO_Harlan_F_ROE_Assault_p1r1	player/VO_Harlan_ROE_Assault_p1r1	approved	Bishop	You are weapons free.	
+player/VO_Harlan_ROE_Assault_p1r2	player/VO_Harlan_ROE_Assault_p1r2	approved	Bishop	Fire at will.	
+player/VO_Harlan_F_ROE_Assault_p1r2	player/VO_Harlan_ROE_Assault_p1r2	approved	Bishop	Fire at will.	
+player/VO_Harlan_ROE_Infiltration_p0r0	player/VO_Harlan_ROE_Infiltration_p0r0	approved	Bishop	Check your fire.	
+player/VO_Harlan_F_ROE_Infiltration_p0r0	player/VO_Harlan_ROE_Infiltration_p0r0	approved	Bishop	Check your fire.	
+player/VO_Harlan_ROE_Infiltration_p0r1	player/VO_Harlan_ROE_Infiltration_p0r1	approved	Bishop	Return fire only.	
+player/VO_Harlan_F_ROE_Infiltration_p0r1	player/VO_Harlan_ROE_Infiltration_p0r1	approved	Bishop	Return fire only.	
+player/VO_Harlan_ROE_Infiltration_p1r0	player/VO_Harlan_ROE_Infiltration_p1r0	approved	Bishop	Check your fire.	
+player/VO_Harlan_F_ROE_Infiltration_p1r0	player/VO_Harlan_ROE_Infiltration_p1r0	approved	Bishop	Check your fire.	
+player/VO_Harlan_ROE_Infiltration_p1r1	player/VO_Harlan_ROE_Infiltration_p1r1	approved	Bishop	Return fire only.	
+player/VO_Harlan_F_ROE_Infiltration_p1r1	player/VO_Harlan_ROE_Infiltration_p1r1	approved	Bishop	Return fire only.	
+player/VO_Harlan_RopeClimbDown_p0r0	player/VO_Harlan_RopeClimbDown_p0r0	approved	Bishop	Go down.	
+player/VO_Harlan_F_RopeClimbDown_p0r0	player/VO_Harlan_RopeClimbDown_p0r0	approved	Bishop	Go down.	
+player/VO_Harlan_RopeClimbDown_p0r1	player/VO_Harlan_RopeClimbDown_p0r1	approved	Bishop	Move down.	
+player/VO_Harlan_F_RopeClimbDown_p0r1	player/VO_Harlan_RopeClimbDown_p0r1	approved	Bishop	Move down.	
+player/VO_Harlan_RopeClimbDown_p0r2	player/VO_Harlan_RopeClimbDown_p0r2	approved	Bishop	Down.	
+player/VO_Harlan_F_RopeClimbDown_p0r2	player/VO_Harlan_RopeClimbDown_p0r2	approved	Bishop	Down.	
+player/VO_Harlan_RopeClimbDown_p0r3	player/VO_Harlan_RopeClimbDown_p0r3	approved	Bishop	Climb down.	
+player/VO_Harlan_F_RopeClimbDown_p0r3	player/VO_Harlan_RopeClimbDown_p0r3	approved	Bishop	Climb down.	
+player/VO_Harlan_RopeClimbDown_p1r0	player/VO_Harlan_RopeClimbDown_p1r0	approved	Bishop	Go down.	
+player/VO_Harlan_F_RopeClimbDown_p1r0	player/VO_Harlan_RopeClimbDown_p1r0	approved	Bishop	Go down.	
+player/VO_Harlan_RopeClimbDown_p1r1	player/VO_Harlan_RopeClimbDown_p1r1	approved	Bishop	Move down!	
+player/VO_Harlan_F_RopeClimbDown_p1r1	player/VO_Harlan_RopeClimbDown_p1r1	approved	Bishop	Move down!	
+player/VO_Harlan_RopeClimbDown_p1r2	player/VO_Harlan_RopeClimbDown_p1r2	approved	Bishop	Down.	
+player/VO_Harlan_F_RopeClimbDown_p1r2	player/VO_Harlan_RopeClimbDown_p1r2	approved	Bishop	Down.	
+player/VO_Harlan_RopeClimbDown_p1r3	player/VO_Harlan_RopeClimbDown_p1r3	approved	Bishop	Climb down.	
+player/VO_Harlan_F_RopeClimbDown_p1r3	player/VO_Harlan_RopeClimbDown_p1r3	approved	Bishop	Climb down.	
+player/VO_Harlan_RopeClimbUp_p0r0	player/VO_Harlan_RopeClimbUp_p0r0	approved	Bishop	Climb.	
+player/VO_Harlan_F_RopeClimbUp_p0r0	player/VO_Harlan_RopeClimbUp_p0r0	approved	Bishop	Climb.	
+player/VO_Harlan_RopeClimbUp_p0r1	player/VO_Harlan_RopeClimbUp_p0r1	approved	Bishop	Go up.	
+player/VO_Harlan_F_RopeClimbUp_p0r1	player/VO_Harlan_RopeClimbUp_p0r1	approved	Bishop	Go up.	
+player/VO_Harlan_RopeClimbUp_p0r2	player/VO_Harlan_RopeClimbUp_p0r2	approved	Bishop	Climb up.	
+player/VO_Harlan_F_RopeClimbUp_p0r2	player/VO_Harlan_RopeClimbUp_p0r2	approved	Bishop	Climb up.	
+player/VO_Harlan_RopeClimbUp_p1r0	player/VO_Harlan_RopeClimbUp_p1r0	approved	Bishop	Climb.	
+player/VO_Harlan_F_RopeClimbUp_p1r0	player/VO_Harlan_RopeClimbUp_p1r0	approved	Bishop	Climb.	
+player/VO_Harlan_RopeClimbUp_p1r1	player/VO_Harlan_RopeClimbUp_p1r1	approved	Bishop	Go up.	
+player/VO_Harlan_F_RopeClimbUp_p1r1	player/VO_Harlan_RopeClimbUp_p1r1	approved	Bishop	Go up.	
+player/VO_Harlan_RopeClimbUp_p1r2	player/VO_Harlan_RopeClimbUp_p1r2	approved	Bishop	Climb up.	
+player/VO_Harlan_F_RopeClimbUp_p1r2	player/VO_Harlan_RopeClimbUp_p1r2	approved	Bishop	Climb up.	
+player/VO_Harlan_RopeUse_p0r0	player/VO_Harlan_RopeUse_p0r0	approved	Bishop	Break out the rope.	
+player/VO_Harlan_F_RopeUse_p0r0	player/VO_Harlan_RopeUse_p0r0	approved	Bishop	Break out the rope.	
+player/VO_Harlan_RopeUse_p0r1	player/VO_Harlan_RopeUse_p0r1	approved	Bishop	Knot up.	
+player/VO_Harlan_F_RopeUse_p0r1	player/VO_Harlan_RopeUse_p0r1	approved	Bishop	Knot up.	
+player/VO_Harlan_RopeUse_p0r2	player/VO_Harlan_RopeUse_p0r2	approved	Bishop	Use the rope.	
+player/VO_Harlan_F_RopeUse_p0r2	player/VO_Harlan_RopeUse_p0r2	approved	Bishop	Use the rope.	
+player/VO_Harlan_RopeUse_p0r3	player/VO_Harlan_RopeUse_p0r3	approved	Bishop	Rope.	
+player/VO_Harlan_F_RopeUse_p0r3	player/VO_Harlan_RopeUse_p0r3	approved	Bishop	Rope.	
+player/VO_Harlan_RopeUse_p1r0	player/VO_Harlan_RopeUse_p1r0	approved	Bishop	Break out the rope.	
+player/VO_Harlan_F_RopeUse_p1r0	player/VO_Harlan_RopeUse_p1r0	approved	Bishop	Break out the rope.	
+player/VO_Harlan_RopeUse_p1r1	player/VO_Harlan_RopeUse_p1r1	approved	Bishop	Knot up!	
+player/VO_Harlan_F_RopeUse_p1r1	player/VO_Harlan_RopeUse_p1r1	approved	Bishop	Knot up!	
+player/VO_Harlan_RopeUse_p1r2	player/VO_Harlan_RopeUse_p1r2	approved	Bishop	Use the rope!	
+player/VO_Harlan_F_RopeUse_p1r2	player/VO_Harlan_RopeUse_p1r2	approved	Bishop	Use the rope!	
+player/VO_Harlan_RopeUse_p1r3	player/VO_Harlan_RopeUse_p1r3	approved	Bishop	Rope!	
+player/VO_Harlan_F_RopeUse_p1r3	player/VO_Harlan_RopeUse_p1r3	approved	Bishop	Rope!	
+player/VO_Harlan_SuppressorOff_p0r0	player/VO_Harlan_SuppressorOff_p0r0	approved	Bishop	Go loud!	
+player/VO_Harlan_F_SuppressorOff_p0r0	player/VO_Harlan_SuppressorOff_p0r0	approved	Bishop	Go loud!	
+player/VO_Harlan_SuppressorOff_p0r1	player/VO_Harlan_SuppressorOff_p0r1	approved	Bishop	Sound suppressors off.	
+player/VO_Harlan_F_SuppressorOff_p0r1	player/VO_Harlan_SuppressorOff_p0r1	approved	Bishop	Sound suppressors off.	
+player/VO_Harlan_SuppressorOff_p1r0	player/VO_Harlan_SuppressorOff_p1r0	approved	Bishop	Go loud.	
+player/VO_Harlan_F_SuppressorOff_p1r0	player/VO_Harlan_SuppressorOff_p1r0	approved	Bishop	Go loud.	
+player/VO_Harlan_SuppressorOff_p1r1	player/VO_Harlan_SuppressorOff_p1r1	approved	Bishop	Sound suppressors off.	
+player/VO_Harlan_F_SuppressorOff_p1r1	player/VO_Harlan_SuppressorOff_p1r1	approved	Bishop	Sound suppressors off.	
+player/VO_Harlan_SuppressorOn_p0r0	player/VO_Harlan_SuppressorOn_p0r0	approved	Bishop	Go silent.	
+player/VO_Harlan_F_SuppressorOn_p0r0	player/VO_Harlan_SuppressorOn_p0r0	approved	Bishop	Go silent.	
+player/VO_Harlan_SuppressorOn_p0r1	player/VO_Harlan_SuppressorOn_p0r1	approved	Bishop	Sound suppressors on.	
+player/VO_Harlan_F_SuppressorOn_p0r1	player/VO_Harlan_SuppressorOn_p0r1	approved	Bishop	Sound suppressors on.	
+player/VO_Harlan_SuppressorOn_p1r0	player/VO_Harlan_SuppressorOn_p1r0	approved	Bishop	Go silent.	
+player/VO_Harlan_F_SuppressorOn_p1r0	player/VO_Harlan_SuppressorOn_p1r0	approved	Bishop	Go silent.	
+player/VO_Harlan_SuppressorOn_p1r1	player/VO_Harlan_SuppressorOn_p1r1	approved	Bishop	Sound suppressors on.	
+player/VO_Harlan_F_SuppressorOn_p1r1	player/VO_Harlan_SuppressorOn_p1r1	approved	Bishop	Sound suppressors on.	
+player/VO_Harlan_TaggingOne_p0r0	player/VO_Harlan_TaggingOne_p0r0	approved	Bishop	Take him out first.	
+player/VO_Harlan_F_TaggingOne_p0r0	player/VO_Harlan_TaggingOne_p0r0	approved	Bishop	Take him out first.	
+player/VO_Harlan_TaggingOne_p0r1	player/VO_Harlan_TaggingOne_p0r1	approved	Bishop	Target him. Priority one.	
+player/VO_Harlan_F_TaggingOne_p0r1	player/VO_Harlan_TaggingOne_p0r1	approved	Bishop	Target him. Priority one.	
+player/VO_Harlan_TaggingOne_p0r2	player/VO_Harlan_TaggingOne_p0r2	approved	Bishop	He's priority one.	
+player/VO_Harlan_F_TaggingOne_p0r2	player/VO_Harlan_TaggingOne_p0r2	approved	Bishop	He's priority one.	
+player/VO_Harlan_TaggingOne_p1r0	player/VO_Harlan_TaggingOne_p1r0	approved	Bishop	Take him out first.	
+player/VO_Harlan_F_TaggingOne_p1r0	player/VO_Harlan_TaggingOne_p1r0	approved	Bishop	Take him out first.	
+player/VO_Harlan_TaggingOne_p1r1	player/VO_Harlan_TaggingOne_p1r1	approved	Bishop	Target him. Priority one.	
+player/VO_Harlan_F_TaggingOne_p1r1	player/VO_Harlan_TaggingOne_p1r1	approved	Bishop	Target him. Priority one.	
+player/VO_Harlan_TaggingOne_p1r2	player/VO_Harlan_TaggingOne_p1r2	approved	Bishop	He's priority one.	
+player/VO_Harlan_F_TaggingOne_p1r2	player/VO_Harlan_TaggingOne_p1r2	approved	Bishop	He's priority one.	
+player/VO_Harlan_TaggingTwo_p0r0	player/VO_Harlan_TaggingTwo_p0r0	approved	Bishop	Take him out second.	
+player/VO_Harlan_F_TaggingTwo_p0r0	player/VO_Harlan_TaggingTwo_p0r0	approved	Bishop	Take him out second.	
+player/VO_Harlan_TaggingTwo_p0r1	player/VO_Harlan_TaggingTwo_p0r1	approved	Bishop	Target him. Priority two.	
+player/VO_Harlan_F_TaggingTwo_p0r1	player/VO_Harlan_TaggingTwo_p0r1	approved	Bishop	Target him. Priority two.	
+player/VO_Harlan_TaggingTwo_p0r2	player/VO_Harlan_TaggingTwo_p0r2	approved	Bishop	He's priority two.	
+player/VO_Harlan_F_TaggingTwo_p0r2	player/VO_Harlan_TaggingTwo_p0r2	approved	Bishop	He's priority two.	
+player/VO_Harlan_TaggingTwo_p1r0	player/VO_Harlan_TaggingTwo_p1r0	approved	Bishop	Take him out second.	
+player/VO_Harlan_F_TaggingTwo_p1r0	player/VO_Harlan_TaggingTwo_p1r0	approved	Bishop	Take him out second.	
+player/VO_Harlan_TaggingTwo_p1r1	player/VO_Harlan_TaggingTwo_p1r1	approved	Bishop	Target him, priority 2.	
+player/VO_Harlan_F_TaggingTwo_p1r1	player/VO_Harlan_TaggingTwo_p1r1	approved	Bishop	Target him, priority 2.	
+player/VO_Harlan_TaggingTwo_p1r2	player/VO_Harlan_TaggingTwo_p1r2	approved	Bishop	He's priority two.	
+player/VO_Harlan_F_TaggingTwo_p1r2	player/VO_Harlan_TaggingTwo_p1r2	approved	Bishop	He's priority two.	
+player/VO_Harlan_TakeCover_p0r0	player/VO_Harlan_TakeCover_p0r0	approved	Bishop	Cover.	
+player/VO_Harlan_F_TakeCover_p0r0	player/VO_Harlan_TakeCover_p0r0	approved	Bishop	Cover.	
+player/VO_Harlan_TakeCover_p0r1	player/VO_Harlan_TakeCover_p0r1	approved	Bishop	Heads down.	
+player/VO_Harlan_F_TakeCover_p0r1	player/VO_Harlan_TakeCover_p0r1	approved	Bishop	Heads down.	
+player/VO_Harlan_TakeCover_p0r2	player/VO_Harlan_TakeCover_p0r2	approved	Bishop	Take cover.	
+player/VO_Harlan_F_TakeCover_p0r2	player/VO_Harlan_TakeCover_p0r2	approved	Bishop	Take cover.	
+player/VO_Harlan_TakeCover_p1r0	player/VO_Harlan_TakeCover_p1r0	approved	Bishop	Cover!	
+player/VO_Harlan_F_TakeCover_p1r0	player/VO_Harlan_TakeCover_p1r0	approved	Bishop	Cover!	
+player/VO_Harlan_TakeCover_p1r1	player/VO_Harlan_TakeCover_p1r1	approved	Bishop	Heads down!	
+player/VO_Harlan_F_TakeCover_p1r1	player/VO_Harlan_TakeCover_p1r1	approved	Bishop	Heads down!	
+player/VO_Harlan_TakeCover_p1r2	player/VO_Harlan_TakeCover_p1r2	approved	Bishop	Take cover!	
+player/VO_Harlan_F_TakeCover_p1r2	player/VO_Harlan_TakeCover_p1r2	approved	Bishop	Take cover!	
+player/VO_Harlan_ThermalOn_p0r0	player/VO_Harlan_ThermalOn_p0r0	approved	Bishop	Hit thermals.	
+player/VO_Harlan_F_ThermalOn_p0r0	player/VO_Harlan_ThermalOn_p0r0	approved	Bishop	Hit thermals.	
+player/VO_Harlan_ThermalOn_p0r1	player/VO_Harlan_ThermalOn_p0r1	approved	Bishop	Go thermal.	
+player/VO_Harlan_F_ThermalOn_p0r1	player/VO_Harlan_ThermalOn_p0r1	approved	Bishop	Go thermal.	
+player/VO_Harlan_ThermalOn_p0r2	player/VO_Harlan_ThermalOn_p0r2	approved	Bishop	Thermals on.	
+player/VO_Harlan_F_ThermalOn_p0r2	player/VO_Harlan_ThermalOn_p0r2	approved	Bishop	Thermals on.	
+player/VO_Harlan_ThermalOn_p0r3	player/VO_Harlan_ThermalOn_p0r3	approved	Bishop	Go to thermal!	
+player/VO_Harlan_F_ThermalOn_p0r3	player/VO_Harlan_ThermalOn_p0r3	approved	Bishop	Go to thermal!	
+player/VO_Harlan_ThermalOn_p1r0	player/VO_Harlan_ThermalOn_p1r0	approved	Bishop	Hit thermals.	
+player/VO_Harlan_F_ThermalOn_p1r0	player/VO_Harlan_ThermalOn_p1r0	approved	Bishop	Hit thermals.	
+player/VO_Harlan_ThermalOn_p1r1	player/VO_Harlan_ThermalOn_p1r1	approved	Bishop	Go thermal.	
+player/VO_Harlan_F_ThermalOn_p1r1	player/VO_Harlan_ThermalOn_p1r1	approved	Bishop	Go thermal.	
+player/VO_Harlan_ThermalOn_p1r2	player/VO_Harlan_ThermalOn_p1r2	approved	Bishop	Thermals on.	
+player/VO_Harlan_F_ThermalOn_p1r2	player/VO_Harlan_ThermalOn_p1r2	approved	Bishop	Thermals on.	
+player/VO_Harlan_ThermalOn_p1r3	player/VO_Harlan_ThermalOn_p1r3	approved	Bishop	Go to thermal.	
+player/VO_Harlan_F_ThermalOn_p1r3	player/VO_Harlan_ThermalOn_p1r3	approved	Bishop	Go to thermal.	
+player/VO_Harlan_WindowSmashClear_p0r0	player/VO_Harlan_WindowSmashClear_p0r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_F_WindowSmashClear_p0r0	player/VO_Harlan_WindowSmashClear_p0r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_WindowSmashClear_p1r0	player/VO_Harlan_WindowSmashClear_p1r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_F_WindowSmashClear_p1r0	player/VO_Harlan_WindowSmashClear_p1r0	approved	Bishop	Breach and clear.	
+player/VO_Harlan_WindowStack_p0r0	player/VO_Harlan_WindowStack_p0r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_F_WindowStack_p0r0	player/VO_Harlan_WindowStack_p0r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_WindowStack_p0r1	player/VO_Harlan_WindowStack_p0r1	approved	Bishop	Stack up!	
+player/VO_Harlan_F_WindowStack_p0r1	player/VO_Harlan_WindowStack_p0r1	approved	Bishop	Stack up!	
+player/VO_Harlan_WindowStack_p1r0	player/VO_Harlan_WindowStack_p1r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_F_WindowStack_p1r0	player/VO_Harlan_WindowStack_p1r0	approved	Bishop	Prepare for entry.	
+player/VO_Harlan_WindowStack_p1r1	player/VO_Harlan_WindowStack_p1r1	approved	Bishop	Stack up.	
+player/VO_Harlan_F_WindowStack_p1r1	player/VO_Harlan_WindowStack_p1r1	approved	Bishop	Stack up.	
+player/VO_Harlan_WoundedGunfire_r0	player/VO_Harlan_WoundedGunfire_r0	wordless	Bishop		
+player/VO_Harlan_WoundedGunfire_r1	player/VO_Harlan_WoundedGunfire_r1	wordless	Bishop		
+player/VO_Harlan_WoundedGunfire_r2	player/VO_Harlan_WoundedGunfire_r2	wordless	Bishop		
+player/VO_Harlan_F_WoundedGunfire_r2	player/VO_Harlan_WoundedGunfire_r2	wordless	Bishop		
+player/VO_Harlan_WoundedGunfire_r3	player/VO_Harlan_WoundedGunfire_r3	wordless	Bishop		
 other/VO_Disp_RequestFromEliteLead_CH1_23	other/VO_Disp_RequestFromEliteLead_CH1_23	approved	Dispatcher	Incoming.	
 other/VO_Disp_RequestFromEliteLead_CH2_23	other/VO_Disp_RequestFromEliteLead_CH2_23	approved	Dispatcher	Hold on to your position. I'll send them in.	
 other/VO_Disp_RequestFromEliteLead_CH3_23	other/VO_Disp_RequestFromEliteLead_CH3_23	approved	Dispatcher	Archway.	
