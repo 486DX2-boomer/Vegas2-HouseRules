@@ -26,6 +26,10 @@ inline Weapon g_weapon;  // under g_lock
 inline int g_timerOffset = -1, g_fovOffset = -1, g_worldFovOffset = -1, g_typeOffset = -1;
 // Settings thread.
 inline int g_pawnOffset = -1, g_weaponOffset = -1;
+// The controller and its take-cover flag, for InCover.
+inline uint8_t* volatile g_controller;
+inline volatile int g_coverOffset = -1;
+inline volatile uint32_t g_coverMask;
 
 // The scope in use, read at each draw.
 struct Scope
@@ -57,6 +61,16 @@ inline bool Read(Scope& s)
     float aimed = (1 - s.fov) / (1 - AimedFov);
     s.aimed = aimed < 0 ? 0.0f : aimed > 1 ? 1.0f : aimed;
     return type >= RifleScope && type <= SniperScopeC;
+}
+
+// Whether the player is in cover, where aiming is over the shoulder: the gun isn't at the eye, and a
+// magnified scope is an overlay on the screen.
+inline bool InCover()
+{
+    uint8_t* controller = g_controller;
+    int offset = g_coverOffset;
+    uint32_t bits;
+    return controller && offset >= 0 && SafeRead(controller + offset, bits) && (bits & g_coverMask);
 }
 
 // Whether a view-projection matrix is the first-person gun's, by its squeezed depths.
@@ -99,7 +113,16 @@ inline void Find()
     find(g_fovOffset, Inventory::WeaponClass, Aiming::FovModifierProperty, "FloatProperty");
     find(g_worldFovOffset, Inventory::WeaponClass, Aiming::WorldFovModifierProperty, "FloatProperty");
     find(g_typeOffset, Inventory::WeaponClass, Aiming::ScopeTypeProperty, "ByteProperty");
+    int coverOffset;
+    uint32_t coverMask;
+    if (g_coverOffset < 0 && Engine::FindBoolProperty(Actors::R6PlayerController::Class,
+                                                      Actors::R6PlayerController::TakeCoverButtonProperty, coverOffset, coverMask))
+    {
+        g_coverMask = coverMask;
+        g_coverOffset = coverOffset;
+    }
     uint8_t* controller = MouseSensitivity::LocalController();
+    g_controller = controller;
     uint8_t *pawn = nullptr, *weapon = nullptr;
     if (!controller || g_pawnOffset < 0 || g_weaponOffset < 0 || !SafeRead(controller + g_pawnOffset, pawn) ||
         !Engine::IsAlive(pawn) || !SafeRead(pawn + g_weaponOffset, weapon) || !Engine::IsAlive(weapon))

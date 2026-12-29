@@ -96,11 +96,6 @@ inline volatile bool g_enabled;
 inline volatile int g_style;
 inline volatile float g_blurStrength;
 
-// The controller and its take-cover flag, found by Tick and read on the render thread.
-inline uint8_t* volatile g_controller;
-inline volatile int g_coverOffset = -1;
-inline volatile uint32_t g_coverMask;
-
 // Render thread state.
 inline double g_amount;  // how much of the blur there is: 0 at the hip, 1 aimed in
 inline double g_raised;  // how far the gun is on its way from the hip (0) to the eye (1)
@@ -337,10 +332,7 @@ inline double Fade(double seconds)
     SceneDepth::MarkGun(g_raised > 0);  // for the next frame, well before the blur starts
     double x = (g_raised - BlurFrom) / (1 - BlurFrom);
     double wanted = x <= 0 ? 0 : x * x * (3 - 2 * x);
-    uint8_t* controller = g_controller;
-    int coverOffset = g_coverOffset;
-    uint32_t coverBits;
-    if (controller && coverOffset >= 0 && SafeRead(controller + coverOffset, coverBits) && (coverBits & g_coverMask))
+    if (HeldScope::InCover())
         wanted = 0;
     double step = seconds / ShortestFade;
     g_amount = wanted > g_amount + step ? g_amount + step : wanted < g_amount - step ? g_amount - step : wanted;
@@ -716,7 +708,7 @@ public:
     {
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
-        FindPlayer();
+        HeldScope::Find();
     }
 
     void Remove() override
@@ -739,25 +731,6 @@ protected:
     }
 
 private:
-    void FindPlayer()
-    {
-        HeldScope::Find();
-        namespace Engine = Vegas2::Engine;
-        namespace Actors = Vegas2::Actors;
-        if (RearSightBlurDetail::g_coverOffset < 0)
-        {
-            int offset;
-            uint32_t mask;
-            if (Engine::FindBoolProperty(Actors::R6PlayerController::Class,
-                                         Actors::R6PlayerController::TakeCoverButtonProperty, offset, mask))
-            {
-                RearSightBlurDetail::g_coverMask = mask;
-                RearSightBlurDetail::g_coverOffset = offset;
-            }
-        }
-        RearSightBlurDetail::g_controller = MouseSensitivity::LocalController();
-    }
-
     int m_style = RearSightBlurDetail::Lens;
     float m_blurStrength = 1;
 

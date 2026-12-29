@@ -2,8 +2,12 @@
 //
 // The game jumps to a shot's whole kick in one frame, and throws it to one side and the other in turn (see
 // Vegas2::Camera::RecoilModifier). Here the view follows the game's kick on a critically damped spring, so it
-// moves there smoothly and never overshoots, and the sideways part is scaled down. The game's own kick, its
-// recovery and the climb of automatic fire stay as they are: only the kick the view gets changes.
+// moves there smoothly and never overshoots, and each direction is scaled. The game's own kick, its recovery
+// and the climb of automatic fire stay as they are: only the kick the view gets changes.
+//
+// The game's kick is always upwards, but in a magnified scope it looks like a dip: the view tips up, the gun
+// stays, and the gun is magnified more than the world, so the reticle drops below the target. There the kick
+// is turned over, and the reticle rises above the target by as much instead.
 //
 // The camera's rotation is in whole units, and its matrix in steps of 4. In a scope that's 20 pixels a step,
 // so a smooth kick would tick across the screen. While there is a kick, the frame's view matrix is therefore
@@ -15,6 +19,7 @@
 #include "../Core/Memory.h"
 #include "../Core/Patch.h"
 #include "../Vegas2/Vegas2.h"
+#include "HeldScope.h"
 #include <math.h>
 #include <stdlib.h>
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -29,7 +34,7 @@ public:
     void Enable(bool on);
     void Remove();
 
-    static inline volatile float s_horizontal = 1, s_travelTime = 0;  // seconds
+    static inline volatile float s_vertical = 1, s_horizontal = 1, s_travelTime = 0;  // seconds
 
 #ifdef HOUSERULES_DEBUG_TOOLS
     static std::string Trace();
@@ -66,6 +71,7 @@ private:
                                    void* unknown);
     static float* __fastcall InverseRotationMatrix(float* out, void*, const int* rotation);
     static bool IsTuned(const uint8_t* weapon);
+    static bool ReticleDrops();
     static void ExactInverse(float* out, double pitch, double yaw, double roll);
     // An angle as the game's inverse matrix rounds it.
     static int Rounded(int angle) { return -(-angle >> 2) * Vegas2::Camera::ViewMatrix::AngleStep; }
@@ -104,7 +110,8 @@ public:
     RecoilTuning()
         : Feature("RecoilTuning",
                   "An experiment with calmer recoil, on the G36C only: the view moves smoothly to each shot's\n"
-                  "kick instead of jumping there, and is thrown less from side to side.")
+                  "kick instead of jumping there, is thrown less from side to side, and a scope's reticle kicks up\n"
+                  "instead of dipping. Only the look changes, not where bullets go.")
     {
     }
 
@@ -123,16 +130,23 @@ public:
 
     void Apply() override
     {
+        RecoilTuningHooks::s_vertical = m_vertical;
         RecoilTuningHooks::s_horizontal = m_horizontal;
         RecoilTuningHooks::s_travelTime = m_travelTime / 1000.0f;
+        HeldScope::Find();
         m_hooks.Enable(Enabled());
     }
+
+    void Tick() override { HeldScope::Find(); }
 
     void Remove() override { m_hooks.Remove(); }
 
 protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
+        v.Float("Vertical", m_vertical, 1.0f, 0.0f, 1.0f,
+                "How much of the vertical kick is left, 0 - 1. 0 = none, 1 = as strong as the original game's.\n"
+                "The aim still climbs during automatic fire, which is real recoil.");
         v.Float("Horizontal", m_horizontal, 0.25f, 0.0f, 1.0f,
                 "How much of the sideways kick is left, 0 - 1. 0 = none, 1 = the original game's.");
         v.Int("TravelTime", m_travelTime, 60, 0, 300,
@@ -143,6 +157,7 @@ protected:
 
 private:
     RecoilTuningHooks m_hooks;
+    float m_vertical = 1.0f;
     float m_horizontal = 0.25f;
     int   m_travelTime = 60;
 };
@@ -214,6 +229,14 @@ inline bool RecoilTuningHooks::IsTuned(const uint8_t* weapon)
     return s_isTuned;
 }
 
+// Whether an upward kick makes the reticle fall below the target: it's on the gun, at the eye, and the gun is
+// magnified more than the world.
+inline bool RecoilTuningHooks::ReticleDrops()
+{
+    HeldScope::Scope scope;
+    return HeldScope::Read(scope) && scope.aimed >= 1 && scope.fov < scope.worldFov * 0.75f && !HeldScope::InCover();
+}
+
 inline void __fastcall RecoilTuningHooks::Update(uint8_t* modifier, void*, void* camera, float dt)
 {
     using namespace Vegas2::Camera::RecoilModifier;
@@ -225,7 +248,8 @@ inline void __fastcall RecoilTuningHooks::Update(uint8_t* modifier, void*, void*
         s_pitch = s_yaw = {};
         return;
     }
-    s_pitch.Follow(*(float*)(modifier + PitchKick), s_travelTime, dt);
+    float vertical = ReticleDrops() ? -s_vertical : s_vertical;
+    s_pitch.Follow(*(float*)(modifier + PitchKick) * vertical, s_travelTime, dt);
     s_yaw.Follow(*(float*)(modifier + YawKick) * s_horizontal, s_travelTime, dt);
 #ifdef HOUSERULES_DEBUG_TOOLS
     s_trace[s_frames % TraceSize] = { dt, *(float*)(modifier + PitchKick), *(float*)(modifier + YawKick), s_pitch.at, s_yaw.at };

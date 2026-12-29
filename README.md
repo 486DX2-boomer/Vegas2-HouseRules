@@ -270,9 +270,10 @@ that their front sight sticks up through the bottom of its tube. The front sight
 mesh, so while you aim through that scope, the fix draws your gun without the front sight's triangles.
 
 **Recoil tuning** (`src/Features/RecoilTuning.h`). An experiment, on the G36C only. The game jumps to each shot's
-kick in one frame, to one side and the other in turn, and only the view gets the kick, not the gun. A scope magnifies
-the gun about ten times more than the world, so its reticle leaps around. The feature moves the view to the kick
-over `TravelTime` and scales the sideways part by `Horizontal`. It also makes the frame's view matrix itself while there
+kick in one frame, to one side and the other in turn, and only the view gets the kick, not the gun. A 6x scope
+magnifies the gun about four times more than the world, so its reticle leaps around, and an upward kick makes it dip
+below the target. The feature moves the view to the kick over `TravelTime`, scales it by `Vertical` and `Horizontal`,
+and in such a scope turns the vertical kick over, so the reticle rises instead. It also makes the frame's view matrix itself while there
 is a kick: the game's comes from a sine table with steps of 0.02 degrees, 20 pixels for a 6x scope's reticle at 1440p.
 
 ## Repository layout
