@@ -17,7 +17,8 @@ SHADERS = {"LaserBeam": "ps_3_0", "ReflexDot": "ps_3_0", "ScreenQuad": "vs_3_0",
            "CaptionText": "ps_3_0", "ShadowEdgeSpread": "ps_3_0",
            "LensNear": "ps_3_0", "LensSharp": "ps_3_0", "LensFillDown": "ps_3_0", "LensFillUp": "ps_3_0",
            "LensTiles": "ps_3_0", "LensReach": "ps_3_0", "LensGather": "ps_3_0", "LensSmooth": "ps_3_0",
-           "GunMark": "ps_3_0", "LensBackdrop": "ps_3_0", "LensComposite": "ps_3_0"}
+           "GunMark": "ps_3_0", "LensBackdrop": "ps_3_0", "LensComposite": "ps_3_0",
+           "MuzzleFlash": "ps_3_0"}
 
 
 class Blob:

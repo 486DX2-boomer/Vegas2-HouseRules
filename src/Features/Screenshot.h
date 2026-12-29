@@ -1,7 +1,10 @@
 // Debug builds only: screenshot on command, from inside the game.
 //
-//   screenshot [nohud] [PATH]   saves the next presented frame as a PNG and replies with its
+//   screenshot [nohud] [fire PS] [PATH]
+//                               saves the next presented frame as a PNG and replies with its
 //                               path; default Binaries\Screenshots\HouseRules_<time>.png
+//                               fire: fires a shot, and saves the first frame with a draw with pixel
+//                               shader PS (as `draws` prints it), for effects that last a frame or two
 //
 // The back buffer is copied in a D3D9Draws present handler (render thread) just before the frame is shown,
 // then encoded with WIC on a worker thread. With nohud the HUD is toggled off on the game
@@ -21,7 +24,10 @@ public:
     struct Capture
     {
         int skipFrames;
+        std::string shader;  // then the first frame with a draw with this pixel shader; empty = any
         std::function<void(std::vector<uint8_t> bgr, UINT width, UINT height, const char* error)> done;
+        bool armed = false;
+        int  waited = 0;
     };
 
     static void Request(Capture capture)
@@ -38,10 +44,26 @@ public:
             std::lock_guard<std::mutex> lock(s_lock);
             for (auto it = s_pending.begin(); it != s_pending.end();)
             {
-                if (it->skipFrames-- > 0)
+                if (it->skipFrames > 0)
+                {
+                    it->skipFrames--;
+                    ++it;
+                }
+                else if (!it->shader.empty() && !it->armed)  // from the next frame on
+                {
+                    it->armed = true;
+                    s_shader = it->shader;
+                    s_drawn = false;
+                    D3D9Draws::SetObserver(&Observe);
+                    CommandPipe::Post(Fire);
+                    ++it;
+                }
+                else if (it->armed && !s_drawn && ++it->waited < MaxWait)
                     ++it;
                 else
                 {
+                    if (it->armed)
+                        D3D9Draws::SetObserver(nullptr);
                     ready.push_back(std::move(*it));
                     it = s_pending.erase(it);
                 }
@@ -53,11 +75,27 @@ public:
             UINT width = 0, height = 0;
             const char* error = Grab(device, bgr, width, height);
             for (auto& c : ready)
-                c.done(bgr, width, height, error);
+                c.done(bgr, width, height, c.armed && !s_drawn ? "no draw with that shader came" : error);
         }
     }
 
 private:
+    static constexpr int MaxWait = 300;  // frames
+
+    static void Observe(const D3D9Draws::Draw&, IDirect3DPixelShader9* shader)
+    {
+        if (!s_drawn && D3D9::ShaderId(shader) == s_shader)
+            s_drawn = true;
+    }
+
+    // Game thread: one round.
+    static void Fire()
+    {
+        std::string output, error;
+        CommandListener::ConsoleCommand("StartFire", output, error);
+        CommandListener::ConsoleCommand("StopFire", output, error);
+    }
+
     static const char* Grab(IDirect3DDevice9* device, std::vector<uint8_t>& bgr, UINT& width, UINT& height)
     {
         IDirect3DSurface9 *back = nullptr, *resolved = nullptr, *copy = nullptr;
@@ -111,6 +149,8 @@ private:
 
     static inline std::mutex s_lock;
     static inline std::vector<Capture> s_pending;
+    static inline std::string s_shader;  // render thread
+    static inline bool s_drawn;
 };
 
 class Screenshot final : public DebugTool
@@ -118,7 +158,8 @@ class Screenshot final : public DebugTool
 public:
     bool Install(const ModuleText&) override
     {
-        CommandPipe::Register("screenshot", "screenshot [nohud] [PATH]  (save the next frame as a PNG)",
+        CommandPipe::Register("screenshot", "screenshot [nohud] [fire PS] [PATH]  (save the next frame as a PNG; fire: fire a "
+                              "shot and save the first frame that draws with pixel shader PS)",
                               [this](const CommandPipe::RequestPtr& r) { OnScreenshot(r); });
         if (!D3D9Draws::OnPresent(&ScreenshotCapture::OnPresent))
             return false;
@@ -196,16 +237,21 @@ private:
     void OnScreenshot(const CommandPipe::RequestPtr& r)
     {
         bool hideHud = false;
-        std::string path;
+        std::string path, shader;
+        bool fire = false;
         for (auto& a : r->args)
         {
             if (_stricmp(a.c_str(), "nohud") == 0)
                 hideHud = true;
+            else if (fire && shader.empty())
+                shader = a;
+            else if (_stricmp(a.c_str(), "fire") == 0)
+                fire = true;
             else if (path.empty())
                 path = a;
             else
             {
-                r->Fail("usage: screenshot [nohud] [PATH]");
+                r->Fail("usage: screenshot [nohud] [fire PS] [PATH]");
                 return;
             }
         }
@@ -218,7 +264,7 @@ private:
             path = DefaultPath();
         if (hideHud)
             ToggleHud();
-        ScreenshotCapture::Request({ hideHud ? HiddenHudFrames : 0,
+        ScreenshotCapture::Request({ hideHud ? HiddenHudFrames : 0, shader,
                                    [r, path, hideHud](std::vector<uint8_t> bgr, UINT width, UINT height,
                                                       const char* error) {
                                        if (hideHud)

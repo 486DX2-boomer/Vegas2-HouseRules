@@ -8,6 +8,8 @@
 #pragma once
 #include "Memory.h"
 #include <d3d9.h>
+#include <stdio.h>
+#include <string>
 
 namespace D3D9
 {
@@ -148,5 +150,16 @@ inline uint64_t ShaderHash(IDirect3DPixelShader9* shader, UINT size)
     for (UINT i = 0; i < n; i++)
         h = (h ^ buf[i]) * 0x100000001b3ull;
     return h;
+}
+
+// A shader as "size:hash", as the debugging tools name it. Render thread only.
+inline std::string ShaderId(IDirect3DPixelShader9* shader)
+{
+    UINT size = 0;
+    if (!shader || FAILED(shader->GetFunction(nullptr, &size)))
+        return "none";
+    char id[48];
+    snprintf(id, sizeof(id), "%u:%016llx", size, (unsigned long long)ShaderHash(shader, size));
+    return id;
 }
 }  // namespace D3D9

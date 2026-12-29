@@ -707,3 +707,50 @@ inline constexpr uint8_t PuttingDown = 6;
 
 inline constexpr uint8_t ShieldAnimType = 3;  // EWeaponAnimType: MG, Pistol, RPG, Shield, ...
 }  // namespace Vegas2::Weapons::Switching
+
+// The muzzle flash: a particle system (R6WeaponAttachments.m_MuzzleFlashParticleSystemFP, in the package
+// Keller_SFX.muzzleFX_1st_person) and a light. The guns share a few systems, and most third-person guns use
+// the first-person ones, so changing a system's own values changes everybody's flashes.
+//
+// Every sprite lives 0.03 s, except the smoke of the suppressed flash (0.6 - 0.8 s; no other has any). The
+// G36C's (AssaultRifle_Tflash_1st), each a draw of its own, in this order; sizes in Unreal units:
+//     4 side flares and a main one of two sprites   15 - 22 x 50 - 75 and 30 - 40 x 120 - 160
+//     a glow                                        100 - 150
+//     a burst towards the eye                       40 - 80
+//     a glow stretched across the view              400 x 50
+//
+// Their material (Keller_SFX.muzzle_txt.muzzleFlash_MAT_PRST) ignores the particles' color, all but alpha:
+//     rgb = texture * (1, 0.45, 0.1) + texture / 1.2,  alpha = texture.r * particle alpha,  added to the scene
+namespace Vegas2::Weapons::MuzzleFlash
+{
+// Pixel shaders by bytecode size and FNV-1a 64 hash. Outside of heat vision.
+namespace FlarePixelShader  // flares and bursts: one of several pictures in the texture
+{
+inline constexpr unsigned Size = 288;
+inline constexpr uint64_t Hash = 0x2205b34e3bd5f4c7ull;
+}  // namespace FlarePixelShader
+namespace GlowPixelShader  // glows: the whole texture
+{
+inline constexpr unsigned Size = 288;
+inline constexpr uint64_t Hash = 0x41946e4810e70bcfull;
+}  // namespace GlowPixelShader
+
+// Textures, told apart by size, and the pictures in them, across and down.
+struct Pictures
+{
+    unsigned width, height, across, down;
+};
+inline constexpr Pictures Textures[] = {
+    { 256, 256, 4, 1 },  // Rifle_supression_flares_SubUV
+    { 512, 256, 4, 1 },  // pistol_flare
+    { 512, 512, 2, 2 },  // frontalflash
+};
+
+// The light on the player's own gun: R6Weapon.m_pAttachments, R6WeaponAttachments.m_MuzzleFlashLightFP.
+// Others see m_MuzzleFlashLightTP.
+inline constexpr const char* AttachmentsProperty = "m_pAttachments";  // ObjectProperty of R6Weapon
+inline constexpr const char* AttachmentsClass = "R6WeaponAttachments";
+inline constexpr const char* LightProperty = "m_MuzzleFlashLightFP";  // ComponentProperty
+inline constexpr const char* LightClass = "LightComponent";
+inline constexpr const char* BrightnessProperty = "Brightness";  // FloatProperty, 1.25
+}  // namespace Vegas2::Weapons::MuzzleFlash

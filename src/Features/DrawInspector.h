@@ -22,10 +22,17 @@
 //               at the same draw, replies with every render state and the sampler states of stages
 //               0 - 15, as D3DRENDERSTATETYPE / D3DSAMPLERSTATETYPE number : value.
 //
+//   gundraws [N]
+//               fires a shot and, over the next N draws (default 6000), describes each blended draw made
+//               with the first-person gun's projection, up to 40: its shaders, texture, constants and the
+//               vertices it uses, as rows of floats. The pixel shaders are saved as
+//               Binaries\Screenshots\ps_<hash>.bin, sprites' textures as gundraw_<address>.bin.
+//
 // Records through D3D9Draws' observer on the render thread, which also sends the reply.
 #pragma once
 #include "../Core/D3D9Draws.h"
 #include "CommandListener.h"
+#include "HeldScope.h"
 #include <stdio.h>
 #include <vector>
 
@@ -47,6 +54,9 @@ public:
         CommandPipe::Register("psconstants", "psconstants PS [COUNT] [SKIP]  (like vsconstants, with the pixel shader's "
                                              "constants)",
                               [](const CommandPipe::RequestPtr& r) { StartConstants(r, true); });
+        CommandPipe::Register("gundraws", "gundraws [N]  (fire a shot and describe the blended draws made with the "
+                                          "first-person gun's projection in the next N draws, default 6000)",
+                              [](const CommandPipe::RequestPtr& r) { StartGunDraws(r); });
         CommandPipe::Register("states", "states PS [SKIP]  (every render and sampler state at the next draw with pixel "
                                         "shader PS, after skipping SKIP)",
                               [](const CommandPipe::RequestPtr& r) { StartStates(r); });
@@ -89,7 +99,7 @@ private:
             r->Fail("usage: draws [N]  (1 - 100000)");
             return;
         }
-        if (s_request || s_texRequest || s_constRequest)
+        if (s_request || s_texRequest || s_constRequest || s_gunRequest)
         {
             r->Fail("already recording");
             return;
@@ -103,6 +113,11 @@ private:
     // Render thread.
     static void Observe(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
     {
+        if (s_gunRequest)
+        {
+            ObserveGunDraws(d, shader);
+            return;
+        }
         if (s_texRequest)
         {
             ObserveTextures(d, shader);
@@ -151,7 +166,7 @@ private:
         for (const Entry& e : s_entries)
         {
             CommandPipe::Json j;
-            j.Str("ps", ShaderId(e.shader));
+            j.Str("ps", D3D9::ShaderId(e.shader));
             static const char* const Calls[] = { "", "plain", "up", "indexed up" };
             if (e.call != D3D9Draws::Call::Indexed)
                 j.Str("call", Calls[(int)e.call]);
@@ -166,16 +181,6 @@ private:
         CommandPipe::RequestPtr r = s_request;
         s_request = nullptr;
         r->Reply(CommandPipe::Json().Raw("draws", "[" + list + "]"));
-    }
-
-    static std::string ShaderId(IDirect3DPixelShader9* shader)
-    {
-        UINT size = 0;
-        if (!shader || FAILED(shader->GetFunction(nullptr, &size)))
-            return "none";
-        char ps[48];
-        snprintf(ps, sizeof(ps), "%u:%016llx", size, (unsigned long long)D3D9::ShaderHash(shader, size));
-        return ps;
     }
 
     static std::string FormatName(D3DFORMAT f)
@@ -216,7 +221,7 @@ private:
             r->Fail("STAGES: 1 - 8");
             return;
         }
-        if (s_request || s_texRequest || s_constRequest)
+        if (s_request || s_texRequest || s_constRequest || s_gunRequest)
         {
             r->Fail("already recording");
             return;
@@ -291,7 +296,7 @@ private:
     // Render thread.
     static void ObserveTextures(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
     {
-        if (ShaderId(shader) != s_texShader)
+        if (D3D9::ShaderId(shader) != s_texShader)
             return;
         D3D9Draws::SetObserver(nullptr);
         std::string list;
@@ -340,7 +345,7 @@ private:
             r->Fail("COUNT: 1 - 256, SKIP: 0 or more");
             return;
         }
-        if (s_request || s_texRequest || s_constRequest)
+        if (s_request || s_texRequest || s_constRequest || s_gunRequest)
         {
             r->Fail("already recording");
             return;
@@ -362,7 +367,7 @@ private:
             r->Fail("usage: states PS [SKIP]");
             return;
         }
-        if (s_request || s_texRequest || s_constRequest)
+        if (s_request || s_texRequest || s_constRequest || s_gunRequest)
         {
             r->Fail("already recording");
             return;
@@ -403,7 +408,7 @@ private:
     // Render thread.
     static void ObserveConstants(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
     {
-        if (ShaderId(shader) != s_constShader || s_constSkip-- > 0)
+        if (D3D9::ShaderId(shader) != s_constShader || s_constSkip-- > 0)
             return;
         D3D9Draws::SetObserver(nullptr);
         if (!s_constCount)
@@ -453,6 +458,139 @@ private:
         r->Reply(CommandPipe::Json().Str("vs", vs).Raw("constants", "[" + list + "]"));
     }
 
+    static void StartGunDraws(const CommandPipe::RequestPtr& r)
+    {
+        long n = r->args.empty() ? 6000 : strtol(r->args[0].c_str(), nullptr, 10);
+        if (n <= 0 || n > 100000 || s_request || s_texRequest || s_constRequest || s_gunRequest)
+        {
+            r->Fail("usage: gundraws [N]  (1 - 100000), one recording at a time");
+            return;
+        }
+        s_gunList.clear();
+        s_gunCount = 0;
+        s_remaining = n;
+        s_gunRequest = r;
+        D3D9Draws::SetObserver(&Observe);
+        CommandPipe::Post([] {
+            std::string output, error;
+            CommandListener::ConsoleCommand("StartFire", output, error);
+            CommandListener::ConsoleCommand("StopFire", output, error);
+        });
+    }
+
+    static void ObserveGunDraws(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
+    {
+        DWORD blend = 0;
+        d.device->GetRenderState(D3DRS_ALPHABLENDENABLE, &blend);
+        if (blend && s_gunCount < 40 && HeldScope::IsFirstPersonDraw(d.device))
+        {
+            s_gunCount++;
+            s_gunList += (s_gunList.empty() ? "" : ",") + DescribeDraw(d, shader);
+        }
+        if (--s_remaining > 0)
+            return;
+        D3D9Draws::SetObserver(nullptr);
+        CommandPipe::RequestPtr r = s_gunRequest;
+        s_gunRequest = nullptr;
+        r->Reply(CommandPipe::Json().Raw("draws", "[" + s_gunList + "]"));
+    }
+
+    static std::string Floats(const float* f, size_t count)
+    {
+        std::string out;
+        char n[32];
+        for (size_t i = 0; i < count; i++)
+        {
+            // Not every field is a float: a packed color can be a NaN, which JSON doesn't have.
+            snprintf(n, sizeof(n), f[i] == f[i] && fabsf(f[i]) < 1e30f ? "%g" : "null", f[i]);
+            out += (i ? "," : "") + std::string(n);
+        }
+        return "[" + out + "]";
+    }
+
+    static std::string DescribeDraw(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
+    {
+        CommandPipe::Json j;
+        std::string id = D3D9::ShaderId(shader);
+        j.Int("drawsLeft", s_remaining).Str("ps", id).Int("call", (int)d.call).Int("vertices", d.numVertices)
+            .Int("triangles", d.primCount);
+        uint8_t code[4096];
+        UINT size = sizeof(code);
+        if (shader && SUCCEEDED(shader->GetFunction(nullptr, &size)) && size <= sizeof(code) &&
+            SUCCEEDED(shader->GetFunction(code, &size)))
+        {
+            char file[MAX_PATH];
+            sprintf_s(file, "%sScreenshots\\ps_%s.bin", ModuleDir(), id.substr(id.find(':') + 1).c_str());
+            FILE* f = nullptr;
+            if (fopen_s(&f, file, "wb") == 0 && f)
+            {
+                fwrite(code, 1, size, f);
+                fclose(f);
+            }
+        }
+        float ps[8 * 4] = {};
+        d.device->GetPixelShaderConstantF(0, ps, 8);
+        j.Raw("constants", Floats(ps, 32));
+        IDirect3DBaseTexture9* texture = nullptr;
+        if (SUCCEEDED(d.device->GetTexture(0, &texture)) && texture)
+        {
+            char address[16];
+            snprintf(address, sizeof(address), "%p", (void*)texture);
+            j.Str("texture", address);
+            CommandPipe::Json saved;
+            std::string file = std::string(ModuleDir()) + "Screenshots\\gundraw_" + address + ".bin";
+            if (d.numVertices < 40 && s_gunList.find(address) == std::string::npos)  // sprites, each once
+            {
+                SaveTexture(d.device, texture, file, saved);
+                j.Raw("saved", saved.Object());
+            }
+            texture->Release();
+        }
+        IDirect3DVertexDeclaration9* declaration = nullptr;
+        if (SUCCEEDED(d.device->GetVertexDeclaration(&declaration)) && declaration)
+        {
+            D3DVERTEXELEMENT9 e[MAXD3DDECLLENGTH + 1];
+            UINT count = 0;
+            std::string list;
+            if (SUCCEEDED(declaration->GetDeclaration(e, &count)))
+                for (UINT i = 0; i + 1 < count; i++)  // the last one is the end marker
+                    list += (i ? " " : "") + std::to_string(e[i].Stream) + "+" + std::to_string(e[i].Offset) + ":type" +
+                            std::to_string(e[i].Type) + ":usage" + std::to_string(e[i].Usage) + "." +
+                            std::to_string(e[i].UsageIndex);
+            j.Str("declaration", list);
+            declaration->Release();
+        }
+        const UINT vertices = d.numVertices < 40 ? d.numVertices : 40;
+        std::vector<uint8_t> data;
+        UINT stride = d.vertexStride;
+        if (d.vertexData)
+            data.assign((const uint8_t*)d.vertexData + (size_t)d.minIndex * stride,
+                        (const uint8_t*)d.vertexData + (size_t)(d.minIndex + vertices) * stride);
+        else
+        {
+            IDirect3DVertexBuffer9* buffer = nullptr;
+            UINT offset = 0;
+            void* p = nullptr;
+            if (SUCCEEDED(d.device->GetStreamSource(0, &buffer, &offset, &stride)) && buffer)
+            {
+                offset += (d.baseVertex + d.minIndex) * stride;
+                if (stride && SUCCEEDED(buffer->Lock(offset, vertices * stride, &p, D3DLOCK_READONLY | D3DLOCK_NOOVERWRITE)) && p)
+                {
+                    data.assign((uint8_t*)p, (uint8_t*)p + vertices * stride);
+                    buffer->Unlock();
+                }
+                buffer->Release();
+            }
+        }
+        std::string rows;
+        for (size_t at = 0; stride >= 4 && at + stride <= data.size(); at += stride)
+            rows += (at ? "," : "") + Floats((const float*)(data.data() + at), stride / 4);
+        return j.Int("stride", stride).Raw("rows", "[" + rows + "]").Object();
+    }
+
+    static inline CommandPipe::RequestPtr s_gunRequest;
+    static inline std::string s_gunList;
+    static inline int s_gunCount;
     static inline CommandPipe::RequestPtr s_constRequest;
     static inline std::string s_constShader;
     static inline long s_constCount, s_constSkip;
