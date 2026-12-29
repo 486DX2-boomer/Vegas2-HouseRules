@@ -110,6 +110,10 @@ get a fresh one.
 | `[WeaponRecentering] Enabled` | `1` | Holds the gun lower and nearer the center of the view at the hip. Only for looks, and it works with any laser sight setting. |
 | `[WeaponRecentering] Lower` | `0` | How far to lower the gun, -10 - 10. 0 = the original height. |
 | `[WeaponRecentering] Center` | `0` | How far to move the gun towards the center of the view, -10 - 10. 0 = the original position. |
+| `[VisualRecoil] Enabled` | `0` | Calmer-looking recoil on every weapon: the view moves smoothly to each shot's kick instead of jumping there, and a scope's reticle kicks up instead of dipping. Bullets go where they always did. |
+| `[VisualRecoil] Vertical` | `0.8` | How much of the vertical kick is left, 0 - 1. The aim still climbs during automatic fire, which is real recoil. |
+| `[VisualRecoil] Horizontal` | `0.2` | How much of the sideways kick is left, 0 - 1. |
+| `[VisualRecoil] TravelTime` | `20` | Milliseconds the view takes to move most of the way to a shot's kick, 0 - 300. 0 = it jumps there in one frame, as in the original game. |
 | `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
