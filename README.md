@@ -276,12 +276,14 @@ mesh, so while you aim through that scope, the fix draws your gun without the fr
 - `src/Shaders/` - the mod's HLSL shaders and their compiled headers (`tools/compile_shaders.py`)
 - `third_party/minhook` - MinHook v1.3.4, unmodified, for function hooks
 - `tools/hr.py` - client for the debugging tools of a debug build
+- `docs/weapon-properties.md` / `.csv` - every weapon's damage, spread, recoil and so on in the unmodified
+  game, and how the game uses them (written by `tools/weapon_properties.py`)
 - `tools/transcripts.py` - review page for the drafted voice lines (`python tools\transcripts.py`; needs the
   extracted audio, which isn't in the repository); saves to `subtitles/English.tsv`
 - `tools/caption_splits.py` - splits long captions into timed parts (`subtitles/splits.tsv`); the review page runs it on every save
 - `tools/frida` - Frida scripts for inspecting the running game (`ue3.js` browses UE3 objects)
 - `tools/` - Python helpers used for the reverse engineering: `pe.py` / `disx.py` (PE reading and
-  disassembly, needs `capstone`), `upk.py` (reads the game's UE3 `.u` script packages),
+  disassembly, needs `capstone`), `upk.py` (reads the game's UE3 packages: `.u` scripts, `.uppc` configs),
   `ghidra/DecompileAt.java` (headless decompile of chosen functions; Ghidra 11.4 can't load
   scripts under JDK 25, use JDK 21)
 - `re/` - local analysis files; game binaries and Ghidra projects are not committed
