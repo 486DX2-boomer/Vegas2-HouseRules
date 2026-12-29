@@ -217,16 +217,8 @@ inline constexpr int CameraPosition = 13;
 inline constexpr int Count = 14;
 }  // namespace HeatVertexConstants
 
-// The line of sight while aiming, which is where the game's dot is (on the screen center): the
-// view direction in the gun's frame, as degrees from the gun's -X towards its +Z (up) and +Y.
-// It depends on the weapon's aiming pose, so it isn't one value; steady while aiming. Measured
-// at 2560x1440, with the eye's position in the gun's frame:
-//
-//   552 Commando  up 0.90  sideways  0.00   eye (31.9,  0.0,  3.06)
-//   UMP45         up 0.99  sideways +0.24   eye (31.5, -0.18, 2.99)   built-in sight
-//   AK47          up 0.03  sideways  0.00   eye (32.8,  0.0,  3.57)
-//   M3            up 0.91  sideways -0.03   eye (34.2,  0.0,  3.02)
-//   MK46          up 0.86  sideways -0.01   eye (33.3,  0.0,  3.05)
+// The line of sight while aiming, which is where the game's dot is (on the screen center), depends on the
+// weapon's aiming pose: see SightLines.
 //
 // At the hip the view is 4.2 - 4.7 degrees off the gun's -X (the M3: 1.2).
 //
@@ -287,6 +279,86 @@ inline constexpr float IronSightFov = 0.667f;  // reflex sights too
 inline constexpr float AcogFov = 0.333f;       // rifle scopes too
 inline constexpr float SniperScopeFov = 0.04f;
 }  // namespace Vegas2::Weapons::Aiming
+
+// Where each gun's sight line points while aimed in and holding still, which is where shots go (the screen
+// center): the view direction in the frame of the sight's mesh, as degrees from the gun's -X towards its +Z
+// (up) and +Y (sideways). For reflex sights also the eye, along the gun's axes from its origin (Unreal units).
+//
+// Measured in play on 2026-12-28 for every gun with every sight it takes, at 7 view angles each. It comes from
+// the gun's aiming pose, so it doesn't depend on the field of view, on how the gun is held at the hip or on the
+// laser. The game's angles move in steps of 0.022 degrees, so it can be off by one. Rifle and sniper scopes
+// (6x, 12x and both) are all straight: 0, 0. Pistols take no sights.
+namespace Vegas2::Weapons::SightLines
+{
+struct Line
+{
+    const char* weapon;  // class name
+    float       up, sideways;
+};
+struct ReflexLine
+{
+    const char* weapon;
+    float       up, sideways, eye[3];
+};
+
+inline constexpr Line Acog[] = {
+    { "R6AssaultM8", -0.1067f, -0.0247f },
+    { "R6AssaultG36C", -0.2004f, -0.0107f },
+    { "R6AssaultMTAR21", -0.0330f, -0.0436f },
+    { "R6AssaultFamas", -0.0369f, 0.0053f },
+    { "R6AssaultAK47", -0.0340f, -0.0041f },
+    { "R6AssaultSCARHCQC", 0.0097f, -0.0023f },
+    { "R6AssaultAUGA3", -0.0258f, 0.0641f },
+    { "R6AssaultG3KA4", 0.0923f, 0.0701f },
+    { "R6Assault552Commando", 0.0017f, -0.0022f },
+    { "R6AssaultFNC", -0.0121f, -0.0041f },
+    { "R6AssaultL85A2", -0.0588f, -0.0826f },
+    { "R6AssaultAKS74U", -0.0340f, -0.0041f },
+    { "R6AssaultM468", -0.2098f, -0.0041f },
+    { "R6ShotgunSpas12", -0.0331f, -0.0267f },
+    { "R6Shotgun870MCS", -0.5551f, -0.0307f },
+    { "R6Shotgun500Tactical", -0.3353f, -0.0302f },
+    { "R6SubMP5N", 0.1005f, 0.1283f },
+    { "R6SubMP7A1", -0.0301f, -0.0298f },
+    { "R6SubP90", -0.0279f, -0.0081f },
+    { "R6SubMP9", -0.0521f, -0.0299f },
+    { "R6SubAUGPara", -0.0258f, -0.0019f },
+    { "R6SubType05JS", -0.0369f, 0.0053f },
+};
+
+inline constexpr ReflexLine ReflexSight[] = {
+    { "R6AssaultM8", 0.9260f, -0.0257f, { 32.77f, 0.00f, 2.92f } },
+    { "R6AssaultG36C", 0.9202f, -0.0106f, { 33.50f, -0.03f, 3.06f } },
+    { "R6AssaultFamas", -0.8719f, 0.0051f, { 32.74f, -0.03f, 4.19f } },
+    { "R6AssaultAK47", 0.0319f, -0.0041f, { 32.79f, 0.00f, 3.57f } },
+    { "R6AssaultSCARHCQC", 0.8007f, -0.0021f, { 29.32f, -0.03f, 3.12f } },
+    { "R6AssaultAUGA3", 0.7872f, -0.0017f, { 30.80f, -0.03f, 3.16f } },
+    { "R6AssaultG3KA4", 0.6411f, 0.2754f, { 29.73f, -0.14f, 3.13f } },
+    { "R6Assault552Commando", 0.9025f, -0.0020f, { 31.94f, -0.01f, 3.06f } },
+    { "R6AssaultFNC", 0.3175f, -0.0040f, { 28.62f, 0.00f, 3.44f } },
+    { "R6AssaultL85A2", 0.1389f, 0.0054f, { 28.29f, 0.02f, 3.55f } },
+    { "R6AssaultAKS74U", 0.0319f, -0.0041f, { 30.77f, -0.01f, 3.55f } },
+    { "R6AssaultM468", 0.0319f, -0.0041f, { 29.11f, 0.00f, 3.60f } },
+    { "R6ShotgunM3", 0.9117f, -0.0265f, { 34.23f, -0.02f, 3.02f } },
+    { "R6ShotgunSpas12", 0.7799f, -0.0265f, { 30.41f, -0.03f, 3.15f } },
+    { "R6Shotgun870MCS", 0.5436f, -0.0283f, { 31.78f, -0.01f, 3.31f } },
+    { "R6ShotgunXM26LSS", 0.9883f, 0.0464f, { 34.74f, -0.07f, 2.94f } },
+    { "R6Shotgun500Tactical", 0.2579f, -0.0289f, { 33.79f, -0.01f, 3.41f } },
+    { "R6LMGMK46", 0.8555f, -0.0053f, { 33.26f, 0.02f, 3.05f } },
+    { "R6LMG21E", 1.3446f, -0.0033f, { 36.55f, -0.02f, 2.66f } },
+    { "R6LMGM249SPW", 1.1411f, -0.0046f, { 33.32f, -0.01f, 2.90f } },
+    { "R6LMGMG36", 0.7838f, 0.0029f, { 31.24f, -0.03f, 3.14f } },
+    { "R6SubMP5N", 0.9358f, -0.0264f, { 30.12f, 0.00f, 3.07f } },
+    { "R6SubMP7A1", 0.8053f, -0.0742f, { 29.44f, 0.01f, 3.17f } },
+    { "R6SubUMP45", 0.9945f, 0.2371f, { 31.50f, -0.18f, 2.99f } },
+    { "R6SubP90", 0.7631f, 0.2337f, { 27.70f, -0.14f, 3.18f } },
+    { "R6SubMP9", 1.0026f, -0.0301f, { 30.64f, -0.01f, 3.00f } },
+    { "R6SubMAC11", 1.0071f, -0.0024f, { 30.37f, -0.05f, 3.03f } },
+    { "R6SubAUGPara", 0.7872f, -0.0017f, { 31.40f, 0.01f, 3.04f } },
+    { "R6SubType05JS", 1.3254f, 0.0056f, { 32.29f, -0.03f, 2.73f } },
+    { "R6SubVZ83", 1.0071f, -0.0024f, { 28.82f, -0.05f, 2.99f } },
+};
+}  // namespace Vegas2::Weapons::SightLines
 
 // Magnified optics (the ACOG and the sniper scopes) are meshes on the gun, all with the same two
 // shaders: the glass, which reflects a cube map, then the reticle. Both are alpha-blended with the

@@ -8,12 +8,8 @@
 // game's dot draw is skipped. Only the first-person sight is changed; other people's keep the
 // game's dot.
 //
-// The sight line depends on the weapon's aiming pose, so it is learned in play: while the player
-// is fully aimed in from first person and the gun holds still, the view direction in the gun's
-// frame is the sight line (the game's dot is then on the screen center). Aiming from cover zooms
-// in too, but from over the shoulder, so learning also needs the eye where first-person aiming
-// puts it. It is kept per weapon class for the
-// session. A weapon not aimed with yet uses DefaultUpDegrees.
+// The sight line depends on the weapon's aiming pose: see Vegas2::Weapons::SightLines. A weapon that isn't
+// listed there uses DefaultUpDegrees.
 //
 // In heat vision the game draws no glass, only its heat vision dot, so the dot mesh is drawn
 // again with our shader instead, marking the dot as reticle: it then shows in the game's heat
@@ -30,8 +26,6 @@
 #include "../Shaders/ReflexDot.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "MouseSensitivity.h"
-#include "RecoilKick.h"
-#include <map>
 #include <math.h>
 #include <string>
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -40,13 +34,9 @@
 
 namespace ReflexSightDetail
 {
-// Sight line until a weapon has been aimed with: the gun's -X tilted this far up (typical of the
+// Sight line of a weapon without a measured one: the gun's -X tilted this far up (typical of the
 // weapons measured, see Vegas2::Weapons::Gadgets::ReflexSight).
 inline constexpr double DefaultUpDegrees = 0.9;
-// Aimed in, no recoil left in the view, and the view within this angle of the last frame's for this long:
-// learn the sight line.
-inline constexpr double SteadyDegrees = 0.01;
-inline constexpr double SteadySeconds = 0.15;
 // First-person aiming puts the eye on the gun's center line, 29.3 - 34.2 units behind its origin
 // (see Vegas2::Weapons::Gadgets::ReflexSight); over the shoulder it is far off both.
 inline constexpr double FirstPersonEyeOffCenter = 2.0;
@@ -64,9 +54,9 @@ struct Constants
     LONGLONG at;  // QueryPerformanceCounter; 0 = never seen
 };
 
-// A sight line: a unit direction in the gun's frame (-X = straight out of the gun), and once
-// learned, the eye it was learned from (along the gun's unit axes from its origin): the line
-// through it passes through the center of the glass.
+// A sight line: a unit direction in the gun's frame (-X = straight out of the gun), and for measured ones,
+// the eye when aimed in (along the gun's unit axes from its origin): the line through it passes through the
+// center of the glass.
 struct SightLine
 {
     double dir[3];
@@ -74,12 +64,27 @@ struct SightLine
     bool   eyeKnown = false;
     double UpDegrees() const { return atan2(dir[2], -dir[0]) * Degrees; }
     double SidewaysDegrees() const { return atan2(dir[1], -dir[0]) * Degrees; }
+
+    static SightLine Straight() { return { { -1, 0, 0 } }; }
+    static SightLine FromDegrees(double up, double sideways)
+    {
+        double y = tan(sideways / Degrees), z = tan(up / Degrees), length = sqrt(1 + y * y + z * z);
+        return { { -1 / length, y / length, z / length } };
+    }
 };
 
-inline SightLine DefaultSightLine()
+inline SightLine LineOf(const std::string& weapon)
 {
-    double up = DefaultUpDegrees / Degrees;
-    return { { -cos(up), 0.0, sin(up) } };
+    for (const auto& l : Vegas2::Weapons::SightLines::ReflexSight)
+        if (weapon == l.weapon)
+        {
+            SightLine line = SightLine::FromDegrees(l.up, l.sideways);
+            for (int i = 0; i < 3; i++)
+                line.eye[i] = l.eye[i];
+            line.eyeKnown = true;
+            return line;
+        }
+    return SightLine::FromDegrees(DefaultUpDegrees, 0);
 }
 
 // The weapon in hand, found by Tick (settings thread) and read on the render thread.
@@ -87,17 +92,18 @@ struct Weapon
 {
     uint8_t*    object;
     std::string name;  // class name, e.g. "R6SubUMP45"
+    SightLine   line;
 };
 
 // Shared between threads, under g_lock.
 inline SRWLOCK g_lock = SRWLOCK_INIT;
 inline Constants g_glass, g_dot;
 inline Weapon g_weapon;
-inline std::map<std::string, SightLine> g_learned;
-inline bool g_aimed;  // at the last glass draw
 
 // Field offsets in R6Weapon, resolved by Tick; -1 until then.
 inline int g_timerOffset = -1, g_fovOffset = -1;
+
+inline volatile bool g_aimed;  // at the last glass draw
 
 // Set by Apply: whether to draw our dot, and what ReflexDot.hlsl gets: Size (MOA), MinSize
 // (pixels), Brightness, Core, then the color (r, g, b).
@@ -107,9 +113,6 @@ inline volatile float g_settings[7];
 // Render thread state.
 inline IDirect3DPixelShader9* g_shader;
 inline bool g_shaderFailed;
-inline SightLine g_last;
-inline bool g_haveLast;
-inline LONGLONG g_steadySince;
 
 inline double Dot(const float* a, const float* b)
 {
@@ -164,45 +167,16 @@ inline bool Aimed(uint8_t* weapon)
            SafeRead(weapon + g_fovOffset, fov) && timer == 0.0f && fov < 0.999f;
 }
 
-// Render thread, at each first-person glass draw. Returns the weapon's sight line, learned or
-// the default.
-inline SightLine Learn(const Constants& k, LONGLONG now)
+// Render thread, at each first-person glass draw. Returns the sight line of the weapon in hand.
+inline SightLine CurrentLine(const Constants& k)
 {
     AcquireSRWLockShared(&g_lock);
     uint8_t* object = g_weapon.object;
-    std::string name = g_weapon.name;
+    SightLine line = g_weapon.line;
     ReleaseSRWLockShared(&g_lock);
     double eye[3];
     EyeInGun(k, eye);
-    bool aimed = Aimed(object) && fabs(eye[1]) < FirstPersonEyeOffCenter && eye[0] > 0 && eye[0] < FirstPersonEyeBehind;
-    SightLine view = ViewInGun(k);
-    bool steady = aimed && g_haveLast && !RecoilKick::Active() && AngleBetween(view, g_last) < SteadyDegrees;
-    if (!steady)
-        g_steadySince = now;
-    g_last = view;
-    g_haveLast = aimed;
-    LARGE_INTEGER freq;
-    QueryPerformanceFrequency(&freq);
-    bool learn = steady && !name.empty() && (double)(now - g_steadySince) / (double)freq.QuadPart >= SteadySeconds;
-    AcquireSRWLockExclusive(&g_lock);
-    g_aimed = aimed;
-    auto it = g_learned.find(name);
-    bool changed = learn && (it == g_learned.end() || AngleBetween(it->second, view) > 0.02);
-    if (learn)
-    {
-        for (int i = 0; i < 3; i++)  // local units to unit axes
-            view.eye[i] = eye[i] * sqrt(Dot(k.c[i], k.c[i]));  // c0 - c2: the gun's axes
-        view.eyeKnown = true;
-        g_learned[name] = view;
-    }
-    it = g_learned.find(name);
-    SightLine line = it != g_learned.end() ? it->second : DefaultSightLine();
-    ReleaseSRWLockExclusive(&g_lock);
-    if (changed)
-    {
-        Log("reflex: %s sight line up %+.3f sideways %+.3f degrees, eye at (%.2f, %.2f, %.2f) in the gun's frame",
-            name.c_str(), view.UpDegrees(), view.SidewaysDegrees(), eye[0], eye[1], eye[2]);
-    }
+    g_aimed = Aimed(object) && fabs(eye[1]) < FirstPersonEyeOffCenter && eye[0] > 0 && eye[0] < FirstPersonEyeBehind;
     return line;
 }
 
@@ -313,7 +287,7 @@ inline HRESULT GlassDraw(const D3D9Draws::Draw& d)
     Constants k;
     if (!Read(d, k))
         return d.Original();
-    SightLine line = Learn(k, k.at);
+    SightLine line = CurrentLine(k);
     AcquireSRWLockExclusive(&g_lock);
     g_glass = k;
     ReleaseSRWLockExclusive(&g_lock);
@@ -338,7 +312,7 @@ inline HRESULT DotDraw(const D3D9Draws::Draw& d)
 }
 
 // The dot's mesh widened to cover the glass: the gun's LocalToWorld (c0 - c3) with the mesh
-// stretched by GlassWidthInDotMeshes across the sight line, through the eye it was learned from
+// stretched by GlassWidthInDotMeshes across the sight line, through the eye it was measured from
 // (the current eye for the default line). The mesh is centered on that line, and keeps its
 // distance along it.
 inline void WidenedLocalToWorld(const Constants& k, const SightLine& line, float out[4][4])
@@ -397,7 +371,7 @@ inline HRESULT HeatDotDraw(const D3D9Draws::Draw& d)
     Constants k;
     if (!Read(d, k, true))
         return d.Original();
-    SightLine line = Learn(k, k.at);
+    SightLine line = CurrentLine(k);
     AcquireSRWLockExclusive(&g_lock);
     g_dot = k;
     ReleaseSRWLockExclusive(&g_lock);
@@ -412,12 +386,13 @@ inline HRESULT HeatDotDraw(const D3D9Draws::Draw& d)
 }
 
 #ifdef HOUSERULES_DEBUG_TOOLS
-inline std::string Json(const SightLine& s, bool learned)
+inline std::string Json(const SightLine& s)
 {
     return CommandPipe::Json()
-        .Bool("learned", learned)
+        .Bool("measured", s.eyeKnown)
         .Num("upDegrees", s.UpDegrees())
         .Num("sidewaysDegrees", s.SidewaysDegrees())
+        .Nums("eye", s.eye, 3)
         .Object();
 }
 
@@ -476,21 +451,16 @@ inline void OnReflexCommand(const CommandPipe::RequestPtr& r)
     AcquireSRWLockShared(&g_lock);
     Constants glass = g_glass, dot = g_dot;
     std::string weapon = g_weapon.name;
-    std::map<std::string, SightLine> learned = g_learned;
+    SightLine line = g_weapon.line;
     bool aimed = g_aimed;
     ReleaseSRWLockShared(&g_lock);
     LARGE_INTEGER now, freq;
     QueryPerformanceCounter(&now);
     QueryPerformanceFrequency(&freq);
-    auto it = learned.find(weapon);
-    std::string all;
-    for (auto& l : learned)
-        all += (all.empty() ? "" : ",") + CommandPipe::JsonString(l.first) + ":" + Json(l.second, true);
     r->Reply(CommandPipe::Json()
                  .Str("weapon", weapon)
                  .Bool("aimed", aimed)
-                 .Raw("sightLine", it != learned.end() ? Json(it->second, true) : Json(DefaultSightLine(), false))
-                 .Raw("learned", "{" + all + "}")
+                 .Raw("sightLine", Json(line))
                  .Raw("glass", glass.at ? Describe(glass, now.QuadPart, freq.QuadPart) : "null")
                  .Raw("dot", dot.at ? Describe(dot, now.QuadPart, freq.QuadPart) : "null"));
 }
@@ -515,8 +485,8 @@ public:
         D3D9Draws::Register(HeatDotPixelShader::Size, HeatDotPixelShader::Hash, &ReflexSightDetail::HeatDotDraw);
 #ifdef HOUSERULES_DEBUG_TOOLS
         CommandPipe::Register("reflex",
-                              "reflex  (the weapon in hand's sight line, learned or default, the sight lines "
-                              "learned so far, and the first-person sight's last glass and dot draws)",
+                              "reflex  (the weapon in hand's sight line, and whether it's a measured one, "
+                              "and the first-person sight's last glass and dot draws)",
                               [](const CommandPipe::RequestPtr& r) { ReflexSightDetail::OnReflexCommand(r); });
 #endif
         return true;
@@ -536,7 +506,6 @@ public:
 
     void Tick() override
     {
-        RecoilKick::Find();
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
         FindWeapon();
@@ -603,7 +572,7 @@ private:
         m_weapon = weapon;
         std::string name = weapon ? Engine::ObjectNameOf(Engine::ClassOf(weapon)) : "";
         AcquireSRWLockExclusive(&g_lock);
-        g_weapon = { weapon, name };
+        g_weapon = { weapon, name, LineOf(name) };
         ReleaseSRWLockExclusive(&g_lock);
     }
 

@@ -21,7 +21,6 @@
 #include "../Core/Patch.h"
 #include "../Vegas2/Vegas2.h"
 #include "HeldScope.h"
-#include "RecoilKick.h"
 #include <math.h>
 #include <stdlib.h>
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -44,6 +43,8 @@ public:
 
 private:
 
+    static constexpr float AtRest = 0.02f;  // rotator units: a tenth of a pixel in a scope
+
     // One axis of the kick as shown.
     struct Spring
     {
@@ -61,7 +62,7 @@ private:
             float w = 3.89f / travelTime, off = at - target, k = speed + w * off, fade = expf(-w * dt);
             at = target + (off + k * dt) * fade;
             speed = (speed - w * k * dt) * fade;
-            if (target == 0 && fabsf(at) < RecoilKick::AtRest && fabsf(speed) * travelTime < RecoilKick::AtRest)
+            if (target == 0 && fabsf(at) < AtRest && fabsf(speed) * travelTime < AtRest)
                 at = speed = 0;
         }
     };

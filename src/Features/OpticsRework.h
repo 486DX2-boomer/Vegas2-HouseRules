@@ -15,12 +15,8 @@
 // the reticle's angles, so lines stay sharp at any size and resolution. The pixels per mil are set
 // so that the reticle fits the lens as the real one fits its view, not by the game's zoom.
 //
-// The reticle is centered where the gun's sight line meets the screen, so it moves with the gun
-// under recoil. The sight line is the view direction in the gun's frame while the player is aimed in
-// and the gun holds still, with no recoil left in the view, when shots go to the screen center. Before it is known
-// (the first aim with a gun and scope) the view as soon as the player is aimed in stands in for it, so that the
-// reticle follows the gun from the first shot on. Firing already while raising the gun leaves the reticle at the
-// screen center until the kick has faded.
+// The reticle is centered where the gun's sight line (Vegas2::Weapons::SightLines) meets the screen, so it
+// moves with the gun under recoil, and is on the screen center, where shots go, while the gun holds still.
 //
 // Aiming from cover, the camera is over the shoulder and the HUD draws a scope over the picture
 // instead (see Vegas2::Hud::ScopeOverlay). A hook on its update hides the HUD's crosshair and keeps
@@ -47,11 +43,9 @@
 #include "../Shaders/ScopeGlass.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "HeldScope.h"
-#include "RecoilKick.h"
 #include "ReflexSight.h"
-#include <map>
 #include <math.h>
-#include <utility>
+#include <string>
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "CommandListener.h"
 #endif
@@ -72,15 +66,6 @@ inline constexpr float ReferenceHeight = 1440.0f;
 inline constexpr float IlluminatedReach = 1.0f;  // mils from the center
 inline constexpr float Everywhere = 1000.0f;     // mils: past any lens
 
-// The gun turning less than this per frame, for this long: learn the sight line. At 12x, 0.001
-// degrees is under a pixel.
-inline constexpr double SteadyDegrees = 0.001;
-inline constexpr double SteadySeconds = 0.15;
-// Rotator units: less kick than this is good enough for a first sight line (see FindCenter).
-inline constexpr float FirstLineKick = 1.0f;
-// Seconds in which the reticle covers most of the way to a better sight line. Some guns are still settling when
-// the game counts them as aimed in, so a first line can be off by 90 pixels.
-inline constexpr double CorrectionSeconds = 0.1;
 
 // A crosshair reticle's sizes, in mils (see CrosshairReticle.hlsl).
 struct Crosshair
@@ -115,17 +100,6 @@ inline volatile bool g_enabled;
 // Render thread state.
 inline IDirect3DPixelShader9 *g_crosshairShader, *g_chevronShader, *g_glassShader;
 inline bool g_shaderFailed;
-struct LearnedLine
-{
-    SightLine line;
-    SightLine shown;   // what the reticle uses: follows line, without jumps
-    bool      steady;  // learned from a gun holding still, not just the first view aimed in
-    bool      fired;   // there was a shot since, so only a steady gun may replace it
-};
-inline std::map<std::pair<uint8_t*, int>, LearnedLine> g_sightLines;  // by weapon class and scope
-inline SightLine g_last;
-inline bool g_haveLast;
-inline LONGLONG g_steadySince;
 
 // The draw's constants; false if it isn't part of the player's first-person gun.
 inline bool ReadFirstPerson(const D3D9Draws::Draw& d, Constants& k)
@@ -186,62 +160,41 @@ inline HRESULT GlassDraw(const D3D9Draws::Draw& d)
     return DrawWith(d, g_glassShader, 9, c, 1);
 }
 
+// The sight line of the scope in hand. Only the ACOG's isn't straight out of the gun.
+inline SightLine LineOf(const Scope& scope)
+{
+    static uint8_t* s_class;
+    static SightLine s_acog;
+    if (scope.weaponClass != s_class)
+    {
+        s_class = scope.weaponClass;
+        s_acog = SightLine::Straight();
+        const std::string name = Vegas2::Engine::ObjectNameOf(s_class);
+        for (const auto& l : Vegas2::Weapons::SightLines::Acog)
+            if (name == l.weapon)
+                s_acog = SightLine::FromDegrees(l.up, l.sideways);
+    }
+    return scope.type == Vegas2::Weapons::Aiming::AcogScope ? s_acog : SightLine::Straight();
+}
+
 // Where the sight line meets the screen, in pixels as VPOS counts them.
 inline void FindCenter(const Constants& k, const Scope& scope, const D3DVIEWPORT9& vp, float& x, float& y)
 {
     using namespace Vegas2::Weapons::Gadgets::ReflexSight::VertexConstants;
-    LARGE_INTEGER now, freq;
-    QueryPerformanceCounter(&now);
-    QueryPerformanceFrequency(&freq);
-    const std::pair<uint8_t*, int> key(scope.weaponClass, scope.type);
-    SightLine view = ReflexSightDetail::ViewInGun(k);
-    bool aimed = scope.settled && scope.aimed >= 1;
-    auto line = g_sightLines.find(key);
-    const bool known = line != g_sightLines.end() && line->second.steady;
-    if (!aimed || !g_haveLast || RecoilKick::Active(known ? RecoilKick::AtRest : FirstLineKick) ||
-        ReflexSightDetail::AngleBetween(view, g_last) >= SteadyDegrees)
-        g_steadySince = now.QuadPart;
-    else if ((double)(now.QuadPart - g_steadySince) / (double)freq.QuadPart >= SteadySeconds)
+    const SightLine line = LineOf(scope);
+    float world[3] = {}, clip[4] = {};
+    for (int a = 0; a < 3; a++)
     {
-        SightLine shown = line != g_sightLines.end() ? line->second.shown : view;
-        line = g_sightLines.insert_or_assign(key, LearnedLine{ view, shown, true, false }).first;
+        const float* axis = k.c[LocalToWorld + a];
+        double length = sqrt(ReflexSightDetail::Dot(axis, axis));
+        for (int i = 0; i < 3; i++)
+            world[i] += (float)(line.dir[a] * axis[i] / length);
     }
-    g_last = view;
-    g_haveLast = aimed;
-
-    float clip[4] = { 0, 0, 0, 1 };  // the screen center
-    if (aimed && (line == g_sightLines.end() || !line->second.steady))
-    {
-        bool kicked = RecoilKick::Active(FirstLineKick);
-        if (line == g_sightLines.end() ? !kicked : !kicked && !line->second.fired)
-            line = g_sightLines.insert_or_assign(key, LearnedLine{ view, view, false, false }).first;
-        else if (kicked && line != g_sightLines.end())
-            line->second.fired = true;
-    }
-    static LONGLONG s_lastDraw;
-    const double sinceDraw = (double)(now.QuadPart - s_lastDraw) / (double)freq.QuadPart;
-    s_lastDraw = now.QuadPart;
-    if (line != g_sightLines.end())
-    {
-        // The two are at most a few degrees apart, so this is as good as turning one into the other.
-        const double left = exp(-sinceDraw / CorrectionSeconds);
-        for (int a = 0; a < 3; a++)
-            line->second.shown.dir[a] = line->second.line.dir[a] + (line->second.shown.dir[a] - line->second.line.dir[a]) * left;
-        float world[3] = {};
-        for (int a = 0; a < 3; a++)
-        {
-            const float* axis = k.c[LocalToWorld + a];
-            double length = sqrt(ReflexSightDetail::Dot(axis, axis));
-            for (int i = 0; i < 3; i++)
-                world[i] += (float)(line->second.shown.dir[a] * axis[i] / length);
-        }
-        clip[3] = 0;
-        for (int col = 0; col < 4; col++)  // a direction: w = 0
-            for (int i = 0; i < 3; i++)
-                clip[col] += world[i] * k.c[ViewProjectionMatrix + i][col];
-        if (clip[3] <= 1e-6f)  // behind the camera
-            clip[0] = clip[1] = 0, clip[3] = 1;
-    }
+    for (int col = 0; col < 4; col++)  // a direction: w = 0
+        for (int i = 0; i < 3; i++)
+            clip[col] += world[i] * k.c[ViewProjectionMatrix + i][col];
+    if (clip[3] <= 1e-6f)  // behind the camera
+        clip[0] = clip[1] = 0, clip[3] = 1;
     // Pixel centers are at whole VPOS values, half a pixel in from the viewport's edge.
     x = vp.X + (clip[0] / clip[3] + 1) / 2 * vp.Width - 0.5f;
     y = vp.Y + (1 - clip[1] / clip[3]) / 2 * vp.Height - 0.5f;
@@ -254,9 +207,9 @@ struct Report
     Scope    scope;
     float    x, y, pixelsPerUnit;
     double   gunYScale;  // 1 / tan(half the first-person gun's vertical FOV)
-    bool     learned;
     bool     cover;  // drawn over the scene, aiming from cover
     LONGLONG at;
+    SightLine view;   // the view in the gun's frame: the sight line, while the gun holds still
 };
 inline Report g_report;
 
@@ -360,8 +313,7 @@ inline HRESULT DrawReticle(const D3D9Draws::Draw& d, bool heatVision)
     double yScale = 0;
     for (int i = 0; i < 3; i++)
         yScale += (double)k.c[ViewProjectionMatrix + i][1] * k.c[ViewProjectionMatrix + i][1];
-    SetReport({ scope, x, y, r.c[2], sqrt(yScale), g_sightLines.count({ scope.weaponClass, scope.type }) != 0,
-                false, 0 });
+    SetReport({ scope, x, y, r.c[2], sqrt(yScale), false, 0, ReflexSightDetail::ViewInGun(k) });
 #endif
     return hr;
 }
@@ -503,7 +455,7 @@ inline HRESULT PostProcessDraw(const D3D9Draws::Draw& d, bool heatVision)
         const Reticle r = MakeReticle(scope, x, y, desc.Height, heatVision);
         DrawOverScene(d, scene, r, desc.Width, desc.Height, heatVision);
 #ifdef HOUSERULES_DEBUG_TOOLS
-        SetReport({ scope, x, y, r.c[2], 0, false, true, 0 });
+        SetReport({ scope, x, y, r.c[2], 0, true, 0, SightLine::Straight() });
 #endif
     }
     if (scene)
@@ -549,7 +501,8 @@ inline void OnOpticsCommand(const CommandPipe::RequestPtr& r)
                                                     .Nums("center", center, 2)
                                                     .Num("pixelsPerUnit", last.pixelsPerUnit)
                                                     .Num("gunYScale", last.gunYScale)
-                                                    .Bool("sightLineLearned", last.learned)
+                                                    .Num("viewUpDegrees", last.view.UpDegrees())
+                                                    .Num("viewSidewaysDegrees", last.view.SidewaysDegrees())
                                                     .Bool("cover", last.cover)
                                                     .Object()));
 }
@@ -648,7 +601,7 @@ public:
         else
             Warn("optics: aiming from cover keeps the game's reticle");
 #ifdef HOUSERULES_DEBUG_TOOLS
-        CommandPipe::Register("optics", "optics  (the scope in hand, its zoom, and the last reticle drawn)",
+        CommandPipe::Register("optics", "optics  (the scope in hand, its zoom, the last reticle drawn, and the view in the gun's frame)",
                               [](const CommandPipe::RequestPtr& r) { OpticsReworkDetail::OnOpticsCommand(r); });
 #endif
         return true;
@@ -674,7 +627,6 @@ public:
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
         HeldScope::Find();
-        RecoilKick::Find();
     }
 
     void Remove() override
