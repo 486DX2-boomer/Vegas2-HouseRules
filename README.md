@@ -114,12 +114,13 @@ get a fresh one.
 | `[VisualRecoil] Vertical` | `0.8` | How much of the vertical kick is left, 0 - 1. The aim still climbs during automatic fire, which is real recoil. |
 | `[VisualRecoil] Horizontal` | `0.2` | How much of the sideways kick is left, 0 - 1. |
 | `[VisualRecoil] TravelTime` | `20` | Milliseconds the view takes to move most of the way to a shot's kick, 0 - 300. 0 = it jumps there in one frame, as in the original game. |
-| `[MuzzleFlash] Enabled` | `0` | Reduced muzzle flash: smaller, dimmer and a muted orange instead of bright white, and different from shot to shot. Everybody's flashes, not just your own. |
-| `[MuzzleFlash] Size` | `0.6` | Size of the flash, 0.2 - 1. 1 = the original game's. |
-| `[MuzzleFlash] Brightness` | `1` | How bright and dense the flash is, 0.1 - 2. |
-| `[MuzzleFlash] Light` | `0.4` | How much the flash lights up the surroundings, 0 - 1. 0 = not at all, 1 = the original game's. |
-| `[MuzzleFlash] OriginalFlashesInThermal` | `1` | In thermal vision the flashes stay as big and white-hot as the original game's. |
-| `[MuzzleFlash] Smoke` | `0` | Guns without a suppressor give off a puff of smoke with every shot, as the original game's suppressed ones do. Those always smoke. A change shows on guns drawn or picked up afterwards. |
+| `[RealisticMuzzleFlash] Enabled` | `0` | Realistic muzzle flash: smaller, dimmer and a muted orange instead of bright white, and different from shot to shot. Everybody's flashes, not just your own. |
+| `[RealisticMuzzleFlash] Size` | `0.6` | Size of the flash, 0.2 - 1. 1 = the original game's. |
+| `[RealisticMuzzleFlash] Brightness` | `1` | How bright and dense the flash is, 0.1 - 2. |
+| `[RealisticMuzzleFlash] Light` | `0.4` | How much the flash lights up the surroundings, 0 - 1. 0 = not at all, 1 = the original game's. |
+| `[RealisticMuzzleFlash] OriginalFlashesInThermal` | `1` | In thermal vision the flashes stay as big and white-hot as the original game's. |
+| `[RealisticMuzzleFlash] Smoke` | `0` | Guns without a suppressor give off a puff of smoke with every shot, as the original game's suppressed ones do. Those always smoke. A change shows on guns drawn or picked up afterwards. |
+| `[RealisticMuzzleFlash] SmokeAmount` | `3` | How much smoke guns without a suppressor give off, 1 - 8. 1 = as much as a suppressed gun. A change shows on guns drawn or picked up afterwards. |
 | `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |

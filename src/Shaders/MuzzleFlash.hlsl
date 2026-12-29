@@ -1,4 +1,4 @@
-// The muzzle flash (see MuzzleFlash.h), drawn on the game's own flash sprites in place of the game's two
+// The muzzle flash (see RealisticMuzzleFlash.h), drawn on the game's own flash sprites in place of the game's two
 // flash shaders. Those add the sprite's texture, tinted a pale yellow, to the scene:
 //
 //     rgb = texture * (1.83, 1.28, 0.93) * fog,  alpha = texture.r * vertex alpha,  blended SRCALPHA, ONE

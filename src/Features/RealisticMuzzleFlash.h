@@ -1,4 +1,4 @@
-// Reduced muzzle flash ([MuzzleFlash]): everybody's flashes smaller, dimmer and a muted orange, instead of
+// Realistic muzzle flash ([RealisticMuzzleFlash]): everybody's flashes smaller, dimmer and a muted orange, instead of
 // the game's solid white, and different from shot to shot.
 //
 // The game's flash is eight or so sprites on top of each other, each added to the picture (see
@@ -15,7 +15,8 @@
 // The flash's light on the surroundings is a light component on each gun, dimmed through its Brightness.
 //
 // Smoke: only the game's suppressed flash has any. Its smoke emitter is added to the list of every other
-// flash's particle system, so the game itself runs and draws the puffs. The suppressed flash stays as it is.
+// flash's particle system, so the game itself runs and draws the puffs. A puff is very faint; SmokeAmount adds
+// the emitter several times, and the overlapping puffs make denser, uneven smoke. The suppressed flash stays as it is.
 //
 // Heat vision has a flash shader of its own. There the game's white-hot flash stays, unless
 // OriginalFlashesInThermal is off: then it's MuzzleFlashHeat.hlsl.
@@ -29,7 +30,7 @@
 #include <string>
 #include <vector>
 
-namespace MuzzleFlashDetail
+namespace RealisticMuzzleFlashDetail
 {
 // The flash's colors: a muted orange, redder where it's thin.
 inline constexpr float Hot[3] = { 1.0f, 0.52f, 0.2f };
@@ -256,14 +257,14 @@ inline HRESULT GlowDraw(const D3D9Draws::Draw& d)
 {
     return g_on ? DrawSprite(d, Sprite::Glow, 1, 1) : d.Original();
 }
-}  // namespace MuzzleFlashDetail
+}  // namespace RealisticMuzzleFlashDetail
 
-class MuzzleFlash final : public Feature
+class RealisticMuzzleFlash final : public Feature
 {
 public:
-    MuzzleFlash()
-        : Feature("MuzzleFlash",
-                  "Reduced muzzle flash: smaller, dimmer and a muted orange instead of bright white, and different\n"
+    RealisticMuzzleFlash()
+        : Feature("RealisticMuzzleFlash",
+                  "Realistic muzzle flash: smaller, dimmer and a muted orange instead of bright white, and different\n"
                   "from shot to shot. Everybody's flashes, not just your own.",
                   false)
     {
@@ -275,24 +276,24 @@ public:
         if (!m_realloc)
             Warn("muzzle flash: the game's allocator wasn't found, no smoke");
         using namespace Vegas2::Weapons::MuzzleFlash;
-        return D3D9Draws::Register(FlarePixelShader::Size, FlarePixelShader::Hash, &MuzzleFlashDetail::FlareDraw) &&
-               D3D9Draws::Register(GlowPixelShader::Size, GlowPixelShader::Hash, &MuzzleFlashDetail::GlowDraw) &&
-               D3D9Draws::Register(HeatPixelShader::Size, HeatPixelShader::Hash, &MuzzleFlashDetail::HeatDraw);
+        return D3D9Draws::Register(FlarePixelShader::Size, FlarePixelShader::Hash, &RealisticMuzzleFlashDetail::FlareDraw) &&
+               D3D9Draws::Register(GlowPixelShader::Size, GlowPixelShader::Hash, &RealisticMuzzleFlashDetail::GlowDraw) &&
+               D3D9Draws::Register(HeatPixelShader::Size, HeatPixelShader::Hash, &RealisticMuzzleFlashDetail::HeatDraw);
     }
 
     void Apply() override
     {
-        MuzzleFlashDetail::g_size = m_size;
-        MuzzleFlashDetail::g_brightness = m_brightness;
-        MuzzleFlashDetail::g_originalInHeat = m_originalInThermal;
-        MuzzleFlashDetail::g_on = Enabled();
+        RealisticMuzzleFlashDetail::g_size = m_size;
+        RealisticMuzzleFlashDetail::g_brightness = m_brightness;
+        RealisticMuzzleFlashDetail::g_originalInHeat = m_originalInThermal;
+        RealisticMuzzleFlashDetail::g_on = Enabled();
         m_nextScan = 0;
         if (Enabled())
             Tick();
         else
         {
             RestoreLights();
-            UpdateSmoke(false);
+            UpdateSmoke(0);
         }
     }
 
@@ -305,14 +306,14 @@ public:
             return;
         m_nextScan = (now + ScanInterval) | 1;
         DimLights();
-        UpdateSmoke(m_smoke);
+        UpdateSmoke(m_smoke ? m_smokeAmount : 0);
     }
 
     void Remove() override
     {
-        MuzzleFlashDetail::g_on = false;
+        RealisticMuzzleFlashDetail::g_on = false;
         RestoreLights();
-        UpdateSmoke(false);
+        UpdateSmoke(0);
         if (m_drawsAcquired)
             D3D9Draws::Release();
         m_drawsAcquired = false;
@@ -331,6 +332,9 @@ protected:
         v.Bool("Smoke", m_smoke, false,
                "1 = guns without a suppressor give off a puff of smoke with every shot, as the original game's\n"
                "suppressed ones do. Those always smoke. A change shows on guns drawn or picked up afterwards.");
+        v.Int("SmokeAmount", m_smokeAmount, 3, 1, MaxSmoke,
+              "How much smoke guns without a suppressor give off. 1 = as much as a suppressed gun, 3 = three times\n"
+              "that. Range 1 - 8. A change shows on guns drawn or picked up afterwards.");
     }
 
 private:
@@ -380,12 +384,12 @@ private:
         m_lights.clear();
     }
 
-    // Adds the suppressed flash's smoke to the other flashes, or takes it out again.
-    void UpdateSmoke(bool on)
+    // Gives the other flashes the suppressed one's smoke, amount times; 0 takes it out again.
+    void UpdateSmoke(int amount)
     {
         namespace Engine = Vegas2::Engine;
         using namespace Vegas2::Weapons::MuzzleFlash;
-        if (!m_realloc || (!on && !m_smokeAdded))
+        if (!m_realloc || (!amount && !m_smokeAdded))
             return;
         const int emitters = m_emittersOffset.Get();
         if (!m_systemClass)
@@ -414,49 +418,53 @@ private:
             return;
         int changed = 0;
         for (uint8_t* at : systems)
-            changed += on ? AddEmitter(at, smoke) : RemoveEmitter(at, smoke);
+            changed += SetSmoke(at, smoke, amount);
         if (changed)
-            Log("muzzle flash: smoke %s %d particle systems", on ? "added to" : "taken out of", changed);
-        m_smokeAdded = on;
+            Log("muzzle flash: %d x smoke in %d particle systems", amount, changed);
+        m_smokeAdded = amount > 0;
     }
 
-    // The game may be reading the list meanwhile, so it's complete at every step: the new list first, then
-    // its length. The old list isn't freed, a few bytes once for each system loaded.
-    bool AddEmitter(uint8_t* at, uint8_t* emitter)
+    // Makes the list at `at` end with the smoke emitter `amount` times. False if nothing changed. The game may
+    // be reading the list meanwhile, so it's complete at every step: the entries first, then its length. The
+    // old list isn't freed, a few bytes once for each system loaded.
+    bool SetSmoke(uint8_t* at, uint8_t* smoke, int amount)
     {
-        Vegas2::Engine::TArray list;
-        uint8_t* last;
+        using Vegas2::Engine::TArray;
+        TArray list;
+        uint8_t* entries[MaxEmitters + MaxSmoke];
         if (!SafeRead(at, list) || list.num <= 0 || list.num > MaxEmitters ||
-            !SafeRead(list.data + (list.num - 1) * 4, last) || last == emitter)
+            !SafeRead(list.data, entries, list.num * sizeof(entries[0])))
             return false;
-        if (list.max <= list.num)
+        int own = list.num;
+        while (own > 0 && entries[own - 1] == smoke)
+            own--;
+        const int num = own + amount;
+        if (num == list.num || own == 0)
+            return false;
+        for (int i = own; i < num; i++)
+            entries[i] = smoke;
+        if (num > list.max)
         {
-            uint8_t* data = (uint8_t*)m_realloc(nullptr, (list.num + 1) * 4);
+            const int max = own + MaxSmoke;  // room for any amount, so this happens only once
+            uint8_t* data = (uint8_t*)m_realloc(nullptr, max * sizeof(entries[0]));
             if (!data)
                 return false;
-            memcpy(data, list.data, list.num * 4);
-            *(uint8_t**)(data + list.num * 4) = emitter;
-            return SafeWrite(at + offsetof(Vegas2::Engine::TArray, data), data) &&
-                   SafeWrite(at + offsetof(Vegas2::Engine::TArray, max), list.num + 1) &&
-                   SafeWrite(at + offsetof(Vegas2::Engine::TArray, num), list.num + 1);
+            memcpy(data, entries, num * sizeof(entries[0]));
+            if (!SafeWrite(at + offsetof(TArray, data), data) || !SafeWrite(at + offsetof(TArray, max), max))
+                return false;
         }
-        return SafeWrite(list.data + list.num * 4, emitter) &&
-               SafeWrite(at + offsetof(Vegas2::Engine::TArray, num), list.num + 1);
+        else if (num > list.num &&
+                 !SafeWrite(list.data + list.num * sizeof(entries[0]), entries + list.num, (num - list.num) * sizeof(entries[0])))
+            return false;
+        return SafeWrite(at + offsetof(TArray, num), num);
     }
 
-    static bool RemoveEmitter(uint8_t* at, uint8_t* emitter)
-    {
-        Vegas2::Engine::TArray list;
-        uint8_t* last;
-        return SafeRead(at, list) && list.num > 1 && list.num <= MaxEmitters &&
-               SafeRead(list.data + (list.num - 1) * 4, last) && last == emitter &&
-               SafeWrite(at + offsetof(Vegas2::Engine::TArray, num), list.num - 1);
-    }
-
+    static constexpr int MaxSmoke = 8;
     static constexpr int MaxEmitters = 64;  // anything longer isn't a list of emitters
 
     float m_size = 1, m_brightness = 1, m_light = 1;
     bool m_originalInThermal = true, m_smoke = false;
+    int  m_smokeAmount = 1;
     bool m_smokeAdded = false;
     Vegas2::Engine::Realloc_t m_realloc = nullptr;
     uint8_t* m_systemClass = nullptr;
