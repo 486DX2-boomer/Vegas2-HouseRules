@@ -144,12 +144,12 @@ public:
 protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
-        v.Float("Vertical", m_vertical, 1.0f, 0.0f, 1.0f,
+        v.Float("Vertical", m_vertical, 0.8f, 0.0f, 1.0f,
                 "How much of the vertical kick is left, 0 - 1. 0 = none, 1 = as strong as the original game's.\n"
                 "The aim still climbs during automatic fire, which is real recoil.");
-        v.Float("Horizontal", m_horizontal, 0.25f, 0.0f, 1.0f,
+        v.Float("Horizontal", m_horizontal, 0.2f, 0.0f, 1.0f,
                 "How much of the sideways kick is left, 0 - 1. 0 = none, 1 = the original game's.");
-        v.Int("TravelTime", m_travelTime, 60, 0, 300,
+        v.Int("TravelTime", m_travelTime, 20, 0, 300,
               "Milliseconds the view takes to move most of the way to a shot's kick, 0 - 300. 0 = it jumps there\n"
               "in one frame, as in the original game. The G36C fires every 83 ms; much slower than that and the\n"
               "kicks blend into one steady push.");
@@ -157,9 +157,9 @@ protected:
 
 private:
     RecoilTuningHooks m_hooks;
-    float m_vertical = 1.0f;
-    float m_horizontal = 0.25f;
-    int   m_travelTime = 60;
+    float m_vertical = 0.8f;
+    float m_horizontal = 0.2f;
+    int   m_travelTime = 20;
 };
 
 inline bool RecoilTuningHooks::Create(const ModuleText& m)

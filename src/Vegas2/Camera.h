@@ -52,6 +52,8 @@ inline constexpr const char* UpdateSig =
     "DD 44 24 04 DF E9 DD D8 9F F6 C4 44 0F 8B 01 02 00 00";
 typedef void(__thiscall* Update_t)(void* camera, float deltaTime);
 
+inline constexpr const char* Class = "R6Camera";
+inline constexpr const char* RecoilModifierProperty = "m_RecoilModifier";  // ObjectProperty, an R6CameraRecoilModifier
 inline constexpr size_t Owner = 0x330;  // m_R6PCOwner, the R6PlayerController
 inline constexpr size_t Mode = 0x344;   // byte; what R6Camera.IsFirstPerson tests
 inline constexpr uint8_t FirstPersonMode = 1;
@@ -82,6 +84,8 @@ inline constexpr const char* ViewProjectionConstant = "ViewProjectionMatrix";
 // rotator unit at 1440p in a 6x scope. During automatic fire the aim itself climbs too, separately.
 namespace RecoilModifier
 {
+inline constexpr const char* Class = "R6CameraRecoilModifier";
+
 // void AddKick(R6Camera*, FVector* location, FRotator* rotation, FRotator* kick, void*), __thiscall, virtual:
 // kick.Yaw += YawKick, kick.Pitch += PitchKick, cut to whole units. kick starts at 0 each frame.
 inline constexpr const char* AddKickSig =

@@ -30,6 +30,7 @@
 #include "../Shaders/ReflexDot.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "MouseSensitivity.h"
+#include "RecoilKick.h"
 #include <map>
 #include <math.h>
 #include <string>
@@ -42,7 +43,8 @@ namespace ReflexSightDetail
 // Sight line until a weapon has been aimed with: the gun's -X tilted this far up (typical of the
 // weapons measured, see Vegas2::Weapons::Gadgets::ReflexSight).
 inline constexpr double DefaultUpDegrees = 0.9;
-// Aimed in and the view within this angle of the last frame's for this long: learn the sight line.
+// Aimed in, no recoil left in the view, and the view within this angle of the last frame's for this long:
+// learn the sight line.
 inline constexpr double SteadyDegrees = 0.01;
 inline constexpr double SteadySeconds = 0.15;
 // First-person aiming puts the eye on the gun's center line, 29.3 - 34.2 units behind its origin
@@ -174,7 +176,7 @@ inline SightLine Learn(const Constants& k, LONGLONG now)
     EyeInGun(k, eye);
     bool aimed = Aimed(object) && fabs(eye[1]) < FirstPersonEyeOffCenter && eye[0] > 0 && eye[0] < FirstPersonEyeBehind;
     SightLine view = ViewInGun(k);
-    bool steady = aimed && g_haveLast && AngleBetween(view, g_last) < SteadyDegrees;
+    bool steady = aimed && g_haveLast && !RecoilKick::Active() && AngleBetween(view, g_last) < SteadyDegrees;
     if (!steady)
         g_steadySince = now;
     g_last = view;
@@ -534,6 +536,7 @@ public:
 
     void Tick() override
     {
+        RecoilKick::Find();
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
         FindWeapon();

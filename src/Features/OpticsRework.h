@@ -17,7 +17,7 @@
 //
 // The reticle is centered where the gun's sight line meets the screen, so it moves with the gun
 // under recoil. The sight line is the view direction in the gun's frame while the player is aimed in
-// and the gun holds still, when shots go to the screen center. Until it is known (a moment after the
+// and the gun holds still, with no recoil left in the view, when shots go to the screen center. Until it is known (a moment after the
 // first aim with a gun and scope) the reticle is at the screen center.
 //
 // Aiming from cover, the camera is over the shoulder and the HUD draws a scope over the picture
@@ -45,6 +45,7 @@
 #include "../Shaders/ScopeGlass.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "HeldScope.h"
+#include "RecoilKick.h"
 #include "ReflexSight.h"
 #include <map>
 #include <math.h>
@@ -181,7 +182,7 @@ inline void FindCenter(const Constants& k, const Scope& scope, const D3DVIEWPORT
     const std::pair<uint8_t*, int> key(scope.weaponClass, scope.type);
     SightLine view = ReflexSightDetail::ViewInGun(k);
     bool aimed = scope.settled && scope.aimed >= 1;
-    if (!aimed || !g_haveLast || ReflexSightDetail::AngleBetween(view, g_last) >= SteadyDegrees)
+    if (!aimed || !g_haveLast || RecoilKick::Active() || ReflexSightDetail::AngleBetween(view, g_last) >= SteadyDegrees)
         g_steadySince = now.QuadPart;
     else if ((double)(now.QuadPart - g_steadySince) / (double)freq.QuadPart >= SteadySeconds)
         g_sightLines[key] = view;
@@ -639,6 +640,7 @@ public:
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
         HeldScope::Find();
+        RecoilKick::Find();
     }
 
     void Remove() override

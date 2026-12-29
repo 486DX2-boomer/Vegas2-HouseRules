@@ -44,6 +44,7 @@ inline constexpr size_t PawnGuess = 0x5F0;
 
 inline constexpr const char* Class = "PlayerController";
 inline constexpr const char* HudProperty = "myHUD";                // ObjectProperty
+inline constexpr const char* CameraProperty = "PlayerCamera";      // ObjectProperty, an R6Camera
 // Scenes the player only watches, like the prologue's opening, put the controller in its PlayerCinematic
 // state: walking and looking around work, but weapon, aiming and action buttons are ignored. The
 // controller's event R6PlayerController.ClientToggleCinematicMode(BOOL bEnable) starts and ends that.
