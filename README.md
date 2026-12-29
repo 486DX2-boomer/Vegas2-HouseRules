@@ -119,7 +119,7 @@ get a fresh one.
 | `[RealisticMuzzleFlash] Brightness` | `1` | How bright and dense the flash is, 0.1 - 2. |
 | `[RealisticMuzzleFlash] Light` | `0.4` | How much the flash lights up the surroundings, 0 - 1. 0 = not at all, 1 = the original game's. |
 | `[RealisticMuzzleFlash] OriginalFlashesInThermal` | `1` | In thermal vision the flashes stay as big and white-hot as the original game's. |
-| `[RealisticMuzzleFlash] Smoke` | `0` | Guns without a suppressor blast out smoke with every shot. Suppressed guns always have the original game's own, slower smoke. A change shows on guns drawn or picked up afterwards. |
+| `[RealisticMuzzleFlash] Smoke` | `1` | Guns without a suppressor blast out smoke with every shot. Suppressed guns always have the original game's own, slower smoke. A change shows on guns drawn or picked up afterwards. |
 | `[RealisticMuzzleFlash] SmokeAmount` | `2` | How much smoke guns without a suppressor give off, in groups of three puffs a shot, 1 - 8. A change shows on guns drawn or picked up afterwards. |
 | `[RealisticMuzzleFlash] SmokeOpacity` | `0.09` | How dense a puff is, 0 - 1. A suppressed gun's are 0.08. |
 | `[RealisticMuzzleFlash] SmokeSize` | `80` | How big the biggest puffs get, 5 - 300. A suppressed gun's are 40. |
@@ -297,6 +297,15 @@ magnifies the gun about four times more than the world, so its reticle leaps aro
 below the target. The feature moves the view to the kick over `TravelTime`, scales it by `Vertical` and `Horizontal`,
 and in such a scope turns the vertical kick over, so the reticle rises instead. It also makes the frame's view matrix itself while there
 is a kick: the game's comes from a sine table with steps of 0.02 degrees, 20 pixels for a 6x scope's reticle at 1440p.
+
+**Realistic muzzle flash** (`src/Features/RealisticMuzzleFlash.h`). The game's flash is eight or so sprites added on top
+of each other, which makes it solid white. The feature draws the same sprites with its own shader: smaller, a muted
+orange, and some shots a soft glow, others a broken flare with sparks. The smoke (`MuzzleSmoke.h`) is a copy of the
+suppressed flash's particle emitter with faster, bigger puffs, added to every other flash.
+
+**Thermal smoke** (`src/Features/ThermalSmoke.h`). An emitter has a second material for thermal vision, and the
+suppressed flash's smoke came without one, so it wasn't drawn there. The feature fills it in and draws the smoke with a
+shader that gives it one warmth, however many puffs overlap, and fades it out in front of anything hotter.
 
 ## Repository layout
 

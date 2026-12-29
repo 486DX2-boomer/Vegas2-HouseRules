@@ -328,7 +328,7 @@ protected:
                 "Range 0 - 1.");
         v.Bool("OriginalFlashesInThermal", m_originalInThermal, true,
                "1 = in thermal vision the flashes stay as big and white-hot as the original game's.");
-        v.Bool("Smoke", m_smoke, false,
+        v.Bool("Smoke", m_smoke, true,
                "1 = guns without a suppressor blast out smoke with every shot. Suppressed guns always have the\n"
                "original game's own, slower smoke. A change shows on guns drawn or picked up afterwards.");
         v.Int("SmokeAmount", m_smokeAmount, 2, 1, MuzzleSmoke::MaxAmount,
