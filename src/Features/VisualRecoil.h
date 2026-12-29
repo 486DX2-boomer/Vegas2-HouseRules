@@ -113,8 +113,7 @@ public:
         : Feature("VisualRecoil",
                   "Calmer-looking recoil on every weapon: the view moves smoothly to each shot's\n"
                   "kick instead of jumping there, is thrown less from side to side, and a scope's reticle kicks up\n"
-                  "instead of dipping. Only the look changes, not where bullets go.",
-                  false)
+                  "instead of dipping. Only the look changes, not where bullets go.")
     {
     }
 

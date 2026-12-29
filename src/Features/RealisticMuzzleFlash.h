@@ -262,8 +262,7 @@ public:
     RealisticMuzzleFlash()
         : Feature("RealisticMuzzleFlash",
                   "Realistic muzzle flash: smaller, dimmer and a muted orange instead of bright white, and different\n"
-                  "from shot to shot. Everybody's flashes, not just your own.",
-                  false)
+                  "from shot to shot. Everybody's flashes, not just your own.")
     {
     }
 
@@ -271,6 +270,7 @@ public:
     {
         if (!m_smokeSystem.Install(m))
             Warn("muzzle flash: something the smoke needs wasn't found, no smoke");
+        SmokeHeat::Install();
         using namespace Vegas2::Weapons::MuzzleFlash;
         return D3D9Draws::Register(FlarePixelShader::Size, FlarePixelShader::Hash, &RealisticMuzzleFlashDetail::FlareDraw) &&
                D3D9Draws::Register(GlowPixelShader::Size, GlowPixelShader::Hash, &RealisticMuzzleFlashDetail::GlowDraw) &&
@@ -290,6 +290,7 @@ public:
         {
             RestoreLights();
             m_smokeSystem.Request(0);
+            SmokeHeat::Want(SmokeHeat::RealisticFlash, 0);
         }
     }
 
@@ -303,6 +304,7 @@ public:
         m_nextScan = (now + ScanInterval) | 1;
         DimLights();
         m_smokeSystem.Request(m_smoke ? m_smokeAmount : 0, m_puff);
+        SmokeHeat::Want(SmokeHeat::RealisticFlash, m_smokeHeat, m_puff.MaxSize());
     }
 
     void Remove() override
@@ -310,6 +312,7 @@ public:
         RealisticMuzzleFlashDetail::g_on = false;
         RestoreLights();
         m_smokeSystem.Remove();
+        SmokeHeat::Want(SmokeHeat::RealisticFlash, 0);
         if (m_drawsAcquired)
             D3D9Draws::Release();
         m_drawsAcquired = false;
@@ -340,6 +343,10 @@ protected:
                 "How fast puffs drift sideways. A suppressed gun's are 5. Range 0 - 500.");
         v.Float("SmokeTime", m_puff.seconds, 0.8f, 0.1f, 5.0f,
                 "How long the longest puffs last, in seconds. A suppressed gun's are 0.8. Range 0.1 - 5.");
+        v.Float("ThermalSmokeHeat", m_smokeHeat, 0.4f, 0.0f, 1.0f,
+                "How hot smoke looks in thermal vision, a suppressed gun's too: 0.2 = like a wall, 0.4 = warm,\n"
+                "1 = white-hot. It never hides anything hotter than itself, such as people. 0 = no smoke there, as in the\n"
+                "original game. Range 0 - 1.");
     }
 
 private:
@@ -389,7 +396,7 @@ private:
         m_lights.clear();
     }
 
-    float m_size = 1, m_brightness = 1, m_light = 1;
+    float m_size = 1, m_brightness = 1, m_light = 1, m_smokeHeat = 0;
     bool m_originalInThermal = true, m_smoke = false;
     int  m_smokeAmount = 1;
     MuzzleSmoke m_smokeSystem;

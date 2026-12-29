@@ -416,6 +416,8 @@ inline constexpr uint64_t Hash = 0xd2a926c0550d740cull;  // FNV-1a 64 of the byt
 // each map.
 namespace Vegas2::Weapons::Inventory
 {
+// Puts the suppressor on without the animation; does nothing if it is on. No parameters; for weapons that take one.
+inline constexpr const char* SuppressorFunction = "InstantPutSuppressor";
 inline constexpr const char* WeaponClass = "R6Weapon";
 inline constexpr const char* LoadedProperty = "m_iNbAmmoInWeapon";  // IntProperty, rounds in the weapon
 inline constexpr const char* ReserveProperty = "m_iNbAmmoLeft";     // IntProperty, rounds in reserve
@@ -740,6 +742,14 @@ namespace HeatPixelShader
 inline constexpr unsigned Size = 1656;
 inline constexpr uint64_t Hash = 0x2df5551be1c1a4adull;
 }  // namespace HeatPixelShader
+// The suppressed smoke's material in heat vision. A breaching charge (SmallCharge_FX) has smoke with the same
+// one, in puffs of 48 - 400 units; the suppressed smoke's are 4 - 20.
+namespace HeatSmokePixelShader
+{
+inline constexpr unsigned Size = 2128;
+inline constexpr uint64_t Hash = 0xa108fdc11e49e84aull;
+}  // namespace HeatSmokePixelShader
+inline constexpr float SuppressedSmokeMaxSize = 20;
 
 // Textures, told apart by size, and the pictures in them, across and down.
 struct Pictures
@@ -783,6 +793,11 @@ inline constexpr const char* SmokeEmitter = "ParticleSpriteEmitter_5";
 namespace Emitter
 {
 inline constexpr const char* EmitterClass = "ParticleEmitter";
+inline constexpr const char* SpriteEmitterClass = "ParticleSpriteEmitter";
+// ObjectProperty, both. The second is for heat vision, where an emitter without one isn't drawn. The suppressed
+// smoke has none, but SmallCharge_FX (a breaching charge) uses the smoke's own material as one.
+inline constexpr const char* MaterialProperty = "Material";
+inline constexpr const char* HeatMaterialProperty = "HeatMaterial";
 inline constexpr const char* LevelsProperty = "LODLevels";  // ArrayProperty: TArray<ParticleLODLevel*>
 inline constexpr const char* LevelClass = "ParticleLODLevel";
 // ArrayProperty: TArray<ParticleModule*>, the last two holding the modules of the first that run when a

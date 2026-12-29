@@ -9,6 +9,7 @@
 //                           magazine, RESERVE to what it has now
 //   attachment [NAME]       the weapon in hand's attachment slots and the one fitted; with NAME,
 //                           fits the slot whose attachment matches it, e.g. "reflex"
+//   suppressor              puts the weapon in hand's suppressor on; to take it off, give the weapon again
 //
 // They reply with the resulting state. Giving goes through R6CheatManager's own lists and give
 // functions (see Vegas2::Weapons::Inventory::Give), which pick the inventory slot.
@@ -35,6 +36,8 @@ public:
         CommandPipe::Register("attachment",
                               "attachment [NAME]  (the weapon in hand's attachments; NAME fits one, e.g. reflex)",
                               [](const CommandPipe::RequestPtr& r) { Attachment(r); });
+        CommandPipe::Register("suppressor", "suppressor  (put the weapon in hand's suppressor on)",
+                              [](const CommandPipe::RequestPtr& r) { Suppressor(r); });
         return true;
     }
 
@@ -182,6 +185,19 @@ private:
         *(int32_t*)(weapon + offsets[0]) = *(int32_t*)(weapon + offsets[2]) = loaded;
         *(int32_t*)(weapon + offsets[1]) = *(int32_t*)(weapon + offsets[3]) = reserve;
         r->Reply(CommandListener::State());
+    }
+
+    static void Suppressor(const CommandPipe::RequestPtr& r)
+    {
+        using namespace Vegas2;
+        using namespace Weapons::Inventory;
+        uint8_t* weapon = CommandListener::ObjectProperty(CommandListener::LocalPawn(), Actors::Pawn::Class,
+                                                          Actors::Pawn::WeaponProperty);
+        std::string error = "no weapon in hand";
+        if (!weapon || !CommandListener::Call(weapon, WeaponClass, SuppressorFunction, nullptr, 0, error))
+            r->Fail("%s", error.c_str());
+        else
+            r->Reply(CommandListener::State());
     }
 
     static void Attachment(const CommandPipe::RequestPtr& r)

@@ -10,6 +10,7 @@
 //   the rest  on the game thread: makes the copy and adds it, or takes it out
 #pragma once
 #include "GameThread.h"
+#include "ThermalSmoke.h"
 #include <mutex>
 #include <string>
 #include <vector>
@@ -28,6 +29,7 @@ public:
         float size;     // Unreal units
         float seconds;  // how long it lasts
         float opacity;  // 0 - 1
+        float MaxSize() const { return size * 0.5f; }  // that a puff grows to
     };
 
     // False: no smoke, and Remove isn't needed.
@@ -175,7 +177,10 @@ private:
         if (!s_copy)
             return;
         if (work.amount)
+        {
             SetValues(work.puff);
+            SmokeHeat::Show(s_copy, SmokeHeat::Shown());
+        }
         Update(work);
     }
 

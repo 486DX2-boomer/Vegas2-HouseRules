@@ -110,11 +110,11 @@ get a fresh one.
 | `[WeaponRecentering] Enabled` | `1` | Holds the gun lower and nearer the center of the view at the hip. Only for looks, and it works with any laser sight setting. |
 | `[WeaponRecentering] Lower` | `0` | How far to lower the gun, -10 - 10. 0 = the original height. |
 | `[WeaponRecentering] Center` | `0` | How far to move the gun towards the center of the view, -10 - 10. 0 = the original position. |
-| `[VisualRecoil] Enabled` | `0` | Calmer-looking recoil on every weapon: the view moves smoothly to each shot's kick instead of jumping there, and a scope's reticle kicks up instead of dipping. Bullets go where they always did. |
+| `[VisualRecoil] Enabled` | `1` | Calmer-looking recoil on every weapon: the view moves smoothly to each shot's kick instead of jumping there, and a scope's reticle kicks up instead of dipping. Bullets go where they always did. |
 | `[VisualRecoil] Vertical` | `0.8` | How much of the vertical kick is left, 0 - 1. The aim still climbs during automatic fire, which is real recoil. |
 | `[VisualRecoil] Horizontal` | `0.2` | How much of the sideways kick is left, 0 - 1. |
 | `[VisualRecoil] TravelTime` | `20` | Milliseconds the view takes to move most of the way to a shot's kick, 0 - 300. 0 = it jumps there in one frame, as in the original game. |
-| `[RealisticMuzzleFlash] Enabled` | `0` | Realistic muzzle flash: smaller, dimmer and a muted orange instead of bright white, and different from shot to shot. Everybody's flashes, not just your own. |
+| `[RealisticMuzzleFlash] Enabled` | `1` | Realistic muzzle flash: smaller, dimmer and a muted orange instead of bright white, and different from shot to shot. Everybody's flashes, not just your own. |
 | `[RealisticMuzzleFlash] Size` | `0.6` | Size of the flash, 0.2 - 1. 1 = the original game's. |
 | `[RealisticMuzzleFlash] Brightness` | `1` | How bright and dense the flash is, 0.1 - 2. |
 | `[RealisticMuzzleFlash] Light` | `0.4` | How much the flash lights up the surroundings, 0 - 1. 0 = not at all, 1 = the original game's. |
@@ -126,6 +126,9 @@ get a fresh one.
 | `[RealisticMuzzleFlash] SmokeSpeed` | `600` | How fast the fastest puffs leave the barrel, 0 - 3000. A suppressed gun's are 60. |
 | `[RealisticMuzzleFlash] SmokeSpread` | `60` | How fast puffs drift sideways, 0 - 500. A suppressed gun's are 5. |
 | `[RealisticMuzzleFlash] SmokeTime` | `0.8` | How long the longest puffs last, in seconds, 0.1 - 5. A suppressed gun's are 0.8. |
+| `[RealisticMuzzleFlash] ThermalSmokeHeat` | `0.4` | How hot smoke looks in thermal vision, a suppressed gun's too, 0 - 1: 0.2 = like a wall, 1 = white-hot. It never hides anything hotter than itself, such as people. 0 = no smoke there, as in the original game. |
+| `[ThermalSmoke] Enabled` | `0` | The smoke of suppressed guns shows in thermal vision, where the original game leaves it out. While `[RealisticMuzzleFlash]` is on, its `ThermalSmokeHeat` counts instead, unless that is 0. |
+| `[ThermalSmoke] Heat` | `0.4` | How hot that smoke looks, 0.1 - 1. |
 | `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
@@ -166,6 +169,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py weapon NAME` / `hr.py gadget NAME` | Give one, e.g. `weapon AK47`. Given weapons come with a cheat-sized reserve; follow with `ammo`. |
 | `hr.py ammo [LOADED [RESERVE]]` | Set the rounds of the weapon in hand (default: a full magazine, reserve unchanged). |
 | `hr.py attachment [NAME]` | The weapon in hand's attachment slots and the one fitted; with `NAME`, fit the matching one, e.g. `attachment reflex`. |
+| `hr.py suppressor` | Put the weapon in hand's suppressor on. To take it off, give the weapon again. |
 | `hr.py reflex` | The reflex sight: the weapon in hand's sight line, whether it's a measured one, whether the player is aimed in, and the first-person sight's last glass and dot draws. |
 | `hr.py optics` | The magnified scope in hand: its type, zoom, the center and scale of the last reticle drawn, and the view in the gun's frame (its sight line, for `Vegas2::Weapons::SightLines`, while the gun holds still). |
 | `hr.py cover [take | leave | peek left|right|up [aim] | ready]` | Take cover (holds the take-cover button until `leave`, or until the real button is pressed), lean or peek out, go back behind cover, leave; replies with the cover state. Aim and fire from cover with `exec NextScope` and `exec StartFire` / `exec StopFire`. |

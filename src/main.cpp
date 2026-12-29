@@ -39,6 +39,7 @@
 #include "Features/ShadowEdgeFix.h"
 #include "Features/StairFix.h"
 #include "Features/ThermalFisheye.h"
+#include "Features/ThermalSmoke.h"
 #include "Features/WalkStats.h"
 #include "Features/WeaponRecentering.h"
 #include "Features/XInputController.h"
@@ -114,6 +115,7 @@ static MagazineSizes    g_magazineSizes;
 static QuickdrawPistol  g_quickdrawPistol;
 static VisualRecoil     g_visualRecoil;
 static RealisticMuzzleFlash g_realisticMuzzleFlash;
+static ThermalSmoke     g_thermalSmoke;
 static FieldOfView      g_fieldOfView;
 static WeaponRecentering g_weaponRecentering;
 static FrameRateCap     g_frameRateCap;
@@ -137,7 +139,7 @@ static GamepadControl   g_gamepadControl;
 // own settings) the debug ones.
 static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_motionBlurFix, &g_filmGrain,
                                        &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework, &g_ambientOcclusion,
-                                       &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_fieldOfView,
+                                       &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_thermalSmoke, &g_fieldOfView,
                                        &g_weaponRecentering,
 #ifdef HOUSERULES_DEBUG_TOOLS
                                        &g_subtitles,  // reads its text from the repository for now
