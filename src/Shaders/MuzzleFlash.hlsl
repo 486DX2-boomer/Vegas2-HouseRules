@@ -7,7 +7,10 @@
 // alpha (ONE, INVSRCALPHA): sprites cover each other instead of adding up, so the flash can't get brighter
 // than its color however many there are.
 //
-// Broken breaks the picture up into streaks along the sprite's length. Sparks draws a few short bright
+// The game's flare pictures are straight bars with blunt ends. Here they bend, narrow and fray towards the
+// tip, differently for every sprite.
+//
+// Broken breaks the picture up into streaks that run outwards from the muzzle. Sparks draws a few short bright
 // lines flying out from the middle of the sprite.
 //
 // With HEAT_VISION defined (MuzzleFlashHeat.hlsl) it takes the place of the game's flash shader for heat
@@ -29,9 +32,11 @@ sampler2D Sprite : register(s0);
 float4 Shape : register(c20);  // xy = pictures across and down, z = size (1 = the game's), w = strength
 float4 Hot   : register(c21);  // rgb = color where the flash is thickest
 float4 Edge  : register(c22);  // rgb = color where it's thin, w = how much it covers what's behind it
-float4 Break : register(c23);  // x = seed (0 - 1), y = Broken (0 - 1), z = Sparks (0 - 1)
+float4 Break : register(c23);  // x = seed (0 - 1), y = Broken (0 - 1), z = Sparks (0 - 1), w = 1 for a flare
 
 static const float SparkCount = 26;  // places around the middle where a spark can be
+static const float Muzzle = 0.42, Tip = 0.14;  // of the flares in their pictures, from the top
+static const float Tau = 6.2831853;
 
 float Hash(float2 p)
 {
@@ -48,15 +53,14 @@ float Noise(float2 p)
 
 float SparksAt(float2 q)
 {
-    const float Tau = 6.2831853;
     float r = length(q);
     float around = (atan2(q.y, q.x) / Tau + 0.5) * SparkCount;
     float place = floor(around);
-    float start = 0.05 + 0.11 * Hash(float2(place, 1));
-    float along = (r - start) / (0.018 + 0.030 * Hash(float2(place, 2)));  // 0 - 1 from its tail to its head
+    float start = 0.05 + 0.13 * Hash(float2(place, 1));
+    float along = (r - start) / (0.022 + 0.038 * Hash(float2(place, 2)));  // 0 - 1 from its tail to its head
     float off = abs(frac(around) - 0.3 - 0.4 * Hash(float2(place, 3))) * Tau * r / SparkCount;
-    float on = Hash(float2(place, 4)) < 0.12 && along > 0 && along < 1;
-    return on * 4 * along * (1 - along) * smoothstep(0.0023, 0.0, off);
+    float on = Hash(float2(place, 4)) < 0.2 && along > 0 && along < 1;
+    return on * 4 * along * (1 - along) * smoothstep(0.0026, 0.0, off);
 }
 
 // extra: fog in w, or in heat vision the position on the screen.
@@ -76,11 +80,21 @@ float4 main(float2 uv : TEXCOORD0, float4 color : COLOR0, float4 extra : TEXCOOR
     float2 q = at - picture - 0.5;
     float2 p = q / Shape.z + 0.5;
     float inside = all(abs(p - 0.5) < 0.495);
+    float2 from = float2(p.x - 0.5, Muzzle - p.y);
+    float along = saturate(from.y / (Muzzle - Tip)) * Break.w;  // 0 at the muzzle, 1 at a flare's tip
+    float bend = (Hash(float2(3, 5)) - 0.5) * 0.4 * along + (Noise(float2(p.y * 16, 7)) - 0.5) * 0.3;
+    p.x = 0.5 + (from.x - bend * along) / lerp(1, 0.62, along);
+    inside *= abs(p.x - 0.5) < 0.495;
+    float fray = 0.5 + 0.7 * Noise(float2(p.x * 9, 11));
+    inside *= lerp(1, smoothstep(fray, fray - 0.45, along), Break.w);
     float t = tex2Dlod(Sprite, float4((picture + saturate(p)) / Shape.xy, 0, 0)).r * inside;
 
     float light = t * t * color.a * fog * Shape.w;  // squared, as in the game: texture times alpha
-    float streaks = Noise(float2(p.x * 13, p.y * 3)) * 0.65 + Noise(float2(p.x * 29, p.y * 7)) * 0.35;
-    light *= lerp(1, smoothstep(0.38, 0.62, streaks) * 1.7, Break.y);
+    float2 round = float2(atan2(q.y, q.x) / Tau * 22, length(q) * 7);  // a seam at the left, which doesn't show
+    float2 flare = float2(p.x * 11, p.y * 4);
+    float2 n = lerp(round, flare, Break.w);
+    float streaks = Noise(n) * 0.65 + Noise(n * float2(2.2, 2.3)) * 0.35;
+    light *= lerp(1, smoothstep(0.30, 0.64, streaks) * 1.5, Break.y);
     float cover = 1 - exp(-light);
     float3 rgb = lerp(Edge.rgb, Hot.rgb, cover) * cover;
 

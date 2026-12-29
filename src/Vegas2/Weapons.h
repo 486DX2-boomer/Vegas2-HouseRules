@@ -752,8 +752,13 @@ inline constexpr Pictures Textures[] = {
     { 512, 512, 2, 2 },  // frontalflash
 };
 
-// Their vertices: float3 Size is this far into each. The game picks it when the sprite starts.
+// Their vertices: float3 Position, float3 OldPosition and float3 Size, this far into each. The game picks the
+// size when the sprite starts. The flares stretch from OldPosition towards Position and only turn around that
+// line to face the eye: the side ones lie at right angles to each other, the barrel being z. Corners in order
+// around the sprite.
+inline constexpr unsigned VertexOldPosition = 12;
 inline constexpr unsigned VertexSize = 24;
+inline constexpr unsigned MaxVertexStride = 76;
 // The vertex shader's float4x4 LocalToWorld, the same for all sprites of a flash.
 inline constexpr const char* TransformConstant = "LocalToWorld";
 

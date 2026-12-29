@@ -9,6 +9,9 @@
 // some of its sides missing, and now and then a few sparks. The sprites' sizes, which the game picks at random and which stay
 // the same as long as a sprite lives, are where the mod's own random choices come from.
 //
+// The game's side flares are flat sprites along fixed directions, four at right angles on the G36C, which
+// makes every flash the same cross. The mod turns each one a random way and changes its length.
+//
 // The flash's light on the surroundings is a light component on each gun, dimmed through its Brightness.
 //
 // Heat vision has a flash shader of its own. There the game's white-hot flash stays, unless
@@ -36,8 +39,11 @@ inline constexpr float FullStrength = 3.0f;
 inline constexpr UINT FirstConstant = 20;  // of the shaders' own, out of the way of the game's
 // How many shots are a soft glow instead of a broken flare.
 inline constexpr float SoftShots = 0.5f;
-// How many of the broken flares have sparks: about one shot in seven.
-inline constexpr float SparkShots = 0.3f;
+// How many of the broken flares have sparks: about one shot in four.
+inline constexpr float SparkShots = 0.5f;
+// How far a side flare turns away from its place, at most, in radians, and how much its length varies.
+inline constexpr float Turn = 0.6f;
+inline constexpr float LengthMin = 0.7f, LengthMax = 1.3f;
 
 inline volatile bool  g_on, g_originalInHeat;  // set by Apply
 inline volatile float g_size = 1, g_brightness = 1;
@@ -84,6 +90,49 @@ inline bool SpriteSize(const D3D9Draws::Draw& d, float* size)
     {
         memcpy(size, p, 2 * sizeof(float));
         buffer->Unlock();
+    }
+    buffer->Release();
+    return ok;
+}
+
+// Draws a side flare turned away from its place by a random angle and of another length. Such a sprite
+// points from its OldPosition to its Position, away from the barrel, which is the z axis.
+inline bool DrawTurned(const D3D9Draws::Draw& d, uint32_t sprite, HRESULT* result)
+{
+    using namespace Vegas2::Weapons::MuzzleFlash;
+    if (d.call != D3D9Draws::Call::Indexed || d.numVertices != 4 || d.primCount != 2)
+        return false;
+    IDirect3DVertexBuffer9* buffer = nullptr;
+    UINT offset = 0, stride = 0;
+    void* p = nullptr;
+    uint8_t corners[4 * MaxVertexStride];
+    if (FAILED(d.device->GetStreamSource(0, &buffer, &offset, &stride)) || !buffer)
+        return false;
+    bool ok = stride <= MaxVertexStride && stride >= VertexSize + 2 * sizeof(float) &&
+              SUCCEEDED(buffer->Lock(offset + (d.baseVertex + d.minIndex) * stride, 4 * stride, &p,
+                                     D3DLOCK_READONLY | D3DLOCK_NOOVERWRITE)) && p;
+    if (ok)
+    {
+        memcpy(corners, p, 4 * stride);
+        buffer->Unlock();
+        const float* at = (const float*)corners;
+        const float x = at[0] - at[VertexOldPosition / 4], y = at[1] - at[VertexOldPosition / 4 + 1],
+                    z = at[2] - at[VertexOldPosition / 4 + 2];
+        ok = x * x + y * y > z * z;  // sideways, not along the barrel
+        if (ok)
+        {
+            const float angle = (Random(sprite, 6) * 2 - 1) * Turn, c = cosf(angle), s = sinf(angle);
+            const float length = LengthMin + (LengthMax - LengthMin) * Random(sprite, 7);
+            for (int i = 0; i < 4; i++)
+            {
+                float* v = (float*)(corners + i * stride);
+                v[VertexOldPosition / 4] = v[0] - (x * c - y * s);
+                v[VertexOldPosition / 4 + 1] = v[1] - (x * s + y * c);
+                v[VertexSize / 4 + 1] *= length;
+            }
+            *result = d.DrawPrimitiveUP(D3DPT_TRIANGLEFAN, 2, corners, stride);
+            d.device->SetStreamSource(0, buffer, offset, stride);  // DrawPrimitiveUP clears it
+        }
     }
     buffer->Release();
     return ok;
@@ -148,7 +197,7 @@ inline HRESULT DrawSprite(const D3D9Draws::Draw& d, Sprite kind, float across, f
     const float c[16] = { across, down, scale < 1 ? scale : 1.0f, FullStrength * brightness * strength,
                           hot[0] * brightness, hot[1] * brightness, hot[2] * brightness, 0,
                           edge[0] * brightness, edge[1] * brightness, edge[2] * brightness, Covering,
-                          Random(sprite, 4), broken, sparks, 0 };
+                          Random(sprite, 4), broken, sparks, kind == Sprite::Flare ? 1.0f : 0.0f };
     float saved[16];
     DWORD src, dst, write;
     d.device->GetPixelShaderConstantF(FirstConstant, saved, 4);
@@ -161,7 +210,9 @@ inline HRESULT DrawSprite(const D3D9Draws::Draw& d, Sprite kind, float across, f
         d.device->SetRenderState(D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED);
     d.device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);  // premultiplied alpha, see MuzzleFlash.hlsl
     d.device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-    HRESULT hr = d.Original();
+    HRESULT hr;
+    if (kind != Sprite::Flare || !DrawTurned(d, sprite, &hr))
+        hr = d.Original();
     d.device->SetRenderState(D3DRS_SRCBLEND, src);
     d.device->SetRenderState(D3DRS_DESTBLEND, dst);
     d.device->SetPixelShaderConstantF(FirstConstant, saved, 4);
