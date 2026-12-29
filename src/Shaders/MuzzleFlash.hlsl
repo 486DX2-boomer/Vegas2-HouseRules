@@ -7,8 +7,8 @@
 // alpha (ONE, INVSRCALPHA): sprites cover each other instead of adding up, so the flash can't get brighter
 // than its color however many there are.
 //
-// Broken breaks the picture up into streaks along the sprite's length. Sparks draws short bright lines
-// flying out from the middle of the sprite, over all of it.
+// Broken breaks the picture up into streaks along the sprite's length. Sparks draws a few short bright
+// lines flying out from the middle of the sprite.
 //
 // With HEAT_VISION defined (MuzzleFlashHeat.hlsl) it takes the place of the game's flash shader for heat
 // vision. There red is the heat, the only channel written, and the scene so far holds a depth in green that
@@ -52,11 +52,11 @@ float SparksAt(float2 q)
     float r = length(q);
     float around = (atan2(q.y, q.x) / Tau + 0.5) * SparkCount;
     float place = floor(around);
-    float start = 0.05 + 0.15 * Hash(float2(place, 1));
-    float along = (r - start) / (0.02 + 0.045 * Hash(float2(place, 2)));  // 0 - 1 from its tail to its head
+    float start = 0.05 + 0.11 * Hash(float2(place, 1));
+    float along = (r - start) / (0.018 + 0.030 * Hash(float2(place, 2)));  // 0 - 1 from its tail to its head
     float off = abs(frac(around) - 0.3 - 0.4 * Hash(float2(place, 3))) * Tau * r / SparkCount;
-    float on = Hash(float2(place, 4)) < 0.4 && along > 0 && along < 1;
-    return on * 4 * along * (1 - along) * smoothstep(0.0028, 0.0, off);
+    float on = Hash(float2(place, 4)) < 0.12 && along > 0 && along < 1;
+    return on * 4 * along * (1 - along) * smoothstep(0.0023, 0.0, off);
 }
 
 // extra: fog in w, or in heat vision the position on the screen.

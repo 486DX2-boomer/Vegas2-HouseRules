@@ -6,7 +6,7 @@
 // sets the color, makes the flash smaller and keeps the sprites from adding up to white.
 //
 // Some shots are a soft glow, with few or no flares. The others are a flare broken up into streaks, with
-// some of its sides missing, and sparks. The sprites' sizes, which the game picks at random and which stay
+// some of its sides missing, and now and then a few sparks. The sprites' sizes, which the game picks at random and which stay
 // the same as long as a sprite lives, are where the mod's own random choices come from.
 //
 // The flash's light on the surroundings is a light component on each gun, dimmed through its Brightness.
@@ -35,7 +35,9 @@ inline constexpr float Covering = 0.8f;
 inline constexpr float FullStrength = 3.0f;
 inline constexpr UINT FirstConstant = 20;  // of the shaders' own, out of the way of the game's
 // How many shots are a soft glow instead of a broken flare.
-inline constexpr float SoftShots = 0.4f;
+inline constexpr float SoftShots = 0.5f;
+// How many of the broken flares have sparks: about one shot in seven.
+inline constexpr float SparkShots = 0.3f;
 
 inline volatile bool  g_on, g_originalInHeat;  // set by Apply
 inline volatile float g_size = 1, g_brightness = 1;
@@ -139,7 +141,7 @@ inline HRESULT DrawSprite(const D3D9Draws::Draw& d, Sprite kind, float across, f
         if (kind == Sprite::Flare && Random(sprite, 2) < 0.3f)
             return D3D_OK;
         broken = kind == Sprite::Glow ? 0.0f : 1.0f;
-        sparks = kind == Sprite::Burst ? 1.0f : 0.0f;
+        sparks = kind == Sprite::Burst && Random(shot, 5) < SparkShots ? 1.0f : 0.0f;
     }
     const float brightness = g_brightness, scale = g_size * (0.8f + 0.35f * Random(shot, 3));
     const float *hot = heat ? HeatHot : Hot, *edge = heat ? HeatEdge : Edge;
