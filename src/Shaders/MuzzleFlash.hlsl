@@ -10,7 +10,9 @@
 // The game's flare pictures are straight bars with blunt ends. Here they bend, narrow and fray towards the
 // tip, differently for every sprite.
 //
-// Broken breaks the picture up into streaks that run outwards from the muzzle. Sparks draws a few short bright
+// Broken breaks the picture up into streaks that run outwards from the muzzle. Not at the muzzle itself: gaps
+// that all meet in one point look like a whirlpool, so the middle stays solid and every sprite's streaks have
+// a middle of their own. Sparks draws a few short bright
 // lines flying out from the middle of the sprite.
 //
 // With HEAT_VISION defined (MuzzleFlashHeat.hlsl) it takes the place of the game's flash shader for heat
@@ -79,6 +81,8 @@ float4 main(float2 uv : TEXCOORD0, float4 color : COLOR0, float4 extra : TEXCOOR
     float2 picture = floor(at);
     float2 q = at - picture - 0.5;
     float2 p = q / Shape.z + 0.5;
+    // A burst's own rays bent a little.
+    p += (float2(Noise(p * 11), Noise(p * 11 + 31)) - 0.5) * 0.07 * (1 - Break.w);
     float inside = all(abs(p - 0.5) < 0.495);
     float2 from = float2(p.x - 0.5, Muzzle - p.y);
     float along = saturate(from.y / (Muzzle - Tip)) * Break.w;  // 0 at the muzzle, 1 at a flare's tip
@@ -90,11 +94,15 @@ float4 main(float2 uv : TEXCOORD0, float4 color : COLOR0, float4 extra : TEXCOOR
     float t = tex2Dlod(Sprite, float4((picture + saturate(p)) / Shape.xy, 0, 0)).r * inside;
 
     float light = t * t * color.a * fog * Shape.w;  // squared, as in the game: texture times alpha
-    float2 round = float2(atan2(q.y, q.x) / Tau * 22, length(q) * 7);  // a seam at the left, which doesn't show
+    float2 c = q / Shape.z + (float2(Hash(float2(13, 1)), Hash(float2(13, 2))) - 0.5) * 0.12;
+    float r = length(c);
+    float around = atan2(c.y, c.x) / Tau * 15 + (Noise(c * 14) - 0.5) * 1.6;  // a seam at the left, which doesn't show
+    float2 round = float2(around, r * 7);
     float2 flare = float2(p.x * 11, p.y * 4);
     float2 n = lerp(round, flare, Break.w);
     float streaks = Noise(n) * 0.65 + Noise(n * float2(2.2, 2.3)) * 0.35;
-    light *= lerp(1, smoothstep(0.30, 0.64, streaks) * 1.5, Break.y);
+    float open = lerp(smoothstep(0.07, 0.20, r), smoothstep(0.15, 0.65, along), Break.w);
+    light *= lerp(1, smoothstep(0.30, 0.64, streaks) * 1.5, Break.y * open);
     float cover = 1 - exp(-light);
     float3 rgb = lerp(Edge.rgb, Hot.rgb, cover) * cover;
 
