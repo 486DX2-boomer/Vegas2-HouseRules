@@ -19,6 +19,17 @@ class MuzzleSmoke
 public:
     static constexpr int MaxAmount = 8;
 
+    // One puff. The game picks each puff's own between the value here and a part of it (see SetValues), slows
+    // it down to a stop over its life, and grows it from small to about half of `size`.
+    struct Puff
+    {
+        float speed;    // out of the barrel, Unreal units (about 2 cm) a second
+        float spread;   // sideways, the same
+        float size;     // Unreal units
+        float seconds;  // how long it lasts
+        float opacity;  // 0 - 1
+    };
+
     // False: no smoke, and Remove isn't needed.
     bool Install(const ModuleText& m)
     {
@@ -31,8 +42,9 @@ public:
         return false;
     }
 
-    // Makes every flash but the suppressed one have the smoke `amount` times; 0: not at all.
-    void Request(int amount)
+    // Makes every flash but the suppressed one have the smoke `amount` times; 0: not at all. New values show
+    // from the next puff on, another amount on guns made afterwards.
+    void Request(int amount, const Puff& puff = {})
     {
         if (!m_installed || (!amount && !m_added))
             return;
@@ -40,6 +52,7 @@ public:
         if (!Find(work))
             return;
         work.amount = amount;
+        work.puff = puff;
         m_added = amount > 0;
         std::lock_guard<std::mutex> lock(s_lock);
         s_work = std::move(work);
@@ -60,19 +73,12 @@ public:
 private:
     typedef Vegas2::Engine::TArray TArray;
 
-    // The blast, for one puff. Units are Unreal units (about 2 cm) and seconds; z is out of the barrel. The
-    // game slows a puff down to a stop over its life, and grows it to its full size.
-    static constexpr float VelocityMin[3] = { -45, -45, 60 };
-    static constexpr float VelocityMax[3] = { 45, 45, 520 };
-    static constexpr float LifeMin = 0.4f, LifeMax = 0.9f;
-    static constexpr float SizeMin = 45, SizeMax = 100;
-    static constexpr float Opacity = 80;  // of 255; the game's is 20
-
     static constexpr int MaxEmitters = 64;  // anything longer isn't a list of emitters
 
     struct Work
     {
         int amount = 0;
+        Puff puff = {};
         uint8_t* smoke = nullptr;       // the suppressed flash's emitter
         std::vector<uint8_t*> systems;  // the other particle systems
     };
@@ -166,8 +172,26 @@ private:
             else
                 Warn("muzzle flash: couldn't make the smoke");
         }
-        if (s_copy)
-            Update(work);
+        if (!s_copy)
+            return;
+        if (work.amount)
+            SetValues(work.puff);
+        Update(work);
+    }
+
+    static void SetValues(const Puff& p)
+    {
+        const float slowest[3] = { -p.spread, -p.spread, p.speed * 0.12f }, fastest[3] = { p.spread, p.spread, p.speed };
+        for (const Values& v : s_values)
+        {
+            memcpy(v.velocity + s_at.vectorMin, slowest, sizeof(slowest));
+            memcpy(v.velocity + s_at.vectorMax, fastest, sizeof(fastest));
+            *(float*)(v.size + s_at.vectorMin) = p.size * 0.45f;  // y and z stay 1
+            *(float*)(v.size + s_at.vectorMax) = p.size;
+            *(float*)(v.life + s_at.floatMin) = p.seconds * 0.45f;
+            *(float*)(v.life + s_at.floatMax) = p.seconds;
+            *(float*)(v.alpha + s_at.constant) = p.opacity * 255;
+        }
     }
 
     static void Update(const Work& work)
@@ -223,7 +247,7 @@ private:
         return SafeWrite(at + offsetof(TArray, num), num);
     }
 
-    // The suppressed smoke's emitter with the values above.
+    // The suppressed smoke's emitter, with its values in s_values.
     //
     // The game copies the emitter's levels and their modules along with it, but not the modules' distributions,
     // which hold the values, and not the memory of the lists of modules to run: the copy's lists are the
@@ -237,6 +261,7 @@ private:
         uint8_t* copy = count ? GameThread::Construct(Engine::ClassOf(smoke), Engine::OuterOf(smoke), smoke) : nullptr;
         if (!copy || Read(copy + s_at.levels, levels) != count)
             return nullptr;
+        s_values.clear();
         bool ok = true;
         for (int i = 0; i < count; i++)
             ok &= levels[i] != from[i] && OwnLists(from[i], levels[i]);
@@ -248,13 +273,7 @@ private:
                     *alpha = OwnValues(levels[i], ColorModule, s_at.alpha, FloatConstant);
             if (!velocity || !size || !life || !alpha)
                 return nullptr;
-            memcpy(velocity + s_at.vectorMin, VelocityMin, sizeof(VelocityMin));
-            memcpy(velocity + s_at.vectorMax, VelocityMax, sizeof(VelocityMax));
-            *(float*)(size + s_at.vectorMin) = SizeMin;  // the others stay 1
-            *(float*)(size + s_at.vectorMax) = SizeMax;
-            *(float*)(life + s_at.floatMin) = LifeMin;
-            *(float*)(life + s_at.floatMax) = LifeMax;
-            *(float*)(alpha + s_at.constant) = Opacity;
+            s_values.push_back({ velocity, size, life, alpha });
         }
         return ok ? copy : nullptr;
     }
@@ -320,6 +339,11 @@ private:
     // Game thread.
     static inline uint8_t* s_copy;
     static inline std::string s_copyName;
+    struct Values  // the distributions of one of the copy's levels
+    {
+        uint8_t *velocity, *size, *life, *alpha;
+    };
+    static inline std::vector<Values> s_values;  // valid as long as s_copy
     static inline bool s_failed;
 
     bool m_installed = false, m_added = false;
