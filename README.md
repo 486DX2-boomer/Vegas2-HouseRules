@@ -160,6 +160,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py vsconstants PS [COUNT] [SKIP]` | At the next draw with pixel shader `PS` (after skipping SKIP of them), its vertex shader (size and hash; the bytecode is saved to `Binaries\Screenshotss_<hash>.bin`) and its vertex shader constants c0 .. c(COUNT-1) (default 32). |
 | `hr.py psconstants PS [COUNT] [SKIP]` | The same, with the pixel shader's constants instead. |
 | `hr.py states PS [SKIP]` | Every render state and sampler state at the next draw with pixel shader `PS`, by their D3D9 numbers. |
+| `hr.py recoil` | The last frames with the G36C in hand: milliseconds, the game's kick (up, right), the kick shown, the aim's pitch and yaw, and whether the view matrix was made by the mod. Rotator units (182 = 1 degree). |
 | `hr.py motionblur` | The motion blur fix: how many frames of camera movement the last frame's blur covers, and the average frame time (ms). |
 | `hr.py ao [show 0\|1]` | Ambient occlusion: whether it was drawn, or why not. `show 1` shows the occlusion alone. |
 | `hr.py voices [N]` / `hr.py voices show 0\|1` / `hr.py voices style hud\|debug` / `hr.py voices names 0\|1` / `hr.py voices wordless 0\|1` / `hr.py voices split 0\|1` / `hr.py voices say CUE SECONDS` | The last N voice lines (default 20): cue, speaker, when it started, how long it played / caption playing voice lines on the screen, from `subtitles/English.tsv`, or by cue name if not transcribed (on by default) / the captions' look: like the game's objective messages (`hud`, the default), or plain with cue names (`debug`) / show the cue name under each caption (on in the debug style) / show crying, screams and dying too (off by default) / show long captions in parts of at most two rows, in time with the voice (`subtitles/splits.tsv`; on by default) / caption a pretend line, to try the layout. |
@@ -267,6 +268,12 @@ stop at that outline as well, so while aiming, the mod blurs the background behi
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45
 that their front sight sticks up through the bottom of its tube. The front sight is part of the gun's
 mesh, so while you aim through that scope, the fix draws your gun without the front sight's triangles.
+
+**Recoil tuning** (`src/Features/RecoilTuning.h`). An experiment, on the G36C only. The game jumps to each shot's
+kick in one frame, to one side and the other in turn, and only the view gets the kick, not the gun. A scope magnifies
+the gun about ten times more than the world, so its reticle leaps around. The feature moves the view to the kick
+over `TravelTime` and scales the sideways part by `Horizontal`. It also makes the frame's view matrix itself while there
+is a kick: the game's comes from a sine table with steps of 0.02 degrees, 20 pixels for a 6x scope's reticle at 1440p.
 
 ## Repository layout
 

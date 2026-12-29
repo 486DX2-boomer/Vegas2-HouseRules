@@ -74,4 +74,42 @@ inline constexpr float DepthScale = 0.1f;
 // The vertex shaders' view-projection matrix (4 registers, which ones depends on the shader).
 inline constexpr const char* ViewProjectionConstant = "ViewProjectionMatrix";
 }  // namespace FirstPersonWeapon
+
+// R6CameraRecoilModifier: how a shot moves the view. Each shot sets a kick (random, sideways to the other
+// side than the last) in one frame, which then fades: every frame the kick loses dt / its recovery time.
+// The kick is a rotation of its own, which only the view gets on top of the camera's. The gun stays on the player's aim, so on screen it (and a
+// scope's reticle on it) moves against the kick, magnified by the gun's own field of view: 5 pixels per
+// rotator unit at 1440p in a 6x scope. During automatic fire the aim itself climbs too, separately.
+namespace RecoilModifier
+{
+// void AddKick(R6Camera*, FVector* location, FRotator* rotation, FRotator* kick, void*), __thiscall, virtual:
+// kick.Yaw += YawKick, kick.Pitch += PitchKick, cut to whole units. kick starts at 0 each frame.
+inline constexpr const char* AddKickSig =
+    "8B 44 24 10 F3 0F 2A 40 04 F3 0F 58 41 44 F3 0F 2C D0 F3 0F 2A 00 89 50 04 F3 0F 58 41 38 F3 0F 2C C8 "
+    "89 08 C2 14 00";
+typedef void(__thiscall* AddKick_t)(void* modifier, void* camera, float* location, int* rotation, int* kick, void*);
+
+// void Update(R6Camera*, float dt), __thiscall, virtual: fades the kick, once a frame before AddKick.
+inline constexpr const char* UpdateSig =
+    "83 EC 28 56 8B F1 8B 4E 48 85 C9 0F 84 27 02 00 00 8B 01 8B 80 10 08 00 00 8D 54 24 08 52 FF D0 8B 4E "
+    "48 80 B9 B4 02 00 00 03 74 30";
+typedef void(__thiscall* Update_t)(void* modifier, void* camera, float dt);
+
+inline constexpr size_t PitchKick = 0x38;  // float, rotator units, up
+inline constexpr size_t YawKick = 0x44;    // float, rotator units, right
+inline constexpr size_t Weapon = 0x48;     // the R6Weapon in hand; may be null
+}  // namespace RecoilModifier
+
+// Where a frame's view matrix is made from the camera's rotation:
+//     push eax / lea ecx,[esp+14h] / call InverseRotationMatrix / push eax / lea ecx,[esp+64h] / push ecx / mov ecx,esi
+// FMatrix* InverseRotationMatrix(FMatrix* out, const FRotator&), __thiscall, returns out. Like all of the
+// engine's rotation matrices it takes sines from a table of 16384, so angles move in steps of 4 units.
+namespace ViewMatrix
+{
+inline constexpr const char* CallSig =
+    "8B 45 10 83 C4 0C 50 8D 4C 24 14 E8 ?? ?? ?? ?? 50 8D 4C 24 64 51 8B CE E8 ?? ?? ?? ?? 6A 40 50 56";
+inline constexpr size_t Call = 11;  // in CallSig: the call instruction
+typedef float*(__thiscall* InverseRotationMatrix_t)(float* out, const int* rotation);
+inline constexpr int AngleStep = 4;
+}  // namespace ViewMatrix
 }  // namespace Vegas2::Camera

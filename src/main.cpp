@@ -30,6 +30,7 @@
 #include "Features/OpticsRework.h"
 #include "Features/QuickdrawPistol.h"
 #include "Features/RearSightBlur.h"
+#include "Features/RecoilTuning.h"
 #include "Features/ReflectionFix.h"
 #include "Features/ReflexSight.h"
 #include "Features/RopeFix.h"
@@ -110,6 +111,7 @@ static Crosshair        g_crosshair;
 static AmmoPools        g_ammoPools;
 static MagazineSizes    g_magazineSizes;
 static QuickdrawPistol  g_quickdrawPistol;
+static RecoilTuning     g_recoilTuning;
 static FieldOfView      g_fieldOfView;
 static WeaponRecentering g_weaponRecentering;
 static FrameRateCap     g_frameRateCap;
@@ -133,7 +135,7 @@ static GamepadControl   g_gamepadControl;
 // own settings) the debug ones.
 static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_motionBlurFix, &g_filmGrain,
                                        &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework, &g_ambientOcclusion,
-                                       &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_fieldOfView,
+                                       &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_recoilTuning, &g_fieldOfView,
                                        &g_weaponRecentering,
 #ifdef HOUSERULES_DEBUG_TOOLS
                                        &g_subtitles,  // reads its text from the repository for now
