@@ -114,10 +114,11 @@ get a fresh one.
 | `[VisualRecoil] Vertical` | `0.8` | How much of the vertical kick is left, 0 - 1. The aim still climbs during automatic fire, which is real recoil. |
 | `[VisualRecoil] Horizontal` | `0.2` | How much of the sideways kick is left, 0 - 1. |
 | `[VisualRecoil] TravelTime` | `20` | Milliseconds the view takes to move most of the way to a shot's kick, 0 - 300. 0 = it jumps there in one frame, as in the original game. |
-| `[MuzzleFlash] Enabled` | `0` | Reduced muzzle flash: your own gun's flash is smaller, dimmer and a muted orange instead of bright white. Other people's flashes stay the same. For now only on the G36C. |
+| `[MuzzleFlash] Enabled` | `0` | Reduced muzzle flash: smaller, dimmer and a muted orange instead of bright white, and different from shot to shot. Everybody's flashes, not just your own. |
 | `[MuzzleFlash] Size` | `0.6` | Size of the flash, 0.2 - 1. 1 = the original game's. |
 | `[MuzzleFlash] Brightness` | `1` | How bright and dense the flash is, 0.1 - 2. |
 | `[MuzzleFlash] Light` | `0.4` | How much the flash lights up the surroundings, 0 - 1. 0 = not at all, 1 = the original game's. |
+| `[MuzzleFlash] OriginalFlashesInThermal` | `1` | In thermal vision the flashes stay as big and white-hot as the original game's. |
 | `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
@@ -164,7 +165,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py pad [plug SLOT | unplug | real | hold BUTTONS [MS] | stick LX LY RX RY [MS] | option 0|1]` | The controller option, the slot in use and the vibration sent; simulate a controller in a slot, or none (`real` goes back to the real ones), press its buttons, move its sticks, or set the option. |
 | `hr.py rearsight [trace]` | The rear sight blur: how much of it there is (0 at the hip, 1 aimed in), its focus distance (Unreal units), how many draws were marked as the gun's, whether the blur ran before the scene's small copies were made, and whether a scope reticle was masked. `trace` lists the last 500 frames instead: milliseconds, how far the gun is raised to the eye, and how much blur there is. |
 | `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`call` is the draw method if it isn't DrawIndexedPrimitive: `up` marks the game's full-screen passes; `write` the color channels written, 1 2 4 8 = R G B A), blending, render target and count. |
-| `hr.py gundraws [N]` | Fires a shot and describes the blended draws of the first-person gun, such as the muzzle flash: shaders, textures, constants and vertices. |
+| `hr.py gundraws [N] [sprites [fire]]` | Fires a shot and describes the blended draws of the first-person gun, such as the muzzle flash: shaders, textures, constants and vertices. `sprites` takes every draw of a few particle sprites instead, whoever's, and fires only with `fire`. |
 | `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format, size and filtering (`D3DTEXTUREFILTERTYPE` numbers). |
 | `hr.py vsconstants PS [COUNT] [SKIP]` | At the next draw with pixel shader `PS` (after skipping SKIP of them), its vertex shader (size and hash; the bytecode is saved to `Binaries\Screenshotss_<hash>.bin`) and its vertex shader constants c0 .. c(COUNT-1) (default 32). |
 | `hr.py psconstants PS [COUNT] [SKIP]` | The same, with the pixel shader's constants instead. |

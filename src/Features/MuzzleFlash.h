@@ -1,86 +1,178 @@
-// Reduced muzzle flash ([MuzzleFlash]): the player's own first-person flash smaller, dimmer and a muted
-// orange, instead of the game's solid white.
+// Reduced muzzle flash ([MuzzleFlash]): everybody's flashes smaller, dimmer and a muted orange, instead of
+// the game's solid white, and different from shot to shot.
 //
 // The game's flash is eight or so sprites on top of each other, each added to the picture (see
 // Vegas2::Weapons::MuzzleFlash). The mod draws the same sprites with its own shader, MuzzleFlash.hlsl, which
-// sets the color, makes the flash smaller and keeps the sprites from adding up to white. The game's particle
-// systems stay as they are: other people's guns use them too, and their flashes show where they fire from.
+// sets the color, makes the flash smaller and keeps the sprites from adding up to white.
 //
-// The flash's light on the surroundings is a light component on the gun, dimmed through its Brightness.
+// Some shots are a soft glow, with few or no flares. The others are a flare broken up into streaks, with
+// some of its sides missing, and sparks. The sprites' sizes, which the game picks at random and which stay
+// the same as long as a sprite lives, are where the mod's own random choices come from.
 //
-// Heat vision draws the flash with other shaders and keeps the game's look.
+// The flash's light on the surroundings is a light component on each gun, dimmed through its Brightness.
 //
-// For now only on the G36C, to try the look on.
+// Heat vision has a flash shader of its own. There the game's white-hot flash stays, unless
+// OriginalFlashesInThermal is off: then it's MuzzleFlashHeat.hlsl.
 #pragma once
 #include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
 #include "../Shaders/MuzzleFlash.ps.h"
-#include "HeldScope.h"
+#include "../Shaders/MuzzleFlashHeat.ps.h"
+#include "../Vegas2/Vegas2.h"
+#include <map>
 
 namespace MuzzleFlashDetail
 {
-inline constexpr const char* TestWeapon = "R6AssaultG36C";
-
 // The flash's colors: a muted orange, redder where it's thin.
 inline constexpr float Hot[3] = { 1.0f, 0.52f, 0.2f };
 inline constexpr float Edge[3] = { 0.9f, 0.3f, 0.07f };
+// The same in heat vision, where red is the heat and the others aren't written.
+inline constexpr float HeatHot[3] = { 0.85f, 0, 0 };
+inline constexpr float HeatEdge[3] = { 0.5f, 0, 0 };
 // How much the flash covers what's behind it, as opposed to adding to it.
 inline constexpr float Covering = 0.8f;
 // Strength of the shader at Brightness 1.
 inline constexpr float FullStrength = 3.0f;
+inline constexpr UINT FirstConstant = 20;  // of the shaders' own, out of the way of the game's
+// How many shots are a soft glow instead of a broken flare.
+inline constexpr float SoftShots = 0.4f;
 
-inline volatile bool  g_on;  // set by Apply and Tick: enabled, with the right weapon in hand
+inline volatile bool  g_on, g_originalInHeat;  // set by Apply
 inline volatile float g_size = 1, g_brightness = 1;
 
 // Render thread.
-inline IDirect3DPixelShader9* g_shader;  // lives as long as the device
-inline bool g_shaderFailed;
-inline int g_glows;  // glows drawn this frame
+inline IDirect3DPixelShader9 *g_shader, *g_heatShader;  // live as long as the device
+inline bool g_shaderFailed, g_heatShaderFailed;
+// The shot being drawn: its sprites are drawn one after the other and have the same LocalToWorld.
+inline float g_shotAt[3];
+inline uint32_t g_shot;
 
-inline bool OurShader(const D3D9Draws::Draw& d)
+inline IDirect3DPixelShader9* OurShader(const D3D9Draws::Draw& d, bool heat)
 {
-    if (!g_shader && !g_shaderFailed && FAILED(d.CreatePixelShader((const DWORD*)MuzzleFlashPS, &g_shader)))
+    IDirect3DPixelShader9*& shader = heat ? g_heatShader : g_shader;
+    bool& failed = heat ? g_heatShaderFailed : g_shaderFailed;
+    if (!shader && !failed && FAILED(d.CreatePixelShader((const DWORD*)(heat ? MuzzleFlashHeatPS : MuzzleFlashPS), &shader)))
     {
-        g_shaderFailed = true;
-        Warn("muzzle flash: couldn't create the shader, the game's flash stays");
+        failed = true;
+        Warn("muzzle flash: couldn't create the %s, the game's flashes stay", heat ? "heat vision shader" : "shader");
     }
-    return g_shader != nullptr;
+    return shader;
 }
 
-inline void OnPresent(IDirect3DDevice9*) { g_glows = 0; }
-
-inline HRESULT DrawSprite(const D3D9Draws::Draw& d, float across, float down)
+// 0 - 1, always the same for the same two numbers.
+inline float Random(uint32_t seed, uint32_t which)
 {
-    if (!OurShader(d))
+    uint32_t h = seed ^ (which * 0x9E3779B9u);
+    h = (h ^ (h >> 16)) * 0x85EBCA6Bu;
+    h = (h ^ (h >> 13)) * 0xC2B2AE35u;
+    return (float)((h ^ (h >> 16)) & 0xFFFFFF) / 0xFFFFFF;
+}
+
+// The size of the draw's first sprite, in Unreal units.
+inline bool SpriteSize(const D3D9Draws::Draw& d, float* size)
+{
+    IDirect3DVertexBuffer9* buffer = nullptr;
+    UINT offset = 0, stride = 0;
+    void* p = nullptr;
+    if (d.call != D3D9Draws::Call::Indexed || FAILED(d.device->GetStreamSource(0, &buffer, &offset, &stride)) || !buffer)
+        return false;
+    offset += (d.baseVertex + d.minIndex) * stride + Vegas2::Weapons::MuzzleFlash::VertexSize;
+    bool ok = SUCCEEDED(buffer->Lock(offset, 2 * sizeof(float), &p, D3DLOCK_READONLY | D3DLOCK_NOOVERWRITE)) && p;
+    if (ok)
+    {
+        memcpy(size, p, 2 * sizeof(float));
+        buffer->Unlock();
+    }
+    buffer->Release();
+    return ok;
+}
+
+// A number of its own for every shot. sprite: a number of the sprite's own.
+inline uint32_t ShotOf(const D3D9Draws::Draw& d, uint32_t sprite)
+{
+    IDirect3DVertexShader9* shader = nullptr;
+    float at[3 * 4 + 4] = {};
+    if (SUCCEEDED(d.device->GetVertexShader(&shader)) && shader)
+    {
+        int reg = D3D9::ConstantRegister(shader, Vegas2::Weapons::MuzzleFlash::TransformConstant);
+        shader->Release();
+        if (reg >= 0)
+            d.device->GetVertexShaderConstantF(reg, at, 4);
+    }
+    if (memcmp(g_shotAt, at + 12, sizeof(g_shotAt)) != 0)
+    {
+        memcpy(g_shotAt, at + 12, sizeof(g_shotAt));
+        g_shot = sprite;
+    }
+    return g_shot;
+}
+
+enum class Sprite
+{
+    Flare,  // long, sideways or forwards
+    Burst,  // round, towards the eye
+    Glow,
+};
+
+inline HRESULT DrawSprite(const D3D9Draws::Draw& d, Sprite kind, float across, float down, bool heat = false)
+{
+    IDirect3DPixelShader9* shader = OurShader(d, heat);
+    if (!shader)
         return d.Original();
-    const float brightness = g_brightness;
-    const float c[12] = { across, down, g_size, FullStrength * brightness,
-                          Hot[0] * brightness, Hot[1] * brightness, Hot[2] * brightness, 0,
-                          Edge[0] * brightness, Edge[1] * brightness, Edge[2] * brightness, Covering };
-    float saved[12];
-    DWORD src, dst;
-    d.device->GetPixelShaderConstantF(0, saved, 3);
+    float size[2] = { 1, 1 };
+    uint32_t bits[2];
+    SpriteSize(d, size);
+    if (kind == Sprite::Glow && size[0] > 3 * size[1])
+        return D3D_OK;  // the streak across the view, a camera lens effect: left out
+    memcpy(bits, size, sizeof(bits));
+    const uint32_t sprite = bits[0] ^ (bits[1] * 31), shot = ShotOf(d, sprite);
+
+    float strength = 1, broken = 0, sparks = 0;
+    if (Random(shot, 1) < SoftShots)
+    {
+        if (kind == Sprite::Flare && Random(sprite, 2) < 0.7f)
+            return D3D_OK;
+        strength = kind == Sprite::Glow ? 2.5f : 0.6f;
+    }
+    else
+    {
+        if (kind == Sprite::Flare && Random(sprite, 2) < 0.3f)
+            return D3D_OK;
+        broken = kind == Sprite::Glow ? 0.0f : 1.0f;
+        sparks = kind == Sprite::Burst ? 1.0f : 0.0f;
+    }
+    const float brightness = g_brightness, scale = g_size * (0.8f + 0.35f * Random(shot, 3));
+    const float *hot = heat ? HeatHot : Hot, *edge = heat ? HeatEdge : Edge;
+    const float c[16] = { across, down, scale < 1 ? scale : 1.0f, FullStrength * brightness * strength,
+                          hot[0] * brightness, hot[1] * brightness, hot[2] * brightness, 0,
+                          edge[0] * brightness, edge[1] * brightness, edge[2] * brightness, Covering,
+                          Random(sprite, 4), broken, sparks, 0 };
+    float saved[16];
+    DWORD src, dst, write;
+    d.device->GetPixelShaderConstantF(FirstConstant, saved, 4);
     d.device->GetRenderState(D3DRS_SRCBLEND, &src);
     d.device->GetRenderState(D3DRS_DESTBLEND, &dst);
-    d.SetPixelShader(g_shader);
-    d.device->SetPixelShaderConstantF(0, c, 3);
+    d.device->GetRenderState(D3DRS_COLORWRITEENABLE, &write);
+    d.SetPixelShader(shader);
+    d.device->SetPixelShaderConstantF(FirstConstant, c, 4);
+    if (heat)
+        d.device->SetRenderState(D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED);
     d.device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);  // premultiplied alpha, see MuzzleFlash.hlsl
     d.device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
     HRESULT hr = d.Original();
     d.device->SetRenderState(D3DRS_SRCBLEND, src);
     d.device->SetRenderState(D3DRS_DESTBLEND, dst);
-    d.device->SetPixelShaderConstantF(0, saved, 3);
+    d.device->SetPixelShaderConstantF(FirstConstant, saved, 4);
+    d.device->SetRenderState(D3DRS_COLORWRITEENABLE, write);
     d.SetPixelShader(d.Shader());
     return hr;
 }
 
-inline HRESULT FlareDraw(const D3D9Draws::Draw& d)
+inline HRESULT DrawPictures(const D3D9Draws::Draw& d, DWORD sampler, bool heat)
 {
-    if (!g_on || !HeldScope::IsFirstPersonDraw(d.device))
-        return d.Original();
     IDirect3DBaseTexture9* texture = nullptr;
     D3DSURFACE_DESC desc = {};
-    if (SUCCEEDED(d.device->GetTexture(0, &texture)) && texture)
+    if (SUCCEEDED(d.device->GetTexture(sampler, &texture)) && texture)
     {
         if (texture->GetType() == D3DRTYPE_TEXTURE)
             ((IDirect3DTexture9*)texture)->GetLevelDesc(0, &desc);
@@ -88,17 +180,23 @@ inline HRESULT FlareDraw(const D3D9Draws::Draw& d)
     }
     for (const auto& t : Vegas2::Weapons::MuzzleFlash::Textures)
         if (desc.Width == t.width && desc.Height == t.height)
-            return DrawSprite(d, (float)t.across, (float)t.down);
+            return DrawSprite(d, t.down > 1 ? Sprite::Burst : Sprite::Flare, (float)t.across, (float)t.down, heat);
     return d.Original();
+}
+
+inline HRESULT FlareDraw(const D3D9Draws::Draw& d)
+{
+    return g_on ? DrawPictures(d, 0, false) : d.Original();
+}
+
+inline HRESULT HeatDraw(const D3D9Draws::Draw& d)
+{
+    return g_on && !g_originalInHeat ? DrawPictures(d, 1, true) : d.Original();
 }
 
 inline HRESULT GlowDraw(const D3D9Draws::Draw& d)
 {
-    if (!g_on || !HeldScope::IsFirstPersonDraw(d.device))
-        return d.Original();
-    if (++g_glows > 1 && !g_shaderFailed)
-        return D3D_OK;  // the streak across the view, a camera lens effect: left out
-    return DrawSprite(d, 1, 1);
+    return g_on ? DrawSprite(d, Sprite::Glow, 1, 1) : d.Original();
 }
 }  // namespace MuzzleFlashDetail
 
@@ -107,8 +205,8 @@ class MuzzleFlash final : public Feature
 public:
     MuzzleFlash()
         : Feature("MuzzleFlash",
-                  "Reduced muzzle flash: your own gun's flash is smaller, dimmer and a muted orange instead of\n"
-                  "bright white. Other people's flashes stay the same. For now only on the G36C.",
+                  "Reduced muzzle flash: smaller, dimmer and a muted orange instead of bright white, and different\n"
+                  "from shot to shot. Everybody's flashes, not just your own.",
                   false)
     {
     }
@@ -118,39 +216,37 @@ public:
         using namespace Vegas2::Weapons::MuzzleFlash;
         return D3D9Draws::Register(FlarePixelShader::Size, FlarePixelShader::Hash, &MuzzleFlashDetail::FlareDraw) &&
                D3D9Draws::Register(GlowPixelShader::Size, GlowPixelShader::Hash, &MuzzleFlashDetail::GlowDraw) &&
-               D3D9Draws::OnPresent(&MuzzleFlashDetail::OnPresent);
+               D3D9Draws::Register(HeatPixelShader::Size, HeatPixelShader::Hash, &MuzzleFlashDetail::HeatDraw);
     }
 
     void Apply() override
     {
         MuzzleFlashDetail::g_size = m_size;
         MuzzleFlashDetail::g_brightness = m_brightness;
+        MuzzleFlashDetail::g_originalInHeat = m_originalInThermal;
+        MuzzleFlashDetail::g_on = Enabled();
+        m_nextScan = 0;
         if (Enabled())
             Tick();
         else
-            TurnOff();
+            RestoreLights();
     }
 
     void Tick() override
     {
         if (!m_drawsAcquired)
             m_drawsAcquired = D3D9Draws::Acquire();
-        HeldScope::Find();
-        AcquireSRWLockShared(&HeldScope::g_lock);
-        HeldScope::Weapon weapon = HeldScope::g_weapon;
-        ReleaseSRWLockShared(&HeldScope::g_lock);
-        if (!weapon.object || Vegas2::Engine::ObjectNameOf(weapon.cls) != MuzzleFlashDetail::TestWeapon)
-        {
-            TurnOff();
+        DWORD now = GetTickCount();
+        if (m_nextScan && (int)(now - m_nextScan) < 0)
             return;
-        }
-        DimLight(weapon.object);
-        MuzzleFlashDetail::g_on = true;
+        m_nextScan = (now + ScanInterval) | 1;
+        DimLights();
     }
 
     void Remove() override
     {
-        TurnOff();
+        MuzzleFlashDetail::g_on = false;
+        RestoreLights();
         if (m_drawsAcquired)
             D3D9Draws::Release();
         m_drawsAcquired = false;
@@ -164,49 +260,63 @@ protected:
         v.Float("Light", m_light, 0.4f, 0.0f, 1.0f,
                 "How much the flash lights up the surroundings. 0 = not at all, 1 = the original game's.\n"
                 "Range 0 - 1.");
+        v.Bool("OriginalFlashesInThermal", m_originalInThermal, true,
+               "1 = in thermal vision the flashes stay as big and white-hot as the original game's.");
     }
 
 private:
-    void TurnOff()
-    {
-        MuzzleFlashDetail::g_on = false;
-        RestoreLight();
-    }
+    // How often to look for new guns: it goes through every object in the game.
+    static constexpr DWORD ScanInterval = 1000;
 
-    void DimLight(uint8_t* weapon)
+    struct Light
+    {
+        float original, dimmed;
+    };
+
+    // Every gun's two lights, its owner's own and the one others see.
+    void DimLights()
     {
         namespace Engine = Vegas2::Engine;
-        uint8_t *attachments = nullptr, *light = nullptr;
-        int a = m_attachmentsOffset.Get(), l = m_lightOffset.Get(), b = m_brightnessOffset.Get();
-        if (a < 0 || l < 0 || b < 0 || !SafeRead(weapon + a, attachments) || !Engine::IsAlive(attachments) ||
-            !SafeRead(attachments + l, light) || !Engine::IsAlive(light))
+        using namespace Vegas2::Weapons::MuzzleFlash;
+        const int brightness = m_brightnessOffset.Get();
+        if (!m_lightClass)
+            m_lightClass = Engine::FindObject("Class", nullptr, PointLightClass);
+        if (brightness < 0 || !m_lightClass)
             return;
-        if (light != m_dimmed)
-        {
-            RestoreLight();
-            if (!SafeRead(light + b, m_original))
+        std::map<uint8_t*, Light> lights;
+        Engine::ForEachObjectOfClass(m_lightClass, [&](uint8_t* light) {
+            uint8_t* cls = Engine::ClassOf(Engine::OuterOf(light));
+            float now;
+            if (!cls || strncmp(Engine::NameText(Engine::NameIndexOf(cls)), AttachmentsPrefix, strlen(AttachmentsPrefix)) != 0 ||
+                !SafeRead(light + brightness, now))
                 return;
-            m_dimmed = light;
-        }
-        SafeWrite(light + b, m_original * m_light);
+            // Another light can be at the address of one that's gone: then it doesn't have our value.
+            auto known = m_lights.find(light);
+            const float original = known != m_lights.end() && known->second.dimmed == now ? known->second.original : now;
+            lights[light] = { original, original * m_light };
+            SafeWrite(light + brightness, original * m_light);
+        });
+        m_lights.swap(lights);
     }
 
-    void RestoreLight()
+    void RestoreLights()
     {
-        if (m_dimmed && Vegas2::Engine::IsAlive(m_dimmed))
-            SafeWrite(m_dimmed + m_brightnessOffset.Get(), m_original);
-        m_dimmed = nullptr;
+        float now;
+        for (const auto& l : m_lights)
+        {
+            uint8_t* at = l.first + m_brightnessOffset.Get();
+            if (Vegas2::Engine::IsAlive(l.first) && SafeRead(at, now) && now == l.second.dimmed)
+                SafeWrite(at, l.second.original);
+        }
+        m_lights.clear();
     }
 
     float m_size = 1, m_brightness = 1, m_light = 1;
-    uint8_t* m_dimmed = nullptr;  // the light whose brightness is changed
-    float m_original = 0;         // and what it was
+    bool m_originalInThermal = true;
+    std::map<uint8_t*, Light> m_lights;  // the dimmed ones
+    uint8_t* m_lightClass = nullptr;
+    DWORD m_nextScan = 0;
     bool m_drawsAcquired = false;
-    Vegas2::Engine::CachedProperty m_attachmentsOffset{ Vegas2::Weapons::Inventory::WeaponClass,
-                                                        Vegas2::Weapons::MuzzleFlash::AttachmentsProperty,
-                                                        "ObjectProperty" };
-    Vegas2::Engine::CachedProperty m_lightOffset{ Vegas2::Weapons::MuzzleFlash::AttachmentsClass,
-                                                  Vegas2::Weapons::MuzzleFlash::LightProperty, "ComponentProperty" };
     Vegas2::Engine::CachedProperty m_brightnessOffset{ Vegas2::Weapons::MuzzleFlash::LightClass,
                                                        Vegas2::Weapons::MuzzleFlash::BrightnessProperty,
                                                        "FloatProperty" };

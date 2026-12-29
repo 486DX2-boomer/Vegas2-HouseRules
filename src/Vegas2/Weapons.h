@@ -734,6 +734,12 @@ namespace GlowPixelShader  // glows: the whole texture
 inline constexpr unsigned Size = 288;
 inline constexpr uint64_t Hash = 0x41946e4810e70bcfull;
 }  // namespace GlowPixelShader
+// In heat vision: flares and bursts, with the scene in sampler 0 and the pictures in 1. No glows.
+namespace HeatPixelShader
+{
+inline constexpr unsigned Size = 1656;
+inline constexpr uint64_t Hash = 0x2df5551be1c1a4adull;
+}  // namespace HeatPixelShader
 
 // Textures, told apart by size, and the pictures in them, across and down.
 struct Pictures
@@ -746,11 +752,15 @@ inline constexpr Pictures Textures[] = {
     { 512, 512, 2, 2 },  // frontalflash
 };
 
-// The light on the player's own gun: R6Weapon.m_pAttachments, R6WeaponAttachments.m_MuzzleFlashLightFP.
-// Others see m_MuzzleFlashLightTP.
-inline constexpr const char* AttachmentsProperty = "m_pAttachments";  // ObjectProperty of R6Weapon
-inline constexpr const char* AttachmentsClass = "R6WeaponAttachments";
-inline constexpr const char* LightProperty = "m_MuzzleFlashLightFP";  // ComponentProperty
+// Their vertices: float3 Size is this far into each. The game picks it when the sprite starts.
+inline constexpr unsigned VertexSize = 24;
+// The vertex shader's float4x4 LocalToWorld, the same for all sprites of a flash.
+inline constexpr const char* TransformConstant = "LocalToWorld";
+
+// The lights: point lights owned by each gun's attachments (R6WeaponAttachments.m_MuzzleFlashLightFP, for
+// the player's own view, and m_MuzzleFlashLightTP), whose classes are called R6Attachments<gun>.
+inline constexpr const char* PointLightClass = "PointLightComponent";
+inline constexpr const char* AttachmentsPrefix = "R6Attachments";
 inline constexpr const char* LightClass = "LightComponent";
-inline constexpr const char* BrightnessProperty = "Brightness";  // FloatProperty, 1.25
+inline constexpr const char* BrightnessProperty = "Brightness";  // FloatProperty, FP 1.25, TP 1
 }  // namespace Vegas2::Weapons::MuzzleFlash

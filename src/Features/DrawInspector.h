@@ -22,11 +22,13 @@
 //               at the same draw, replies with every render state and the sampler states of stages
 //               0 - 15, as D3DRENDERSTATETYPE / D3DSAMPLERSTATETYPE number : value.
 //
-//   gundraws [N]
+//   gundraws [N] [sprites [fire]]
 //               fires a shot and, over the next N draws (default 6000), describes each blended draw made
 //               with the first-person gun's projection, up to 40: its shaders, texture, constants and the
 //               vertices it uses, as rows of floats. The pixel shaders are saved as
 //               Binaries\Screenshots\ps_<hash>.bin, sprites' textures as gundraw_<address>.bin.
+//               With `sprites`: every draw of a few particle sprites instead, whoever's and blended or not,
+//               and a shot is fired only with `fire`.
 //
 // Records through D3D9Draws' observer on the render thread, which also sends the reply.
 #pragma once
@@ -54,8 +56,9 @@ public:
         CommandPipe::Register("psconstants", "psconstants PS [COUNT] [SKIP]  (like vsconstants, with the pixel shader's "
                                              "constants)",
                               [](const CommandPipe::RequestPtr& r) { StartConstants(r, true); });
-        CommandPipe::Register("gundraws", "gundraws [N]  (fire a shot and describe the blended draws made with the "
-                                          "first-person gun's projection in the next N draws, default 6000)",
+        CommandPipe::Register("gundraws", "gundraws [N] [sprites [fire]]  (fire a shot and describe the blended draws made with "
+                                          "the first-person gun's projection in the next N draws, default 6000; "
+                                          "sprites: any draw of a few particle sprites, and a shot only with fire)",
                               [](const CommandPipe::RequestPtr& r) { StartGunDraws(r); });
         CommandPipe::Register("states", "states PS [SKIP]  (every render and sampler state at the next draw with pixel "
                                         "shader PS, after skipping SKIP)",
@@ -466,23 +469,36 @@ private:
             r->Fail("usage: gundraws [N]  (1 - 100000), one recording at a time");
             return;
         }
+        s_gunSprites = r->args.size() > 1 && r->args[1] == "sprites";
         s_gunList.clear();
         s_gunCount = 0;
         s_remaining = n;
         s_gunRequest = r;
         D3D9Draws::SetObserver(&Observe);
-        CommandPipe::Post([] {
+        if (!s_gunSprites || (r->args.size() > 2 && r->args[2] == "fire"))
+            CommandPipe::Post([] {
             std::string output, error;
             CommandListener::ConsoleCommand("StartFire", output, error);
             CommandListener::ConsoleCommand("StopFire", output, error);
         });
     }
 
+    // Particle sprites' vertices are 52 or 76 bytes (see gundraws' declarations of the muzzle flash).
+    static bool IsSprites(const D3D9Draws::Draw& d)
+    {
+        IDirect3DVertexBuffer9* buffer = nullptr;
+        UINT offset = 0, stride = d.vertexStride;
+        if (!d.vertexData && SUCCEEDED(d.device->GetStreamSource(0, &buffer, &offset, &stride)) && buffer)
+            buffer->Release();
+        return d.numVertices <= 16 && (stride == 52 || stride == 76);
+    }
+
     static void ObserveGunDraws(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
     {
         DWORD blend = 0;
         d.device->GetRenderState(D3DRS_ALPHABLENDENABLE, &blend);
-        if (blend && s_gunCount < 40 && HeldScope::IsFirstPersonDraw(d.device))
+        bool wanted = s_gunSprites ? IsSprites(d) : blend && HeldScope::IsFirstPersonDraw(d.device);
+        if (wanted && s_gunCount < (s_gunSprites ? 120 : 40))
         {
             s_gunCount++;
             s_gunList += (s_gunList.empty() ? "" : ",") + DescribeDraw(d, shader);
@@ -513,7 +529,13 @@ private:
         CommandPipe::Json j;
         std::string id = D3D9::ShaderId(shader);
         j.Int("drawsLeft", s_remaining).Str("ps", id).Int("call", (int)d.call).Int("vertices", d.numVertices)
-            .Int("triangles", d.primCount);
+            .Int("triangles", d.primCount).Bool("firstPerson", HeldScope::IsFirstPersonDraw(d.device));
+        DWORD on = 0, src = 0, dst = 0, write = 0;
+        d.device->GetRenderState(D3DRS_ALPHABLENDENABLE, &on);
+        d.device->GetRenderState(D3DRS_SRCBLEND, &src);
+        d.device->GetRenderState(D3DRS_DESTBLEND, &dst);
+        d.device->GetRenderState(D3DRS_COLORWRITEENABLE, &write);
+        j.Bool("blend", on != 0).Int("src", src).Int("dst", dst).Int("write", write);
         uint8_t code[4096];
         UINT size = sizeof(code);
         if (shader && SUCCEEDED(shader->GetFunction(nullptr, &size)) && size <= sizeof(code) &&
@@ -591,6 +613,7 @@ private:
     static inline CommandPipe::RequestPtr s_gunRequest;
     static inline std::string s_gunList;
     static inline int s_gunCount;
+    static inline bool s_gunSprites;
     static inline CommandPipe::RequestPtr s_constRequest;
     static inline std::string s_constShader;
     static inline long s_constCount, s_constSkip;
