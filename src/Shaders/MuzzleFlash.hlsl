@@ -57,10 +57,10 @@ float SparksAt(float2 q)
     float around = (atan2(q.y, q.x) / Tau + 0.5) * SparkCount;
     float place = floor(around);
     float start = 0.05 + 0.13 * Hash(float2(place, 1));
-    float along = (r - start) / (0.022 + 0.038 * Hash(float2(place, 2)));  // 0 - 1 from its tail to its head
+    float along = (r - start) / (0.045 + 0.070 * Hash(float2(place, 2)));  // 0 - 1 from its tail to its head
     float off = abs(frac(around) - 0.3 - 0.4 * Hash(float2(place, 3))) * Tau * r / SparkCount;
     float on = Hash(float2(place, 4)) < 0.2 && along > 0 && along < 1;
-    return on * 4 * along * (1 - along) * smoothstep(0.0026, 0.0, off);
+    return on * smoothstep(0, 0.6, along) * smoothstep(1, 0.85, along) * smoothstep(0.0026, 0.0, off);
 }
 
 // extra: fog in w, or in heat vision the position on the screen.
@@ -99,5 +99,6 @@ float4 main(float2 uv : TEXCOORD0, float4 color : COLOR0, float4 extra : TEXCOOR
     float3 rgb = lerp(Edge.rgb, Hot.rgb, cover) * cover;
 
     float spark = SparksAt(q) * Break.z * fog;
-    return float4(rgb + Hot.rgb * spark * 1.2, max(cover * Edge.w, spark));
+    float3 sparkColor = Hot.rgb * 1.2 + Hot.r * float3(0.1, 0.2, 0.12);  // a little hotter than the flash
+    return float4(rgb * (1 - spark) + sparkColor * spark, max(cover * Edge.w, spark));
 }
