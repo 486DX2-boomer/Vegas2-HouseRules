@@ -27,6 +27,7 @@
 #include "Features/MagazineSizes.h"
 #include "Features/MotionBlurFix.h"
 #include "Features/MouseSensitivity.h"
+#include "Features/ObstacleFix.h"
 #include "Features/OpticsRework.h"
 #include "Features/QuickdrawPistol.h"
 #include "Features/RealisticMuzzleFlash.h"
@@ -99,6 +100,7 @@ static ReflectionFix    g_reflectionFix;
 static ShadowEdgeFix    g_shadowEdgeFix;
 static HeadMotionFix    g_headMotionFix;
 static RopeFix          g_ropeFix;
+static ObstacleFix      g_obstacleFix;
 static MotionBlurFix    g_motionBlurFix;
 static FilmGrain        g_filmGrain;
 static ScopeClippingFix g_scopeClippingFix;
@@ -137,7 +139,7 @@ static GamepadControl   g_gamepadControl;
 // Each listed once, RearSightBlur before OpticsRework (see OpticsRework.h) and after MotionBlurFix, whose Strength
 // it has to see. Features in HouseRules.ini order: player-facing ones, then (after the mod's
 // own settings) the debug ones.
-static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_motionBlurFix, &g_filmGrain,
+static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_obstacleFix, &g_motionBlurFix, &g_filmGrain,
                                        &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework, &g_ambientOcclusion,
                                        &g_thermalFisheye, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_thermalSmoke, &g_fieldOfView,
                                        &g_weaponRecentering,

@@ -10,6 +10,7 @@
 #include "Input.h"
 #include "Mission.h"
 #include "Movies.h"
+#include "Navigation.h"
 #include "Physics.h"
 #include "Rendering.h"
 #include "SoftBody.h"
