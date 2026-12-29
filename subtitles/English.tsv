@@ -675,7 +675,7 @@ story/Play_VO_BISH_L04_4-1_002_36EO2_GRV	story/Play_VO_BISH_L04_4-1_002_36EO2_GR
 story/Play_VO_BISH_L04_4-1_002_37EO1_GRV	story/Play_VO_BISH_L04_4-1_002_37EO1_GRV	approved	EO1	Lucky shot my ass. What'd you get so far?	
 story/Play_VO_BISH_L04_4-1_002_38EO2_GRV	story/Play_VO_BISH_L04_4-1_002_38EO2_GRV	approved	EO2	Well, I'm sure I hit something.	
 story/Play_VO_BISH_L04_4-1_002_39EO1_GRV	story/Play_VO_BISH_L04_4-1_002_39EO1_GRV	approved	EO1	Yeah, he did. Air. Probably pavement too.	
-story/Play_VO_BISH_L04_4-1_002_40EO2_GRV	story/Play_VO_BISH_L04_4-1_002_40EO2_GRV	approved	EO2	Shut up! It's not my fault my weapon locked. These guns Cabrera's supplying us with are crap!	
+story/Play_VO_BISH_L04_4-1_002_40EO2_GRV	story/Play_VO_BISH_L04_4-1_002_40EO2_GRV	approved	EO2	Shut up! It's not my fault my weapon locked. These guns Cabrero's supplying us with are crap!	
 story/Play_VO_BISH_L04_4-1_002_41EO1_GRV	story/Play_VO_BISH_L04_4-1_002_41EO1_GRV	approved	EO1	Yeah, you keep telling yourself that. Alvarez got a helicopter with his crap gun.	
 story/Play_VO_BISH_L04_4-1_002_42EO2_GRV	story/Play_VO_BISH_L04_4-1_002_42EO2_GRV	approved	EO2	Shut up.	
 story/Play_VO_BISH_L04_4-2_001_01SHB_GRV	story/Play_VO_BISH_L04_4-2_001_01SHB_GRV	approved	Bishop	We rope down here.	
@@ -1414,10 +1414,10 @@ squad/VO_Gabriel_SpotRear_2_Filtered_p0	squad/VO_Gabriel_SpotRear_2_Filtered_p0	
 squad/VO_Gabriel_SpotRear_2_Filtered_p1	squad/VO_Gabriel_SpotRear_2_Filtered_p0	approved	Gabriel	Behind us.	
 squad/VO_Gabriel_SpotSniper_1_Filtered_p0	squad/VO_Gabriel_SpotSniper_1_Filtered_p0	approved	Gabriel	Sniper.	
 squad/VO_Gabriel_SpotSniper_1_Filtered_p1	squad/VO_Gabriel_SpotSniper_1_Filtered_p0	approved	Gabriel	Sniper.	
-squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	approved	Gabriel	Contact Tango.	
-squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p1	squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	approved	Gabriel	Contact Tango.	
-squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	approved	Gabriel	Engaging Tango.	
-squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p1	squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	approved	Gabriel	Engaging Tango.	
+squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	approved	Gabriel	Contact, tango.	
+squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p1	squad/VO_Gabriel_SpotTangoEngaged_1_Filtered_p0	approved	Gabriel	Contact, tango.	
+squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	approved	Gabriel	Engaging tango.	
+squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p1	squad/VO_Gabriel_SpotTangoEngaged_2_Filtered_p0	approved	Gabriel	Engaging tango.	
 squad/VO_Gabriel_Struggling_5	squad/VO_Gabriel_Struggling_5	wordless	Gabriel		
 squad/VO_Gabriel_Struggling_5_Filtered	squad/VO_Gabriel_Struggling_5_Filtered	wordless	Gabriel		
 squad/VO_Gabriel_Struggling_6	squad/VO_Gabriel_Struggling_6	wordless	Gabriel		
@@ -1921,8 +1921,8 @@ squad/VO_Jung_G_SpotSniper_1_Filtered_p0	squad/VO_Jung_G_SpotSniper_1_Filtered_p
 squad/VO_Jung_G_SpotSniper_1_Filtered_p1	squad/VO_Jung_G_SpotSniper_1_Filtered_p0	approved	Jung	Sniper!	
 squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p0	squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
 squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p1	squad/VO_Jung_G_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
-squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
-squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
+squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging tango!	
+squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_G_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging tango!	
 squad/VO_Jung_G_Struggling_1	squad/VO_Jung_G_Struggling_1	wordless	Jung		
 squad/VO_Jung_G_Struggling_1_Filtered	squad/VO_Jung_G_Struggling_1_Filtered	wordless	Jung		
 squad/VO_Jung_G_Struggling_2	squad/VO_Jung_G_Struggling_2	wordless	Jung		
@@ -2222,8 +2222,8 @@ squad/VO_Jung_SpotSniper_1_Filtered_p0	squad/VO_Jung_SpotSniper_1_Filtered_p0	ap
 squad/VO_Jung_SpotSniper_1_Filtered_p1	squad/VO_Jung_SpotSniper_1_Filtered_p0	approved	Jung	Sniper!	
 squad/VO_Jung_SpotTangoEngaged_1_Filtered_p0	squad/VO_Jung_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
 squad/VO_Jung_SpotTangoEngaged_1_Filtered_p1	squad/VO_Jung_SpotTangoEngaged_1_Filtered_p0	approved	Jung	Contact. Tango.	
-squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
-squad/VO_Jung_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging Tango!	
+squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging tango!	
+squad/VO_Jung_SpotTangoEngaged_2_Filtered_p1	squad/VO_Jung_SpotTangoEngaged_2_Filtered_p0	approved	Jung	Engaging tango!	
 squad/VO_Jung_Struggling_1	squad/VO_Jung_Struggling_1	wordless	Jung		
 squad/VO_Jung_Struggling_1_Filtered	squad/VO_Jung_Struggling_1_Filtered	wordless	Jung		
 squad/VO_Jung_Struggling_2	squad/VO_Jung_Struggling_2	wordless	Jung		
@@ -2720,10 +2720,10 @@ squad/VO_Logan_SpotSouthEast_1_Filtered_p0	squad/VO_Logan_SpotSouthEast_1_Filter
 squad/VO_Logan_SpotSouthEast_1_Filtered_p1	squad/VO_Logan_SpotSouthEast_1_Filtered_p0	approved	Logan	Due southeast.	
 squad/VO_Logan_SpotSouthWest_1_Filtered_p0	squad/VO_Logan_SpotSouthWest_1_Filtered_p0	approved	Logan	Due southwest.	
 squad/VO_Logan_SpotSouthWest_1_Filtered_p1	squad/VO_Logan_SpotSouthWest_1_Filtered_p0	approved	Logan	Due southwest.	
-squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	approved	Logan	Contact Tango!	
-squad/VO_Logan_SpotTangoEngaged_1_Filtered_p1	squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	approved	Logan	Contact Tango!	
-squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	approved	Logan	Engaging Tango.	
-squad/VO_Logan_SpotTangoEngaged_2_Filtered_p1	squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	approved	Logan	Engaging Tango.	
+squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	approved	Logan	Contact, tango!	
+squad/VO_Logan_SpotTangoEngaged_1_Filtered_p1	squad/VO_Logan_SpotTangoEngaged_1_Filtered_p0	approved	Logan	Contact, tango!	
+squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	approved	Logan	Engaging tango.	
+squad/VO_Logan_SpotTangoEngaged_2_Filtered_p1	squad/VO_Logan_SpotTangoEngaged_2_Filtered_p0	approved	Logan	Engaging tango.	
 squad/VO_Logan_Struggling_1	squad/VO_Logan_Struggling_1	wordless	Logan		
 squad/VO_Logan_Struggling_1_Filtered	squad/VO_Logan_Struggling_1_Filtered	wordless	Logan		
 squad/VO_Logan_Struggling_2	squad/VO_Logan_Struggling_2	wordless	Logan		
@@ -3277,10 +3277,10 @@ squad/VO_Michael_G_SpotRear_2_Filtered_p0	squad/VO_Michael_G_SpotRear_2_Filtered
 squad/VO_Michael_G_SpotRear_2_Filtered_p1	squad/VO_Michael_G_SpotRear_2_Filtered_p0	approved	Michael	Tango, six o'clock.	
 squad/VO_Michael_G_SpotSniper_1_Filtered_p0	squad/VO_Michael_G_SpotSniper_1_Filtered_p0	approved	Michael	Heads up, sniper!	
 squad/VO_Michael_G_SpotSniper_1_Filtered_p1	squad/VO_Michael_G_SpotSniper_1_Filtered_p0	approved	Michael	Heads up, sniper!	
-squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p0	squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, Tango!	
-squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p1	squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, Tango!	
-squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p0	squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging Tango!	
-squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p1	squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging Tango!	
+squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p0	squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, tango!	
+squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p1	squad/VO_Michael_G_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, tango!	
+squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p0	squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging tango!	
+squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p1	squad/VO_Michael_G_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging tango!	
 squad/VO_Michael_G_Struggling_47	squad/VO_Michael_G_Struggling_47	wordless	Michael		
 squad/VO_Michael_G_Struggling_47_Filtered	squad/VO_Michael_G_Struggling_47_Filtered	wordless	Michael		
 squad/VO_Michael_G_Struggling_48	squad/VO_Michael_G_Struggling_48	wordless	Michael		
@@ -3598,10 +3598,10 @@ squad/VO_Michael_SpotRear_2_Filtered_p0	squad/VO_Michael_SpotRear_2_Filtered_p0	
 squad/VO_Michael_SpotRear_2_Filtered_p1	squad/VO_Michael_SpotRear_2_Filtered_p0	approved	Michael	Tango, six o'clock.	
 squad/VO_Michael_SpotSniper_1_Filtered_p0	squad/VO_Michael_SpotSniper_1_Filtered_p0	approved	Michael	Heads up, sniper!	
 squad/VO_Michael_SpotSniper_1_Filtered_p1	squad/VO_Michael_SpotSniper_1_Filtered_p0	approved	Michael	Heads up, sniper!	
-squad/VO_Michael_SpotTangoEngaged_1_Filtered_p0	squad/VO_Michael_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, Tango.	
-squad/VO_Michael_SpotTangoEngaged_1_Filtered_p1	squad/VO_Michael_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, Tango.	
-squad/VO_Michael_SpotTangoEngaged_2_Filtered_p0	squad/VO_Michael_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging Tango!	
-squad/VO_Michael_SpotTangoEngaged_2_Filtered_p1	squad/VO_Michael_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging Tango!	
+squad/VO_Michael_SpotTangoEngaged_1_Filtered_p0	squad/VO_Michael_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, tango.	
+squad/VO_Michael_SpotTangoEngaged_1_Filtered_p1	squad/VO_Michael_SpotTangoEngaged_1_Filtered_p0	approved	Michael	Contact, tango.	
+squad/VO_Michael_SpotTangoEngaged_2_Filtered_p0	squad/VO_Michael_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging tango!	
+squad/VO_Michael_SpotTangoEngaged_2_Filtered_p1	squad/VO_Michael_SpotTangoEngaged_2_Filtered_p0	approved	Michael	Engaging tango!	
 squad/VO_Michael_Struggling_47	squad/VO_Michael_Struggling_47	wordless	Michael		
 squad/VO_Michael_Struggling_47_Filtered	squad/VO_Michael_Struggling_47_Filtered	wordless	Michael		
 squad/VO_Michael_Struggling_48	squad/VO_Michael_Struggling_48	wordless	Michael		
@@ -5369,6 +5369,851 @@ enemy/VO_Terro01_EngSpk_DefToOff_253_CH1	EngSpk_DefToOff_253_CH1	approved	Terro0
 enemy/VO_Terro02_EngSpk_DefToOff_253_CH1	EngSpk_DefToOff_253_CH1	approved	Terro02_EngSpk	No shit!	
 enemy/VO_Terro03_EngSpk_DefToOff_253_CH1	EngSpk_DefToOff_253_CH1	approved	Terro03_EngSpk	No shit!	
 enemy/VO_Terro04_EngSpk_DefToOff_253_CH1	EngSpk_DefToOff_253_CH1	approved	Terro04_EngSpk	No shit!	
+enemy/VO_Terro01_EngSpk_DefToOff_256_CH2	EngSpk_DefToOff_256_CH2	approved	Terro01_EngSpk	What are you waiting for? Go!	
+enemy/VO_Terro02_EngSpk_DefToOff_256_CH2	EngSpk_DefToOff_256_CH2	approved	Terro02_EngSpk	What are you waiting for? Go!	
+enemy/VO_Terro03_EngSpk_DefToOff_256_CH2	EngSpk_DefToOff_256_CH2	approved	Terro03_EngSpk	What are you waiting for? Go!	
+enemy/VO_Terro04_EngSpk_DefToOff_256_CH2	EngSpk_DefToOff_256_CH2	approved	Terro04_EngSpk	What are you waiting for? Go!	
+enemy/VO_Terro01_EngSpk_DefToOff_257_CH2	EngSpk_DefToOff_257_CH2	approved	Terro01_EngSpk	No way!	
+enemy/VO_Terro02_EngSpk_DefToOff_257_CH2	EngSpk_DefToOff_257_CH2	approved	Terro02_EngSpk	No way!	
+enemy/VO_Terro03_EngSpk_DefToOff_257_CH2	EngSpk_DefToOff_257_CH2	approved	Terro03_EngSpk	No way!	
+enemy/VO_Terro04_EngSpk_DefToOff_257_CH2	EngSpk_DefToOff_257_CH2	approved	Terro04_EngSpk	No way!	
+enemy/VO_Terro01_EngSpk_DefToOff_258_CH2	EngSpk_DefToOff_258_CH2	approved	Terro01_EngSpk	I'll do it!	
+enemy/VO_Terro02_EngSpk_DefToOff_258_CH2	EngSpk_DefToOff_258_CH2	approved	Terro02_EngSpk	I'll do it!	
+enemy/VO_Terro03_EngSpk_DefToOff_258_CH2	EngSpk_DefToOff_258_CH2	approved	Terro03_EngSpk	I'll do it!	
+enemy/VO_Terro04_EngSpk_DefToOff_258_CH2	EngSpk_DefToOff_258_CH2	approved	Terro04_EngSpk	I'll do it!	
+enemy/VO_Terro01_EngSpk_DefToOff_261_CH3	EngSpk_DefToOff_261_CH3	approved	Terro01_EngSpk	Take them down!	
+enemy/VO_Terro02_EngSpk_DefToOff_261_CH3	enemy/VO_Terro02_EngSpk_DefToOff_261_CH3#	approved	Terro02_EngSpk	Take 'em down!	
+enemy/VO_Terro03_EngSpk_DefToOff_261_CH3	EngSpk_DefToOff_261_CH3	approved	Terro03_EngSpk	Take them down!	
+enemy/VO_Terro04_EngSpk_DefToOff_261_CH3	EngSpk_DefToOff_261_CH3	approved	Terro04_EngSpk	Take them down!	
+enemy/VO_Terro01_EngSpk_DefToOff_262_CH3	EngSpk_DefToOff_262_CH3	approved	Terro01_EngSpk	I'm trying!	
+enemy/VO_Terro02_EngSpk_DefToOff_262_CH3	EngSpk_DefToOff_262_CH3	approved	Terro02_EngSpk	I'm trying!	
+enemy/VO_Terro03_EngSpk_DefToOff_262_CH3	EngSpk_DefToOff_262_CH3	approved	Terro03_EngSpk	I'm trying!	
+enemy/VO_Terro04_EngSpk_DefToOff_262_CH3	EngSpk_DefToOff_262_CH3	approved	Terro04_EngSpk	I'm trying!	
+enemy/VO_Terro01_EngSpk_DefToOff_263_CH3	EngSpk_DefToOff_263_CH3	approved	Terro01_EngSpk	It ain't that hard!	
+enemy/VO_Terro02_EngSpk_DefToOff_263_CH3	EngSpk_DefToOff_263_CH3	approved	Terro02_EngSpk	It ain't that hard!	
+enemy/VO_Terro03_EngSpk_DefToOff_263_CH3	EngSpk_DefToOff_263_CH3	approved	Terro03_EngSpk	It ain't that hard!	
+enemy/VO_Terro04_EngSpk_DefToOff_263_CH3	EngSpk_DefToOff_263_CH3	approved	Terro04_EngSpk	It ain't that hard!	
+enemy/VO_Terro01_EngSpk_Dying_R_r0	enemy/VO_Terro01_EngSpk_Dying_R_r0	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Dying_R_r1	enemy/VO_Terro01_EngSpk_Dying_R_r1	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Dying_R_r2	enemy/VO_Terro01_EngSpk_Dying_R_r2	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Explosion_R_r0	enemy/VO_Terro01_EngSpk_Explosion_R_r0	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Explosion_R_r1	enemy/VO_Terro01_EngSpk_Explosion_R_r1	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_Explosion_R_r2	enemy/VO_Terro01_EngSpk_Explosion_R_r2	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_FireFight_101_CH1	EngSpk_FireFight_101_CH1	approved	Terro01_EngSpk	Get down!	
+enemy/VO_Terro02_EngSpk_FireFight_101_CH1	EngSpk_FireFight_101_CH1	approved	Terro02_EngSpk	Get down!	
+enemy/VO_Terro03_EngSpk_FireFight_101_CH1	EngSpk_FireFight_101_CH1	approved	Terro03_EngSpk	Get down!	
+enemy/VO_Terro04_EngSpk_FireFight_101_CH1	EngSpk_FireFight_101_CH1	approved	Terro04_EngSpk	Get down!	
+enemy/VO_Terro01_EngSpk_FireFight_102_CH1	EngSpk_FireFight_102_CH1	approved	Terro01_EngSpk	Whoa!	
+enemy/VO_Terro02_EngSpk_FireFight_102_CH1	EngSpk_FireFight_102_CH1	approved	Terro02_EngSpk	Whoa!	
+enemy/VO_Terro03_EngSpk_FireFight_102_CH1	EngSpk_FireFight_102_CH1	approved	Terro03_EngSpk	Whoa!	
+enemy/VO_Terro04_EngSpk_FireFight_102_CH1	EngSpk_FireFight_102_CH1	approved	Terro04_EngSpk	Whoa!	
+enemy/VO_Terro01_EngSpk_FireFight_103_CH1	EngSpk_FireFight_103_CH1	approved	Terro01_EngSpk	Cover!	
+enemy/VO_Terro02_EngSpk_FireFight_103_CH1	EngSpk_FireFight_103_CH1	approved	Terro02_EngSpk	Cover!	
+enemy/VO_Terro03_EngSpk_FireFight_103_CH1	EngSpk_FireFight_103_CH1	approved	Terro03_EngSpk	Cover!	
+enemy/VO_Terro04_EngSpk_FireFight_103_CH1	EngSpk_FireFight_103_CH1	approved	Terro04_EngSpk	Cover!	
+enemy/VO_Terro01_EngSpk_FireFight_106_CH2	EngSpk_FireFight_106_CH2	approved	Terro01_EngSpk	Get your head down!	
+enemy/VO_Terro02_EngSpk_FireFight_106_CH2	EngSpk_FireFight_106_CH2	approved	Terro02_EngSpk	Get your head down!	
+enemy/VO_Terro03_EngSpk_FireFight_106_CH2	EngSpk_FireFight_106_CH2	approved	Terro03_EngSpk	Get your head down!	
+enemy/VO_Terro04_EngSpk_FireFight_106_CH2	EngSpk_FireFight_106_CH2	approved	Terro04_EngSpk	Get your head down!	
+enemy/VO_Terro01_EngSpk_FireFight_107_CH2	EngSpk_FireFight_107_CH2	approved	Terro01_EngSpk	Son of a bitch!	
+enemy/VO_Terro02_EngSpk_FireFight_107_CH2	EngSpk_FireFight_107_CH2	approved	Terro02_EngSpk	Son of a bitch!	
+enemy/VO_Terro03_EngSpk_FireFight_107_CH2	EngSpk_FireFight_107_CH2	approved	Terro03_EngSpk	Son of a bitch!	
+enemy/VO_Terro04_EngSpk_FireFight_107_CH2	EngSpk_FireFight_107_CH2	approved	Terro04_EngSpk	Son of a bitch!	
+enemy/VO_Terro01_EngSpk_FireFight_108_CH2	EngSpk_FireFight_108_CH2	approved	Terro01_EngSpk	Cover me!	
+enemy/VO_Terro02_EngSpk_FireFight_108_CH2	EngSpk_FireFight_108_CH2	approved	Terro02_EngSpk	Cover me!	
+enemy/VO_Terro03_EngSpk_FireFight_108_CH2	EngSpk_FireFight_108_CH2	approved	Terro03_EngSpk	Cover me!	
+enemy/VO_Terro04_EngSpk_FireFight_108_CH2	EngSpk_FireFight_108_CH2	approved	Terro04_EngSpk	Cover me!	
+enemy/VO_Terro01_EngSpk_FireFight_111_CH3	EngSpk_FireFight_111_CH3	approved	Terro01_EngSpk	Look out!	
+enemy/VO_Terro02_EngSpk_FireFight_111_CH3	EngSpk_FireFight_111_CH3	approved	Terro02_EngSpk	Look out!	
+enemy/VO_Terro03_EngSpk_FireFight_111_CH3	EngSpk_FireFight_111_CH3	approved	Terro03_EngSpk	Look out!	
+enemy/VO_Terro04_EngSpk_FireFight_111_CH3	EngSpk_FireFight_111_CH3	approved	Terro04_EngSpk	Look out!	
+enemy/VO_Terro01_EngSpk_FireFight_112_CH3	EngSpk_FireFight_112_CH3	approved	Terro01_EngSpk	Trouble!	
+enemy/VO_Terro02_EngSpk_FireFight_112_CH3	EngSpk_FireFight_112_CH3	approved	Terro02_EngSpk	Trouble!	
+enemy/VO_Terro03_EngSpk_FireFight_112_CH3	EngSpk_FireFight_112_CH3	approved	Terro03_EngSpk	Trouble!	
+enemy/VO_Terro04_EngSpk_FireFight_112_CH3	EngSpk_FireFight_112_CH3	approved	Terro04_EngSpk	Trouble!	
+enemy/VO_Terro01_EngSpk_FireFight_113_CH3	EngSpk_FireFight_113_CH3	approved	Terro01_EngSpk	I got you!	
+enemy/VO_Terro02_EngSpk_FireFight_113_CH3	EngSpk_FireFight_113_CH3	approved	Terro02_EngSpk	I got you!	
+enemy/VO_Terro03_EngSpk_FireFight_113_CH3	EngSpk_FireFight_113_CH3	approved	Terro03_EngSpk	I got you!	
+enemy/VO_Terro04_EngSpk_FireFight_113_CH3	EngSpk_FireFight_113_CH3	approved	Terro04_EngSpk	I got you!	
+enemy/VO_Terro01_EngSpk_FireFight_R_r0	enemy/VO_Terro01_EngSpk_FireFight_R_r0	approved	Terro01_EngSpk	Damn it!	
+enemy/VO_Terro01_EngSpk_FireFight_R_r1	enemy/VO_Terro01_EngSpk_FireFight_R_r1	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_FireFight_R_r2	enemy/VO_Terro01_EngSpk_FireFight_R_r2	approved	Terro01_EngSpk	Shit!	
+enemy/VO_Terro01_EngSpk_FlashThrow_290_CH2	EngSpk_FlashThrow_290_CH2	approved	Terro01_EngSpk	Watch your eyes!	
+enemy/VO_Terro02_EngSpk_FlashThrow_290_CH2	EngSpk_FlashThrow_290_CH2	approved	Terro02_EngSpk	Watch your eyes!	
+enemy/VO_Terro03_EngSpk_FlashThrow_290_CH2	EngSpk_FlashThrow_290_CH2	approved	Terro03_EngSpk	Watch your eyes!	
+enemy/VO_Terro04_EngSpk_FlashThrow_290_CH2	EngSpk_FlashThrow_290_CH2	approved	Terro04_EngSpk	Watch your eyes!	
+enemy/VO_Terro01_EngSpk_FlashThrow_291_CH2	EngSpk_FlashThrow_291_CH2	approved	Terro01_EngSpk	Just throw it!	
+enemy/VO_Terro02_EngSpk_FlashThrow_291_CH2	EngSpk_FlashThrow_291_CH2	approved	Terro02_EngSpk	Just throw it!	
+enemy/VO_Terro03_EngSpk_FlashThrow_291_CH2	EngSpk_FlashThrow_291_CH2	approved	Terro03_EngSpk	Just throw it!	
+enemy/VO_Terro04_EngSpk_FlashThrow_291_CH2	EngSpk_FlashThrow_291_CH2	approved	Terro04_EngSpk	Just throw it!	
+enemy/VO_Terro01_EngSpk_FlashThrow_293_CH3	EngSpk_FlashThrow_293_CH3	approved	Terro01_EngSpk	Look away!	
+enemy/VO_Terro02_EngSpk_FlashThrow_293_CH3	EngSpk_FlashThrow_293_CH3	approved	Terro02_EngSpk	Look away!	
+enemy/VO_Terro03_EngSpk_FlashThrow_293_CH3	EngSpk_FlashThrow_293_CH3	approved	Terro03_EngSpk	Look away!	
+enemy/VO_Terro04_EngSpk_FlashThrow_293_CH3	EngSpk_FlashThrow_293_CH3	approved	Terro04_EngSpk	Look away!	
+enemy/VO_Terro01_EngSpk_FlashThrow_294_CH3	EngSpk_FlashThrow_294_CH3	approved	Terro01_EngSpk	Fuck!	
+enemy/VO_Terro02_EngSpk_FlashThrow_294_CH3	EngSpk_FlashThrow_294_CH3	approved	Terro02_EngSpk	Fuck!	
+enemy/VO_Terro03_EngSpk_FlashThrow_294_CH3	EngSpk_FlashThrow_294_CH3	approved	Terro03_EngSpk	Fuck!	
+enemy/VO_Terro04_EngSpk_FlashThrow_294_CH3	EngSpk_FlashThrow_294_CH3	approved	Terro04_EngSpk	Fuck!	
+enemy/VO_Terro01_EngSpk_FlashThrow_296_CH4	EngSpk_FlashThrow_296_CH4	approved	Terro01_EngSpk	Flash!	
+enemy/VO_Terro02_EngSpk_FlashThrow_296_CH4	EngSpk_FlashThrow_296_CH4	approved	Terro02_EngSpk	Flash!	
+enemy/VO_Terro03_EngSpk_FlashThrow_296_CH4	EngSpk_FlashThrow_296_CH4	approved	Terro03_EngSpk	Flash!	
+enemy/VO_Terro04_EngSpk_FlashThrow_296_CH4	EngSpk_FlashThrow_296_CH4	approved	Terro04_EngSpk	Flash!	
+enemy/VO_Terro01_EngSpk_FlashThrow_297_CH4	EngSpk_FlashThrow_297_CH4	wordless	Terro01_EngSpk		
+enemy/VO_Terro02_EngSpk_FlashThrow_297_CH4	EngSpk_FlashThrow_297_CH4	wordless	Terro02_EngSpk		
+enemy/VO_Terro03_EngSpk_FlashThrow_297_CH4	EngSpk_FlashThrow_297_CH4	wordless	Terro03_EngSpk		
+enemy/VO_Terro04_EngSpk_FlashThrow_297_CH4	EngSpk_FlashThrow_297_CH4	wordless	Terro04_EngSpk		
+enemy/VO_Terro01_EngSpk_FragThrow_276_CH1	EngSpk_FragThrow_276_CH1	approved	Terro01_EngSpk	Grenade!	
+enemy/VO_Terro02_EngSpk_FragThrow_276_CH1	EngSpk_FragThrow_276_CH1	approved	Terro02_EngSpk	Grenade!	
+enemy/VO_Terro03_EngSpk_FragThrow_276_CH1	EngSpk_FragThrow_276_CH1	approved	Terro03_EngSpk	Grenade!	
+enemy/VO_Terro04_EngSpk_FragThrow_276_CH1	EngSpk_FragThrow_276_CH1	approved	Terro04_EngSpk	Grenade!	
+enemy/VO_Terro01_EngSpk_FragThrow_277_CH1	EngSpk_FragThrow_277_CH1	approved	Terro01_EngSpk	Do it!	
+enemy/VO_Terro02_EngSpk_FragThrow_277_CH1	EngSpk_FragThrow_277_CH1	approved	Terro02_EngSpk	Do it!	
+enemy/VO_Terro03_EngSpk_FragThrow_277_CH1	EngSpk_FragThrow_277_CH1	approved	Terro03_EngSpk	Do it!	
+enemy/VO_Terro04_EngSpk_FragThrow_277_CH1	EngSpk_FragThrow_277_CH1	approved	Terro04_EngSpk	Do it!	
+enemy/VO_Terro01_EngSpk_FragThrow_279_CH2	EngSpk_FragThrow_279_CH2	approved	Terro01_EngSpk	Watch your heads!	
+enemy/VO_Terro02_EngSpk_FragThrow_279_CH2	EngSpk_FragThrow_279_CH2	approved	Terro02_EngSpk	Watch your heads!	
+enemy/VO_Terro03_EngSpk_FragThrow_279_CH2	EngSpk_FragThrow_279_CH2	approved	Terro03_EngSpk	Watch your heads!	
+enemy/VO_Terro04_EngSpk_FragThrow_279_CH2	EngSpk_FragThrow_279_CH2	approved	Terro04_EngSpk	Watch your heads!	
+enemy/VO_Terro01_EngSpk_FragThrow_280_CH2	EngSpk_FragThrow_280_CH2	approved	Terro01_EngSpk	Throw it!	
+enemy/VO_Terro02_EngSpk_FragThrow_280_CH2	EngSpk_FragThrow_280_CH2	approved	Terro02_EngSpk	Throw it!	
+enemy/VO_Terro03_EngSpk_FragThrow_280_CH2	EngSpk_FragThrow_280_CH2	approved	Terro03_EngSpk	Throw it!	
+enemy/VO_Terro04_EngSpk_FragThrow_280_CH2	EngSpk_FragThrow_280_CH2	approved	Terro04_EngSpk	Throw it!	
+enemy/VO_Terro01_EngSpk_FragThrow_282_CH3	EngSpk_FragThrow_282_CH3	approved	Terro01_EngSpk	Frag!	
+enemy/VO_Terro02_EngSpk_FragThrow_282_CH3	EngSpk_FragThrow_282_CH3	approved	Terro02_EngSpk	Frag!	
+enemy/VO_Terro03_EngSpk_FragThrow_282_CH3	EngSpk_FragThrow_282_CH3	approved	Terro03_EngSpk	Frag!	
+enemy/VO_Terro04_EngSpk_FragThrow_282_CH3	EngSpk_FragThrow_282_CH3	approved	Terro04_EngSpk	Frag!	
+enemy/VO_Terro01_EngSpk_FragThrow_283_CH3	EngSpk_FragThrow_283_CH3	approved	Terro01_EngSpk	Thanks, flaco!	
+enemy/VO_Terro02_EngSpk_FragThrow_283_CH3	EngSpk_FragThrow_283_CH3	approved	Terro02_EngSpk	Thanks, flaco!	
+enemy/VO_Terro03_EngSpk_FragThrow_283_CH3	EngSpk_FragThrow_283_CH3	approved	Terro03_EngSpk	Thanks, flaco!	
+enemy/VO_Terro04_EngSpk_FragThrow_283_CH3	EngSpk_FragThrow_283_CH3	approved	Terro04_EngSpk	Thanks, flaco!	
+enemy/VO_Terro01_EngSpk_FragThrow_285_CH4	EngSpk_FragThrow_285_CH4	approved	Terro01_EngSpk	Heads down!	
+enemy/VO_Terro02_EngSpk_FragThrow_285_CH4	EngSpk_FragThrow_285_CH4	approved	Terro02_EngSpk	Heads down!	
+enemy/VO_Terro03_EngSpk_FragThrow_285_CH4	EngSpk_FragThrow_285_CH4	approved	Terro03_EngSpk	Heads down!	
+enemy/VO_Terro04_EngSpk_FragThrow_285_CH4	EngSpk_FragThrow_285_CH4	approved	Terro04_EngSpk	Heads down!	
+enemy/VO_Terro01_EngSpk_FragThrow_R_r0	enemy/VO_Terro01_EngSpk_FragThrow_R_r0	approved	Terro01_EngSpk	Eat this!	
+enemy/VO_Terro01_EngSpk_FragThrow_R_r1	enemy/VO_Terro01_EngSpk_FragThrow_R_r1	approved	Terro01_EngSpk	Here's a present!	
+enemy/VO_Terro01_EngSpk_FragThrow_R_r2	enemy/VO_Terro01_EngSpk_FragThrow_R_r2	approved	Terro01_EngSpk	See how you like this!	
+enemy/VO_Terro01_EngSpk_GasChoking_R_r0	enemy/VO_Terro01_EngSpk_GasChoking_R_r0	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_GasChoking_R_r1	enemy/VO_Terro01_EngSpk_GasChoking_R_r1	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_GasChoking_R_r2	enemy/VO_Terro01_EngSpk_GasChoking_R_r2	wordless	Terro01_EngSpk		
+enemy/VO_Terro01_EngSpk_GasThrow_311_CH1	EngSpk_GasThrow_311_CH1	approved	Terro01_EngSpk	Choke them!	
+enemy/VO_Terro02_EngSpk_GasThrow_311_CH1	EngSpk_GasThrow_311_CH1	approved	Terro02_EngSpk	Choke them!	
+enemy/VO_Terro03_EngSpk_GasThrow_311_CH1	EngSpk_GasThrow_311_CH1	approved	Terro03_EngSpk	Choke them!	
+enemy/VO_Terro04_EngSpk_GasThrow_311_CH1	EngSpk_GasThrow_311_CH1	approved	Terro04_EngSpk	Choke them!	
+enemy/VO_Terro01_EngSpk_GasThrow_312_CH1	EngSpk_GasThrow_312_CH1	approved	Terro01_EngSpk	Gassing them!	
+enemy/VO_Terro02_EngSpk_GasThrow_312_CH1	EngSpk_GasThrow_312_CH1	approved	Terro02_EngSpk	Gassing them!	
+enemy/VO_Terro03_EngSpk_GasThrow_312_CH1	EngSpk_GasThrow_312_CH1	approved	Terro03_EngSpk	Gassing them!	
+enemy/VO_Terro04_EngSpk_GasThrow_312_CH1	EngSpk_GasThrow_312_CH1	approved	Terro04_EngSpk	Gassing them!	
+enemy/VO_Terro01_EngSpk_GasThrow_314_CH2	EngSpk_GasThrow_314_CH2	approved	Terro01_EngSpk	Fuck you!	
+enemy/VO_Terro02_EngSpk_GasThrow_314_CH2	EngSpk_GasThrow_314_CH2	approved	Terro02_EngSpk	Fuck you!	
+enemy/VO_Terro03_EngSpk_GasThrow_314_CH2	EngSpk_GasThrow_314_CH2	approved	Terro03_EngSpk	Fuck you!	
+enemy/VO_Terro04_EngSpk_GasThrow_314_CH2	EngSpk_GasThrow_314_CH2	approved	Terro04_EngSpk	Fuck you!	
+enemy/VO_Terro01_EngSpk_GasThrow_315_CH2	EngSpk_GasThrow_315_CH2	approved	Terro01_EngSpk	Yeah, fuck you, vatos!	
+enemy/VO_Terro02_EngSpk_GasThrow_315_CH2	enemy/VO_Terro02_EngSpk_GasThrow_315_CH2#	approved	Terro02_EngSpk	Yeah, you fucking vatos!	
+enemy/VO_Terro03_EngSpk_GasThrow_315_CH2	EngSpk_GasThrow_315_CH2	approved	Terro03_EngSpk	Yeah, fuck you, vatos!	
+enemy/VO_Terro04_EngSpk_GasThrow_315_CH2	EngSpk_GasThrow_315_CH2	approved	Terro04_EngSpk	Yeah, fuck you, vatos!	
+enemy/VO_Terro01_EngSpk_Invest_18_CH1	EngSpk_Invest_18_CH1	approved	Terro01_EngSpk	I heard something.	
+enemy/VO_Terro02_EngSpk_Invest_18_CH1	EngSpk_Invest_18_CH1	approved	Terro02_EngSpk	I heard something.	
+enemy/VO_Terro03_EngSpk_Invest_18_CH1	EngSpk_Invest_18_CH1	approved	Terro03_EngSpk	I heard something.	
+enemy/VO_Terro04_EngSpk_Invest_18_CH1	EngSpk_Invest_18_CH1	approved	Terro04_EngSpk	I heard something.	
+enemy/VO_Terro01_EngSpk_Invest_19_CH1	EngSpk_Invest_19_CH1	approved	Terro01_EngSpk	What? I didn't hear.	
+enemy/VO_Terro02_EngSpk_Invest_19_CH1	EngSpk_Invest_19_CH1	approved	Terro02_EngSpk	What? I didn't hear.	
+enemy/VO_Terro03_EngSpk_Invest_19_CH1	EngSpk_Invest_19_CH1	approved	Terro03_EngSpk	What? I didn't hear.	
+enemy/VO_Terro04_EngSpk_Invest_19_CH1	EngSpk_Invest_19_CH1	approved	Terro04_EngSpk	What? I didn't hear.	
+enemy/VO_Terro01_EngSpk_Invest_20_CH1	EngSpk_Invest_20_CH1	approved	Terro01_EngSpk	Shh. I heard it too.	
+enemy/VO_Terro02_EngSpk_Invest_20_CH1	EngSpk_Invest_20_CH1	approved	Terro02_EngSpk	Shh. I heard it too.	
+enemy/VO_Terro03_EngSpk_Invest_20_CH1	EngSpk_Invest_20_CH1	approved	Terro03_EngSpk	Shh. I heard it too.	
+enemy/VO_Terro04_EngSpk_Invest_20_CH1	EngSpk_Invest_20_CH1	approved	Terro04_EngSpk	Shh. I heard it too.	
+enemy/VO_Terro01_EngSpk_Invest_23_CH2	EngSpk_Invest_23_CH2	approved	Terro01_EngSpk	You hear that?	
+enemy/VO_Terro02_EngSpk_Invest_23_CH2	EngSpk_Invest_23_CH2	approved	Terro02_EngSpk	You hear that?	
+enemy/VO_Terro03_EngSpk_Invest_23_CH2	EngSpk_Invest_23_CH2	approved	Terro03_EngSpk	You hear that?	
+enemy/VO_Terro04_EngSpk_Invest_23_CH2	EngSpk_Invest_23_CH2	approved	Terro04_EngSpk	You hear that?	
+enemy/VO_Terro01_EngSpk_Invest_24_CH2	EngSpk_Invest_24_CH2	approved	Terro01_EngSpk	I think so.	
+enemy/VO_Terro02_EngSpk_Invest_24_CH2	EngSpk_Invest_24_CH2	approved	Terro02_EngSpk	I think so.	
+enemy/VO_Terro03_EngSpk_Invest_24_CH2	EngSpk_Invest_24_CH2	approved	Terro03_EngSpk	I think so.	
+enemy/VO_Terro04_EngSpk_Invest_24_CH2	EngSpk_Invest_24_CH2	approved	Terro04_EngSpk	I think so.	
+enemy/VO_Terro01_EngSpk_Invest_25_CH2	EngSpk_Invest_25_CH2	approved	Terro01_EngSpk	Should we check it out?	
+enemy/VO_Terro02_EngSpk_Invest_25_CH2	EngSpk_Invest_25_CH2	approved	Terro02_EngSpk	Should we check it out?	
+enemy/VO_Terro03_EngSpk_Invest_25_CH2	EngSpk_Invest_25_CH2	approved	Terro03_EngSpk	Should we check it out?	
+enemy/VO_Terro04_EngSpk_Invest_25_CH2	EngSpk_Invest_25_CH2	approved	Terro04_EngSpk	Should we check it out?	
+enemy/VO_Terro01_EngSpk_Invest_28_CH3	EngSpk_Invest_28_CH3	approved	Terro01_EngSpk	What?	
+enemy/VO_Terro02_EngSpk_Invest_28_CH3	EngSpk_Invest_28_CH3	approved	Terro02_EngSpk	What?	
+enemy/VO_Terro03_EngSpk_Invest_28_CH3	EngSpk_Invest_28_CH3	approved	Terro03_EngSpk	What?	
+enemy/VO_Terro04_EngSpk_Invest_28_CH3	EngSpk_Invest_28_CH3	approved	Terro04_EngSpk	What?	
+enemy/VO_Terro01_EngSpk_Invest_29_CH3	EngSpk_Invest_29_CH3	approved	Terro01_EngSpk	I thought I heard something.	
+enemy/VO_Terro02_EngSpk_Invest_29_CH3	EngSpk_Invest_29_CH3	approved	Terro02_EngSpk	I thought I heard something.	
+enemy/VO_Terro03_EngSpk_Invest_29_CH3	EngSpk_Invest_29_CH3	approved	Terro03_EngSpk	I thought I heard something.	
+enemy/VO_Terro04_EngSpk_Invest_29_CH3	EngSpk_Invest_29_CH3	approved	Terro04_EngSpk	I thought I heard something.	
+enemy/VO_Terro01_EngSpk_Invest_30_CH3	EngSpk_Invest_30_CH3	approved	Terro01_EngSpk	You're always hearing shit, man.	
+enemy/VO_Terro02_EngSpk_Invest_30_CH3	EngSpk_Invest_30_CH3	approved	Terro02_EngSpk	You're always hearing shit, man.	
+enemy/VO_Terro03_EngSpk_Invest_30_CH3	EngSpk_Invest_30_CH3	approved	Terro03_EngSpk	You're always hearing shit, man.	
+enemy/VO_Terro04_EngSpk_Invest_30_CH3	EngSpk_Invest_30_CH3	approved	Terro04_EngSpk	You're always hearing shit, man.	
+enemy/VO_Terro01_EngSpk_Invest_R_r0	enemy/VO_Terro01_EngSpk_Invest_R_r0	approved	Terro01_EngSpk	What was that?	
+enemy/VO_Terro01_EngSpk_Invest_R_r1	enemy/VO_Terro01_EngSpk_Invest_R_r1	approved	Terro01_EngSpk	Anyone there?	
+enemy/VO_Terro01_EngSpk_Mexico02_001	EngSpk_Mexico02_001	approved	Terro01_EngSpk	Fucking Colombians, walking around like they own us.	
+enemy/VO_Terro02_EngSpk_Mexico02_001	EngSpk_Mexico02_001	approved	Terro02_EngSpk	Fucking Colombians, walking around like they own us.	
+enemy/VO_Terro03_EngSpk_Mexico02_001	EngSpk_Mexico02_001	approved	Terro03_EngSpk	Fucking Colombians, walking around like they own us.	
+enemy/VO_Terro04_EngSpk_Mexico02_001	EngSpk_Mexico02_001	approved	Terro04_EngSpk	Fucking Colombians, walking around like they own us.	
+enemy/VO_Terro01_EngSpk_Mexico02_002	EngSpk_Mexico02_002	approved	Terro01_EngSpk	They pay good, man. I don't give a shit what they think.	
+enemy/VO_Terro02_EngSpk_Mexico02_002	EngSpk_Mexico02_002	approved	Terro02_EngSpk	They pay good, man. I don't give a shit what they think.	
+enemy/VO_Terro03_EngSpk_Mexico02_002	EngSpk_Mexico02_002	approved	Terro03_EngSpk	They pay good, man. I don't give a shit what they think.	
+enemy/VO_Terro04_EngSpk_Mexico02_002	EngSpk_Mexico02_002	approved	Terro04_EngSpk	They pay good, man. I don't give a shit what they think.	
+enemy/VO_Terro01_EngSpk_Mexico02_003	EngSpk_Mexico02_003	approved	Terro01_EngSpk	Don't they piss you off?	
+enemy/VO_Terro02_EngSpk_Mexico02_003	EngSpk_Mexico02_003	approved	Terro02_EngSpk	Don't they piss you off?	
+enemy/VO_Terro03_EngSpk_Mexico02_003	EngSpk_Mexico02_003	approved	Terro03_EngSpk	Don't they piss you off?	
+enemy/VO_Terro04_EngSpk_Mexico02_003	EngSpk_Mexico02_003	approved	Terro04_EngSpk	Don't they piss you off?	
+enemy/VO_Terro01_EngSpk_Mexico02_004	EngSpk_Mexico02_004	approved	Terro01_EngSpk	Yeah, but fuck 'em. They'll be dead in a couple of days.	
+enemy/VO_Terro02_EngSpk_Mexico02_004	EngSpk_Mexico02_004	approved	Terro02_EngSpk	Yeah, but fuck 'em. They'll be dead in a couple of days.	
+enemy/VO_Terro03_EngSpk_Mexico02_004	EngSpk_Mexico02_004	approved	Terro03_EngSpk	Yeah, but fuck 'em. They'll be dead in a couple of days.	
+enemy/VO_Terro04_EngSpk_Mexico02_004	enemy/VO_Terro04_EngSpk_Mexico02_004#	approved	Terro04_EngSpk	Yeah, but fuck them. They'll be dead in a couple of days.	
+enemy/VO_Terro01_EngSpk_Mexico02_005	EngSpk_Mexico02_005	approved	Terro01_EngSpk	What are you talking about?	
+enemy/VO_Terro02_EngSpk_Mexico02_005	EngSpk_Mexico02_005	approved	Terro02_EngSpk	What are you talking about?	
+enemy/VO_Terro03_EngSpk_Mexico02_005	EngSpk_Mexico02_005	approved	Terro03_EngSpk	What are you talking about?	
+enemy/VO_Terro04_EngSpk_Mexico02_005	EngSpk_Mexico02_005	approved	Terro04_EngSpk	What are you talking about?	
+enemy/VO_Terro01_EngSpk_Mexico02_006	EngSpk_Mexico02_006	approved	Terro01_EngSpk	Look at the shit they're carrying. They're going into America to start a war. And the Americans are gonna beat the shit out of them. They're all dead and too stupid to know better.	
+enemy/VO_Terro02_EngSpk_Mexico02_006	EngSpk_Mexico02_006	approved	Terro02_EngSpk	Look at the shit they're carrying. They're going into America to start a war. And the Americans are gonna beat the shit out of them. They're all dead and too stupid to know better.	
+enemy/VO_Terro03_EngSpk_Mexico02_006	EngSpk_Mexico02_006	approved	Terro03_EngSpk	Look at the shit they're carrying. They're going into America to start a war. And the Americans are gonna beat the shit out of them. They're all dead and too stupid to know better.	
+enemy/VO_Terro04_EngSpk_Mexico02_006	EngSpk_Mexico02_006	approved	Terro04_EngSpk	Look at the shit they're carrying. They're going into America to start a war. And the Americans are gonna beat the shit out of them. They're all dead and too stupid to know better.	
+enemy/VO_Terro01_EngSpk_Mexico02_007	EngSpk_Mexico02_007	approved	Terro01_EngSpk	What about the gringos they got with them?	
+enemy/VO_Terro02_EngSpk_Mexico02_007	EngSpk_Mexico02_007	approved	Terro02_EngSpk	What about the gringos they got with them?	
+enemy/VO_Terro03_EngSpk_Mexico02_007	EngSpk_Mexico02_007	approved	Terro03_EngSpk	What about the gringos they got with them?	
+enemy/VO_Terro04_EngSpk_Mexico02_007	EngSpk_Mexico02_007	approved	Terro04_EngSpk	What about the gringos they got with them?	
+enemy/VO_Terro01_EngSpk_Mexico02_008	EngSpk_Mexico02_008	approved	Terro01_EngSpk	Gringos, Europeans, Colombians, doesn't matter. Whatever they got planned will kill them.	
+enemy/VO_Terro02_EngSpk_Mexico02_008	EngSpk_Mexico02_008	approved	Terro02_EngSpk	Gringos, Europeans, Colombians, doesn't matter. Whatever they got planned will kill them.	
+enemy/VO_Terro03_EngSpk_Mexico02_008	EngSpk_Mexico02_008	approved	Terro03_EngSpk	Gringos, Europeans, Colombians, doesn't matter. Whatever they got planned will kill them.	
+enemy/VO_Terro04_EngSpk_Mexico02_008	EngSpk_Mexico02_008	approved	Terro04_EngSpk	Gringos, Europeans, Colombians, doesn't matter. Whatever they got planned will kill them.	
+enemy/VO_Terro01_EngSpk_Mexico02_009	EngSpk_Mexico02_009	approved	Terro01_EngSpk	I hope so. Just as long as they pay first.	
+enemy/VO_Terro02_EngSpk_Mexico02_009	EngSpk_Mexico02_009	approved	Terro02_EngSpk	I hope so. Just as long as they pay first.	
+enemy/VO_Terro03_EngSpk_Mexico02_009	EngSpk_Mexico02_009	approved	Terro03_EngSpk	I hope so. Just as long as they pay first.	
+enemy/VO_Terro04_EngSpk_Mexico02_009	EngSpk_Mexico02_009	approved	Terro04_EngSpk	I hope so. Just as long as they pay first.	
+enemy/VO_Terro01_EngSpk_Mexico02_010	EngSpk_Mexico02_010	approved	Terro01_EngSpk	Oh yeah.	
+enemy/VO_Terro02_EngSpk_Mexico02_010	EngSpk_Mexico02_010	approved	Terro02_EngSpk	Oh yeah.	
+enemy/VO_Terro03_EngSpk_Mexico02_010	EngSpk_Mexico02_010	approved	Terro03_EngSpk	Oh yeah.	
+enemy/VO_Terro04_EngSpk_Mexico02_010	EngSpk_Mexico02_010	approved	Terro04_EngSpk	Oh yeah.	
+enemy/VO_Terro01_EngSpk_Mexico04_001	EngSpk_Mexico04_001	approved	Terro01_EngSpk	They're late. We should be gone by now.	
+enemy/VO_Terro02_EngSpk_Mexico04_001	EngSpk_Mexico04_001	approved	Terro02_EngSpk	They're late. We should be gone by now.	
+enemy/VO_Terro03_EngSpk_Mexico04_001	EngSpk_Mexico04_001	approved	Terro03_EngSpk	They're late. We should be gone by now.	
+enemy/VO_Terro04_EngSpk_Mexico04_001	EngSpk_Mexico04_001	approved	Terro04_EngSpk	They're late. We should be gone by now.	
+enemy/VO_Terro01_EngSpk_Mexico04_002	EngSpk_Mexico04_002	approved	Terro01_EngSpk	Tell that to the fucking military that showed up.	
+enemy/VO_Terro02_EngSpk_Mexico04_002	EngSpk_Mexico04_002	approved	Terro02_EngSpk	Tell that to the fucking military that showed up.	
+enemy/VO_Terro03_EngSpk_Mexico04_002	EngSpk_Mexico04_002	approved	Terro03_EngSpk	Tell that to the fucking military that showed up.	
+enemy/VO_Terro04_EngSpk_Mexico04_002	EngSpk_Mexico04_002	approved	Terro04_EngSpk	Tell that to the fucking military that showed up.	
+enemy/VO_Terro01_EngSpk_Mexico04_003	EngSpk_Mexico04_003	approved	Terro01_EngSpk	You know who they are?	
+enemy/VO_Terro02_EngSpk_Mexico04_003	EngSpk_Mexico04_003	approved	Terro02_EngSpk	You know who they are?	
+enemy/VO_Terro03_EngSpk_Mexico04_003	EngSpk_Mexico04_003	approved	Terro03_EngSpk	You know who they are?	
+enemy/VO_Terro04_EngSpk_Mexico04_003	EngSpk_Mexico04_003	approved	Terro04_EngSpk	You know who they are?	
+enemy/VO_Terro01_EngSpk_Mexico04_004	EngSpk_Mexico04_004	approved	Terro01_EngSpk	No man, maybe SEALS or Delta. Definitely Americanos.	
+enemy/VO_Terro02_EngSpk_Mexico04_004	EngSpk_Mexico04_004	approved	Terro02_EngSpk	No man, maybe SEALS or Delta. Definitely Americanos.	
+enemy/VO_Terro03_EngSpk_Mexico04_004	EngSpk_Mexico04_004	approved	Terro03_EngSpk	No man, maybe SEALS or Delta. Definitely Americanos.	
+enemy/VO_Terro04_EngSpk_Mexico04_004	EngSpk_Mexico04_004	approved	Terro04_EngSpk	No man, maybe SEALS or Delta. Definitely Americanos.	
+enemy/VO_Terro01_EngSpk_Mexico04_005	EngSpk_Mexico04_005	approved	Terro01_EngSpk	How you figure that?	
+enemy/VO_Terro02_EngSpk_Mexico04_005	EngSpk_Mexico04_005	approved	Terro02_EngSpk	How you figure that?	
+enemy/VO_Terro03_EngSpk_Mexico04_005	EngSpk_Mexico04_005	approved	Terro03_EngSpk	How you figure that?	
+enemy/VO_Terro04_EngSpk_Mexico04_005	EngSpk_Mexico04_005	approved	Terro04_EngSpk	How you figure that?	
+enemy/VO_Terro01_EngSpk_Mexico04_006	EngSpk_Mexico04_006	approved	Terro01_EngSpk	Diego was close enough to hear them, said they were speaking American.	
+enemy/VO_Terro02_EngSpk_Mexico04_006	EngSpk_Mexico04_006	approved	Terro02_EngSpk	Diego was close enough to hear them, said they were speaking American.	
+enemy/VO_Terro03_EngSpk_Mexico04_006	EngSpk_Mexico04_006	approved	Terro03_EngSpk	Diego was close enough to hear them, said they were speaking American.	
+enemy/VO_Terro04_EngSpk_Mexico04_006	EngSpk_Mexico04_006	approved	Terro04_EngSpk	Diego was close enough to hear them, said they were speaking American.	
+enemy/VO_Terro01_EngSpk_Mexico04_007	EngSpk_Mexico04_007	approved	Terro01_EngSpk	Shit man. This ain't good. What if they know where we're going?	
+enemy/VO_Terro02_EngSpk_Mexico04_007	EngSpk_Mexico04_007	approved	Terro02_EngSpk	Shit man. This ain't good. What if they know where we're going?	
+enemy/VO_Terro03_EngSpk_Mexico04_007	EngSpk_Mexico04_007	approved	Terro03_EngSpk	Shit man. This ain't good. What if they know where we're going?	
+enemy/VO_Terro04_EngSpk_Mexico04_007	EngSpk_Mexico04_007	approved	Terro04_EngSpk	Shit man. This ain't good. What if they know where we're going?	
+enemy/VO_Terro01_EngSpk_Mexico04_008	EngSpk_Mexico04_008	approved	Terro01_EngSpk	They don't. Trust me. Just get ready to get going.	
+enemy/VO_Terro02_EngSpk_Mexico04_008	EngSpk_Mexico04_008	approved	Terro02_EngSpk	They don't. Trust me. Just get ready to get going.	
+enemy/VO_Terro03_EngSpk_Mexico04_008	EngSpk_Mexico04_008	approved	Terro03_EngSpk	They don't. Trust me. Just get ready to get going.	
+enemy/VO_Terro04_EngSpk_Mexico04_008	EngSpk_Mexico04_008	approved	Terro04_EngSpk	They don't. Trust me. Just get ready to get going.	
+enemy/VO_Terro01_EngSpk_Mexico05_001	EngSpk_Mexico05_001	approved	Terro01_EngSpk	Hey, you see Paco?	
+enemy/VO_Terro02_EngSpk_Mexico05_001	EngSpk_Mexico05_001	approved	Terro02_EngSpk	Hey, you see Paco?	
+enemy/VO_Terro03_EngSpk_Mexico05_001	EngSpk_Mexico05_001	approved	Terro03_EngSpk	Hey, you see Paco?	
+enemy/VO_Terro04_EngSpk_Mexico05_001	EngSpk_Mexico05_001	approved	Terro04_EngSpk	Hey, you see Paco?	
+enemy/VO_Terro01_EngSpk_Mexico05_002	EngSpk_Mexico05_002	approved	Terro01_EngSpk	Paco's gone. He left last night.	
+enemy/VO_Terro02_EngSpk_Mexico05_002	EngSpk_Mexico05_002	approved	Terro02_EngSpk	Paco's gone. He left last night.	
+enemy/VO_Terro03_EngSpk_Mexico05_002	EngSpk_Mexico05_002	approved	Terro03_EngSpk	Paco's gone. He left last night.	
+enemy/VO_Terro04_EngSpk_Mexico05_002	EngSpk_Mexico05_002	approved	Terro04_EngSpk	Paco's gone. He left last night.	
+enemy/VO_Terro01_EngSpk_Mexico05_003	EngSpk_Mexico05_003	approved	Terro01_EngSpk	You know what team they put him in?	
+enemy/VO_Terro02_EngSpk_Mexico05_003	EngSpk_Mexico05_003	approved	Terro02_EngSpk	You know what team they put him in?	
+enemy/VO_Terro03_EngSpk_Mexico05_003	EngSpk_Mexico05_003	approved	Terro03_EngSpk	You know what team they put him in?	
+enemy/VO_Terro04_EngSpk_Mexico05_003	EngSpk_Mexico05_003	approved	Terro04_EngSpk	You know what team they put him in?	
+enemy/VO_Terro01_EngSpk_Mexico05_004	EngSpk_Mexico05_004	approved	Terro01_EngSpk	The third assault, one of the vaults, I think.	
+enemy/VO_Terro02_EngSpk_Mexico05_004	EngSpk_Mexico05_004	approved	Terro02_EngSpk	The third assault, one of the vaults, I think.	
+enemy/VO_Terro03_EngSpk_Mexico05_004	EngSpk_Mexico05_004	approved	Terro03_EngSpk	The third assault, one of the vaults, I think.	
+enemy/VO_Terro04_EngSpk_Mexico05_004	EngSpk_Mexico05_004	approved	Terro04_EngSpk	The third assault, one of the vaults, I think.	
+enemy/VO_Terro01_EngSpk_Mexico05_005	EngSpk_Mexico05_005	approved	Terro01_EngSpk	Motherfucker, I wanted that job.	
+enemy/VO_Terro02_EngSpk_Mexico05_005	EngSpk_Mexico05_005	approved	Terro02_EngSpk	Motherfucker, I wanted that job.	
+enemy/VO_Terro03_EngSpk_Mexico05_005	EngSpk_Mexico05_005	approved	Terro03_EngSpk	Motherfucker, I wanted that job.	
+enemy/VO_Terro04_EngSpk_Mexico05_005	EngSpk_Mexico05_005	approved	Terro04_EngSpk	Motherfucker, I wanted that job.	
+enemy/VO_Terro01_EngSpk_Mexico05_006	EngSpk_Mexico05_006	approved	Terro01_EngSpk	Everybody wants in on those jobs, but we're all getting an even share.	
+enemy/VO_Terro02_EngSpk_Mexico05_006	EngSpk_Mexico05_006	approved	Terro02_EngSpk	Everybody wants in on those jobs, but we're all getting an even share.	
+enemy/VO_Terro03_EngSpk_Mexico05_006	EngSpk_Mexico05_006	approved	Terro03_EngSpk	Everybody wants in on those jobs, but we're all getting an even share.	
+enemy/VO_Terro04_EngSpk_Mexico05_006	EngSpk_Mexico05_006	approved	Terro04_EngSpk	Everybody wants in on those jobs, but we're all getting an even share.	
+enemy/VO_Terro01_EngSpk_Mexico05_007	EngSpk_Mexico05_007	approved	Terro01_EngSpk	Bullshit! Like they won't stuff some extra money in their pockets.	
+enemy/VO_Terro02_EngSpk_Mexico05_007	EngSpk_Mexico05_007	approved	Terro02_EngSpk	Bullshit! Like they won't stuff some extra money in their pockets.	
+enemy/VO_Terro03_EngSpk_Mexico05_007	EngSpk_Mexico05_007	approved	Terro03_EngSpk	Bullshit! Like they won't stuff some extra money in their pockets.	
+enemy/VO_Terro04_EngSpk_Mexico05_007	EngSpk_Mexico05_007	approved	Terro04_EngSpk	Bullshit! Like they won't stuff some extra money in their pockets.	
+enemy/VO_Terro01_EngSpk_Mexico05_008	EngSpk_Mexico05_008	approved	Terro01_EngSpk	You mean like you wouldn't?	
+enemy/VO_Terro02_EngSpk_Mexico05_008	EngSpk_Mexico05_008	approved	Terro02_EngSpk	You mean like you wouldn't?	
+enemy/VO_Terro03_EngSpk_Mexico05_008	EngSpk_Mexico05_008	approved	Terro03_EngSpk	You mean like you wouldn't?	
+enemy/VO_Terro04_EngSpk_Mexico05_008	EngSpk_Mexico05_008	approved	Terro04_EngSpk	You mean like you wouldn't?	
+enemy/VO_Terro01_EngSpk_Mexico05_009	EngSpk_Mexico05_009	approved	Terro01_EngSpk	Whatever. I won't get the chance now, will I?	
+enemy/VO_Terro02_EngSpk_Mexico05_009	EngSpk_Mexico05_009	approved	Terro02_EngSpk	Whatever. I won't get the chance now, will I?	
+enemy/VO_Terro03_EngSpk_Mexico05_009	EngSpk_Mexico05_009	approved	Terro03_EngSpk	Whatever. I won't get the chance now, will I?	
+enemy/VO_Terro04_EngSpk_Mexico05_009	EngSpk_Mexico05_009	approved	Terro04_EngSpk	Whatever. I won't get the chance now, will I?	
+enemy/VO_Terro01_EngSpk_Mexico05_010	EngSpk_Mexico05_010	approved	Terro01_EngSpk	True.	
+enemy/VO_Terro02_EngSpk_Mexico05_010	EngSpk_Mexico05_010	approved	Terro02_EngSpk	True.	
+enemy/VO_Terro03_EngSpk_Mexico05_010	EngSpk_Mexico05_010	approved	Terro03_EngSpk	True.	
+enemy/VO_Terro04_EngSpk_Mexico05_010	EngSpk_Mexico05_010	approved	Terro04_EngSpk	True.	
+enemy/VO_Terro01_EngSpk_Mexico08_001	EngSpk_Mexico08_001	approved	Terro01_EngSpk	Hey, where's your bag?	
+enemy/VO_Terro02_EngSpk_Mexico08_001	EngSpk_Mexico08_001	approved	Terro02_EngSpk	Hey, where's your bag?	
+enemy/VO_Terro03_EngSpk_Mexico08_001	EngSpk_Mexico08_001	approved	Terro03_EngSpk	Hey, where's your bag?	
+enemy/VO_Terro04_EngSpk_Mexico08_001	EngSpk_Mexico08_001	approved	Terro04_EngSpk	Hey, where's your bag?	
+enemy/VO_Terro01_EngSpk_Mexico08_002	EngSpk_Mexico08_002	approved	Terro01_EngSpk	Already loaded. Why?	
+enemy/VO_Terro02_EngSpk_Mexico08_002	EngSpk_Mexico08_002	approved	Terro02_EngSpk	Already loaded. Why?	
+enemy/VO_Terro03_EngSpk_Mexico08_002	EngSpk_Mexico08_002	approved	Terro03_EngSpk	Already loaded. Why?	
+enemy/VO_Terro04_EngSpk_Mexico08_002	EngSpk_Mexico08_002	approved	Terro04_EngSpk	Already loaded. Why?	
+enemy/VO_Terro01_EngSpk_Mexico08_003	EngSpk_Mexico08_003	approved	Terro01_EngSpk	I think I'm missing equipment.	
+enemy/VO_Terro02_EngSpk_Mexico08_003	EngSpk_Mexico08_003	approved	Terro02_EngSpk	I think I'm missing equipment.	
+enemy/VO_Terro03_EngSpk_Mexico08_003	EngSpk_Mexico08_003	approved	Terro03_EngSpk	I think I'm missing equipment.	
+enemy/VO_Terro04_EngSpk_Mexico08_003	EngSpk_Mexico08_003	approved	Terro04_EngSpk	I think I'm missing equipment.	
+enemy/VO_Terro01_EngSpk_Mexico08_004	EngSpk_Mexico08_004	approved	Terro01_EngSpk	And you think I took it?	
+enemy/VO_Terro02_EngSpk_Mexico08_004	EngSpk_Mexico08_004	approved	Terro02_EngSpk	And you think I took it?	
+enemy/VO_Terro03_EngSpk_Mexico08_004	EngSpk_Mexico08_004	approved	Terro03_EngSpk	And you think I took it?	
+enemy/VO_Terro04_EngSpk_Mexico08_004	EngSpk_Mexico08_004	approved	Terro04_EngSpk	And you think I took it?	
+enemy/VO_Terro01_EngSpk_Mexico08_005	EngSpk_Mexico08_005	approved	Terro01_EngSpk	No, no, I didn't mean it like that. I was wondering what supplies you got.	
+enemy/VO_Terro02_EngSpk_Mexico08_005	EngSpk_Mexico08_005	approved	Terro02_EngSpk	No, no, I didn't mean it like that. I was wondering what supplies you got.	
+enemy/VO_Terro03_EngSpk_Mexico08_005	EngSpk_Mexico08_005	approved	Terro03_EngSpk	No, no, I didn't mean it like that. I was wondering what supplies you got.	
+enemy/VO_Terro04_EngSpk_Mexico08_005	EngSpk_Mexico08_005	approved	Terro04_EngSpk	No, no, I didn't mean it like that. I was wondering what supplies you got.	
+enemy/VO_Terro01_EngSpk_Mexico08_006	EngSpk_Mexico08_006	approved	Terro01_EngSpk	Oh, okay, I understand. I just got some extra clips and shit, but we won't get everything we need until we're at the staging area, before the mission.	
+enemy/VO_Terro02_EngSpk_Mexico08_006	EngSpk_Mexico08_006	approved	Terro02_EngSpk	Oh, okay, I understand. I just got some extra clips and shit, but we won't get everything we need until we're at the staging area, before the mission.	
+enemy/VO_Terro03_EngSpk_Mexico08_006	enemy/VO_Terro03_EngSpk_Mexico08_006#	approved	Terro03_EngSpk	Oh, right, I understand. I just got some extra clips and shit, but we won't get everything we need until we're at the staging area, before the mission.	
+enemy/VO_Terro04_EngSpk_Mexico08_006	EngSpk_Mexico08_006	approved	Terro04_EngSpk	Oh, okay, I understand. I just got some extra clips and shit, but we won't get everything we need until we're at the staging area, before the mission.	
+enemy/VO_Terro01_EngSpk_Mexico08_007	EngSpk_Mexico08_007	approved	Terro01_EngSpk	Had me worried there, man. Some of Enrique's men were fucking packed down with shit.	
+enemy/VO_Terro02_EngSpk_Mexico08_007	EngSpk_Mexico08_007	approved	Terro02_EngSpk	Had me worried there, man. Some of Enrique's men were fucking packed down with shit.	
+enemy/VO_Terro03_EngSpk_Mexico08_007	EngSpk_Mexico08_007	approved	Terro03_EngSpk	Had me worried there, man. Some of Enrique's men were fucking packed down with shit.	
+enemy/VO_Terro04_EngSpk_Mexico08_007	EngSpk_Mexico08_007	approved	Terro04_EngSpk	Had me worried there, man. Some of Enrique's men were fucking packed down with shit.	
+enemy/VO_Terro01_EngSpk_Mexico08_008	EngSpk_Mexico08_008	approved	Terro01_EngSpk	Yeah, they're hitting their target first. They'll hook up with us after.	
+enemy/VO_Terro02_EngSpk_Mexico08_008	EngSpk_Mexico08_008	approved	Terro02_EngSpk	Yeah, they're hitting their target first. They'll hook up with us after.	
+enemy/VO_Terro03_EngSpk_Mexico08_008	EngSpk_Mexico08_008	approved	Terro03_EngSpk	Yeah, they're hitting their target first. They'll hook up with us after.	
+enemy/VO_Terro04_EngSpk_Mexico08_008	EngSpk_Mexico08_008	approved	Terro04_EngSpk	Yeah, they're hitting their target first. They'll hook up with us after.	
+enemy/VO_Terro01_EngSpk_Mexico08_009	EngSpk_Mexico08_009	approved	Terro01_EngSpk	Cool.	
+enemy/VO_Terro02_EngSpk_Mexico08_009	EngSpk_Mexico08_009	approved	Terro02_EngSpk	Cool.	
+enemy/VO_Terro03_EngSpk_Mexico08_009	EngSpk_Mexico08_009	approved	Terro03_EngSpk	Cool.	
+enemy/VO_Terro04_EngSpk_Mexico08_009	EngSpk_Mexico08_009	approved	Terro04_EngSpk	Cool.	
+enemy/VO_Terro01_EngSpk_OffFiring_205_CH4	EngSpk_OffFiring_205_CH4	approved	Terro01_EngSpk	Kill 'em! Kill 'em all!	
+enemy/VO_Terro02_EngSpk_OffFiring_205_CH4	EngSpk_OffFiring_205_CH4	approved	Terro02_EngSpk	Kill 'em! Kill 'em all!	
+enemy/VO_Terro03_EngSpk_OffFiring_205_CH4	EngSpk_OffFiring_205_CH4	approved	Terro03_EngSpk	Kill 'em! Kill 'em all!	
+enemy/VO_Terro04_EngSpk_OffFiring_205_CH4	EngSpk_OffFiring_205_CH4	approved	Terro04_EngSpk	Kill 'em! Kill 'em all!	
+enemy/VO_Terro01_EngSpk_OffFiring_206_CH4	EngSpk_OffFiring_206_CH4	approved	Terro01_EngSpk	Time to die!	
+enemy/VO_Terro02_EngSpk_OffFiring_206_CH4	EngSpk_OffFiring_206_CH4	approved	Terro02_EngSpk	Time to die!	
+enemy/VO_Terro03_EngSpk_OffFiring_206_CH4	EngSpk_OffFiring_206_CH4	approved	Terro03_EngSpk	Time to die!	
+enemy/VO_Terro04_EngSpk_OffFiring_206_CH4	EngSpk_OffFiring_206_CH4	approved	Terro04_EngSpk	Time to die!	
+enemy/VO_Terro01_EngSpk_OffFiring_207_CH4	EngSpk_OffFiring_207_CH4	approved	Terro01_EngSpk	I'm gonna shoot you in the face!	
+enemy/VO_Terro02_EngSpk_OffFiring_207_CH4	EngSpk_OffFiring_207_CH4	approved	Terro02_EngSpk	I'm gonna shoot you in the face!	
+enemy/VO_Terro03_EngSpk_OffFiring_207_CH4	EngSpk_OffFiring_207_CH4	approved	Terro03_EngSpk	I'm gonna shoot you in the face!	
+enemy/VO_Terro04_EngSpk_OffFiring_207_CH4	EngSpk_OffFiring_207_CH4	approved	Terro04_EngSpk	I'm gonna shoot you in the face!	
+enemy/VO_Terro01_EngSpk_OffFiring_210_CH5	EngSpk_OffFiring_210_CH5	approved	Terro01_EngSpk	Take them down!	
+enemy/VO_Terro02_EngSpk_OffFiring_210_CH5	EngSpk_OffFiring_210_CH5	approved	Terro02_EngSpk	Take them down!	
+enemy/VO_Terro03_EngSpk_OffFiring_210_CH5	EngSpk_OffFiring_210_CH5	approved	Terro03_EngSpk	Take them down!	
+enemy/VO_Terro04_EngSpk_OffFiring_210_CH5	EngSpk_OffFiring_210_CH5	approved	Terro04_EngSpk	Take them down!	
+enemy/VO_Terro01_EngSpk_OffFiring_211_CH5	EngSpk_OffFiring_211_CH5	approved	Terro01_EngSpk	Make 'em pay!	
+enemy/VO_Terro02_EngSpk_OffFiring_211_CH5	EngSpk_OffFiring_211_CH5	approved	Terro02_EngSpk	Make 'em pay!	
+enemy/VO_Terro03_EngSpk_OffFiring_211_CH5	EngSpk_OffFiring_211_CH5	approved	Terro03_EngSpk	Make 'em pay!	
+enemy/VO_Terro04_EngSpk_OffFiring_211_CH5	EngSpk_OffFiring_211_CH5	approved	Terro04_EngSpk	Make 'em pay!	
+enemy/VO_Terro01_EngSpk_OffFiring_213_CH6	EngSpk_OffFiring_213_CH6	approved	Terro01_EngSpk	We're not running from you!	
+enemy/VO_Terro02_EngSpk_OffFiring_213_CH6	EngSpk_OffFiring_213_CH6	approved	Terro02_EngSpk	We're not running from you!	
+enemy/VO_Terro03_EngSpk_OffFiring_213_CH6	EngSpk_OffFiring_213_CH6	approved	Terro03_EngSpk	We're not running from you!	
+enemy/VO_Terro04_EngSpk_OffFiring_213_CH6	EngSpk_OffFiring_213_CH6	approved	Terro04_EngSpk	We're not running from you!	
+enemy/VO_Terro01_EngSpk_OffFiring_214_CH6	EngSpk_OffFiring_214_CH6	wordless	Terro01_EngSpk		
+enemy/VO_Terro02_EngSpk_OffFiring_214_CH6	EngSpk_OffFiring_214_CH6	wordless	Terro02_EngSpk		
+enemy/VO_Terro03_EngSpk_OffFiring_214_CH6	EngSpk_OffFiring_214_CH6	wordless	Terro03_EngSpk		
+enemy/VO_Terro04_EngSpk_OffFiring_214_CH6	EngSpk_OffFiring_214_CH6	wordless	Terro04_EngSpk		
+enemy/VO_Terro01_EngSpk_OffToDef_266_CH1	EngSpk_OffToDef_266_CH1	approved	Terro01_EngSpk	Get to cover!	
+enemy/VO_Terro02_EngSpk_OffToDef_266_CH1	EngSpk_OffToDef_266_CH1	approved	Terro02_EngSpk	Get to cover!	
+enemy/VO_Terro03_EngSpk_OffToDef_266_CH1	EngSpk_OffToDef_266_CH1	approved	Terro03_EngSpk	Get to cover!	
+enemy/VO_Terro04_EngSpk_OffToDef_266_CH1	EngSpk_OffToDef_266_CH1	approved	Terro04_EngSpk	Get to cover!	
+enemy/VO_Terro01_EngSpk_OffToDef_267_CH1	EngSpk_OffToDef_267_CH1	approved	Terro01_EngSpk	Cover me!	
+enemy/VO_Terro02_EngSpk_OffToDef_267_CH1	EngSpk_OffToDef_267_CH1	approved	Terro02_EngSpk	Cover me!	
+enemy/VO_Terro03_EngSpk_OffToDef_267_CH1	EngSpk_OffToDef_267_CH1	approved	Terro03_EngSpk	Cover me!	
+enemy/VO_Terro04_EngSpk_OffToDef_267_CH1	EngSpk_OffToDef_267_CH1	approved	Terro04_EngSpk	Cover me!	
+enemy/VO_Terro01_EngSpk_OffToDef_268_CH1	EngSpk_OffToDef_268_CH1	approved	Terro01_EngSpk	Fuck that!	
+enemy/VO_Terro02_EngSpk_OffToDef_268_CH1	EngSpk_OffToDef_268_CH1	approved	Terro02_EngSpk	Fuck that!	
+enemy/VO_Terro03_EngSpk_OffToDef_268_CH1	EngSpk_OffToDef_268_CH1	approved	Terro03_EngSpk	Fuck that!	
+enemy/VO_Terro04_EngSpk_OffToDef_268_CH1	EngSpk_OffToDef_268_CH1	approved	Terro04_EngSpk	Fuck that!	
+enemy/VO_Terro01_EngSpk_OffToDef_271_CH2	EngSpk_OffToDef_271_CH2	approved	Terro01_EngSpk	Heads down!	
+enemy/VO_Terro02_EngSpk_OffToDef_271_CH2	EngSpk_OffToDef_271_CH2	approved	Terro02_EngSpk	Heads down!	
+enemy/VO_Terro03_EngSpk_OffToDef_271_CH2	EngSpk_OffToDef_271_CH2	approved	Terro03_EngSpk	Heads down!	
+enemy/VO_Terro04_EngSpk_OffToDef_271_CH2	EngSpk_OffToDef_271_CH2	approved	Terro04_EngSpk	Heads down!	
+enemy/VO_Terro01_EngSpk_OffToDef_272_CH2	EngSpk_OffToDef_272_CH2	approved	Terro01_EngSpk	No shit!	
+enemy/VO_Terro02_EngSpk_OffToDef_272_CH2	EngSpk_OffToDef_272_CH2	approved	Terro02_EngSpk	No shit!	
+enemy/VO_Terro03_EngSpk_OffToDef_272_CH2	EngSpk_OffToDef_272_CH2	approved	Terro03_EngSpk	No shit!	
+enemy/VO_Terro04_EngSpk_OffToDef_272_CH2	EngSpk_OffToDef_272_CH2	approved	Terro04_EngSpk	No shit!	
+enemy/VO_Terro01_EngSpk_OffToDef_273_CH2	EngSpk_OffToDef_273_CH2	approved	Terro01_EngSpk	I thought you said they wouldn't attack!	
+enemy/VO_Terro02_EngSpk_OffToDef_273_CH2	EngSpk_OffToDef_273_CH2	approved	Terro02_EngSpk	I thought you said they wouldn't attack!	
+enemy/VO_Terro03_EngSpk_OffToDef_273_CH2	EngSpk_OffToDef_273_CH2	approved	Terro03_EngSpk	I thought you said they wouldn't attack!	
+enemy/VO_Terro04_EngSpk_OffToDef_273_CH2	EngSpk_OffToDef_273_CH2	approved	Terro04_EngSpk	I thought you said they wouldn't attack!	
+enemy/VO_Terro01_EngSpk_OffToDef_R_r0	enemy/VO_Terro01_EngSpk_OffToDef_R_r0	approved	Terro01_EngSpk	Shit!	
+enemy/VO_Terro01_EngSpk_OffToDef_R_r1	enemy/VO_Terro01_EngSpk_OffToDef_R_r1	approved	Terro01_EngSpk	Whoa!	
+enemy/VO_Terro01_EngSpk_PoliceAdvantage_436_CH1	EngSpk_PoliceAdvantage_436_CH1	approved	Terro01_EngSpk	Cover me!	
+enemy/VO_Terro02_EngSpk_PoliceAdvantage_436_CH1	EngSpk_PoliceAdvantage_436_CH1	approved	Terro02_EngSpk	Cover me!	
+enemy/VO_Terro03_EngSpk_PoliceAdvantage_436_CH1	EngSpk_PoliceAdvantage_436_CH1	approved	Terro03_EngSpk	Cover me!	
+enemy/VO_Terro04_EngSpk_PoliceAdvantage_436_CH1	EngSpk_PoliceAdvantage_436_CH1	approved	Terro04_EngSpk	Cover me!	
+enemy/VO_Terro01_EngSpk_PoliceAdvantage_437_CH1	EngSpk_PoliceAdvantage_437_CH1	approved	Terro01_EngSpk	Fuck you, man, cover me!	
+enemy/VO_Terro02_EngSpk_PoliceAdvantage_437_CH1	EngSpk_PoliceAdvantage_437_CH1	approved	Terro02_EngSpk	Fuck you, man, cover me!	
+enemy/VO_Terro03_EngSpk_PoliceAdvantage_437_CH1	EngSpk_PoliceAdvantage_437_CH1	approved	Terro03_EngSpk	Fuck you, man, cover me!	
+enemy/VO_Terro04_EngSpk_PoliceAdvantage_437_CH1	enemy/VO_Terro04_EngSpk_PoliceAdvantage_437_CH1#	approved	Terro04_EngSpk	Fuck you, man! You cover me!	
+enemy/VO_Terro01_EngSpk_PoliceAdvantage_438_CH1	EngSpk_PoliceAdvantage_438_CH1	approved	Terro01_EngSpk	Fucking puta!	
+enemy/VO_Terro02_EngSpk_PoliceAdvantage_438_CH1	EngSpk_PoliceAdvantage_438_CH1	approved	Terro02_EngSpk	Fucking puta!	
+enemy/VO_Terro03_EngSpk_PoliceAdvantage_438_CH1	EngSpk_PoliceAdvantage_438_CH1	approved	Terro03_EngSpk	Fucking puta!	
+enemy/VO_Terro04_EngSpk_PoliceAdvantage_438_CH1	EngSpk_PoliceAdvantage_438_CH1	approved	Terro04_EngSpk	Fucking puta!	
+enemy/VO_Terro01_EngSpk_PoliceAdvantage_441_CH2	EngSpk_PoliceAdvantage_441_CH2	approved	Terro01_EngSpk	They got us pinned!	
+enemy/VO_Terro02_EngSpk_PoliceAdvantage_441_CH2	EngSpk_PoliceAdvantage_441_CH2	approved	Terro02_EngSpk	They got us pinned!	
+enemy/VO_Terro03_EngSpk_PoliceAdvantage_441_CH2	EngSpk_PoliceAdvantage_441_CH2	approved	Terro03_EngSpk	They got us pinned!	
+enemy/VO_Terro04_EngSpk_PoliceAdvantage_441_CH2	EngSpk_PoliceAdvantage_441_CH2	approved	Terro04_EngSpk	They got us pinned!	
+enemy/VO_Terro01_EngSpk_PoliceAdvantage_442_CH2	EngSpk_PoliceAdvantage_442_CH2	approved	Terro01_EngSpk	Shoot back!	
+enemy/VO_Terro02_EngSpk_PoliceAdvantage_442_CH2	EngSpk_PoliceAdvantage_442_CH2	approved	Terro02_EngSpk	Shoot back!	
+enemy/VO_Terro03_EngSpk_PoliceAdvantage_442_CH2	EngSpk_PoliceAdvantage_442_CH2	approved	Terro03_EngSpk	Shoot back!	
+enemy/VO_Terro04_EngSpk_PoliceAdvantage_442_CH2	EngSpk_PoliceAdvantage_442_CH2	approved	Terro04_EngSpk	Shoot back!	
+enemy/VO_Terro01_EngSpk_PoliceAdvantage_443_CH2	EngSpk_PoliceAdvantage_443_CH2	approved	Terro01_EngSpk	I'm trying to, bitch!	
+enemy/VO_Terro02_EngSpk_PoliceAdvantage_443_CH2	EngSpk_PoliceAdvantage_443_CH2	approved	Terro02_EngSpk	I'm trying to, bitch!	
+enemy/VO_Terro03_EngSpk_PoliceAdvantage_443_CH2	EngSpk_PoliceAdvantage_443_CH2	approved	Terro03_EngSpk	I'm trying to, bitch!	
+enemy/VO_Terro04_EngSpk_PoliceAdvantage_443_CH2	EngSpk_PoliceAdvantage_443_CH2	approved	Terro04_EngSpk	I'm trying to, bitch!	
+enemy/VO_Terro01_EngSpk_PoliceLeader_446_CH1	EngSpk_PoliceLeader_446_CH1	approved	Terro01_EngSpk	We got trouble!	
+enemy/VO_Terro02_EngSpk_PoliceLeader_446_CH1	EngSpk_PoliceLeader_446_CH1	approved	Terro02_EngSpk	We got trouble!	
+enemy/VO_Terro03_EngSpk_PoliceLeader_446_CH1	EngSpk_PoliceLeader_446_CH1	approved	Terro03_EngSpk	We got trouble!	
+enemy/VO_Terro04_EngSpk_PoliceLeader_446_CH1	EngSpk_PoliceLeader_446_CH1	approved	Terro04_EngSpk	We got trouble!	
+enemy/VO_Terro01_EngSpk_PoliceLeader_448_CH2	EngSpk_PoliceLeader_448_CH2	approved	Terro01_EngSpk	Police, police!	
+enemy/VO_Terro02_EngSpk_PoliceLeader_448_CH2	EngSpk_PoliceLeader_448_CH2	approved	Terro02_EngSpk	Police, police!	
+enemy/VO_Terro03_EngSpk_PoliceLeader_448_CH2	EngSpk_PoliceLeader_448_CH2	approved	Terro03_EngSpk	Police, police!	
+enemy/VO_Terro04_EngSpk_PoliceLeader_448_CH2	EngSpk_PoliceLeader_448_CH2	approved	Terro04_EngSpk	Police, police!	
+enemy/VO_Terro01_EngSpk_PoliceLeader_450_CH3	EngSpk_PoliceLeader_450_CH3	approved	Terro01_EngSpk	Help!	
+enemy/VO_Terro02_EngSpk_PoliceLeader_450_CH3	EngSpk_PoliceLeader_450_CH3	approved	Terro02_EngSpk	Help!	
+enemy/VO_Terro03_EngSpk_PoliceLeader_450_CH3	EngSpk_PoliceLeader_450_CH3	approved	Terro03_EngSpk	Help!	
+enemy/VO_Terro04_EngSpk_PoliceLeader_450_CH3	EngSpk_PoliceLeader_450_CH3	approved	Terro04_EngSpk	Help!	
+enemy/VO_Terro01_EngSpk_PoliceLeader_R_r0	enemy/VO_Terro01_EngSpk_PoliceLeader_R_r0	approved	Terro01_EngSpk	Send help!	
+enemy/VO_Terro01_EngSpk_PoliceLeader_R_r1	enemy/VO_Terro01_EngSpk_PoliceLeader_R_r1	approved	Terro01_EngSpk	Shit! I got police!	
+enemy/VO_Terro01_EngSpk_PoliceLeader_R_r2	enemy/VO_Terro01_EngSpk_PoliceLeader_R_r2	approved	Terro01_EngSpk	They're here!	
+enemy/VO_Terro01_EngSpk_PoliceLost_456_CH1	EngSpk_PoliceLost_456_CH1	approved	Terro01_EngSpk	I lost them!	
+enemy/VO_Terro02_EngSpk_PoliceLost_456_CH1	EngSpk_PoliceLost_456_CH1	approved	Terro02_EngSpk	I lost them!	
+enemy/VO_Terro03_EngSpk_PoliceLost_456_CH1	EngSpk_PoliceLost_456_CH1	approved	Terro03_EngSpk	I lost them!	
+enemy/VO_Terro04_EngSpk_PoliceLost_456_CH1	EngSpk_PoliceLost_456_CH1	approved	Terro04_EngSpk	I lost them!	
+enemy/VO_Terro01_EngSpk_PoliceLost_457_CH1	EngSpk_PoliceLost_457_CH1	approved	Terro01_EngSpk	They can't be far.	
+enemy/VO_Terro02_EngSpk_PoliceLost_457_CH1	EngSpk_PoliceLost_457_CH1	approved	Terro02_EngSpk	They can't be far.	
+enemy/VO_Terro03_EngSpk_PoliceLost_457_CH1	EngSpk_PoliceLost_457_CH1	approved	Terro03_EngSpk	They can't be far.	
+enemy/VO_Terro04_EngSpk_PoliceLost_457_CH1	EngSpk_PoliceLost_457_CH1	approved	Terro04_EngSpk	They can't be far.	
+enemy/VO_Terro01_EngSpk_PoliceLost_458_CH1	EngSpk_PoliceLost_458_CH1	approved	Terro01_EngSpk	Yeah, but stick together!	
+enemy/VO_Terro02_EngSpk_PoliceLost_458_CH1	EngSpk_PoliceLost_458_CH1	approved	Terro02_EngSpk	Yeah, but stick together!	
+enemy/VO_Terro03_EngSpk_PoliceLost_458_CH1	EngSpk_PoliceLost_458_CH1	approved	Terro03_EngSpk	Yeah, but stick together!	
+enemy/VO_Terro04_EngSpk_PoliceLost_458_CH1	EngSpk_PoliceLost_458_CH1	approved	Terro04_EngSpk	Yeah, but stick together!	
+enemy/VO_Terro01_EngSpk_PoliceLost_461_CH2	EngSpk_PoliceLost_461_CH2	approved	Terro01_EngSpk	You see where they went?	
+enemy/VO_Terro02_EngSpk_PoliceLost_461_CH2	EngSpk_PoliceLost_461_CH2	approved	Terro02_EngSpk	You see where they went?	
+enemy/VO_Terro03_EngSpk_PoliceLost_461_CH2	EngSpk_PoliceLost_461_CH2	approved	Terro03_EngSpk	You see where they went?	
+enemy/VO_Terro04_EngSpk_PoliceLost_461_CH2	EngSpk_PoliceLost_461_CH2	approved	Terro04_EngSpk	You see where they went?	
+enemy/VO_Terro01_EngSpk_PoliceLost_462_CH2	EngSpk_PoliceLost_462_CH2	approved	Terro01_EngSpk	No, man.	
+enemy/VO_Terro02_EngSpk_PoliceLost_462_CH2	EngSpk_PoliceLost_462_CH2	approved	Terro02_EngSpk	No, man.	
+enemy/VO_Terro03_EngSpk_PoliceLost_462_CH2	EngSpk_PoliceLost_462_CH2	approved	Terro03_EngSpk	No, man.	
+enemy/VO_Terro04_EngSpk_PoliceLost_462_CH2	EngSpk_PoliceLost_462_CH2	approved	Terro04_EngSpk	No, man.	
+enemy/VO_Terro01_EngSpk_PoliceLost_463_CH2	EngSpk_PoliceLost_463_CH2	approved	Terro01_EngSpk	Me neither.	
+enemy/VO_Terro02_EngSpk_PoliceLost_463_CH2	EngSpk_PoliceLost_463_CH2	approved	Terro02_EngSpk	Me neither.	
+enemy/VO_Terro03_EngSpk_PoliceLost_463_CH2	EngSpk_PoliceLost_463_CH2	approved	Terro03_EngSpk	Me neither.	
+enemy/VO_Terro04_EngSpk_PoliceLost_463_CH2	EngSpk_PoliceLost_463_CH2	approved	Terro04_EngSpk	Me neither.	
+enemy/VO_Terro01_EngSpk_PoliceLost_466_CH3	EngSpk_PoliceLost_466_CH3	approved	Terro01_EngSpk	Damn, where'd they go?	
+enemy/VO_Terro02_EngSpk_PoliceLost_466_CH3	EngSpk_PoliceLost_466_CH3	approved	Terro02_EngSpk	Damn, where'd they go?	
+enemy/VO_Terro03_EngSpk_PoliceLost_466_CH3	enemy/VO_Terro03_EngSpk_PoliceLost_466_CH3#	approved	Terro03_EngSpk	Damn it, where'd they go?	
+enemy/VO_Terro04_EngSpk_PoliceLost_466_CH3	EngSpk_PoliceLost_466_CH3	approved	Terro04_EngSpk	Damn, where'd they go?	
+enemy/VO_Terro01_EngSpk_PoliceLost_467_CH3	EngSpk_PoliceLost_467_CH3	approved	Terro01_EngSpk	I don't know, man.	
+enemy/VO_Terro02_EngSpk_PoliceLost_467_CH3	EngSpk_PoliceLost_467_CH3	approved	Terro02_EngSpk	I don't know, man.	
+enemy/VO_Terro03_EngSpk_PoliceLost_467_CH3	EngSpk_PoliceLost_467_CH3	approved	Terro03_EngSpk	I don't know, man.	
+enemy/VO_Terro04_EngSpk_PoliceLost_467_CH3	EngSpk_PoliceLost_467_CH3	approved	Terro04_EngSpk	I don't know, man.	
+enemy/VO_Terro01_EngSpk_PoliceLost_468_CH3	EngSpk_PoliceLost_468_CH3	approved	Terro01_EngSpk	Fuck this, man, I say we get outta here.	
+enemy/VO_Terro02_EngSpk_PoliceLost_468_CH3	EngSpk_PoliceLost_468_CH3	approved	Terro02_EngSpk	Fuck this, man, I say we get outta here.	
+enemy/VO_Terro03_EngSpk_PoliceLost_468_CH3	EngSpk_PoliceLost_468_CH3	approved	Terro03_EngSpk	Fuck this, man, I say we get outta here.	
+enemy/VO_Terro04_EngSpk_PoliceLost_468_CH3	EngSpk_PoliceLost_468_CH3	approved	Terro04_EngSpk	Fuck this, man, I say we get outta here.	
+enemy/VO_Terro01_EngSpk_PoliceNothing_486_CH1	EngSpk_PoliceNothing_486_CH1	approved	Terro01_EngSpk	I got nothing.	
+enemy/VO_Terro02_EngSpk_PoliceNothing_486_CH1	EngSpk_PoliceNothing_486_CH1	approved	Terro02_EngSpk	I got nothing.	
+enemy/VO_Terro03_EngSpk_PoliceNothing_486_CH1	EngSpk_PoliceNothing_486_CH1	approved	Terro03_EngSpk	I got nothing.	
+enemy/VO_Terro04_EngSpk_PoliceNothing_486_CH1	EngSpk_PoliceNothing_486_CH1	approved	Terro04_EngSpk	I got nothing.	
+enemy/VO_Terro01_EngSpk_PoliceNothing_487_CH1	EngSpk_PoliceNothing_487_CH1	approved	Terro01_EngSpk	Me neither.	
+enemy/VO_Terro02_EngSpk_PoliceNothing_487_CH1	EngSpk_PoliceNothing_487_CH1	approved	Terro02_EngSpk	Me neither.	
+enemy/VO_Terro03_EngSpk_PoliceNothing_487_CH1	EngSpk_PoliceNothing_487_CH1	approved	Terro03_EngSpk	Me neither.	
+enemy/VO_Terro04_EngSpk_PoliceNothing_487_CH1	EngSpk_PoliceNothing_487_CH1	approved	Terro04_EngSpk	Me neither.	
+enemy/VO_Terro01_EngSpk_PoliceNothing_491_CH2	EngSpk_PoliceNothing_491_CH2	approved	Terro01_EngSpk	Anything?	
+enemy/VO_Terro02_EngSpk_PoliceNothing_491_CH2	EngSpk_PoliceNothing_491_CH2	approved	Terro02_EngSpk	Anything?	
+enemy/VO_Terro03_EngSpk_PoliceNothing_491_CH2	EngSpk_PoliceNothing_491_CH2	approved	Terro03_EngSpk	Anything?	
+enemy/VO_Terro04_EngSpk_PoliceNothing_491_CH2	EngSpk_PoliceNothing_491_CH2	approved	Terro04_EngSpk	Anything?	
+enemy/VO_Terro01_EngSpk_PoliceNothing_492_CH2	EngSpk_PoliceNothing_492_CH2	approved	Terro01_EngSpk	Nothing.	
+enemy/VO_Terro02_EngSpk_PoliceNothing_492_CH2	EngSpk_PoliceNothing_492_CH2	approved	Terro02_EngSpk	Nothing.	
+enemy/VO_Terro03_EngSpk_PoliceNothing_492_CH2	EngSpk_PoliceNothing_492_CH2	approved	Terro03_EngSpk	Nothing.	
+enemy/VO_Terro04_EngSpk_PoliceNothing_492_CH2	EngSpk_PoliceNothing_492_CH2	approved	Terro04_EngSpk	Nothing.	
+enemy/VO_Terro01_EngSpk_PoliceNothing_496_CH3	EngSpk_PoliceNothing_496_CH3	approved	Terro01_EngSpk	Stay on guard.	
+enemy/VO_Terro02_EngSpk_PoliceNothing_496_CH3	EngSpk_PoliceNothing_496_CH3	approved	Terro02_EngSpk	Stay on guard.	
+enemy/VO_Terro03_EngSpk_PoliceNothing_496_CH3	EngSpk_PoliceNothing_496_CH3	approved	Terro03_EngSpk	Stay on guard.	
+enemy/VO_Terro04_EngSpk_PoliceNothing_496_CH3	EngSpk_PoliceNothing_496_CH3	approved	Terro04_EngSpk	Stay on guard.	
+enemy/VO_Terro01_EngSpk_PoliceNothing_497_CH3	EngSpk_PoliceNothing_497_CH3	approved	Terro01_EngSpk	Maybe they left.	
+enemy/VO_Terro02_EngSpk_PoliceNothing_497_CH3	EngSpk_PoliceNothing_497_CH3	approved	Terro02_EngSpk	Maybe they left.	
+enemy/VO_Terro03_EngSpk_PoliceNothing_497_CH3	enemy/VO_Terro03_EngSpk_PoliceNothing_497_CH3#	approved	Terro03_EngSpk	Maybe they left?	
+enemy/VO_Terro04_EngSpk_PoliceNothing_497_CH3	EngSpk_PoliceNothing_497_CH3	approved	Terro04_EngSpk	Maybe they left.	
+enemy/VO_Terro01_EngSpk_PoliceSearch_471_CH1	EngSpk_PoliceSearch_471_CH1	approved	Terro01_EngSpk	Fan out, we gotta find them.	
+enemy/VO_Terro02_EngSpk_PoliceSearch_471_CH1	EngSpk_PoliceSearch_471_CH1	approved	Terro02_EngSpk	Fan out, we gotta find them.	
+enemy/VO_Terro03_EngSpk_PoliceSearch_471_CH1	EngSpk_PoliceSearch_471_CH1	approved	Terro03_EngSpk	Fan out, we gotta find them.	
+enemy/VO_Terro04_EngSpk_PoliceSearch_471_CH1	EngSpk_PoliceSearch_471_CH1	approved	Terro04_EngSpk	Fan out, we gotta find them.	
+enemy/VO_Terro01_EngSpk_PoliceSearch_472_CH1	EngSpk_PoliceSearch_472_CH1	approved	Terro01_EngSpk	I got your back!	
+enemy/VO_Terro02_EngSpk_PoliceSearch_472_CH1	EngSpk_PoliceSearch_472_CH1	approved	Terro02_EngSpk	I got your back!	
+enemy/VO_Terro03_EngSpk_PoliceSearch_472_CH1	EngSpk_PoliceSearch_472_CH1	approved	Terro03_EngSpk	I got your back!	
+enemy/VO_Terro04_EngSpk_PoliceSearch_472_CH1	EngSpk_PoliceSearch_472_CH1	approved	Terro04_EngSpk	I got your back!	
+enemy/VO_Terro01_EngSpk_PoliceSearch_476_CH2	EngSpk_PoliceSearch_476_CH2	approved	Terro01_EngSpk	Go! Find them!	
+enemy/VO_Terro02_EngSpk_PoliceSearch_476_CH2	EngSpk_PoliceSearch_476_CH2	approved	Terro02_EngSpk	Go! Find them!	
+enemy/VO_Terro03_EngSpk_PoliceSearch_476_CH2	EngSpk_PoliceSearch_476_CH2	approved	Terro03_EngSpk	Go! Find them!	
+enemy/VO_Terro04_EngSpk_PoliceSearch_476_CH2	EngSpk_PoliceSearch_476_CH2	approved	Terro04_EngSpk	Go! Find them!	
+enemy/VO_Terro01_EngSpk_PoliceSearch_477_CH2	EngSpk_PoliceSearch_477_CH2	approved	Terro01_EngSpk	What about you?	
+enemy/VO_Terro02_EngSpk_PoliceSearch_477_CH2	EngSpk_PoliceSearch_477_CH2	approved	Terro02_EngSpk	What about you?	
+enemy/VO_Terro03_EngSpk_PoliceSearch_477_CH2	EngSpk_PoliceSearch_477_CH2	approved	Terro03_EngSpk	What about you?	
+enemy/VO_Terro04_EngSpk_PoliceSearch_477_CH2	EngSpk_PoliceSearch_477_CH2	approved	Terro04_EngSpk	What about you?	
+enemy/VO_Terro01_EngSpk_PoliceSearch_481_CH3	EngSpk_PoliceSearch_481_CH3	approved	Terro01_EngSpk	They couldn't have gotten far.	
+enemy/VO_Terro02_EngSpk_PoliceSearch_481_CH3	EngSpk_PoliceSearch_481_CH3	approved	Terro02_EngSpk	They couldn't have gotten far.	
+enemy/VO_Terro03_EngSpk_PoliceSearch_481_CH3	EngSpk_PoliceSearch_481_CH3	approved	Terro03_EngSpk	They couldn't have gotten far.	
+enemy/VO_Terro04_EngSpk_PoliceSearch_481_CH3	EngSpk_PoliceSearch_481_CH3	approved	Terro04_EngSpk	They couldn't have gotten far.	
+enemy/VO_Terro01_EngSpk_PoliceSearch_482_CH3	EngSpk_PoliceSearch_482_CH3	approved	Terro01_EngSpk	Shouldn't we wait?	
+enemy/VO_Terro02_EngSpk_PoliceSearch_482_CH3	EngSpk_PoliceSearch_482_CH3	approved	Terro02_EngSpk	Shouldn't we wait?	
+enemy/VO_Terro03_EngSpk_PoliceSearch_482_CH3	EngSpk_PoliceSearch_482_CH3	approved	Terro03_EngSpk	Shouldn't we wait?	
+enemy/VO_Terro04_EngSpk_PoliceSearch_482_CH3	EngSpk_PoliceSearch_482_CH3	approved	Terro04_EngSpk	Shouldn't we wait?	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_419_CH1	EngSpk_PoliceTerroAdvantage_419_CH1	approved	Terro01_EngSpk	Police! Take 'em!	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_419_CH1	EngSpk_PoliceTerroAdvantage_419_CH1	approved	Terro02_EngSpk	Police! Take 'em!	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_419_CH1	EngSpk_PoliceTerroAdvantage_419_CH1	approved	Terro03_EngSpk	Police! Take 'em!	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_419_CH1	EngSpk_PoliceTerroAdvantage_419_CH1	approved	Terro04_EngSpk	Police! Take 'em!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_420_CH1	EngSpk_PoliceTerroAdvantage_420_CH1	approved	Terro01_EngSpk	Shit!	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_420_CH1	EngSpk_PoliceTerroAdvantage_420_CH1	approved	Terro02_EngSpk	Shit!	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_420_CH1	EngSpk_PoliceTerroAdvantage_420_CH1	approved	Terro03_EngSpk	Shit!	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_420_CH1	EngSpk_PoliceTerroAdvantage_420_CH1	approved	Terro04_EngSpk	Shit!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_421_CH1	EngSpk_PoliceTerroAdvantage_421_CH1	approved	Terro01_EngSpk	I got the white pendejo!	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_421_CH1	EngSpk_PoliceTerroAdvantage_421_CH1	approved	Terro02_EngSpk	I got the white pendejo!	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_421_CH1	EngSpk_PoliceTerroAdvantage_421_CH1	approved	Terro03_EngSpk	I got the white pendejo!	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_421_CH1	EngSpk_PoliceTerroAdvantage_421_CH1	approved	Terro04_EngSpk	I got the white pendejo!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_424_CH2	EngSpk_PoliceTerroAdvantage_424_CH2	approved	Terro01_EngSpk	Shit! Here!	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_424_CH2	EngSpk_PoliceTerroAdvantage_424_CH2	approved	Terro02_EngSpk	Shit! Here!	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_424_CH2	EngSpk_PoliceTerroAdvantage_424_CH2	approved	Terro03_EngSpk	Shit! Here!	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_424_CH2	EngSpk_PoliceTerroAdvantage_424_CH2	approved	Terro04_EngSpk	Shit! Here!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_425_CH2	EngSpk_PoliceTerroAdvantage_425_CH2	approved	Terro01_EngSpk	Take 'em down!	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_425_CH2	EngSpk_PoliceTerroAdvantage_425_CH2	approved	Terro02_EngSpk	Take 'em down!	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_425_CH2	EngSpk_PoliceTerroAdvantage_425_CH2	approved	Terro03_EngSpk	Take 'em down!	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_425_CH2	EngSpk_PoliceTerroAdvantage_425_CH2	approved	Terro04_EngSpk	Take 'em down!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_426_CH2	enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_426_CH2#	approved	Terro01_EngSpk	What did you think I'm doing?	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_426_CH2	EngSpk_PoliceTerroAdvantage_426_CH2	approved	Terro02_EngSpk	What do you think I'm doing?	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_426_CH2	EngSpk_PoliceTerroAdvantage_426_CH2	approved	Terro03_EngSpk	What do you think I'm doing?	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_426_CH2	EngSpk_PoliceTerroAdvantage_426_CH2	approved	Terro04_EngSpk	What do you think I'm doing?	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_429_CH3	EngSpk_PoliceTerroAdvantage_429_CH3	approved	Terro01_EngSpk	What's the matter? Afraid of getting shot?	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_429_CH3	EngSpk_PoliceTerroAdvantage_429_CH3	approved	Terro02_EngSpk	What's the matter? Afraid of getting shot?	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_429_CH3	EngSpk_PoliceTerroAdvantage_429_CH3	approved	Terro03_EngSpk	What's the matter? Afraid of getting shot?	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_429_CH3	EngSpk_PoliceTerroAdvantage_429_CH3	approved	Terro04_EngSpk	What's the matter? Afraid of getting shot?	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_430_CH3	EngSpk_PoliceTerroAdvantage_430_CH3	approved	Terro01_EngSpk	Come get me, pendejos!	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_430_CH3	EngSpk_PoliceTerroAdvantage_430_CH3	approved	Terro02_EngSpk	Come get me, pendejos!	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_430_CH3	EngSpk_PoliceTerroAdvantage_430_CH3	approved	Terro03_EngSpk	Come get me, pendejos!	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_430_CH3	EngSpk_PoliceTerroAdvantage_430_CH3	approved	Terro04_EngSpk	Come get me, pendejos!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_432_CH4	EngSpk_PoliceTerroAdvantage_432_CH4	approved	Terro01_EngSpk	Keep firing!	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_432_CH4	EngSpk_PoliceTerroAdvantage_432_CH4	approved	Terro02_EngSpk	Keep firing!	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_432_CH4	EngSpk_PoliceTerroAdvantage_432_CH4	approved	Terro03_EngSpk	Keep firing!	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_432_CH4	EngSpk_PoliceTerroAdvantage_432_CH4	approved	Terro04_EngSpk	Keep firing!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_433_CH4	EngSpk_PoliceTerroAdvantage_433_CH4	approved	Terro01_EngSpk	Shut up and shoot!	
+enemy/VO_Terro02_EngSpk_PoliceTerroAdvantage_433_CH4	EngSpk_PoliceTerroAdvantage_433_CH4	approved	Terro02_EngSpk	Shut up and shoot!	
+enemy/VO_Terro03_EngSpk_PoliceTerroAdvantage_433_CH4	EngSpk_PoliceTerroAdvantage_433_CH4	approved	Terro03_EngSpk	Shut up and shoot!	
+enemy/VO_Terro04_EngSpk_PoliceTerroAdvantage_433_CH4	EngSpk_PoliceTerroAdvantage_433_CH4	approved	Terro04_EngSpk	Shut up and shoot!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_R_r0	enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_R_r0	approved	Terro01_EngSpk	I see you!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_R_r1	enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_R_r1	approved	Terro01_EngSpk	Got you now, bitch!	
+enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_R_r2	enemy/VO_Terro01_EngSpk_PoliceTerroAdvantage_R_r2	approved	Terro01_EngSpk	Come on, I won't shoot!	
+enemy/VO_Terro01_EngSpk_Pre01_001	EngSpk_Pre01_001	approved	Terro01_EngSpk	Anything?	
+enemy/VO_Terro02_EngSpk_Pre01_001	EngSpk_Pre01_001	approved	Terro02_EngSpk	Anything?	
+enemy/VO_Terro03_EngSpk_Pre01_001	EngSpk_Pre01_001	approved	Terro03_EngSpk	Anything?	
+enemy/VO_Terro04_EngSpk_Pre01_001	EngSpk_Pre01_001	approved	Terro04_EngSpk	Anything?	
+enemy/VO_Terro01_EngSpk_Pre01_002	EngSpk_Pre01_002	approved	Terro01_EngSpk	Nothing yet. I'm picking up plenty of comm chatter, though.	
+enemy/VO_Terro02_EngSpk_Pre01_002	enemy/VO_Terro02_EngSpk_Pre01_002#	approved	Terro02_EngSpk	Nothing yet. I'm picking up a lot of comm chatter, though.	
+enemy/VO_Terro03_EngSpk_Pre01_002	EngSpk_Pre01_002	approved	Terro03_EngSpk	Nothing yet. I'm picking up plenty of comm chatter, though.	
+enemy/VO_Terro04_EngSpk_Pre01_002	EngSpk_Pre01_002	approved	Terro04_EngSpk	Nothing yet. I'm picking up plenty of comm chatter, though.	
+enemy/VO_Terro01_EngSpk_Pre01_003	enemy/VO_Terro01_EngSpk_Pre01_003#	approved	Terro01_EngSpk	Yeah, but nobody knows what the fuck is happening.	
+enemy/VO_Terro02_EngSpk_Pre01_003	EngSpk_Pre01_003	approved	Terro02_EngSpk	Yeah, but nobody knows what the fuck's happening.	
+enemy/VO_Terro03_EngSpk_Pre01_003	EngSpk_Pre01_003	approved	Terro03_EngSpk	Yeah, but nobody knows what the fuck's happening.	
+enemy/VO_Terro04_EngSpk_Pre01_003	EngSpk_Pre01_003	approved	Terro04_EngSpk	Yeah, but nobody knows what the fuck's happening.	
+enemy/VO_Terro01_EngSpk_Pre01_004	EngSpk_Pre01_004	approved	Terro01_EngSpk	Nobody ever does. Still, keep listening. We might stumble across something.	
+enemy/VO_Terro02_EngSpk_Pre01_004	EngSpk_Pre01_004	approved	Terro02_EngSpk	Nobody ever does. Still, keep listening. We might stumble across something.	
+enemy/VO_Terro03_EngSpk_Pre01_004	EngSpk_Pre01_004	approved	Terro03_EngSpk	Nobody ever does. Still, keep listening. We might stumble across something.	
+enemy/VO_Terro04_EngSpk_Pre01_004	EngSpk_Pre01_004	approved	Terro04_EngSpk	Nobody ever does. Still, keep listening. We might stumble across something.	
+enemy/VO_Terro01_EngSpk_Pre01_005	EngSpk_Pre01_005	approved	Terro01_EngSpk	Already on it. Fuck. Are you listening to these guys? Fucking amateurs.	
+enemy/VO_Terro02_EngSpk_Pre01_005	EngSpk_Pre01_005	approved	Terro02_EngSpk	Already on it. Fuck. Are you listening to these guys? Fucking amateurs.	
+enemy/VO_Terro03_EngSpk_Pre01_005	EngSpk_Pre01_005	approved	Terro03_EngSpk	Already on it. Fuck. Are you listening to these guys? Fucking amateurs.	
+enemy/VO_Terro04_EngSpk_Pre01_005	EngSpk_Pre01_005	approved	Terro04_EngSpk	Already on it. Fuck. Are you listening to these guys? Fucking amateurs.	
+enemy/VO_Terro01_EngSpk_Pre01_006	EngSpk_Pre01_006	approved	Terro01_EngSpk	Definitely. Don't worry though, I have your back.	
+enemy/VO_Terro02_EngSpk_Pre01_006	EngSpk_Pre01_006	approved	Terro02_EngSpk	Definitely. Don't worry though, I have your back.	
+enemy/VO_Terro03_EngSpk_Pre01_006	enemy/VO_Terro03_EngSpk_Pre01_006#	approved	Terro03_EngSpk	Definitely. Don't worry though. I got your back.	
+enemy/VO_Terro04_EngSpk_Pre01_006	EngSpk_Pre01_006	approved	Terro04_EngSpk	Definitely. Don't worry though, I have your back.	
+enemy/VO_Terro01_EngSpk_Pre01_007	EngSpk_Pre01_007	approved	Terro01_EngSpk	Yeah, I got yours too.	
+enemy/VO_Terro02_EngSpk_Pre01_007	EngSpk_Pre01_007	approved	Terro02_EngSpk	Yeah, I got yours too.	
+enemy/VO_Terro03_EngSpk_Pre01_007	EngSpk_Pre01_007	approved	Terro03_EngSpk	Yeah, I got yours too.	
+enemy/VO_Terro04_EngSpk_Pre01_007	EngSpk_Pre01_007	approved	Terro04_EngSpk	Yeah, I got yours too.	
+enemy/VO_Terro01_EngSpk_Pre02_001	EngSpk_Pre02_001	approved	Terro01_EngSpk	Shh.	
+enemy/VO_Terro02_EngSpk_Pre02_001	EngSpk_Pre02_001	approved	Terro02_EngSpk	Shh.	
+enemy/VO_Terro03_EngSpk_Pre02_001	EngSpk_Pre02_001	approved	Terro03_EngSpk	Shh.	
+enemy/VO_Terro04_EngSpk_Pre02_001	EngSpk_Pre02_001	approved	Terro04_EngSpk	Shh.	
+enemy/VO_Terro01_EngSpk_Pre02_002	EngSpk_Pre02_002	approved	Terro01_EngSpk	What?	
+enemy/VO_Terro02_EngSpk_Pre02_002	EngSpk_Pre02_002	approved	Terro02_EngSpk	What?	
+enemy/VO_Terro03_EngSpk_Pre02_002	EngSpk_Pre02_002	approved	Terro03_EngSpk	What?	
+enemy/VO_Terro04_EngSpk_Pre02_002	EngSpk_Pre02_002	approved	Terro04_EngSpk	What?	
+enemy/VO_Terro01_EngSpk_Pre02_003	EngSpk_Pre02_003	approved	Terro01_EngSpk	I heard something. Wait.	
+enemy/VO_Terro02_EngSpk_Pre02_003	EngSpk_Pre02_003	approved	Terro02_EngSpk	I heard something. Wait.	
+enemy/VO_Terro03_EngSpk_Pre02_003	EngSpk_Pre02_003	approved	Terro03_EngSpk	I heard something. Wait.	
+enemy/VO_Terro04_EngSpk_Pre02_003	EngSpk_Pre02_003	approved	Terro04_EngSpk	I heard something. Wait.	
+enemy/VO_Terro01_EngSpk_Pre02_004	EngSpk_Pre02_004	approved	Terro01_EngSpk	You're getting jumpy.	
+enemy/VO_Terro02_EngSpk_Pre02_004	EngSpk_Pre02_004	approved	Terro02_EngSpk	You're getting jumpy.	
+enemy/VO_Terro03_EngSpk_Pre02_004	EngSpk_Pre02_004	approved	Terro03_EngSpk	You're getting jumpy.	
+enemy/VO_Terro04_EngSpk_Pre02_004	EngSpk_Pre02_004	approved	Terro04_EngSpk	You're getting jumpy.	
+enemy/VO_Terro01_EngSpk_Pre02_005	EngSpk_Pre02_005	approved	Terro01_EngSpk	Christ! I swore I heard something.	
+enemy/VO_Terro02_EngSpk_Pre02_005	EngSpk_Pre02_005	approved	Terro02_EngSpk	Christ! I swore I heard something.	
+enemy/VO_Terro03_EngSpk_Pre02_005	EngSpk_Pre02_005	approved	Terro03_EngSpk	Christ! I swore I heard something.	
+enemy/VO_Terro04_EngSpk_Pre02_005	EngSpk_Pre02_005	approved	Terro04_EngSpk	Christ! I swore I heard something.	
+enemy/VO_Terro01_EngSpk_Pre02_006	EngSpk_Pre02_006	approved	Terro01_EngSpk	I don't hear anything.	
+enemy/VO_Terro02_EngSpk_Pre02_006	EngSpk_Pre02_006	approved	Terro02_EngSpk	I don't hear anything.	
+enemy/VO_Terro03_EngSpk_Pre02_006	EngSpk_Pre02_006	approved	Terro03_EngSpk	I don't hear anything.	
+enemy/VO_Terro04_EngSpk_Pre02_006	EngSpk_Pre02_006	approved	Terro04_EngSpk	I don't hear anything.	
+enemy/VO_Terro01_EngSpk_Pre02_007	EngSpk_Pre02_007	approved	Terro01_EngSpk	Shut up and listen.	
+enemy/VO_Terro02_EngSpk_Pre02_007	EngSpk_Pre02_007	approved	Terro02_EngSpk	Shut up and listen.	
+enemy/VO_Terro03_EngSpk_Pre02_007	EngSpk_Pre02_007	approved	Terro03_EngSpk	Shut up and listen.	
+enemy/VO_Terro04_EngSpk_Pre02_007	EngSpk_Pre02_007	approved	Terro04_EngSpk	Shut up and listen.	
+enemy/VO_Terro01_EngSpk_Pre02_008	EngSpk_Pre02_008	approved	Terro01_EngSpk	Sorry. Still nothing.	
+enemy/VO_Terro02_EngSpk_Pre02_008	EngSpk_Pre02_008	approved	Terro02_EngSpk	Sorry. Still nothing.	
+enemy/VO_Terro03_EngSpk_Pre02_008	EngSpk_Pre02_008	approved	Terro03_EngSpk	Sorry. Still nothing.	
+enemy/VO_Terro04_EngSpk_Pre02_008	EngSpk_Pre02_008	approved	Terro04_EngSpk	Sorry. Still nothing.	
+enemy/VO_Terro01_EngSpk_Pre02_009	EngSpk_Pre02_009	approved	Terro01_EngSpk	Alright, just stay on your game.	
+enemy/VO_Terro02_EngSpk_Pre02_009	EngSpk_Pre02_009	approved	Terro02_EngSpk	Alright, just stay on your game.	
+enemy/VO_Terro03_EngSpk_Pre02_009	EngSpk_Pre02_009	approved	Terro03_EngSpk	Alright, just stay on your game.	
+enemy/VO_Terro04_EngSpk_Pre02_009	EngSpk_Pre02_009	approved	Terro04_EngSpk	Alright, just stay on your game.	
+enemy/VO_Terro01_EngSpk_Pre03_001	EngSpk_Pre03_001	approved	Terro01_EngSpk	Eyes open. We may have a situation.	
+enemy/VO_Terro02_EngSpk_Pre03_001	EngSpk_Pre03_001	approved	Terro02_EngSpk	Eyes open. We may have a situation.	
+enemy/VO_Terro03_EngSpk_Pre03_001	EngSpk_Pre03_001	approved	Terro03_EngSpk	Eyes open. We may have a situation.	
+enemy/VO_Terro04_EngSpk_Pre03_001	EngSpk_Pre03_001	approved	Terro04_EngSpk	Eyes open. We may have a situation.	
+enemy/VO_Terro01_EngSpk_Pre03_002	EngSpk_Pre03_002	approved	Terro01_EngSpk	What kind of situation?	
+enemy/VO_Terro02_EngSpk_Pre03_002	EngSpk_Pre03_002	approved	Terro02_EngSpk	What kind of situation?	
+enemy/VO_Terro03_EngSpk_Pre03_002	EngSpk_Pre03_002	approved	Terro03_EngSpk	What kind of situation?	
+enemy/VO_Terro04_EngSpk_Pre03_002	EngSpk_Pre03_002	approved	Terro04_EngSpk	What kind of situation?	
+enemy/VO_Terro01_EngSpk_Pre03_003	EngSpk_Pre03_003	approved	Terro01_EngSpk	The killing kind.	
+enemy/VO_Terro02_EngSpk_Pre03_003	EngSpk_Pre03_003	approved	Terro02_EngSpk	The killing kind.	
+enemy/VO_Terro03_EngSpk_Pre03_003	EngSpk_Pre03_003	approved	Terro03_EngSpk	The killing kind.	
+enemy/VO_Terro04_EngSpk_Pre03_003	EngSpk_Pre03_003	approved	Terro04_EngSpk	The killing kind.	
+enemy/VO_Terro01_EngSpk_Pre03_004	EngSpk_Pre03_004	approved	Terro01_EngSpk	The killing kind? I'll just keep position here.	
+enemy/VO_Terro02_EngSpk_Pre03_004	EngSpk_Pre03_004	approved	Terro02_EngSpk	The killing kind? I'll just keep position here.	
+enemy/VO_Terro03_EngSpk_Pre03_004	EngSpk_Pre03_004	approved	Terro03_EngSpk	The killing kind? I'll just keep position here.	
+enemy/VO_Terro04_EngSpk_Pre03_004	EngSpk_Pre03_004	approved	Terro04_EngSpk	The killing kind? I'll just keep position here.	
+enemy/VO_Terro01_EngSpk_Pre03_005	EngSpk_Pre03_005	approved	Terro01_EngSpk	They want us to patrol.	
+enemy/VO_Terro02_EngSpk_Pre03_005	EngSpk_Pre03_005	approved	Terro02_EngSpk	They want us to patrol.	
+enemy/VO_Terro03_EngSpk_Pre03_005	EngSpk_Pre03_005	approved	Terro03_EngSpk	They want us to patrol.	
+enemy/VO_Terro04_EngSpk_Pre03_005	EngSpk_Pre03_005	approved	Terro04_EngSpk	They want us to patrol.	
+enemy/VO_Terro01_EngSpk_Pre03_006	EngSpk_Pre03_006	approved	Terro01_EngSpk	Fuck that. We're better off here.	
+enemy/VO_Terro02_EngSpk_Pre03_006	EngSpk_Pre03_006	approved	Terro02_EngSpk	Fuck that. We're better off here.	
+enemy/VO_Terro03_EngSpk_Pre03_006	EngSpk_Pre03_006	approved	Terro03_EngSpk	Fuck that. We're better off here.	
+enemy/VO_Terro04_EngSpk_Pre03_006	EngSpk_Pre03_006	approved	Terro04_EngSpk	Fuck that. We're better off here.	
+enemy/VO_Terro01_EngSpk_Pre03_007	EngSpk_Pre03_007	approved	Terro01_EngSpk	But, Chris.	
+enemy/VO_Terro02_EngSpk_Pre03_007	EngSpk_Pre03_007	approved	Terro02_EngSpk	But, Chris.	
+enemy/VO_Terro03_EngSpk_Pre03_007	EngSpk_Pre03_007	approved	Terro03_EngSpk	But, Chris.	
+enemy/VO_Terro04_EngSpk_Pre03_007	EngSpk_Pre03_007	approved	Terro04_EngSpk	But, Chris.	
+enemy/VO_Terro01_EngSpk_Pre03_008	EngSpk_Pre03_008	approved	Terro01_EngSpk	Fuck Chris. Chris ain't here. Chris is always telling people to do shit he's too scared to do himself. We're staying right here.	
+enemy/VO_Terro02_EngSpk_Pre03_008	EngSpk_Pre03_008	approved	Terro02_EngSpk	Fuck Chris. Chris ain't here. Chris is always telling people to do shit he's too scared to do himself. We're staying right here.	
+enemy/VO_Terro03_EngSpk_Pre03_008	EngSpk_Pre03_008	approved	Terro03_EngSpk	Fuck Chris. Chris ain't here. Chris is always telling people to do shit he's too scared to do himself. We're staying right here.	
+enemy/VO_Terro04_EngSpk_Pre03_008	EngSpk_Pre03_008	approved	Terro04_EngSpk	Fuck Chris. Chris ain't here. Chris is always telling people to do shit he's too scared to do himself. We're staying right here.	
+enemy/VO_Terro01_EngSpk_Pre03_009	EngSpk_Pre03_009	approved	Terro01_EngSpk	Alright man, but if he asks...	
+enemy/VO_Terro02_EngSpk_Pre03_009	EngSpk_Pre03_009	approved	Terro02_EngSpk	Alright man, but if he asks...	
+enemy/VO_Terro03_EngSpk_Pre03_009	EngSpk_Pre03_009	approved	Terro03_EngSpk	Alright man, but if he asks...	
+enemy/VO_Terro04_EngSpk_Pre03_009	EngSpk_Pre03_009	approved	Terro04_EngSpk	Alright man, but if he asks...	
+enemy/VO_Terro01_EngSpk_Pre03_010	EngSpk_Pre03_010	approved	Terro01_EngSpk	Send him to me. I'll straighten him out.	
+enemy/VO_Terro02_EngSpk_Pre03_010	EngSpk_Pre03_010	approved	Terro02_EngSpk	Send him to me. I'll straighten him out.	
+enemy/VO_Terro03_EngSpk_Pre03_010	EngSpk_Pre03_010	approved	Terro03_EngSpk	Send him to me. I'll straighten him out.	
+enemy/VO_Terro04_EngSpk_Pre03_010	EngSpk_Pre03_010	approved	Terro04_EngSpk	Send him to me. I'll straighten him out.	
+enemy/VO_Terro01_EngSpk_Pre04_001	EngSpk_Pre04_001	approved	Terro01_EngSpk	I'm ready.	
+enemy/VO_Terro02_EngSpk_Pre04_001	EngSpk_Pre04_001	approved	Terro02_EngSpk	I'm ready.	
+enemy/VO_Terro03_EngSpk_Pre04_001	EngSpk_Pre04_001	approved	Terro03_EngSpk	I'm ready.	
+enemy/VO_Terro04_EngSpk_Pre04_001	EngSpk_Pre04_001	approved	Terro04_EngSpk	I'm ready.	
+enemy/VO_Terro01_EngSpk_Pre04_002	EngSpk_Pre04_002	approved	Terro01_EngSpk	For what?	
+enemy/VO_Terro02_EngSpk_Pre04_002	EngSpk_Pre04_002	approved	Terro02_EngSpk	For what?	
+enemy/VO_Terro03_EngSpk_Pre04_002	EngSpk_Pre04_002	approved	Terro03_EngSpk	For what?	
+enemy/VO_Terro04_EngSpk_Pre04_002	EngSpk_Pre04_002	approved	Terro04_EngSpk	For what?	
+enemy/VO_Terro01_EngSpk_Pre04_003	EngSpk_Pre04_003	approved	Terro01_EngSpk	To get out of this shit, it's been long enough already.	
+enemy/VO_Terro02_EngSpk_Pre04_003	EngSpk_Pre04_003	approved	Terro02_EngSpk	To get out of this shit, it's been long enough already.	
+enemy/VO_Terro03_EngSpk_Pre04_003	EngSpk_Pre04_003	approved	Terro03_EngSpk	To get out of this shit, it's been long enough already.	
+enemy/VO_Terro04_EngSpk_Pre04_003	EngSpk_Pre04_003	approved	Terro04_EngSpk	To get out of this shit, it's been long enough already.	
+enemy/VO_Terro01_EngSpk_Pre04_004	EngSpk_Pre04_004	approved	Terro01_EngSpk	I hear you.	
+enemy/VO_Terro02_EngSpk_Pre04_004	EngSpk_Pre04_004	approved	Terro02_EngSpk	I hear you.	
+enemy/VO_Terro03_EngSpk_Pre04_004	EngSpk_Pre04_004	approved	Terro03_EngSpk	I hear you.	
+enemy/VO_Terro04_EngSpk_Pre04_004	EngSpk_Pre04_004	approved	Terro04_EngSpk	I hear you.	
+enemy/VO_Terro01_EngSpk_Pre06_001	EngSpk_Pre06_001	approved	Terro01_EngSpk	So you play video games?	
+enemy/VO_Terro02_EngSpk_Pre06_001	EngSpk_Pre06_001	approved	Terro02_EngSpk	So you play video games?	
+enemy/VO_Terro03_EngSpk_Pre06_001	EngSpk_Pre06_001	approved	Terro03_EngSpk	So you play video games?	
+enemy/VO_Terro04_EngSpk_Pre06_001	EngSpk_Pre06_001	approved	Terro04_EngSpk	So you play video games?	
+enemy/VO_Terro01_EngSpk_Pre06_002	EngSpk_Pre06_002	approved	Terro01_EngSpk	Used to when I was a kid, then I grew up.	
+enemy/VO_Terro02_EngSpk_Pre06_002	EngSpk_Pre06_002	approved	Terro02_EngSpk	Used to when I was a kid, then I grew up.	
+enemy/VO_Terro03_EngSpk_Pre06_002	EngSpk_Pre06_002	approved	Terro03_EngSpk	Used to when I was a kid, then I grew up.	
+enemy/VO_Terro04_EngSpk_Pre06_002	EngSpk_Pre06_002	approved	Terro04_EngSpk	Used to when I was a kid, then I grew up.	
+enemy/VO_Terro01_EngSpk_Pre06_003	EngSpk_Pre06_003	approved	Terro01_EngSpk	Fuck you, nothing wrong with video games. They're better than most movies.	
+enemy/VO_Terro02_EngSpk_Pre06_003	EngSpk_Pre06_003	approved	Terro02_EngSpk	Fuck you, nothing wrong with video games. They're better than most movies.	
+enemy/VO_Terro03_EngSpk_Pre06_003	EngSpk_Pre06_003	approved	Terro03_EngSpk	Fuck you, nothing wrong with video games. They're better than most movies.	
+enemy/VO_Terro04_EngSpk_Pre06_003	EngSpk_Pre06_003	approved	Terro04_EngSpk	Fuck you, nothing wrong with video games. They're better than most movies.	
+enemy/VO_Terro01_EngSpk_Pre06_004	EngSpk_Pre06_004	approved	Terro01_EngSpk	Like what? The game about the janitor trying to save the queen?	
+enemy/VO_Terro02_EngSpk_Pre06_004	enemy/VO_Terro02_EngSpk_Pre06_004#	approved	Terro02_EngSpk	Like what, that game about the janitor trying to save the queen?	
+enemy/VO_Terro03_EngSpk_Pre06_004	enemy/VO_Terro03_EngSpk_Pre06_004#	approved	Terro03_EngSpk	Like what? That game about the janitor trying to save the queen?	
+enemy/VO_Terro04_EngSpk_Pre06_004	EngSpk_Pre06_004	approved	Terro04_EngSpk	Like what? The game about the janitor trying to save the queen?	
+enemy/VO_Terro01_EngSpk_Pre06_005	EngSpk_Pre06_005	approved	Terro01_EngSpk	It's a princess.	
+enemy/VO_Terro02_EngSpk_Pre06_005	EngSpk_Pre06_005	approved	Terro02_EngSpk	It's a princess.	
+enemy/VO_Terro03_EngSpk_Pre06_005	EngSpk_Pre06_005	approved	Terro03_EngSpk	It's a princess.	
+enemy/VO_Terro04_EngSpk_Pre06_005	EngSpk_Pre06_005	approved	Terro04_EngSpk	It's a princess.	
+enemy/VO_Terro01_EngSpk_Pre06_006	EngSpk_Pre06_006	approved	Terro01_EngSpk	Oh shit, that is sad.	
+enemy/VO_Terro02_EngSpk_Pre06_006	enemy/VO_Terro02_EngSpk_Pre06_006#	approved	Terro02_EngSpk	Aw, shit. That is sad.	
+enemy/VO_Terro03_EngSpk_Pre06_006	enemy/VO_Terro03_EngSpk_Pre06_006#	approved	Terro03_EngSpk	Aw, sh... This shit is sad.	
+enemy/VO_Terro04_EngSpk_Pre06_006	EngSpk_Pre06_006	approved	Terro04_EngSpk	Oh shit, that is sad.	
+enemy/VO_Terro01_EngSpk_Pre06_007	EngSpk_Pre06_007	approved	Terro01_EngSpk	No man, I'm talking 18 plus games, you know? Like Extreme Assassin, where you're killing people during a snowboarding competition.	
+enemy/VO_Terro02_EngSpk_Pre06_007	EngSpk_Pre06_007	approved	Terro02_EngSpk	No man, I'm talking 18 plus games, you know? Like Extreme Assassin, where you're killing people during a snowboarding competition.	
+enemy/VO_Terro03_EngSpk_Pre06_007	enemy/VO_Terro03_EngSpk_Pre06_007#	approved	Terro03_EngSpk	No man, I'm talking 18 plus games. You know, like Extreme Assassin where you're killing people during a snowboard competition.	
+enemy/VO_Terro04_EngSpk_Pre06_007	EngSpk_Pre06_007	approved	Terro04_EngSpk	No man, I'm talking 18 plus games, you know? Like Extreme Assassin, where you're killing people during a snowboarding competition.	
+enemy/VO_Terro01_EngSpk_Pre06_008	EngSpk_Pre06_008	approved	Terro01_EngSpk	You're joking.	
+enemy/VO_Terro02_EngSpk_Pre06_008	EngSpk_Pre06_008	approved	Terro02_EngSpk	You're joking.	
+enemy/VO_Terro03_EngSpk_Pre06_008	EngSpk_Pre06_008	approved	Terro03_EngSpk	You're joking.	
+enemy/VO_Terro04_EngSpk_Pre06_008	enemy/VO_Terro04_EngSpk_Pre06_008#	approved	Terro04_EngSpk	You're joking, right?	
+enemy/VO_Terro01_EngSpk_Pre06_009	EngSpk_Pre06_009	approved	Terro01_EngSpk	No man, it's cool. You get to cut off people's heads with your razor-tipped snowboard, or you can string razor wire between trees. There's also this cheat code where you impale people on penguins.	
+enemy/VO_Terro02_EngSpk_Pre06_009	enemy/VO_Terro02_EngSpk_Pre06_009#	approved	Terro02_EngSpk	No man, it's cool. You get to cut off people's heads with your razor-tipped snowboard, or you can string razor wire between trees. There's also this cheat code where you can impale people on penguins.	
+enemy/VO_Terro03_EngSpk_Pre06_009	EngSpk_Pre06_009	approved	Terro03_EngSpk	No man, it's cool. You get to cut off people's heads with your razor-tipped snowboard, or you can string razor wire between trees. There's also this cheat code where you impale people on penguins.	
+enemy/VO_Terro04_EngSpk_Pre06_009	EngSpk_Pre06_009	approved	Terro04_EngSpk	No man, it's cool. You get to cut off people's heads with your razor-tipped snowboard, or you can string razor wire between trees. There's also this cheat code where you impale people on penguins.	
+enemy/VO_Terro01_EngSpk_Pre06_010	EngSpk_Pre06_010	approved	Terro01_EngSpk	Penguins?	
+enemy/VO_Terro02_EngSpk_Pre06_010	EngSpk_Pre06_010	approved	Terro02_EngSpk	Penguins?	
+enemy/VO_Terro03_EngSpk_Pre06_010	EngSpk_Pre06_010	approved	Terro03_EngSpk	Penguins?	
+enemy/VO_Terro04_EngSpk_Pre06_010	EngSpk_Pre06_010	approved	Terro04_EngSpk	Penguins?	
+enemy/VO_Terro01_EngSpk_Pre06_011	EngSpk_Pre06_011	approved	Terro01_EngSpk	Yeah man, it's a snowboarding competition.	
+enemy/VO_Terro02_EngSpk_Pre06_011	EngSpk_Pre06_011	approved	Terro02_EngSpk	Yeah man, it's a snowboarding competition.	
+enemy/VO_Terro03_EngSpk_Pre06_011	EngSpk_Pre06_011	approved	Terro03_EngSpk	Yeah man, it's a snowboarding competition.	
+enemy/VO_Terro04_EngSpk_Pre06_011	EngSpk_Pre06_011	approved	Terro04_EngSpk	Yeah man, it's a snowboarding competition.	
+enemy/VO_Terro01_EngSpk_Pre06_012	EngSpk_Pre06_012	approved	Terro01_EngSpk	What do penguins have to do with snowboarding?	
+enemy/VO_Terro02_EngSpk_Pre06_012	EngSpk_Pre06_012	approved	Terro02_EngSpk	What do penguins have to do with snowboarding?	
+enemy/VO_Terro03_EngSpk_Pre06_012	EngSpk_Pre06_012	approved	Terro03_EngSpk	What do penguins have to do with snowboarding?	
+enemy/VO_Terro04_EngSpk_Pre06_012	EngSpk_Pre06_012	approved	Terro04_EngSpk	What do penguins have to do with snowboarding?	
+enemy/VO_Terro01_EngSpk_Pre06_013	EngSpk_Pre06_013	approved	Terro01_EngSpk	If I had to explain it to you, you wouldn't understand.	
+enemy/VO_Terro02_EngSpk_Pre06_013	EngSpk_Pre06_013	approved	Terro02_EngSpk	If I had to explain it to you, you wouldn't understand.	
+enemy/VO_Terro03_EngSpk_Pre06_013	EngSpk_Pre06_013	approved	Terro03_EngSpk	If I had to explain it to you, you wouldn't understand.	
+enemy/VO_Terro04_EngSpk_Pre06_013	EngSpk_Pre06_013	approved	Terro04_EngSpk	If I had to explain it to you, you wouldn't understand.	
+enemy/VO_Terro01_EngSpk_Pre06_014	EngSpk_Pre06_014	approved	Terro01_EngSpk	What the fuck is wrong with you? You shoot people for a living and you get to blow shit up.	
+enemy/VO_Terro02_EngSpk_Pre06_014	EngSpk_Pre06_014	approved	Terro02_EngSpk	What the fuck is wrong with you? You shoot people for a living and you get to blow shit up.	
+enemy/VO_Terro03_EngSpk_Pre06_014	EngSpk_Pre06_014	approved	Terro03_EngSpk	What the fuck is wrong with you? You shoot people for a living and you get to blow shit up.	
+enemy/VO_Terro04_EngSpk_Pre06_014	EngSpk_Pre06_014	approved	Terro04_EngSpk	What the fuck is wrong with you? You shoot people for a living and you get to blow shit up.	
+enemy/VO_Terro01_EngSpk_Pre06_015	EngSpk_Pre06_015	approved	Terro01_EngSpk	Yeah, but I don't get to use a snowboard.	
+enemy/VO_Terro02_EngSpk_Pre06_015	EngSpk_Pre06_015	approved	Terro02_EngSpk	Yeah, but I don't get to use a snowboard.	
+enemy/VO_Terro03_EngSpk_Pre06_015	EngSpk_Pre06_015	approved	Terro03_EngSpk	Yeah, but I don't get to use a snowboard.	
+enemy/VO_Terro04_EngSpk_Pre06_015	EngSpk_Pre06_015	approved	Terro04_EngSpk	Yeah, but I don't get to use a snowboard.	
+enemy/VO_Terro01_EngSpk_Pre07_001	EngSpk_Pre07_001	approved	Terro01_EngSpk	Eyes open. There's trouble.	
+enemy/VO_Terro02_EngSpk_Pre07_001	EngSpk_Pre07_001	approved	Terro02_EngSpk	Eyes open. There's trouble.	
+enemy/VO_Terro03_EngSpk_Pre07_001	EngSpk_Pre07_001	approved	Terro03_EngSpk	Eyes open. There's trouble.	
+enemy/VO_Terro04_EngSpk_Pre07_001	EngSpk_Pre07_001	approved	Terro04_EngSpk	Eyes open. There's trouble.	
+enemy/VO_Terro01_EngSpk_Pre07_002	EngSpk_Pre07_002	approved	Terro01_EngSpk	Good. I'm tired of all this walking.	
+enemy/VO_Terro02_EngSpk_Pre07_002	EngSpk_Pre07_002	approved	Terro02_EngSpk	Good. I'm tired of all this walking.	
+enemy/VO_Terro03_EngSpk_Pre07_002	EngSpk_Pre07_002	approved	Terro03_EngSpk	Good. I'm tired of all this walking.	
+enemy/VO_Terro04_EngSpk_Pre07_002	EngSpk_Pre07_002	approved	Terro04_EngSpk	Good. I'm tired of all this walking.	
+enemy/VO_Terro01_EngSpk_Pre08_001	EngSpk_Pre08_001	approved	Terro01_EngSpk	You know who the hostiles are?	
+enemy/VO_Terro02_EngSpk_Pre08_001	EngSpk_Pre08_001	approved	Terro02_EngSpk	You know who the hostiles are?	
+enemy/VO_Terro03_EngSpk_Pre08_001	EngSpk_Pre08_001	approved	Terro03_EngSpk	You know who the hostiles are?	
+enemy/VO_Terro04_EngSpk_Pre08_001	EngSpk_Pre08_001	approved	Terro04_EngSpk	You know who the hostiles are?	
+enemy/VO_Terro01_EngSpk_Pre08_002	EngSpk_Pre08_002	approved	Terro01_EngSpk	Negative, keep your eyes open.	
+enemy/VO_Terro02_EngSpk_Pre08_002	EngSpk_Pre08_002	approved	Terro02_EngSpk	Negative, keep your eyes open.	
+enemy/VO_Terro03_EngSpk_Pre08_002	EngSpk_Pre08_002	approved	Terro03_EngSpk	Negative, keep your eyes open.	
+enemy/VO_Terro04_EngSpk_Pre08_002	EngSpk_Pre08_002	approved	Terro04_EngSpk	Negative, keep your eyes open.	
+enemy/VO_Terro01_EngSpk_Pre09_001	EngSpk_Pre09_001	approved	Terro01_EngSpk	We just gonna keep walking around?	
+enemy/VO_Terro02_EngSpk_Pre09_001	EngSpk_Pre09_001	approved	Terro02_EngSpk	We just gonna keep walking around?	
+enemy/VO_Terro03_EngSpk_Pre09_001	EngSpk_Pre09_001	approved	Terro03_EngSpk	We just gonna keep walking around?	
+enemy/VO_Terro04_EngSpk_Pre09_001	EngSpk_Pre09_001	approved	Terro04_EngSpk	We just gonna keep walking around?	
+enemy/VO_Terro01_EngSpk_Pre09_002	EngSpk_Pre09_002	approved	Terro01_EngSpk	As long as someone's out there.	
+enemy/VO_Terro02_EngSpk_Pre09_002	EngSpk_Pre09_002	approved	Terro02_EngSpk	As long as someone's out there.	
+enemy/VO_Terro03_EngSpk_Pre09_002	EngSpk_Pre09_002	approved	Terro03_EngSpk	As long as someone's out there.	
+enemy/VO_Terro04_EngSpk_Pre09_002	EngSpk_Pre09_002	approved	Terro04_EngSpk	As long as someone's out there.	
+enemy/VO_Terro01_EngSpk_Pre10_001	EngSpk_Pre10_001	approved	Terro01_EngSpk	Man, something better happen soon.	
+enemy/VO_Terro02_EngSpk_Pre10_001	EngSpk_Pre10_001	approved	Terro02_EngSpk	Man, something better happen soon.	
+enemy/VO_Terro03_EngSpk_Pre10_001	EngSpk_Pre10_001	approved	Terro03_EngSpk	Man, something better happen soon.	
+enemy/VO_Terro04_EngSpk_Pre10_001	EngSpk_Pre10_001	approved	Terro04_EngSpk	Man, something better happen soon.	
+enemy/VO_Terro01_EngSpk_Pre10_002	EngSpk_Pre10_002	approved	Terro01_EngSpk	Stay cool and it'll be fine.	
+enemy/VO_Terro02_EngSpk_Pre10_002	enemy/VO_Terro02_EngSpk_Pre10_002#	approved	Terro02_EngSpk	Stay cool, it'll be fine.	
+enemy/VO_Terro03_EngSpk_Pre10_002	EngSpk_Pre10_002	approved	Terro03_EngSpk	Stay cool and it'll be fine.	
+enemy/VO_Terro04_EngSpk_Pre10_002	EngSpk_Pre10_002	approved	Terro04_EngSpk	Stay cool and it'll be fine.	
+enemy/VO_Terro01_EngSpk_Pre11_001	EngSpk_Pre11_001	approved	Terro01_EngSpk	Nothing. This is bullshit.	
+enemy/VO_Terro02_EngSpk_Pre11_001	EngSpk_Pre11_001	approved	Terro02_EngSpk	Nothing. This is bullshit.	
+enemy/VO_Terro03_EngSpk_Pre11_001	EngSpk_Pre11_001	approved	Terro03_EngSpk	Nothing. This is bullshit.	
+enemy/VO_Terro04_EngSpk_Pre11_001	EngSpk_Pre11_001	approved	Terro04_EngSpk	Nothing. This is bullshit.	
+enemy/VO_Terro01_EngSpk_Pre11_002	EngSpk_Pre11_002	approved	Terro01_EngSpk	Stop bitching and search.	
+enemy/VO_Terro02_EngSpk_Pre11_002	EngSpk_Pre11_002	approved	Terro02_EngSpk	Stop bitching and search.	
+enemy/VO_Terro03_EngSpk_Pre11_002	EngSpk_Pre11_002	approved	Terro03_EngSpk	Stop bitching and search.	
+enemy/VO_Terro04_EngSpk_Pre11_002	EngSpk_Pre11_002	approved	Terro04_EngSpk	Stop bitching and search.	
+enemy/VO_Terro01_EngSpk_Pre12_001	EngSpk_Pre12_001	approved	Terro01_EngSpk	Nothing.	
+enemy/VO_Terro02_EngSpk_Pre12_001	EngSpk_Pre12_001	approved	Terro02_EngSpk	Nothing.	
+enemy/VO_Terro03_EngSpk_Pre12_001	EngSpk_Pre12_001	approved	Terro03_EngSpk	Nothing.	
+enemy/VO_Terro04_EngSpk_Pre12_001	EngSpk_Pre12_001	approved	Terro04_EngSpk	Nothing.	
+enemy/VO_Terro01_EngSpk_Pre12_002	EngSpk_Pre12_002	approved	Terro01_EngSpk	Check again and search everywhere.	
+enemy/VO_Terro02_EngSpk_Pre12_002	EngSpk_Pre12_002	approved	Terro02_EngSpk	Check again and search everywhere.	
+enemy/VO_Terro03_EngSpk_Pre12_002	EngSpk_Pre12_002	approved	Terro03_EngSpk	Check again and search everywhere.	
+enemy/VO_Terro04_EngSpk_Pre12_002	EngSpk_Pre12_002	approved	Terro04_EngSpk	Check again and search everywhere.	
+enemy/VO_Terro01_EngSpk_Pre13_001	EngSpk_Pre13_001	approved	Terro01_EngSpk	Find anything?	
+enemy/VO_Terro02_EngSpk_Pre13_001	EngSpk_Pre13_001	approved	Terro02_EngSpk	Find anything?	
+enemy/VO_Terro03_EngSpk_Pre13_001	EngSpk_Pre13_001	approved	Terro03_EngSpk	Find anything?	
+enemy/VO_Terro04_EngSpk_Pre13_001	EngSpk_Pre13_001	approved	Terro04_EngSpk	Find anything?	
+enemy/VO_Terro01_EngSpk_Pre13_002	EngSpk_Pre13_002	approved	Terro01_EngSpk	No, and stop asking me, man.	
+enemy/VO_Terro02_EngSpk_Pre13_002	EngSpk_Pre13_002	approved	Terro02_EngSpk	No, and stop asking me, man.	
+enemy/VO_Terro03_EngSpk_Pre13_002	EngSpk_Pre13_002	approved	Terro03_EngSpk	No, and stop asking me, man.	
+enemy/VO_Terro04_EngSpk_Pre13_002	EngSpk_Pre13_002	approved	Terro04_EngSpk	No, and stop asking me, man.	
+enemy/VO_Terro01_EngSpk_Pre13_003	EngSpk_Pre13_003	approved	Terro01_EngSpk	Just doing my job, asshole.	
+enemy/VO_Terro02_EngSpk_Pre13_003	EngSpk_Pre13_003	approved	Terro02_EngSpk	Just doing my job, asshole.	
+enemy/VO_Terro03_EngSpk_Pre13_003	EngSpk_Pre13_003	approved	Terro03_EngSpk	Just doing my job, asshole.	
+enemy/VO_Terro04_EngSpk_Pre13_003	EngSpk_Pre13_003	approved	Terro04_EngSpk	Just doing my job, asshole.	
+enemy/VO_Terro01_EngSpk_Pre14_001	EngSpk_Pre14_001	approved	Terro01_EngSpk	All clear here.	
+enemy/VO_Terro02_EngSpk_Pre14_001	EngSpk_Pre14_001	approved	Terro02_EngSpk	All clear here.	
+enemy/VO_Terro03_EngSpk_Pre14_001	EngSpk_Pre14_001	approved	Terro03_EngSpk	All clear here.	
+enemy/VO_Terro04_EngSpk_Pre14_001	EngSpk_Pre14_001	approved	Terro04_EngSpk	All clear here.	
+enemy/VO_Terro01_EngSpk_Pre14_002	EngSpk_Pre14_002	approved	Terro01_EngSpk	Yeah, nothing here either.	
+enemy/VO_Terro02_EngSpk_Pre14_002	EngSpk_Pre14_002	approved	Terro02_EngSpk	Yeah, nothing here either.	
+enemy/VO_Terro03_EngSpk_Pre14_002	EngSpk_Pre14_002	approved	Terro03_EngSpk	Yeah, nothing here either.	
+enemy/VO_Terro04_EngSpk_Pre14_002	EngSpk_Pre14_002	approved	Terro04_EngSpk	Yeah, nothing here either.	
+enemy/VO_Terro01_EngSpk_Pre15_001	EngSpk_Pre15_001	approved	Terro01_EngSpk	You think they're gonna send in Delta?	
+enemy/VO_Terro02_EngSpk_Pre15_001	EngSpk_Pre15_001	approved	Terro02_EngSpk	You think they're gonna send in Delta?	
+enemy/VO_Terro03_EngSpk_Pre15_001	EngSpk_Pre15_001	approved	Terro03_EngSpk	You think they're gonna send in Delta?	
+enemy/VO_Terro04_EngSpk_Pre15_001	EngSpk_Pre15_001	approved	Terro04_EngSpk	You think they're gonna send in Delta?	
+enemy/VO_Terro01_EngSpk_Pre15_002	EngSpk_Pre15_002	approved	Terro01_EngSpk	Maybe, but it's Rainbow you gotta worry about.	
+enemy/VO_Terro02_EngSpk_Pre15_002	EngSpk_Pre15_002	approved	Terro02_EngSpk	Maybe, but it's Rainbow you gotta worry about.	
+enemy/VO_Terro03_EngSpk_Pre15_002	EngSpk_Pre15_002	approved	Terro03_EngSpk	Maybe, but it's Rainbow you gotta worry about.	
+enemy/VO_Terro04_EngSpk_Pre15_002	EngSpk_Pre15_002	approved	Terro04_EngSpk	Maybe, but it's Rainbow you gotta worry about.	
+enemy/VO_Terro01_EngSpk_Pre16_001	EngSpk_Pre16_001	approved	Terro01_EngSpk	Nothing yet.	
+enemy/VO_Terro02_EngSpk_Pre16_001	EngSpk_Pre16_001	approved	Terro02_EngSpk	Nothing yet.	
+enemy/VO_Terro03_EngSpk_Pre16_001	EngSpk_Pre16_001	approved	Terro03_EngSpk	Nothing yet.	
+enemy/VO_Terro04_EngSpk_Pre16_001	EngSpk_Pre16_001	approved	Terro04_EngSpk	Nothing yet.	
+enemy/VO_Terro01_EngSpk_Pre16_002	EngSpk_Pre16_002	approved	Terro01_EngSpk	For now, stay frosty.	
+enemy/VO_Terro02_EngSpk_Pre16_002	EngSpk_Pre16_002	approved	Terro02_EngSpk	For now, stay frosty.	
+enemy/VO_Terro03_EngSpk_Pre16_002	EngSpk_Pre16_002	approved	Terro03_EngSpk	For now, stay frosty.	
+enemy/VO_Terro04_EngSpk_Pre16_002	EngSpk_Pre16_002	approved	Terro04_EngSpk	For now, stay frosty.	
+enemy/VO_Terro01_EngSpk_ReactInvestReport_54_CH1	EngSpk_ReactInvestReport_54_CH1	approved	Terro01_EngSpk	Find anything?	
+enemy/VO_Terro02_EngSpk_ReactInvestReport_54_CH1	EngSpk_ReactInvestReport_54_CH1	approved	Terro02_EngSpk	Find anything?	
+enemy/VO_Terro03_EngSpk_ReactInvestReport_54_CH1	EngSpk_ReactInvestReport_54_CH1	approved	Terro03_EngSpk	Find anything?	
+enemy/VO_Terro04_EngSpk_ReactInvestReport_54_CH1	enemy/VO_Terro04_EngSpk_ReactInvestReport_54_CH1#	approved	Terro04_EngSpk	Did you find anything?	
+enemy/VO_Terro01_EngSpk_ReactInvestReport_55_CH1	EngSpk_ReactInvestReport_55_CH1	approved	Terro01_EngSpk	Nothing, man.	
+enemy/VO_Terro02_EngSpk_ReactInvestReport_55_CH1	EngSpk_ReactInvestReport_55_CH1	approved	Terro02_EngSpk	Nothing, man.	
+enemy/VO_Terro03_EngSpk_ReactInvestReport_55_CH1	EngSpk_ReactInvestReport_55_CH1	approved	Terro03_EngSpk	Nothing, man.	
+enemy/VO_Terro04_EngSpk_ReactInvestReport_55_CH1	EngSpk_ReactInvestReport_55_CH1	approved	Terro04_EngSpk	Nothing, man.	
+enemy/VO_Terro01_EngSpk_ReactInvestReport_56_CH2	EngSpk_ReactInvestReport_56_CH2	approved	Terro01_EngSpk	What was it?	
+enemy/VO_Terro02_EngSpk_ReactInvestReport_56_CH2	EngSpk_ReactInvestReport_56_CH2	approved	Terro02_EngSpk	What was it?	
+enemy/VO_Terro03_EngSpk_ReactInvestReport_56_CH2	EngSpk_ReactInvestReport_56_CH2	approved	Terro03_EngSpk	What was it?	
+enemy/VO_Terro04_EngSpk_ReactInvestReport_56_CH2	EngSpk_ReactInvestReport_56_CH2	approved	Terro04_EngSpk	What was it?	
+enemy/VO_Terro01_EngSpk_ReactInvestReport_57_CH2	EngSpk_ReactInvestReport_57_CH2	approved	Terro01_EngSpk	Fat lot of nothing.	
+enemy/VO_Terro02_EngSpk_ReactInvestReport_57_CH2	EngSpk_ReactInvestReport_57_CH2	approved	Terro02_EngSpk	Fat lot of nothing.	
+enemy/VO_Terro03_EngSpk_ReactInvestReport_57_CH2	EngSpk_ReactInvestReport_57_CH2	approved	Terro03_EngSpk	Fat lot of nothing.	
+enemy/VO_Terro04_EngSpk_ReactInvestReport_57_CH2	EngSpk_ReactInvestReport_57_CH2	approved	Terro04_EngSpk	Fat lot of nothing.	
+enemy/VO_Terro01_EngSpk_ReactInvestReport_58_CH3	EngSpk_ReactInvestReport_58_CH3	approved	Terro01_EngSpk	Well?	
+enemy/VO_Terro02_EngSpk_ReactInvestReport_58_CH3	EngSpk_ReactInvestReport_58_CH3	approved	Terro02_EngSpk	Well?	
+enemy/VO_Terro03_EngSpk_ReactInvestReport_58_CH3	EngSpk_ReactInvestReport_58_CH3	approved	Terro03_EngSpk	Well?	
+enemy/VO_Terro04_EngSpk_ReactInvestReport_58_CH3	EngSpk_ReactInvestReport_58_CH3	approved	Terro04_EngSpk	Well?	
+enemy/VO_Terro01_EngSpk_ReactInvestReport_59_CH3	EngSpk_ReactInvestReport_59_CH3	approved	Terro01_EngSpk	Haven't found anything.	
+enemy/VO_Terro02_EngSpk_ReactInvestReport_59_CH3	EngSpk_ReactInvestReport_59_CH3	approved	Terro02_EngSpk	Haven't found anything.	
+enemy/VO_Terro03_EngSpk_ReactInvestReport_59_CH3	enemy/VO_Terro03_EngSpk_ReactInvestReport_59_CH3#	approved	Terro03_EngSpk	Ain't found nothin'.	
+enemy/VO_Terro04_EngSpk_ReactInvestReport_59_CH3	EngSpk_ReactInvestReport_59_CH3	approved	Terro04_EngSpk	Haven't found anything.	
+enemy/VO_Terro01_EngSpk_ReactNothing_34_CH1	EngSpk_ReactNothing_34_CH1	approved	Terro01_EngSpk	Fuck man, there's nothing there.	
+enemy/VO_Terro02_EngSpk_ReactNothing_34_CH1	EngSpk_ReactNothing_34_CH1	approved	Terro02_EngSpk	Fuck man, there's nothing there.	
+enemy/VO_Terro03_EngSpk_ReactNothing_34_CH1	EngSpk_ReactNothing_34_CH1	approved	Terro03_EngSpk	Fuck man, there's nothing there.	
+enemy/VO_Terro04_EngSpk_ReactNothing_34_CH1	EngSpk_ReactNothing_34_CH1	approved	Terro04_EngSpk	Fuck man, there's nothing there.	
+enemy/VO_Terro01_EngSpk_ReactNothing_35_CH1	EngSpk_ReactNothing_35_CH1	approved	Terro01_EngSpk	Well, check again.	
+enemy/VO_Terro02_EngSpk_ReactNothing_35_CH1	EngSpk_ReactNothing_35_CH1	approved	Terro02_EngSpk	Well, check again.	
+enemy/VO_Terro03_EngSpk_ReactNothing_35_CH1	EngSpk_ReactNothing_35_CH1	approved	Terro03_EngSpk	Well, check again.	
+enemy/VO_Terro04_EngSpk_ReactNothing_35_CH1	EngSpk_ReactNothing_35_CH1	approved	Terro04_EngSpk	Well, check again.	
 other/VO_Disp_RequestFromEliteLead_CH1_2	other/VO_Disp_RequestFromEliteLead_CH1_2	approved	Dispatcher	Incoming.	
 other/VO_Disp_RequestFromEliteLead_CH2_2	other/VO_Disp_RequestFromEliteLead_CH2_2	approved	Dispatcher	Hold on to your position. I'll send them in.	
 other/VO_Disp_RequestFromEliteLead_CH3_2	other/VO_Disp_RequestFromEliteLead_CH3_2	approved	Dispatcher	Archway.	
