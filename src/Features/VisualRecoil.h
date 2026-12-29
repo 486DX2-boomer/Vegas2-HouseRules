@@ -1,4 +1,5 @@
-// Recoil tuning ([RecoilTuning]): an experiment with calmer recoil, on the G36C only.
+// Visual recoil reduction ([VisualRecoil]): recoil that looks calmer, on every weapon. Only the look changes: bullets
+// follow the aim, which the kick never touches.
 //
 // The game jumps to a shot's whole kick in one frame, and throws it to one side and the other in turn (see
 // Vegas2::Camera::RecoilModifier). Here the view follows the game's kick on a critically damped spring, so it
@@ -20,6 +21,7 @@
 #include "../Core/Patch.h"
 #include "../Vegas2/Vegas2.h"
 #include "HeldScope.h"
+#include "RecoilKick.h"
 #include <math.h>
 #include <stdlib.h>
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -27,7 +29,7 @@
 #include <string>
 #endif
 
-class RecoilTuningHooks
+class VisualRecoilHooks
 {
 public:
     bool Create(const ModuleText& m);  // created disabled
@@ -41,8 +43,6 @@ public:
 #endif
 
 private:
-    static constexpr const char* Weapon = "R6AssaultG36C";
-    static constexpr float AtRest = 0.02f;  // rotator units: a tenth of a pixel in a scope
 
     // One axis of the kick as shown.
     struct Spring
@@ -61,7 +61,7 @@ private:
             float w = 3.89f / travelTime, off = at - target, k = speed + w * off, fade = expf(-w * dt);
             at = target + (off + k * dt) * fade;
             speed = (speed - w * k * dt) * fade;
-            if (target == 0 && fabsf(at) < AtRest && fabsf(speed) * travelTime < AtRest)
+            if (target == 0 && fabsf(at) < RecoilKick::AtRest && fabsf(speed) * travelTime < RecoilKick::AtRest)
                 at = speed = 0;
         }
     };
@@ -70,7 +70,6 @@ private:
     static void __fastcall AddKick(uint8_t* modifier, void*, void* camera, float* location, int* rotation, int* kick,
                                    void* unknown);
     static float* __fastcall InverseRotationMatrix(float* out, void*, const int* rotation);
-    static bool IsTuned(const uint8_t* weapon);
     static bool ReticleDrops();
     static void ExactInverse(float* out, double pitch, double yaw, double roll);
     // An angle as the game's inverse matrix rounds it.
@@ -81,12 +80,12 @@ private:
     uint8_t* m_viewMatrixCall = nullptr;
     Patch    m_viewMatrixPatch;
 
-    static inline RecoilTuningHooks* s_active;
+    static inline VisualRecoilHooks* s_active;
     static inline Vegas2::Camera::ViewMatrix::InverseRotationMatrix_t s_inverse;
 
     // Game thread only.
     static inline Spring s_pitch, s_yaw;
-    static inline bool s_tuned;             // the weapon in hand is the one to tune
+    static inline bool s_armed;             // there is a weapon in hand
     static inline bool s_haveView;          // AddKick has added a kick this frame:
     static inline int s_aim[2], s_view[2];  // the view's pitch and yaw without and with it
     static inline int s_mathChecked;        // 0 not yet, 1 matches the game's, -1 doesn't
@@ -104,12 +103,12 @@ private:
 #endif
 };
 
-class RecoilTuning final : public Feature
+class VisualRecoil final : public Feature
 {
 public:
-    RecoilTuning()
-        : Feature("RecoilTuning",
-                  "An experiment with calmer recoil, on the G36C only: the view moves smoothly to each shot's\n"
+    VisualRecoil()
+        : Feature("VisualRecoil",
+                  "Calmer-looking recoil on every weapon: the view moves smoothly to each shot's\n"
                   "kick instead of jumping there, is thrown less from side to side, and a scope's reticle kicks up\n"
                   "instead of dipping. Only the look changes, not where bullets go.")
     {
@@ -119,10 +118,10 @@ public:
     {
 #ifdef HOUSERULES_DEBUG_TOOLS
         CommandPipe::Register("recoil",
-                              "recoil  (the last frames with the tuned weapon: ms, the game's kick up and right, the kick\n"
+                              "recoil  (the last frames with a weapon in hand: ms, the game's kick up and right, the kick\n"
                               "shown, the aim's pitch and yaw, 1 if the view matrix was made here; in rotator units)",
                               [](const CommandPipe::RequestPtr& r) {
-                                  r->Reply(CommandPipe::Json().Raw("frames", RecoilTuningHooks::Trace()));
+                                  r->Reply(CommandPipe::Json().Raw("frames", VisualRecoilHooks::Trace()));
                               });
 #endif
         return m_hooks.Create(m);
@@ -130,9 +129,9 @@ public:
 
     void Apply() override
     {
-        RecoilTuningHooks::s_vertical = m_vertical;
-        RecoilTuningHooks::s_horizontal = m_horizontal;
-        RecoilTuningHooks::s_travelTime = m_travelTime / 1000.0f;
+        VisualRecoilHooks::s_vertical = m_vertical;
+        VisualRecoilHooks::s_horizontal = m_horizontal;
+        VisualRecoilHooks::s_travelTime = m_travelTime / 1000.0f;
         HeldScope::Find();
         m_hooks.Enable(Enabled());
     }
@@ -151,18 +150,18 @@ protected:
                 "How much of the sideways kick is left, 0 - 1. 0 = none, 1 = the original game's.");
         v.Int("TravelTime", m_travelTime, 20, 0, 300,
               "Milliseconds the view takes to move most of the way to a shot's kick, 0 - 300. 0 = it jumps there\n"
-              "in one frame, as in the original game. The G36C fires every 83 ms; much slower than that and the\n"
-              "kicks blend into one steady push.");
+              "in one frame, as in the original game. Automatic weapons fire every 60 - 100 ms; near that and\n"
+              "above, the kicks blend into one steady push.");
     }
 
 private:
-    RecoilTuningHooks m_hooks;
+    VisualRecoilHooks m_hooks;
     float m_vertical = 0.8f;
     float m_horizontal = 0.2f;
     int   m_travelTime = 20;
 };
 
-inline bool RecoilTuningHooks::Create(const ModuleText& m)
+inline bool VisualRecoilHooks::Create(const ModuleText& m)
 {
     namespace Camera = Vegas2::Camera;
     uint8_t* update = FindUnique(m, Camera::RecoilModifier::UpdateSig);
@@ -186,7 +185,7 @@ inline bool RecoilTuningHooks::Create(const ModuleText& m)
     return false;
 }
 
-inline void RecoilTuningHooks::Enable(bool on)
+inline void VisualRecoilHooks::Enable(bool on)
 {
     if (on)
     {
@@ -207,43 +206,28 @@ inline void RecoilTuningHooks::Enable(bool on)
     }
 }
 
-inline void RecoilTuningHooks::Remove()
+inline void VisualRecoilHooks::Remove()
 {
     Enable(false);
     m_update.Remove();
     m_addKick.Remove();
 }
 
-inline bool RecoilTuningHooks::IsTuned(const uint8_t* weapon)
-{
-    static const uint8_t* s_class;
-    static bool s_isTuned;
-    if (!weapon)
-        return false;
-    const uint8_t* cls = Vegas2::Engine::ClassOf(weapon);
-    if (cls != s_class)
-    {
-        s_class = cls;
-        s_isTuned = cls && Vegas2::Engine::ObjectNameOf(cls) == Weapon;
-    }
-    return s_isTuned;
-}
-
 // Whether an upward kick makes the reticle fall below the target: it's on the gun, at the eye, and the gun is
 // magnified more than the world.
-inline bool RecoilTuningHooks::ReticleDrops()
+inline bool VisualRecoilHooks::ReticleDrops()
 {
     HeldScope::Scope scope;
     return HeldScope::Read(scope) && scope.aimed >= 1 && scope.fov < scope.worldFov * 0.75f && !HeldScope::InCover();
 }
 
-inline void __fastcall RecoilTuningHooks::Update(uint8_t* modifier, void*, void* camera, float dt)
+inline void __fastcall VisualRecoilHooks::Update(uint8_t* modifier, void*, void* camera, float dt)
 {
     using namespace Vegas2::Camera::RecoilModifier;
     s_active->m_update.Original()(modifier, camera, dt);
     s_haveView = false;
-    s_tuned = IsTuned(*(uint8_t**)(modifier + Vegas2::Camera::RecoilModifier::Weapon));
-    if (!s_tuned)
+    s_armed = *(uint8_t**)(modifier + Weapon) != nullptr;
+    if (!s_armed)
     {
         s_pitch = s_yaw = {};
         return;
@@ -257,10 +241,10 @@ inline void __fastcall RecoilTuningHooks::Update(uint8_t* modifier, void*, void*
 #endif
 }
 
-inline void __fastcall RecoilTuningHooks::AddKick(uint8_t* modifier, void*, void* camera, float* location, int* rotation,
+inline void __fastcall VisualRecoilHooks::AddKick(uint8_t* modifier, void*, void* camera, float* location, int* rotation,
                                                   int* kick, void* unknown)
 {
-    if (!s_tuned)
+    if (!s_armed)
     {
         s_active->m_addKick.Original()(modifier, camera, location, rotation, kick, unknown);
         return;
@@ -275,7 +259,7 @@ inline void __fastcall RecoilTuningHooks::AddKick(uint8_t* modifier, void*, void
     s_haveView = s_pitch.at != 0 || s_yaw.at != 0;
 }
 
-inline float* __fastcall RecoilTuningHooks::InverseRotationMatrix(float* out, void*, const int* rotation)
+inline float* __fastcall VisualRecoilHooks::InverseRotationMatrix(float* out, void*, const int* rotation)
 {
     s_inverse(out, rotation);
     // Another view than the one the kick was added to (a cutscene, a security camera): the game's matrix.
@@ -308,7 +292,7 @@ inline float* __fastcall RecoilTuningHooks::InverseRotationMatrix(float* out, vo
 }
 
 // FInverseRotationMatrix: the rotation's axes as columns.
-inline void RecoilTuningHooks::ExactInverse(float* out, double pitch, double yaw, double roll)
+inline void VisualRecoilHooks::ExactInverse(float* out, double pitch, double yaw, double roll)
 {
     constexpr double Radians = 3.14159265358979323846 / 32768;
     double sp = sin(pitch * Radians), cp = cos(pitch * Radians), sy = sin(yaw * Radians), cy = cos(yaw * Radians),
@@ -323,7 +307,7 @@ inline void RecoilTuningHooks::ExactInverse(float* out, double pitch, double yaw
 
 #ifdef HOUSERULES_DEBUG_TOOLS
 // The last frames, oldest first: ms, the game's kick, the kick shown, the aim, whether the matrix was exact.
-inline std::string RecoilTuningHooks::Trace()
+inline std::string VisualRecoilHooks::Trace()
 {
     std::string rows;
     int end = s_frames, first = end > TraceSize - 10 ? end - (TraceSize - 10) : 0;
