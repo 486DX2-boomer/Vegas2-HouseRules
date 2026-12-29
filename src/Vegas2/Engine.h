@@ -293,6 +293,13 @@ typedef uint8_t*(__cdecl* StaticConstructObject_t)(void* cls, void* outer, uint3
                                                    uint32_t flagsHigh, void* templateObject, void* error,
                                                    void* subobjectRoot);
 
+// appRealloc(void* original, unsigned size), __cdecl: the game's own allocator, safe on any thread. A null
+// original allocates. Memory the game will free or resize itself, such as a TArray's, has to come from here.
+inline constexpr const char* ReallocSig =
+    "8B 0D ?? ?? ?? ?? 85 C9 75 0B E8 ?? ?? ?? ?? 8B 0D ?? ?? ?? ?? 8B 54 24 08 8B 01 8B 40 08 52 8B 54 24 08 52 "
+    "FF D0 C3";
+typedef void*(__cdecl* Realloc_t)(void* original, uint32_t size);
+
 // UGameEngine::Tick(float DeltaSeconds), __thiscall, once per frame on the game thread. Slot 50
 // of the engine's vtable: UEngine's own entry there is a pure-virtual `ret 4`.
 namespace GameEngine

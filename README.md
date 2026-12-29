@@ -119,6 +119,7 @@ get a fresh one.
 | `[MuzzleFlash] Brightness` | `1` | How bright and dense the flash is, 0.1 - 2. |
 | `[MuzzleFlash] Light` | `0.4` | How much the flash lights up the surroundings, 0 - 1. 0 = not at all, 1 = the original game's. |
 | `[MuzzleFlash] OriginalFlashesInThermal` | `1` | In thermal vision the flashes stay as big and white-hot as the original game's. |
+| `[MuzzleFlash] Smoke` | `0` | Guns without a suppressor give off a puff of smoke with every shot, as the original game's suppressed ones do. Those always smoke. A change shows on guns drawn or picked up afterwards. |
 | `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |

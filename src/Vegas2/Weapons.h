@@ -768,4 +768,14 @@ inline constexpr const char* PointLightClass = "PointLightComponent";
 inline constexpr const char* AttachmentsPrefix = "R6Attachments";
 inline constexpr const char* LightClass = "LightComponent";
 inline constexpr const char* BrightnessProperty = "Brightness";  // FloatProperty, FP 1.25, TP 1
+
+// The particle systems, by the packages they're in. A system is a list of emitters, which don't refer back to
+// it. All have the same two levels of detail.
+inline constexpr const char* SystemClass = "ParticleSystem";
+inline constexpr const char* EmittersProperty = "Emitters";  // ArrayProperty: TArray<ParticleEmitter*>
+inline constexpr const char* SystemPackages[] = { "muzzleFX_1st_person", "muzzleFX_3rd_person" };
+// The suppressed flash, for the player's own view and others', and its smoke: one puff a shot, 20 - 40 units
+// wide at first, that drifts forwards from the muzzle.
+inline constexpr const char* SuppressedSystem = "Silenced_flash_both";
+inline constexpr const char* SmokeEmitter = "ParticleSpriteEmitter_5";
 }  // namespace Vegas2::Weapons::MuzzleFlash
