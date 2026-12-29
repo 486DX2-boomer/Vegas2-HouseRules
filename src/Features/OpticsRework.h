@@ -78,6 +78,9 @@ inline constexpr double SteadyDegrees = 0.001;
 inline constexpr double SteadySeconds = 0.15;
 // Rotator units: less kick than this is good enough for a first sight line (see FindCenter).
 inline constexpr float FirstLineKick = 1.0f;
+// Seconds in which the reticle covers most of the way to a better sight line. Some guns are still settling when
+// the game counts them as aimed in, so a first line can be off by 90 pixels.
+inline constexpr double CorrectionSeconds = 0.1;
 
 // A crosshair reticle's sizes, in mils (see CrosshairReticle.hlsl).
 struct Crosshair
@@ -115,6 +118,7 @@ inline bool g_shaderFailed;
 struct LearnedLine
 {
     SightLine line;
+    SightLine shown;   // what the reticle uses: follows line, without jumps
     bool      steady;  // learned from a gun holding still, not just the first view aimed in
     bool      fired;   // there was a shot since, so only a steady gun may replace it
 };
@@ -192,32 +196,44 @@ inline void FindCenter(const Constants& k, const Scope& scope, const D3DVIEWPORT
     const std::pair<uint8_t*, int> key(scope.weaponClass, scope.type);
     SightLine view = ReflexSightDetail::ViewInGun(k);
     bool aimed = scope.settled && scope.aimed >= 1;
-    if (!aimed || !g_haveLast || RecoilKick::Active() || ReflexSightDetail::AngleBetween(view, g_last) >= SteadyDegrees)
+    auto line = g_sightLines.find(key);
+    const bool known = line != g_sightLines.end() && line->second.steady;
+    if (!aimed || !g_haveLast || RecoilKick::Active(known ? RecoilKick::AtRest : FirstLineKick) ||
+        ReflexSightDetail::AngleBetween(view, g_last) >= SteadyDegrees)
         g_steadySince = now.QuadPart;
     else if ((double)(now.QuadPart - g_steadySince) / (double)freq.QuadPart >= SteadySeconds)
-        g_sightLines[key] = { view, true, false };
+    {
+        SightLine shown = line != g_sightLines.end() ? line->second.shown : view;
+        line = g_sightLines.insert_or_assign(key, LearnedLine{ view, shown, true, false }).first;
+    }
     g_last = view;
     g_haveLast = aimed;
 
     float clip[4] = { 0, 0, 0, 1 };  // the screen center
-    auto line = g_sightLines.find(key);
     if (aimed && (line == g_sightLines.end() || !line->second.steady))
     {
         bool kicked = RecoilKick::Active(FirstLineKick);
         if (line == g_sightLines.end() ? !kicked : !kicked && !line->second.fired)
-            line = g_sightLines.insert_or_assign(key, LearnedLine{ view, false, false }).first;
+            line = g_sightLines.insert_or_assign(key, LearnedLine{ view, view, false, false }).first;
         else if (kicked && line != g_sightLines.end())
             line->second.fired = true;
     }
+    static LONGLONG s_lastDraw;
+    const double sinceDraw = (double)(now.QuadPart - s_lastDraw) / (double)freq.QuadPart;
+    s_lastDraw = now.QuadPart;
     if (line != g_sightLines.end())
     {
+        // The two are at most a few degrees apart, so this is as good as turning one into the other.
+        const double left = exp(-sinceDraw / CorrectionSeconds);
+        for (int a = 0; a < 3; a++)
+            line->second.shown.dir[a] = line->second.line.dir[a] + (line->second.shown.dir[a] - line->second.line.dir[a]) * left;
         float world[3] = {};
         for (int a = 0; a < 3; a++)
         {
             const float* axis = k.c[LocalToWorld + a];
             double length = sqrt(ReflexSightDetail::Dot(axis, axis));
             for (int i = 0; i < 3; i++)
-                world[i] += (float)(line->second.line.dir[a] * axis[i] / length);
+                world[i] += (float)(line->second.shown.dir[a] * axis[i] / length);
         }
         clip[3] = 0;
         for (int col = 0; col < 4; col++)  // a direction: w = 0
