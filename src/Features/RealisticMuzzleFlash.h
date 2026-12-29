@@ -14,9 +14,7 @@
 //
 // The flash's light on the surroundings is a light component on each gun, dimmed through its Brightness.
 //
-// Smoke: only the game's suppressed flash has any. Its smoke emitter is added to the list of every other
-// flash's particle system, so the game itself runs and draws the puffs. A puff is very faint; SmokeAmount adds
-// the emitter several times, and the overlapping puffs make denser, uneven smoke. The suppressed flash stays as it is.
+// Smoke, for guns without a suppressor: see MuzzleSmoke.h.
 //
 // Heat vision has a flash shader of its own. There the game's white-hot flash stays, unless
 // OriginalFlashesInThermal is off: then it's MuzzleFlashHeat.hlsl.
@@ -26,9 +24,8 @@
 #include "../Shaders/MuzzleFlash.ps.h"
 #include "../Shaders/MuzzleFlashHeat.ps.h"
 #include "../Vegas2/Vegas2.h"
+#include "MuzzleSmoke.h"
 #include <map>
-#include <string>
-#include <vector>
 
 namespace RealisticMuzzleFlashDetail
 {
@@ -272,9 +269,8 @@ public:
 
     bool Install(const ModuleText& m) override
     {
-        m_realloc = (Vegas2::Engine::Realloc_t)FindUnique(m, Vegas2::Engine::ReallocSig);
-        if (!m_realloc)
-            Warn("muzzle flash: the game's allocator wasn't found, no smoke");
+        if (!m_smokeSystem.Install(m))
+            Warn("muzzle flash: something the smoke needs wasn't found, no smoke");
         using namespace Vegas2::Weapons::MuzzleFlash;
         return D3D9Draws::Register(FlarePixelShader::Size, FlarePixelShader::Hash, &RealisticMuzzleFlashDetail::FlareDraw) &&
                D3D9Draws::Register(GlowPixelShader::Size, GlowPixelShader::Hash, &RealisticMuzzleFlashDetail::GlowDraw) &&
@@ -293,7 +289,7 @@ public:
         else
         {
             RestoreLights();
-            UpdateSmoke(0);
+            m_smokeSystem.Request(0);
         }
     }
 
@@ -306,14 +302,14 @@ public:
             return;
         m_nextScan = (now + ScanInterval) | 1;
         DimLights();
-        UpdateSmoke(m_smoke ? m_smokeAmount : 0);
+        m_smokeSystem.Request(m_smoke ? m_smokeAmount : 0);
     }
 
     void Remove() override
     {
         RealisticMuzzleFlashDetail::g_on = false;
         RestoreLights();
-        UpdateSmoke(0);
+        m_smokeSystem.Remove();
         if (m_drawsAcquired)
             D3D9Draws::Release();
         m_drawsAcquired = false;
@@ -330,11 +326,11 @@ protected:
         v.Bool("OriginalFlashesInThermal", m_originalInThermal, true,
                "1 = in thermal vision the flashes stay as big and white-hot as the original game's.");
         v.Bool("Smoke", m_smoke, false,
-               "1 = guns without a suppressor give off a puff of smoke with every shot, as the original game's\n"
-               "suppressed ones do. Those always smoke. A change shows on guns drawn or picked up afterwards.");
-        v.Int("SmokeAmount", m_smokeAmount, 3, 1, MaxSmoke,
-              "How much smoke guns without a suppressor give off. 1 = as much as a suppressed gun, 3 = three times\n"
-              "that. Range 1 - 8. A change shows on guns drawn or picked up afterwards.");
+               "1 = guns without a suppressor blast out smoke with every shot. Suppressed guns always have the\n"
+               "original game's own, slower smoke. A change shows on guns drawn or picked up afterwards.");
+        v.Int("SmokeAmount", m_smokeAmount, 3, 1, MuzzleSmoke::MaxAmount,
+              "How much smoke guns without a suppressor give off, in groups of three puffs a shot. Range 1 - 8.\n"
+              "A change shows on guns drawn or picked up afterwards.");
     }
 
 private:
@@ -384,90 +380,10 @@ private:
         m_lights.clear();
     }
 
-    // Gives the other flashes the suppressed one's smoke, amount times; 0 takes it out again.
-    void UpdateSmoke(int amount)
-    {
-        namespace Engine = Vegas2::Engine;
-        using namespace Vegas2::Weapons::MuzzleFlash;
-        if (!m_realloc || (!amount && !m_smokeAdded))
-            return;
-        const int emitters = m_emittersOffset.Get();
-        if (!m_systemClass)
-            m_systemClass = Engine::FindObject("Class", nullptr, SystemClass);
-        if (emitters < 0 || !m_systemClass)
-            return;
-        std::vector<uint8_t*> systems;
-        uint8_t* smoke = nullptr;
-        Engine::ForEachObjectOfClass(m_systemClass, [&](uint8_t* system) {
-            const std::string package = Engine::ObjectNameOf(Engine::OuterOf(system));
-            if (package != SystemPackages[0] && package != SystemPackages[1])
-                return;
-            if (Engine::ObjectNameOf(system) != SuppressedSystem)
-            {
-                systems.push_back(system + emitters);
-                return;
-            }
-            Engine::TArray list;
-            uint8_t* emitter;
-            if (SafeRead(system + emitters, list))
-                for (int i = 0; i < list.num; i++)
-                    if (SafeRead(list.data + i * 4, emitter) && emitter && Engine::ObjectNameOf(emitter) == SmokeEmitter)
-                        smoke = emitter;
-        });
-        if (!smoke)
-            return;
-        int changed = 0;
-        for (uint8_t* at : systems)
-            changed += SetSmoke(at, smoke, amount);
-        if (changed)
-            Log("muzzle flash: %d x smoke in %d particle systems", amount, changed);
-        m_smokeAdded = amount > 0;
-    }
-
-    // Makes the list at `at` end with the smoke emitter `amount` times. False if nothing changed. The game may
-    // be reading the list meanwhile, so it's complete at every step: the entries first, then its length. The
-    // old list isn't freed, a few bytes once for each system loaded.
-    bool SetSmoke(uint8_t* at, uint8_t* smoke, int amount)
-    {
-        using Vegas2::Engine::TArray;
-        TArray list;
-        uint8_t* entries[MaxEmitters + MaxSmoke];
-        if (!SafeRead(at, list) || list.num <= 0 || list.num > MaxEmitters ||
-            !SafeRead(list.data, entries, list.num * sizeof(entries[0])))
-            return false;
-        int own = list.num;
-        while (own > 0 && entries[own - 1] == smoke)
-            own--;
-        const int num = own + amount;
-        if (num == list.num || own == 0)
-            return false;
-        for (int i = own; i < num; i++)
-            entries[i] = smoke;
-        if (num > list.max)
-        {
-            const int max = own + MaxSmoke;  // room for any amount, so this happens only once
-            uint8_t* data = (uint8_t*)m_realloc(nullptr, max * sizeof(entries[0]));
-            if (!data)
-                return false;
-            memcpy(data, entries, num * sizeof(entries[0]));
-            if (!SafeWrite(at + offsetof(TArray, data), data) || !SafeWrite(at + offsetof(TArray, max), max))
-                return false;
-        }
-        else if (num > list.num &&
-                 !SafeWrite(list.data + list.num * sizeof(entries[0]), entries + list.num, (num - list.num) * sizeof(entries[0])))
-            return false;
-        return SafeWrite(at + offsetof(TArray, num), num);
-    }
-
-    static constexpr int MaxSmoke = 8;
-    static constexpr int MaxEmitters = 64;  // anything longer isn't a list of emitters
-
     float m_size = 1, m_brightness = 1, m_light = 1;
     bool m_originalInThermal = true, m_smoke = false;
     int  m_smokeAmount = 1;
-    bool m_smokeAdded = false;
-    Vegas2::Engine::Realloc_t m_realloc = nullptr;
-    uint8_t* m_systemClass = nullptr;
+    MuzzleSmoke m_smokeSystem;
     std::map<uint8_t*, Light> m_lights;  // the dimmed ones
     uint8_t* m_lightClass = nullptr;
     DWORD m_nextScan = 0;
@@ -475,7 +391,4 @@ private:
     Vegas2::Engine::CachedProperty m_brightnessOffset{ Vegas2::Weapons::MuzzleFlash::LightClass,
                                                        Vegas2::Weapons::MuzzleFlash::BrightnessProperty,
                                                        "FloatProperty" };
-    Vegas2::Engine::CachedProperty m_emittersOffset{ Vegas2::Weapons::MuzzleFlash::SystemClass,
-                                                     Vegas2::Weapons::MuzzleFlash::EmittersProperty,
-                                                     "ArrayProperty" };
 };

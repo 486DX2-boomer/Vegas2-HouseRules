@@ -483,6 +483,8 @@ private:
         });
     }
 
+    static constexpr UINT MaxSpriteVertices = 160;  // 40 sprites: a burst's smoke is one draw
+
     // Particle sprites' vertices are 52 or 76 bytes (see gundraws' declarations of the muzzle flash).
     static bool IsSprites(const D3D9Draws::Draw& d)
     {
@@ -490,7 +492,7 @@ private:
         UINT offset = 0, stride = d.vertexStride;
         if (!d.vertexData && SUCCEEDED(d.device->GetStreamSource(0, &buffer, &offset, &stride)) && buffer)
             buffer->Release();
-        return d.numVertices <= 16 && (stride == 52 || stride == 76);
+        return d.numVertices <= MaxSpriteVertices && (stride == 52 || stride == 76);
     }
 
     static void ObserveGunDraws(const D3D9Draws::Draw& d, IDirect3DPixelShader9* shader)
@@ -561,7 +563,7 @@ private:
             j.Str("texture", address);
             CommandPipe::Json saved;
             std::string file = std::string(ModuleDir()) + "Screenshots\\gundraw_" + address + ".bin";
-            if (d.numVertices < 40 && s_gunList.find(address) == std::string::npos)  // sprites, each once
+            if (d.numVertices <= MaxSpriteVertices && s_gunList.find(address) == std::string::npos)  // sprites, each once
             {
                 SaveTexture(d.device, texture, file, saved);
                 j.Raw("saved", saved.Object());
@@ -582,7 +584,7 @@ private:
             j.Str("declaration", list);
             declaration->Release();
         }
-        const UINT vertices = d.numVertices < 40 ? d.numVertices : 40;
+        const UINT vertices = d.numVertices < MaxSpriteVertices ? d.numVertices : MaxSpriteVertices;
         std::vector<uint8_t> data;
         UINT stride = d.vertexStride;
         if (d.vertexData)

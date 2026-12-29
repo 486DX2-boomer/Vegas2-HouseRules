@@ -13,38 +13,20 @@
 #pragma once
 #include "../Core/CommandPipe.h"
 #include "../Core/Feature.h"
-#include "../Core/Hook.h"
 #include "../Core/Log.h"
 #include "../Vegas2/Vegas2.h"
+#include "GameThread.h"
 #include <map>
 #include <math.h>
-
-class CommandListener;
-
-// MinHook hook on UGameEngine::Tick, pumping the command queue once per frame.
-class CommandListenerHooks
-{
-public:
-    bool Create(const ModuleText& m);
-    void Remove() { m_tick.Remove(); }
-
-private:
-    static void __fastcall Tick(uint8_t* engine, void*, float deltaSeconds);
-
-    static inline CommandListenerHooks* s_active;
-    FunctionHook<Vegas2::Engine::GameEngine::Tick_t> m_tick;
-};
 
 class CommandListener final : public DebugTool
 {
 public:
     bool Install(const ModuleText& m) override
     {
-        if (!m_hooks.Create(m))
+        if (!GameThread::Create(m))
             return false;
-        s_construct = (Vegas2::Engine::StaticConstructObject_t)FindUnique(m, Vegas2::Engine::StaticConstructObjectSig);
-        if (!s_construct)
-            Log("command listener: StaticConstructObject signature not found, no cheat manager");
+        GameThread::OnTick(&OnTick);
         RegisterCommands();
         return CommandPipe::Start();
     }
@@ -52,7 +34,7 @@ public:
     void Remove() override
     {
         CommandPipe::Stop();
-        m_hooks.Remove();
+        GameThread::Remove(&OnTick);
     }
 
     // ---- for the debugging tools' commands; game thread only ----
@@ -118,12 +100,12 @@ public:
         int cmOffset = PropertyOffset(Class, CheatManagerProperty, "ObjectProperty");
         int classOffset = PropertyOffset(Class, CheatClassProperty, "ClassProperty");
         uint8_t* cls;
-        if (!s_construct || cmOffset < 0 || classOffset < 0 || !SafeRead(pc + classOffset, cls) || !cls)
+        if (!GameThread::CanConstruct() || cmOffset < 0 || classOffset < 0 || !SafeRead(pc + classOffset, cls) || !cls)
         {
             error = "can't create a cheat manager (StaticConstructObject or CheatClass not found)";
             return nullptr;
         }
-        cm = s_construct(cls, pc, 0, 0, 0, nullptr, &s_errorDevice, nullptr);
+        cm = GameThread::Construct(cls, pc);
         if (!cm)
         {
             error = "creating the cheat manager failed";
@@ -254,7 +236,6 @@ public:
     }
 
 private:
-    friend class CommandListenerHooks;
 
     static void RegisterCommands()
     {
@@ -291,49 +272,13 @@ private:
                               });
     }
 
-    // An FOutputDevice for StaticConstructObject's errors that discards them: every virtual is
-    // Serialize(const TCHAR*, EName), the only one an error report calls.
-    static void __fastcall DiscardOutput(void*, void*, const wchar_t*, int) {}
-    static inline void* s_discardVtable[16] = {
-        (void*)&DiscardOutput, (void*)&DiscardOutput, (void*)&DiscardOutput, (void*)&DiscardOutput,
-        (void*)&DiscardOutput, (void*)&DiscardOutput, (void*)&DiscardOutput, (void*)&DiscardOutput,
-        (void*)&DiscardOutput, (void*)&DiscardOutput, (void*)&DiscardOutput, (void*)&DiscardOutput,
-        (void*)&DiscardOutput, (void*)&DiscardOutput, (void*)&DiscardOutput, (void*)&DiscardOutput };
-    static inline struct
+    static void OnTick(uint8_t* engine)
     {
-        void** vtable;
-        uint8_t data[60];
-    } s_errorDevice = { s_discardVtable, {} };
+        s_engine = engine;
+        CommandPipe::Pump();
+    }
 
-    static inline Vegas2::Engine::StaticConstructObject_t s_construct;
     static inline uint8_t* volatile s_engine;
     static inline std::map<std::string, int> s_offsets;
     static inline std::map<std::string, uint8_t*> s_functions;
-
-    CommandListenerHooks m_hooks;
 };
-
-inline bool CommandListenerHooks::Create(const ModuleText& m)
-{
-    uint8_t* tick = FindUnique(m, Vegas2::Engine::GameEngine::TickSig);
-    if (!tick)
-    {
-        Log("command listener: UGameEngine::Tick signature not found");
-        return false;
-    }
-    s_active = this;
-    if (!m_tick.Create(tick, (void*)&Tick, "UGameEngine::Tick") || !m_tick.Enable())
-    {
-        m_tick.Remove();
-        return false;
-    }
-    Log("command listener: hooked UGameEngine::Tick at rva %06X", (unsigned)(tick - m.base));
-    return true;
-}
-
-inline void __fastcall CommandListenerHooks::Tick(uint8_t* engine, void*, float deltaSeconds)
-{
-    CommandListener::s_engine = engine;
-    CommandPipe::Pump();
-    s_active->m_tick.Original()(engine, deltaSeconds);
-}

@@ -778,4 +778,30 @@ inline constexpr const char* SystemPackages[] = { "muzzleFX_1st_person", "muzzle
 // wide at first, that drifts forwards from the muzzle.
 inline constexpr const char* SuppressedSystem = "Silenced_flash_both";
 inline constexpr const char* SmokeEmitter = "ParticleSpriteEmitter_5";
+
+// An emitter: levels of detail, each a list of modules, each with its values in distribution objects.
+namespace Emitter
+{
+inline constexpr const char* EmitterClass = "ParticleEmitter";
+inline constexpr const char* LevelsProperty = "LODLevels";  // ArrayProperty: TArray<ParticleLODLevel*>
+inline constexpr const char* LevelClass = "ParticleLODLevel";
+// ArrayProperty: TArray<ParticleModule*>, the last two holding the modules of the first that run when a
+// particle starts and at every update.
+inline constexpr const char* ModulesProperty = "Modules";
+inline constexpr const char* SpawnModulesProperty = "SpawnModules";
+inline constexpr const char* UpdateModulesProperty = "UpdateModules";
+// Module classes and their distributions, ComponentProperty; the smoke's types and values.
+inline constexpr const char* VelocityModule = "ParticleModuleVelocity";
+inline constexpr const char* VelocityProperty = "StartVelocity";  // VectorUniform, (-5, -5, 10) - (5, 5, 60)
+inline constexpr const char* SizeModule = "ParticleModuleSize";
+inline constexpr const char* SizeProperty = "StartSize";  // VectorUniform, (20, 1, 1) - (40, 1, 1)
+inline constexpr const char* LifetimeModule = "ParticleModuleLifetime";
+inline constexpr const char* LifetimeProperty = "Lifetime";  // FloatUniform, 0.6 - 0.8
+inline constexpr const char* ColorModule = "ParticleModuleColor";
+inline constexpr const char* AlphaProperty = "StartAlpha";  // FloatConstant, 20 (of 255)
+// Distribution classes. The uniform ones have Min and Max, the other Constant.
+inline constexpr const char* VectorUniform = "DistributionVectorUniform";
+inline constexpr const char* FloatUniform = "DistributionFloatUniform";
+inline constexpr const char* FloatConstant = "DistributionFloatConstant";
+}  // namespace Emitter
 }  // namespace Vegas2::Weapons::MuzzleFlash
