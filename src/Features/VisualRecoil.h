@@ -85,6 +85,8 @@ private:
 
     // Game thread only.
     static inline Spring s_pitch, s_yaw;
+    static inline float s_lastKick;         // the game's upward kick last frame
+    static inline bool s_turnedOver;        // the last shot was fired where ReticleDrops
     static inline bool s_armed;             // there is a weapon in hand
     static inline bool s_haveView;          // AddKick has added a kick this frame:
     static inline int s_aim[2], s_view[2];  // the view's pitch and yaw without and with it
@@ -232,8 +234,12 @@ inline void __fastcall VisualRecoilHooks::Update(uint8_t* modifier, void*, void*
         s_pitch = s_yaw = {};
         return;
     }
-    float vertical = ReticleDrops() ? -s_vertical : s_vertical;
-    s_pitch.Follow(*(float*)(modifier + PitchKick) * vertical, s_travelTime, dt);
+    // A kick keeps its direction until the next shot: a bolt-action rifle leaves the scope while it still fades.
+    float kick = *(float*)(modifier + PitchKick);
+    if (kick > s_lastKick)
+        s_turnedOver = ReticleDrops();
+    s_lastKick = kick;
+    s_pitch.Follow(s_turnedOver ? -kick * s_vertical : kick * s_vertical, s_travelTime, dt);
     s_yaw.Follow(*(float*)(modifier + YawKick) * s_horizontal, s_travelTime, dt);
 #ifdef HOUSERULES_DEBUG_TOOLS
     s_trace[s_frames % TraceSize] = { dt, *(float*)(modifier + PitchKick), *(float*)(modifier + YawKick), s_pitch.at, s_yaw.at };

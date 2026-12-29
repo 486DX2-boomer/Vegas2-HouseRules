@@ -17,8 +17,10 @@
 //
 // The reticle is centered where the gun's sight line meets the screen, so it moves with the gun
 // under recoil. The sight line is the view direction in the gun's frame while the player is aimed in
-// and the gun holds still, with no recoil left in the view, when shots go to the screen center. Until it is known (a moment after the
-// first aim with a gun and scope) the reticle is at the screen center.
+// and the gun holds still, with no recoil left in the view, when shots go to the screen center. Before it is known
+// (the first aim with a gun and scope) the view as soon as the player is aimed in stands in for it, so that the
+// reticle follows the gun from the first shot on. Firing already while raising the gun leaves the reticle at the
+// screen center until the kick has faded.
 //
 // Aiming from cover, the camera is over the shoulder and the HUD draws a scope over the picture
 // instead (see Vegas2::Hud::ScopeOverlay). A hook on its update hides the HUD's crosshair and keeps
@@ -74,6 +76,8 @@ inline constexpr float Everywhere = 1000.0f;     // mils: past any lens
 // degrees is under a pixel.
 inline constexpr double SteadyDegrees = 0.001;
 inline constexpr double SteadySeconds = 0.15;
+// Rotator units: less kick than this is good enough for a first sight line (see FindCenter).
+inline constexpr float FirstLineKick = 1.0f;
 
 // A crosshair reticle's sizes, in mils (see CrosshairReticle.hlsl).
 struct Crosshair
@@ -108,7 +112,13 @@ inline volatile bool g_enabled;
 // Render thread state.
 inline IDirect3DPixelShader9 *g_crosshairShader, *g_chevronShader, *g_glassShader;
 inline bool g_shaderFailed;
-inline std::map<std::pair<uint8_t*, int>, SightLine> g_sightLines;  // by weapon class and scope
+struct LearnedLine
+{
+    SightLine line;
+    bool      steady;  // learned from a gun holding still, not just the first view aimed in
+    bool      fired;   // there was a shot since, so only a steady gun may replace it
+};
+inline std::map<std::pair<uint8_t*, int>, LearnedLine> g_sightLines;  // by weapon class and scope
 inline SightLine g_last;
 inline bool g_haveLast;
 inline LONGLONG g_steadySince;
@@ -185,12 +195,20 @@ inline void FindCenter(const Constants& k, const Scope& scope, const D3DVIEWPORT
     if (!aimed || !g_haveLast || RecoilKick::Active() || ReflexSightDetail::AngleBetween(view, g_last) >= SteadyDegrees)
         g_steadySince = now.QuadPart;
     else if ((double)(now.QuadPart - g_steadySince) / (double)freq.QuadPart >= SteadySeconds)
-        g_sightLines[key] = view;
+        g_sightLines[key] = { view, true, false };
     g_last = view;
     g_haveLast = aimed;
 
     float clip[4] = { 0, 0, 0, 1 };  // the screen center
     auto line = g_sightLines.find(key);
+    if (aimed && (line == g_sightLines.end() || !line->second.steady))
+    {
+        bool kicked = RecoilKick::Active(FirstLineKick);
+        if (line == g_sightLines.end() ? !kicked : !kicked && !line->second.fired)
+            line = g_sightLines.insert_or_assign(key, LearnedLine{ view, false, false }).first;
+        else if (kicked && line != g_sightLines.end())
+            line->second.fired = true;
+    }
     if (line != g_sightLines.end())
     {
         float world[3] = {};
@@ -199,7 +217,7 @@ inline void FindCenter(const Constants& k, const Scope& scope, const D3DVIEWPORT
             const float* axis = k.c[LocalToWorld + a];
             double length = sqrt(ReflexSightDetail::Dot(axis, axis));
             for (int i = 0; i < 3; i++)
-                world[i] += (float)(line->second.dir[a] * axis[i] / length);
+                world[i] += (float)(line->second.line.dir[a] * axis[i] / length);
         }
         clip[3] = 0;
         for (int col = 0; col < 4; col++)  // a direction: w = 0

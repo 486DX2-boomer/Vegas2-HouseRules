@@ -17,13 +17,14 @@ inline uint8_t* volatile g_modifier;
 // Settings thread. -1 until resolved.
 inline int g_cameraOffset = -1, g_modifierOffset = -1;
 
-inline bool Active()
+// atRest: how much kick still counts as none.
+inline bool Active(float atRest = AtRest)
 {
     using namespace Vegas2::Camera::RecoilModifier;
     uint8_t* modifier = g_modifier;
     float pitch, yaw;
     return modifier && SafeRead(modifier + PitchKick, pitch) && SafeRead(modifier + YawKick, yaw) &&
-           (fabsf(pitch) > AtRest || fabsf(yaw) > AtRest);
+           (fabsf(pitch) > atRest || fabsf(yaw) > atRest);
 }
 
 // The kick of the player's view: PlayerController -> camera -> recoil modifier.
