@@ -328,17 +328,17 @@ protected:
         v.Bool("Smoke", m_smoke, false,
                "1 = guns without a suppressor blast out smoke with every shot. Suppressed guns always have the\n"
                "original game's own, slower smoke. A change shows on guns drawn or picked up afterwards.");
-        v.Int("SmokeAmount", m_smokeAmount, 1, 1, MuzzleSmoke::MaxAmount,
+        v.Int("SmokeAmount", m_smokeAmount, 2, 1, MuzzleSmoke::MaxAmount,
               "How much smoke guns without a suppressor give off, in groups of three puffs a shot. Range 1 - 8.\n"
               "A change shows on guns drawn or picked up afterwards. The settings below work right away.");
-        v.Float("SmokeOpacity", m_puff.opacity, 0.15f, 0.0f, 1.0f,
+        v.Float("SmokeOpacity", m_puff.opacity, 0.09f, 0.0f, 1.0f,
                 "How dense a puff is. 0 = invisible, 0.08 = as faint as a suppressed gun's, 1 = solid. Range 0 - 1.");
-        v.Float("SmokeSize", m_puff.size, 100, 5, 300, "How big the biggest puffs get. A suppressed gun's are 40. Range 5 - 300.");
-        v.Float("SmokeSpeed", m_puff.speed, 520, 0, 3000,
+        v.Float("SmokeSize", m_puff.size, 80, 5, 300, "How big the biggest puffs get. A suppressed gun's are 40. Range 5 - 300.");
+        v.Float("SmokeSpeed", m_puff.speed, 600, 0, 3000,
                 "How fast the fastest puffs leave the barrel. A suppressed gun's are 60. Range 0 - 3000.");
-        v.Float("SmokeSpread", m_puff.spread, 45, 0, 500,
+        v.Float("SmokeSpread", m_puff.spread, 60, 0, 500,
                 "How fast puffs drift sideways. A suppressed gun's are 5. Range 0 - 500.");
-        v.Float("SmokeTime", m_puff.seconds, 0.9f, 0.1f, 5.0f,
+        v.Float("SmokeTime", m_puff.seconds, 0.8f, 0.1f, 5.0f,
                 "How long the longest puffs last, in seconds. A suppressed gun's are 0.8. Range 0.1 - 5.");
     }
 

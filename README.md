@@ -120,12 +120,12 @@ get a fresh one.
 | `[RealisticMuzzleFlash] Light` | `0.4` | How much the flash lights up the surroundings, 0 - 1. 0 = not at all, 1 = the original game's. |
 | `[RealisticMuzzleFlash] OriginalFlashesInThermal` | `1` | In thermal vision the flashes stay as big and white-hot as the original game's. |
 | `[RealisticMuzzleFlash] Smoke` | `0` | Guns without a suppressor blast out smoke with every shot. Suppressed guns always have the original game's own, slower smoke. A change shows on guns drawn or picked up afterwards. |
-| `[RealisticMuzzleFlash] SmokeAmount` | `1` | How much smoke guns without a suppressor give off, in groups of three puffs a shot, 1 - 8. A change shows on guns drawn or picked up afterwards. |
-| `[RealisticMuzzleFlash] SmokeOpacity` | `0.15` | How dense a puff is, 0 - 1. A suppressed gun's are 0.08. |
-| `[RealisticMuzzleFlash] SmokeSize` | `100` | How big the biggest puffs get, 5 - 300. A suppressed gun's are 40. |
-| `[RealisticMuzzleFlash] SmokeSpeed` | `520` | How fast the fastest puffs leave the barrel, 0 - 3000. A suppressed gun's are 60. |
-| `[RealisticMuzzleFlash] SmokeSpread` | `45` | How fast puffs drift sideways, 0 - 500. A suppressed gun's are 5. |
-| `[RealisticMuzzleFlash] SmokeTime` | `0.9` | How long the longest puffs last, in seconds, 0.1 - 5. A suppressed gun's are 0.8. |
+| `[RealisticMuzzleFlash] SmokeAmount` | `2` | How much smoke guns without a suppressor give off, in groups of three puffs a shot, 1 - 8. A change shows on guns drawn or picked up afterwards. |
+| `[RealisticMuzzleFlash] SmokeOpacity` | `0.09` | How dense a puff is, 0 - 1. A suppressed gun's are 0.08. |
+| `[RealisticMuzzleFlash] SmokeSize` | `80` | How big the biggest puffs get, 5 - 300. A suppressed gun's are 40. |
+| `[RealisticMuzzleFlash] SmokeSpeed` | `600` | How fast the fastest puffs leave the barrel, 0 - 3000. A suppressed gun's are 60. |
+| `[RealisticMuzzleFlash] SmokeSpread` | `60` | How fast puffs drift sideways, 0 - 500. A suppressed gun's are 5. |
+| `[RealisticMuzzleFlash] SmokeTime` | `0.8` | How long the longest puffs last, in seconds, 0.1 - 5. A suppressed gun's are 0.8. |
 | `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
