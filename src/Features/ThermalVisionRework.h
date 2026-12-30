@@ -7,6 +7,9 @@
 // state changes, and the copies already made. The next frame uses them. Switched off, the params get the game's
 // values back.
 //
+// Color palettes: the post-processing draws the picture's heat through a palette texture. ThermalPalette puts another
+// one in its place for that draw, so everything else about the picture stays.
+//
 // Suppressed gun smoke: shown with SmokeHeat, while RealisticMuzzleFlash is off. Otherwise that feature decides.
 #pragma once
 #include "../Core/D3D9Draws.h"
@@ -15,6 +18,7 @@
 #include "../Vegas2/Engine.h"
 #include "../Vegas2/Rendering.h"
 #include "SmokeHeat.h"
+#include <cmath>
 
 // Distortion d (0 - 1) keeps the shape of the original lens at a fraction of its bend:
 //     strength = d * original strength
@@ -102,22 +106,104 @@ private:
     int      m_strengthOffset = -1, m_scaleOffset = -1, m_heatOffset = -1;
 };
 
+// The colors of thermal vision, when they aren't the game's.
+class ThermalPalette
+{
+public:
+    enum Palette
+    {
+        Original,
+        WhiteHot,
+        BlackHot,
+        Count,
+    };
+    static constexpr const char* Names[Count] = { "Original", "WhiteHot", "BlackHot" };
+
+    static bool Install()
+    {
+        using namespace Vegas2::Rendering::PostProcess;
+        return D3D9Draws::Register(ThermalVision.size, ThermalVision.hash, &Draw);
+    }
+
+    // Any thread, from the next frame on.
+    static void Set(int palette) { s_palette = palette; }
+
+private:
+    // Render thread from here on.
+    static HRESULT Draw(const D3D9Draws::Draw& d)
+    {
+        using namespace Vegas2::Rendering::PostProcess;
+        const int palette = s_palette;
+        IDirect3DTexture9* texture = palette == Original ? nullptr : Texture(d.device, palette);
+        if (!texture)
+            return d.Original();
+        IDirect3DBaseTexture9* game = nullptr;
+        d.device->GetTexture(HeatPaletteSampler, &game);
+        d.device->SetTexture(HeatPaletteSampler, texture);
+        const HRESULT hr = d.Original();
+        d.device->SetTexture(HeatPaletteSampler, game);
+        if (game)
+            game->Release();
+        return hr;
+    }
+
+    // Rooms are only 0 - 0.15 hot and people 0.6 - 1, so in even steps a room would be all black, or all white. The
+    // curves spread out the cold end, and BlackHot stops short of white, which would glare.
+    static float Brightness(int palette, float heat)
+    {
+        return palette == WhiteHot ? powf(heat, 0.7f) : 0.75f * (1 - sqrtf(heat));
+    }
+
+    static IDirect3DTexture9* Texture(IDirect3DDevice9* device, int palette)
+    {
+        constexpr unsigned Width = Vegas2::Rendering::PostProcess::HeatPaletteWidth;
+        IDirect3DTexture9*& texture = s_textures[palette];
+        if (texture || s_failed)
+            return texture;
+        D3DLOCKED_RECT locked;
+        if (FAILED(device->CreateTexture(Width, 1, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &texture, nullptr)) ||
+            FAILED(texture->LockRect(0, &locked, nullptr, 0)))
+        {
+            if (texture)
+                texture->Release();
+            texture = nullptr;
+            s_failed = true;
+            Warn("thermal palette: couldn't create the texture, the original colors stay");
+            return nullptr;
+        }
+        for (unsigned i = 0; i < Width; i++)
+        {
+            const int grey = (int)(255 * Brightness(palette, i / (Width - 1.0f)) + 0.5f);
+            ((D3DCOLOR*)locked.pBits)[i] = D3DCOLOR_XRGB(grey, grey, grey);
+        }
+        texture->UnlockRect(0);
+        return texture;
+    }
+
+    static inline volatile int s_palette = Original;
+    static inline IDirect3DTexture9* s_textures[Count];  // live as long as the device
+    static inline bool s_failed;
+};
+
 class ThermalVisionRework final : public Feature
 {
 public:
     ThermalVisionRework()
         : Feature("ThermalVisionRework",
-                  "Thermal vision rework: a flat picture instead of the fisheye lens, and the smoke of suppressed guns,\n"
-                  "which the original game leaves out of thermal vision.")
+                  "Thermal vision rework: a flat picture instead of the fisheye lens, the smoke of suppressed guns,\n"
+                  "which the original game leaves out of thermal vision, and other color palettes to choose from.")
     {
     }
 
-    // The fisheye needs nothing from here, so it works without the smoke.
+    // Each part works without the others.
     bool Install(const ModuleText&) override
     {
         m_smokeInstalled = SmokeHeat::Install();
         if (!m_smokeInstalled)
             Warn("thermal vision: no suppressed gun smoke, its shader couldn't be registered");
+        m_paletteInstalled = ThermalPalette::Install();
+        if (!m_paletteInstalled)
+            Warn("thermal vision: no other color palettes, the shader couldn't be registered");
         return true;
     }
 
@@ -127,6 +213,7 @@ public:
             m_fisheye.Set(m_distortion);
         else
             m_fisheye.Restore();
+        ThermalPalette::Set(PaletteOn() ? m_palette : ThermalPalette::Original);
         m_nextScan = 0;
         if (!SmokeOn())
         {
@@ -139,10 +226,10 @@ public:
     void Tick() override
     {
         m_fisheye.Write();
+        if (!m_drawsAcquired && (SmokeOn() || PaletteOn()))
+            m_drawsAcquired = D3D9Draws::Acquire();
         if (!SmokeOn())
             return;
-        if (!m_drawsAcquired)
-            m_drawsAcquired = D3D9Draws::Acquire();
         const DWORD now = GetTickCount();
         if (m_nextScan && (int)(now - m_nextScan) < 0)
             return;
@@ -157,6 +244,7 @@ public:
     void Remove() override
     {
         m_fisheye.Restore();
+        ThermalPalette::Set(ThermalPalette::Original);
         SmokeHeat::Leave(SmokeHeat::ThermalVision);
         if (m_drawsAcquired)
             D3D9Draws::Release();
@@ -169,6 +257,9 @@ protected:
         v.Float("FisheyeDistortion", m_distortion, 0.0f, 0.0f, 1.0f,
                 "How much of the original fisheye lens thermal vision keeps. 0 = flat, 1 = original.\n"
                 "In between, the lens bends less and magnifies the center less. Range 0 - 1.");
+        v.Choice("Palette", m_palette, ThermalPalette::Original, ThermalPalette::Names, ThermalPalette::Count,
+                 "The colors of thermal vision: Original = the game's blue to yellow, WhiteHot = black and white, the\n"
+                 "hotter the brighter, BlackHot = black and white, the hotter the darker.");
         v.Bool("SuppressedSmoke", m_smoke, true,
                "Only used while [RealisticMuzzleFlash] is off. While that is on, its ThermalSmokeHeat decides instead.\n"
                "1 = the smoke of suppressed guns shows in thermal vision, 0 = it doesn't, as in the original game.");
@@ -179,10 +270,12 @@ protected:
 
 private:
     bool SmokeOn() const { return Enabled() && m_smoke && m_smokeInstalled; }
+    bool PaletteOn() const { return Enabled() && m_palette != ThermalPalette::Original && m_paletteInstalled; }
 
     ThermalFisheye m_fisheye;
     float m_distortion = 0, m_smokeHeat = 0.4f;
-    bool m_smoke = true, m_smokeInstalled = false;
+    int m_palette = ThermalPalette::Original;
+    bool m_smoke = true, m_smokeInstalled = false, m_paletteInstalled = false;
     bool m_ignored = false;  // RealisticMuzzleFlash decides, and that's been logged
     bool m_drawsAcquired = false;
     DWORD m_nextScan = 0;

@@ -109,6 +109,9 @@ inline constexpr Shader Shaders[] = {
 inline constexpr unsigned SceneColorSampler = 0;  // PreviousLightingTexture
 inline constexpr unsigned DepthSampler = 2;       // CurFramePixelVelSampler: the depth pass's target,
                                                   // with motion blur on only
+inline constexpr unsigned HeatPaletteSampler = 6;  // HeatVisionMapping, heat vision only: the color of each heat,
+                                                   // cold to hot, plus noise. Reticles are painted after it.
+inline constexpr unsigned HeatPaletteWidth = 256;  // by 1, A8R8G8B8
 
 // Makes each of the scene's small copies, the first from the scene's color itself (sampler 0). The
 // post-processing uses them for bloom, and for the soft edge of the picture while aimed, so a change to

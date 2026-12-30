@@ -68,8 +68,9 @@ get a fresh one.
 | `[AmbientOcclusion] Enabled` | `1` | Ambient occlusion: softly darkens corners, creases and the places where things touch. Drawn before fog, smoke, glass and the HUD, so those aren't darkened. Off in thermal vision. |
 | `[AmbientOcclusion] Strength` | `0.6` | How dark it gets, 0 - 4. 0 = not at all, higher = darker. |
 | `[AmbientOcclusion] Radius` | `80` | How far from a corner the darkening reaches, 5 - 300, in the game's units (a person is about 180 tall). |
-| `[ThermalVisionRework] Enabled` | `1` | Everything the mod changes in thermal vision: a flat picture instead of the fisheye lens, and the smoke of suppressed guns. |
+| `[ThermalVisionRework] Enabled` | `1` | Everything the mod changes in thermal vision: a flat picture instead of the fisheye lens, the smoke of suppressed guns, and other color palettes. |
 | `[ThermalVisionRework] FisheyeDistortion` | `0` | How much of the original fisheye lens thermal vision keeps, 0 - 1. 0 = flat, 1 = original. |
+| `[ThermalVisionRework] Palette` | `Original` | The colors of thermal vision: `Original` = the game's blue to yellow, `WhiteHot` = black and white, the hotter the brighter, `BlackHot` = black and white, the hotter the darker. |
 | `[ThermalVisionRework] SuppressedSmoke` | `1` | The smoke of suppressed guns shows in thermal vision, where the original game leaves it out. Only used while `[RealisticMuzzleFlash]` is off: while that is on, its `ThermalSmokeHeat` decides, even at 0. |
 | `[ThermalVisionRework] SuppressedSmokeHeat` | `0.4` | How hot that smoke looks, 0.1 - 1. Also only used while `[RealisticMuzzleFlash]` is off. |
 | `[OpticsRework] Enabled` | `1` | Clear glass and sharp, realistic reticles for the magnified scopes: a red chevron in the ACOG, a Duplex in the 6x, a mil-dot in the 6-12x and a fine milling reticle in the 12x. They also replace the crosshair of the scope view when aiming from cover. 0 = the original scopes. |
@@ -312,8 +313,9 @@ orange, and some shots a soft glow, others a broken flare with sparks. The smoke
 suppressed flash's particle emitter with faster, bigger puffs, added to every other flash.
 
 **Thermal vision rework** (`src/Features/ThermalVisionRework.h`). The fisheye lens is two numbers in the game's
-post-processing data, which the feature overwrites. The smoke (`SmokeHeat.h`) is shared with the realistic muzzle
-flash, which decides about it whenever it's on. An emitter has a second material for thermal vision, and the
+post-processing data, which the feature overwrites. The colors come from a palette texture, 256 steps from cold to
+hot, and for `WhiteHot` and `BlackHot` the feature swaps in its own for the draw that uses it. The smoke
+(`SmokeHeat.h`) is shared with the realistic muzzle flash, which decides about it whenever it's on. An emitter has a second material for thermal vision, and the
 suppressed flash's smoke came without one, so it wasn't drawn there. The feature fills it in and draws the smoke with a
 shader that gives it one warmth, however many puffs overlap, and fades it out in front of anything hotter.
 
