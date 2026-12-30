@@ -10,7 +10,7 @@
 //   the rest  on the game thread: makes the copy and adds it, or takes it out
 #pragma once
 #include "GameThread.h"
-#include "ThermalSmoke.h"
+#include "SmokeHeat.h"
 #include <mutex>
 #include <string>
 #include <vector>

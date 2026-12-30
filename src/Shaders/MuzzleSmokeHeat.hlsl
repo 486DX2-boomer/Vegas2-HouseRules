@@ -1,4 +1,4 @@
-// Muzzle smoke in heat vision (see ThermalSmoke.h), in place of the game's shader for that material. The game's
+// Muzzle smoke in heat vision (see SmokeHeat.h), in place of the game's shader for that material. The game's
 // heat is the smoke's own opacity, blended by that opacity again, which for thin smoke is nothing at all.
 //
 // Here a puff pulls what's behind it towards one warmth, by its opacity. However many puffs overlap, the smoke

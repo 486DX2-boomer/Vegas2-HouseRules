@@ -290,7 +290,7 @@ public:
         {
             RestoreLights();
             m_smokeSystem.Request(0);
-            SmokeHeat::Want(SmokeHeat::RealisticFlash, 0);
+            SmokeHeat::Leave(SmokeHeat::RealisticFlash);
         }
     }
 
@@ -312,7 +312,7 @@ public:
         RealisticMuzzleFlashDetail::g_on = false;
         RestoreLights();
         m_smokeSystem.Remove();
-        SmokeHeat::Want(SmokeHeat::RealisticFlash, 0);
+        SmokeHeat::Leave(SmokeHeat::RealisticFlash);
         if (m_drawsAcquired)
             D3D9Draws::Release();
         m_drawsAcquired = false;
