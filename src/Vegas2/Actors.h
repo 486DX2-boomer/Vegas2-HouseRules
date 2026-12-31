@@ -26,6 +26,9 @@ namespace Pawn
 {
 inline constexpr const char* Class = "Pawn";
 inline constexpr const char* WeaponProperty = "Weapon";  // ObjectProperty, the weapon in hand
+// ETakeCover (see R6Pawn below), a byte: None (0) unless really in cover, also while the take-cover button is
+// held with nothing to take cover behind. The current action: Ready while tucked in, a peek while leaning out.
+inline constexpr const char* TakeCoverActionProperty = "m_eTakeCoverAction";
 inline constexpr const char* ControllerProperty = "Controller";  // ObjectProperty
 }  // namespace Pawn
 
@@ -108,6 +111,8 @@ inline constexpr const char* RepTakeCoverActionProperty = "m_eRepTakeCoverAction
 inline constexpr const char* const TakeCoverActions[] = { "None",     "Ready",     "Aim",        "PeekUp",
                                                           "PeekLeft", "PeekRight", "Transition" };
 inline constexpr int TakeCoverReady = 1, TakeCoverPeekUp = 3, TakeCoverPeekLeft = 4, TakeCoverPeekRight = 5;
+// Between Ready and a peek, for 0.4 s each way, while DesiredTakeCoverActionProperty says which one is next.
+inline constexpr int TakeCoverTransition = 6;
 }  // namespace R6Pawn
 
 namespace Hud

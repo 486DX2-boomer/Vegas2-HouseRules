@@ -30,6 +30,9 @@ inline int g_pawnOffset = -1, g_weaponOffset = -1;
 inline uint8_t* volatile g_controller;
 inline volatile int g_coverOffset = -1;
 inline volatile uint32_t g_coverMask;
+// The pawn's cover action, for BehindCover.
+inline uint8_t* volatile g_pawn;
+inline volatile int g_actionOffset = -1, g_desiredActionOffset = -1;
 
 // The scope in use, read at each draw.
 struct Scope
@@ -63,7 +66,7 @@ inline bool Read(Scope& s)
     return type >= RifleScope && type <= SniperScopeC;
 }
 
-// Whether the player is in cover, where aiming is over the shoulder: the gun isn't at the eye, and a
+// Whether the player is in cover, or holds the button to take it, where aiming is over the shoulder: the gun isn't at the eye, and a
 // magnified scope is an overlay on the screen.
 inline bool InCover()
 {
@@ -71,6 +74,30 @@ inline bool InCover()
     int offset = g_coverOffset;
     uint32_t bits;
     return controller && offset >= 0 && SafeRead(controller + offset, bits) && (bits & g_coverMask);
+}
+
+// Whether the player really is in cover, seen over the shoulder. Holding the button isn't enough: there may be
+// nothing to take cover behind.
+inline bool BehindCover()
+{
+    uint8_t* pawn = g_pawn;
+    int offset = g_actionOffset;
+    uint8_t action;
+    return pawn && offset >= 0 && SafeRead(pawn + offset, action) && action != 0;
+}
+
+// Whether the player leans out of cover, zoomed in or not, from the moment they start to until they start back.
+inline bool LeaningOut()
+{
+    using namespace Vegas2::Actors::R6Pawn;
+    uint8_t* pawn = g_pawn;
+    int offset = g_actionOffset, desiredOffset = g_desiredActionOffset;
+    uint8_t action;
+    if (!pawn || offset < 0 || !SafeRead(pawn + offset, action))
+        return false;
+    if (action == TakeCoverTransition && (desiredOffset < 0 || !SafeRead(pawn + desiredOffset, action)))
+        return false;
+    return action != 0 && action != TakeCoverReady;
 }
 
 // Whether a view-projection matrix is the first-person gun's, by its squeezed depths.
@@ -109,6 +136,12 @@ inline void Find()
     };
     find(g_pawnOffset, Actors::Controller::Class, Actors::Controller::PawnProperty, "ObjectProperty");
     find(g_weaponOffset, Actors::Pawn::Class, Actors::Pawn::WeaponProperty, "ObjectProperty");
+    int actionOffset = g_actionOffset;
+    find(actionOffset, Actors::Pawn::Class, Actors::Pawn::TakeCoverActionProperty, "ByteProperty");
+    g_actionOffset = actionOffset;
+    actionOffset = g_desiredActionOffset;
+    find(actionOffset, Actors::R6Pawn::Class, Actors::R6Pawn::DesiredTakeCoverActionProperty, "ByteProperty");
+    g_desiredActionOffset = actionOffset;
     find(g_timerOffset, Inventory::WeaponClass, Aiming::TransitionTimerProperty, "FloatProperty");
     find(g_fovOffset, Inventory::WeaponClass, Aiming::FovModifierProperty, "FloatProperty");
     find(g_worldFovOffset, Inventory::WeaponClass, Aiming::WorldFovModifierProperty, "FloatProperty");
@@ -127,6 +160,7 @@ inline void Find()
     if (!controller || g_pawnOffset < 0 || g_weaponOffset < 0 || !SafeRead(controller + g_pawnOffset, pawn) ||
         !Engine::IsAlive(pawn) || !SafeRead(pawn + g_weaponOffset, weapon) || !Engine::IsAlive(weapon))
         weapon = nullptr;
+    g_pawn = pawn && Engine::IsAlive(pawn) ? pawn : nullptr;
     Weapon found = { weapon, weapon ? Engine::ClassOf(weapon) : nullptr };
     AcquireSRWLockExclusive(&g_lock);
     g_weapon = found;

@@ -26,7 +26,7 @@ during the build is harmless.
 `\\.\pipe\HouseRules`, driven by `python tools\hr.py` (launch into a map, state, teleport, aim,
 inventory, screenshots, console commands; see the README). Use it to run and check the game
 without manual input. Player builds must not include it.
-Debug builds also have the experimental features (see Features and settings).
+Debug builds also have any experimental features (see Features and settings).
 
 `install.bat` copies `build\dinput8.dll` into the game's `Binaries` folder, found through Steam's library
 list (or pass the folder as an argument). It refuses while the game is running, since the DLL is locked.
@@ -68,7 +68,7 @@ list (or pass the folder as an argument). It refuses while the game is running, 
   declares the rest in `DescribeOptions`. With `Enabled=0`, `Apply` must give the game's original
   behavior back, live if possible (otherwise the section comment says it needs a restart), and
   `main.cpp` stops calling `Tick`. Check it in the game, on and off.
-- Experimental features work but aren't ready for players (e.g. `DepthOfField`). They're normal
+- Experimental features work but aren't ready for players. They're normal
   features, off by default, but `main.cpp` includes and lists them under `HOUSERULES_DEBUG_TOOLS`, so
   only debug builds have them and their settings.
 - The debugging tools have no settings: they derive from `DebugTool` instead and are compiled

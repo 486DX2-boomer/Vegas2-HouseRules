@@ -26,7 +26,7 @@ namespace ReticleMask
 enum User : unsigned
 {
     RearSight = 1,
-    DepthOfField = 2,
+    NearDepthOfField = 2,
 };
 
 namespace Detail
