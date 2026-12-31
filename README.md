@@ -320,7 +320,8 @@ fullscreen, so a full-screen pass over the finished frame does the same. Switchi
 after a change in its display settings. Below the desktop's resolution, the mouse position is converted from
 the window's pixels to the game's, or the menu cursor would be in the wrong place. When the game's window opens, the mod
 brings it to the front once, as Direct3D does in exclusive fullscreen; otherwise it would open behind any window clicked
-while the game was loading.
+while the game was loading. It also turns off Windows' "Not Responding" cover for the game: the game doesn't answer
+Windows while it loads behind the startup movies, so clicking then made it look frozen.
 
 **Supersampling** (`src/Features/Supersampling.h`). The game's viewport gets the chosen resolution times `Factor`, so its
 views, HUD and menus follow by themselves, and that size is added to the display modes Direct3D lists, or the game would

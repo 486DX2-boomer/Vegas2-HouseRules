@@ -11,6 +11,10 @@
 // the start, so if anything else was clicked meanwhile, a borderless window would open behind it. So this brings
 // it to the front too, once.
 //
+// The game doesn't answer Windows for some 10 seconds at a time while it loads behind the startup movies. After a
+// click, Windows would cover a borderless window with a frozen picture of it, "Not Responding", though the movies go
+// on. It doesn't do that in exclusive fullscreen, and here it's told not to.
+//
 // Below the desktop's resolution, the menus' mouse cursor would be in the wrong place, because the desktop
 // no longer has the game's resolution. So its place is converted between the two.
 #pragma once
@@ -386,6 +390,8 @@ private:
             Warn("borderless fullscreen: couldn't change the game's code, it stays off");
             return;
         }
+        if (on)
+            DisableProcessWindowsGhosting();  // can't be undone, but only matters for a borderless window
         BorderlessFullscreenDetail::g_enabled = on;
         Log("borderless fullscreen: %s", on ? "on" : "off");
         // While the game is running: have it reset its device, as after a change in its display settings.
