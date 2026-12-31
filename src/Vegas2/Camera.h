@@ -79,7 +79,9 @@ inline constexpr const char* ViewProjectionConstant = "ViewProjectionMatrix";
 // view. It skips one, and with it the room beyond, if it's too small on screen: under the camera's
 // ZoneInfo.m_fMinPortalPixelsCull, 16 in nearly every zone. The size is the doorway's radius / distance
 // * PixelScale, and PixelScale is the larger of 640 * the projection's x scale and 360 * its y scale, as
-// if the screen were always 1280x720. So the wider the view, the closer a room disappears.
+// if the screen were always 1280x720. So the wider the view, the closer a room disappears. Under
+// m_fMinPortalPixelsRecursive (64; 32 or 8 in a few zones) it draws the room but doesn't look on through
+// the room's own doorways.
 //
 // void Visit(int zone, int subZone, int, void* planes, int depth), __thiscall, calls itself for each
 // zone it reaches. depth is 0 for the camera's own.
@@ -90,6 +92,7 @@ inline constexpr const char* VisitSig =
     "53 6B C0 5C";
 typedef void(__thiscall* Visit_t)(void* walk, int zone, int subZone, int, void* planes, int depth);
 
+inline constexpr float MinPixels = 16;      // m_fMinPortalPixelsCull
 inline constexpr size_t Scene = 0;          // its first field is the view; null when there's no view (no size test)
 inline constexpr size_t PixelScale = 0x58;  // float, set just before the walk starts
 inline constexpr size_t ViewYScale = 0x54;  // in the view: 1 / tan(FOV / 2)

@@ -40,6 +40,8 @@ get a fresh one.
 | `[HeadMotionFix] Rate` | `30` | Head and eye movement steps per second, 15 - 120. 30 = as on the consoles, 60 = as in the original game at 60 fps. Always shown smoothly. |
 | `[RopeFix] Enabled` | `1` | Stops ropes, cables and strip curtains from jittering at high frame rates, and hanging ropes from bobbing up and down. |
 | `[ObstacleFix] Enabled` | `1` | Stops squadmates from getting stuck on things that aren't solid, such as the headlight beams of the vans in the Mission 1 parking garage. |
+| `[DoorwayOcclusionFix] Enabled` | `1` | Stops the next room from vanishing when its doorway is far away but still in plain view. |
+| `[DoorwayOcclusionFix] SmallestDoorway` | `2` | How small a doorway can get on screen before the room beyond it isn't drawn, 0.25 - 16, in pixels of a 1280x720 screen. The original game's is 16. Lower draws more of the level. |
 | `[MotionBlurFix] Enabled` | `1` | Makes the game's motion blur equally strong at any frame rate, instead of fading away as the frame rate rises. Needs motion blur switched on in the video options. |
 | `[MotionBlurFix] Strength` | `0.5` | Length of the blur, 0 - 5. 1 = the original game's at 30 FPS. |
 | `[FilmGrain] Enabled` | `1` | Turns the game's film grain off, or (with `Strength` above 0) keeps it and fixes the areas where it stands still on the screen like dirt on a lens. Night vision, thermal vision and the snake cam keep their own noise. |
@@ -271,6 +273,13 @@ still follow their hands every frame.
 way, and the game counts actors without collision among them. In the Mission 1 parking garage, the headlight
 beams of the vans are such actors, and squadmates in the corner next to one can't find a way around it. The
 fix takes actors without collision off the list of obstacles.
+
+**Doorway occlusion** (`src/Features/DoorwayOcclusionFix.h`, `src/Features/DoorwaySize.h`). The game finds
+the rooms to draw by going through the doorways in view, and skips those under 16 pixels, measured as if the
+screen were 1280x720. In a long room the next one vanishes while its doorway is still easy to see through.
+Some zones of a level have other limits, so it can also come back a few steps further away. The fix counts
+doorways as larger, which lowers all of these limits. A wide field of view makes doorways smaller on screen,
+so `FieldOfView` sizes them as the original one would, with or without this fix.
 
 **Motion blur** (`src/Features/MotionBlurFix.h`). The game blurs by how far things moved on the
 screen since the previous frame, so the blur shrinks as the frame rate rises: the same turn blurs by
