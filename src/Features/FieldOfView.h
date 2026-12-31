@@ -13,6 +13,10 @@
 // Other game code divides the view's FOV by the default one to see how far the view is zoomed in, for
 // recoil and spread. So after each camera update the default is set to the setting for the current
 // view; otherwise a wide FOV would change the recoil while aimed.
+//
+// The game doesn't draw a room whose doorway is too small on screen, which a wider view makes happen from
+// closer by. A hook on its walk through the doorways sizes them as the original FOV would, so rooms
+// disappear no sooner than in the original game.
 #pragma once
 #include "../Core/Feature.h"
 #include "../Core/Hook.h"
@@ -21,7 +25,7 @@
 #include "MouseSensitivity.h"
 #include <math.h>
 
-// MinHook hooks on the camera mode's FOV and the camera's update.
+// MinHook hooks on the camera mode's FOV, the camera's update and the walk through the doorways in view.
 class FieldOfViewHooks
 {
 public:
@@ -31,18 +35,21 @@ public:
         uint8_t* getFov = FindUnique(m, CameraMode::GetFovSig);
         uint8_t* update = FindUnique(m, R6Camera::UpdateSig);
         uint8_t* scale = FindUnique(m, FirstPersonWeapon::ScaleSig);
-        if (!getFov || !update || !scale)
+        uint8_t* visit = FindUnique(m, ZoneWalk::VisitSig);
+        if (!getFov || !update || !scale || !visit)
         {
-            Log("fov: signature not found (mode FOV %p, camera update %p, weapon scale %p), FOV disabled", getFov,
-                update, scale);
+            Log("fov: signature not found (mode FOV %p, camera update %p, weapon scale %p, zone walk %p), FOV disabled",
+                getFov, update, scale, visit);
             return false;
         }
         s_cameraConfig = *(uint8_t***)(getFov + CameraMode::GetFovConfigAddr);
         s_weaponsConfig = *(uint8_t***)(scale + FirstPersonWeapon::ScaleConfigAddr);
         s_getFov = &m_getFov;
         s_update = &m_update;
+        s_visit = &m_visit;
         if (!m_getFov.Create(getFov, (void*)&GetFov, "camera mode FOV") ||
-            !m_update.Create(update, (void*)&Update, "camera update"))
+            !m_update.Create(update, (void*)&Update, "camera update") ||
+            !m_visit.Create(visit, (void*)&Visit, "zone walk"))
         {
             Remove();
             return false;
@@ -57,15 +64,16 @@ public:
         s_firstPerson = firstPerson;
         s_thirdPerson = thirdPerson;
         s_weaponScale = HalfTan(firstPerson) / HalfTan(weapon);
-        return m_getFov.Enable() && m_update.Enable();
+        return m_getFov.Enable() && m_update.Enable() && m_visit.Enable();
     }
 
     // Stops the hooks and gives the game its own values back.
     void Disable()
     {
         using namespace Vegas2::Camera;
-        if (!m_getFov.Enabled() && !m_update.Enabled())
+        if (!m_getFov.Enabled() && !m_update.Enabled() && !m_visit.Enabled())
             return;
+        m_visit.Disable();
         m_update.Disable();
         m_getFov.Disable();
         SetDefault(CameraConfig::VanillaDefaultFov);
@@ -75,6 +83,7 @@ public:
     void Remove()
     {
         Disable();
+        m_visit.Remove();
         m_update.Remove();
         m_getFov.Remove();
     }
@@ -130,8 +139,26 @@ private:
         const uint8_t* local = MouseSensitivity::LocalController();
         if (local && *(uint8_t**)(camera + R6Camera::Owner) != local)
             return;
-        SetDefault(camera[R6Camera::Mode] == R6Camera::FirstPersonMode ? s_firstPerson : s_thirdPerson);
+        s_current = camera[R6Camera::Mode] == R6Camera::FirstPersonMode ? s_firstPerson : s_thirdPerson;
+        SetDefault(s_current);
         SetWeaponScale(s_weaponScale);
+    }
+
+    static void __fastcall Visit(uint8_t* walk, void*, int zone, int subZone, int a3, void* planes, int depth)
+    {
+        using namespace Vegas2::Camera;
+        const uint8_t* const* scene = *(const uint8_t***)(walk + ZoneWalk::Scene);
+        if (depth == 0 && scene && *scene)
+        {
+            float yScale = *(const float*)(*scene + ZoneWalk::ViewYScale);
+            float narrower = CameraConfig::VanillaDefaultFov / s_current;
+            if (yScale > 0 && narrower < 1)  // a narrower view already draws rooms from further away
+            {
+                float half = atanf(1 / yScale);  // of the view as it is, zoomed in or not
+                *(float*)(walk + ZoneWalk::PixelScale) *= tanf(half) / tanf(half * narrower);
+            }
+        }
+        s_visit->Original()(walk, zone, subZone, a3, planes, depth);
     }
 
     static constexpr float Radians = 3.14159265f / 180;
@@ -140,11 +167,14 @@ private:
     static inline uint8_t** s_cameraConfig;  // where the game keeps its R6CameraConfig and R6WeaponsConfig
     static inline uint8_t** s_weaponsConfig;
     static inline float s_firstPerson, s_thirdPerson, s_weaponScale;
+    static inline float s_current = Vegas2::Camera::CameraConfig::VanillaDefaultFov;  // the setting for the view now
     static inline FunctionHook<Vegas2::Camera::CameraMode::GetFov_t>* s_getFov;
     static inline FunctionHook<Vegas2::Camera::R6Camera::Update_t>* s_update;
+    static inline FunctionHook<Vegas2::Camera::ZoneWalk::Visit_t>* s_visit;
 
     FunctionHook<Vegas2::Camera::CameraMode::GetFov_t> m_getFov;
     FunctionHook<Vegas2::Camera::R6Camera::Update_t> m_update;
+    FunctionHook<Vegas2::Camera::ZoneWalk::Visit_t> m_visit;
 };
 
 class FieldOfView final : public Feature

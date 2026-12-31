@@ -75,6 +75,26 @@ inline constexpr float DepthScale = 0.1f;
 inline constexpr const char* ViewProjectionConstant = "ViewProjectionMatrix";
 }  // namespace FirstPersonWeapon
 
+// Which rooms are drawn: from the camera's zone, the game walks through the doorways (zone portals) in
+// view. It skips one, and with it the room beyond, if it's too small on screen: under the camera's
+// ZoneInfo.m_fMinPortalPixelsCull, 16 in nearly every zone. The size is the doorway's radius / distance
+// * PixelScale, and PixelScale is the larger of 640 * the projection's x scale and 360 * its y scale, as
+// if the screen were always 1280x720. So the wider the view, the closer a room disappears.
+//
+// void Visit(int zone, int subZone, int, void* planes, int depth), __thiscall, calls itself for each
+// zone it reaches. depth is 0 for the camera's own.
+namespace ZoneWalk
+{
+inline constexpr const char* VisitSig =
+    "6A FF 68 ?? ?? ?? ?? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 81 EC D4 00 00 00 8B 84 24 E8 00 00 00 "
+    "53 6B C0 5C";
+typedef void(__thiscall* Visit_t)(void* walk, int zone, int subZone, int, void* planes, int depth);
+
+inline constexpr size_t Scene = 0;          // its first field is the view; null when there's no view (no size test)
+inline constexpr size_t PixelScale = 0x58;  // float, set just before the walk starts
+inline constexpr size_t ViewYScale = 0x54;  // in the view: 1 / tan(FOV / 2)
+}  // namespace ZoneWalk
+
 // R6CameraRecoilModifier: how a shot moves the view. Each shot sets a kick (random, sideways to the other
 // side than the last) in one frame, which then fades: every frame the kick loses dt / its recovery time.
 // The kick is a rotation of its own, which only the view gets on top of the camera's. The gun stays on the player's aim, so on screen it (and a
