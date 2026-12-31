@@ -186,6 +186,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py maps [FILTER]` | Map names, from the game's files. |
 | `hr.py open MAP` / `hr.py wait [MAP]` | Travel in a running game / wait until a map is loaded. |
 | `hr.py state` | Map, location, view rotation, weapon, rounds loaded and in reserve. |
+| `hr.py mark NOTE` | Save the player's map, location, view and weapon with a note to `docs/locations.tsv`, to find the place of an issue again: `open` the map, then `teleport` with the saved numbers. |
 | `hr.py teleport X Y Z [PITCH YAW [ROLL]]` | Move the player (Unreal units) and optionally set the view (degrees). |
 | `hr.py aim PITCH YAW [ROLL]` | Set the view. |
 | `hr.py weapons` / `hr.py gadgets [FILTER]` | What can be given. |
@@ -407,6 +408,7 @@ shader that gives it one warmth, however many puffs overlap, and fades it out in
 - `tools/hr.py` - client for the debugging tools of a debug build
 - `docs/weapon-properties.md` / `.csv` - every weapon's damage, spread, recoil and so on in the unmodified
   game, and how the game uses them (written by `tools/weapon_properties.py`)
+- `docs/locations.tsv` - places of issues found while playing, saved with `hr.py mark`
 - `tools/transcripts.py` - review page for the drafted voice lines (`python tools\transcripts.py`; needs the
   extracted audio, which isn't in the repository); saves to `subtitles/English.tsv`
 - `tools/caption_splits.py` - splits long captions into timed parts (`subtitles/splits.tsv`); the review page runs it on every save

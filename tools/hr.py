@@ -8,6 +8,7 @@
     python tools/hr.py open 03_Convention_03a   travel in a running game (doesn't wait)
     python tools/hr.py wait [MAP]               wait until MAP (or any map) is loaded with a pawn
     python tools/hr.py maps [FILTER]            map names, from the game's files
+    python tools/hr.py mark NOTE                save where the player is to docs/locations.tsv
 
 Each command prints the game's JSON reply; the exit code is 1 if it failed. Single player only.
 """
@@ -15,6 +16,7 @@ import glob, json, os, re, subprocess, sys, time
 
 PIPE = r"\\.\pipe\HouseRules"
 EXE = "R6Vegas2_Game.exe"
+LOCATIONS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "locations.tsv")
 
 
 def game_dir():
@@ -81,6 +83,25 @@ def maps(pattern=""):
     return [n for n in names if pattern.lower() in n.lower()]
 
 
+def mark(note):
+    """Adds the player's map, location and view to LOCATIONS, to find the place of an issue again."""
+    state = send("state")
+    if not state.get("ok"):
+        return state
+    if not state.get("map") or "location" not in state or "rotation" not in state:
+        return dict(state, ok=False, error="no player in a map right now; nothing saved")
+    x, y, z = ("%.1f" % v for v in state["location"])
+    pitch, yaw = ("%.1f" % v for v in state["rotation"][:2])
+    row = [time.strftime("%Y-%m-%d %H:%M:%S"), state["map"], x, y, z, pitch, yaw, state.get("weapon", ""),
+           " ".join(note.split())]
+    new = not os.path.exists(LOCATIONS)
+    with open(LOCATIONS, "a", encoding="utf-8", newline="\n") as f:
+        if new:
+            f.write("time\tmap\tx\ty\tz\tpitch\tyaw\tweapon\tnote\n")
+        f.write("\t".join(row) + "\n")
+    return {"ok": True, "saved": row, "file": LOCATIONS, "return": "teleport " + " ".join([x, y, z, pitch, yaw])}
+
+
 def launch(url=None, timeout=240):
     if running():
         return {"ok": False, "error": "the game is already running; use `open MAP` to travel"}
@@ -102,6 +123,8 @@ def main():
         reply = wait(rest[0] if rest else None)
     elif cmd == "maps":
         reply = {"ok": True, "maps": maps(rest[0] if rest else "")}
+    elif cmd == "mark":
+        reply = mark(" ".join(rest))
     else:
         reply = send(" ".join([cmd] + rest))
     print(json.dumps(reply, indent=1))
