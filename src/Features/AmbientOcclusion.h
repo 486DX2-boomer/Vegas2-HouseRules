@@ -10,6 +10,8 @@
 //   blur       at half size: smooths the first pass's pattern away
 //   composite  at full size: multiplies the scene's color, with the edges kept sharp
 //
+// With HalfResolutionEffects, the first two are at a quarter of the size.
+//
 // The vision mode comes from the post-processing draw of the frame before. Heat vision is left alone: its scene target holds heat, not light.
 //
 // All settings are read live. Everything but Apply, Tick and Remove runs on the render thread.
@@ -26,6 +28,7 @@
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "CommandListener.h"
 #endif
+#include "HalfResolutionEffects.h"
 #include "SceneDepth.h"
 #include <math.h>
 
@@ -63,7 +66,8 @@ inline Programs g_programs;
 struct Targets
 {
     UINT width, height;             // of the screen
-    IDirect3DTexture9* half[2];     // half size: occlusion, depth
+    UINT divisor;                   // the screen's size / that of half
+    IDirect3DTexture9* half[2];     // occlusion, depth
     IDirect3DStateBlock9* state;
     bool heat;                      // the last frame was heat vision
 };
@@ -102,18 +106,20 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
 inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
 {
     Targets& t = g_targets;
-    if (t.state && t.width == w && t.height == h)
+    const UINT divisor = HalfResolution::g_on ? 4 : 2;
+    if (t.state && t.width == w && t.height == h && t.divisor == divisor)
         return true;
     SafeRelease(t.half[0]);
     SafeRelease(t.half[1]);
     SafeRelease(t.state);
-    UINT hw = (w + 1) / 2, hh = (h + 1) / 2;
+    UINT hw = (w + divisor - 1) / divisor, hh = (h + divisor - 1) / divisor;
     if (!CreateTarget(device, hw, hh, D3DFMT_G16R16F, &t.half[0]) ||
         !CreateTarget(device, hw, hh, D3DFMT_G16R16F, &t.half[1]) ||
         FAILED(device->CreateStateBlock(D3DSBT_ALL, &t.state)))
         return false;
     t.width = w;
     t.height = h;
+    t.divisor = divisor;
     return true;
 }
 
@@ -142,7 +148,7 @@ inline void Darken(const D3D9Draws::Draw& d, IDirect3DSurface9* scene, UINT w, U
     using Vegas2::Rendering::DepthPass::DepthScale;
     Targets& t = g_targets;
     IDirect3DDevice9* device = d.device;
-    UINT hw = (w + 1) / 2, hh = (h + 1) / 2;
+    UINT hw = (w + t.divisor - 1) / t.divisor, hh = (h + t.divisor - 1) / t.divisor;
     SetCommonState(device);
     SetTarget(device, 1, nullptr);
 
@@ -160,7 +166,7 @@ inline void Darken(const D3D9Draws::Draw& d, IDirect3DSurface9* scene, UINT w, U
     device->SetPixelShaderConstantF(0, blur, 1);
     Pass(d, g_programs.blur, hw, hh);
 
-    const float composite[8] = { (float)hw, (float)hh, 1.0f / hw, 1.0f / hh, g_strength * StrengthScale, DepthScale, CompositeDepth, 0 };
+    const float composite[8] = { (float)hw, (float)hh, 1.0f / hw, 1.0f / hh, g_strength * StrengthScale, DepthScale, CompositeDepth, 0.5f / t.divisor };
     device->SetRenderTarget(0, scene);
     SetSampler(device, 0, t.half[1], false);
     SetSampler(device, 1, SceneDepth::Get(), false);

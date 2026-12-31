@@ -9,12 +9,16 @@
 // The samples lie at even steps of distance, closer together near the middle, since small discs need
 // them there. Each stands for a larger area the farther out it is.
 //
+// At half resolution (Output.x = 1), what it draws is a layer for NearDepthOfFieldComposite.hlsl instead: only the
+// blurred things and what they lay over the scene, premultiplied, and nothing where the scene stays as it is.
+//
 // Compile with tools/compile_shaders.py, which writes NearDepthOfFieldBlur.ps.h.
 
 sampler2D Color  : register(s0);  // NearDepthOfFieldPrepare.hlsl's color * kept, kept; linear filtering
 sampler2D Radius : register(s1);  // its blur radius; point filtering
 
 float4 Texel : register(c0);  // xy = one pixel in uv, z = the largest radius, w = 1 to show the radius instead
+float4 Output : register(c1);
 
 static const int Samples = 40;
 static const float2x2 Turn = { -0.7373688, 0.6754903, -0.6754903, -0.7373688 };  // by the golden angle
@@ -27,7 +31,8 @@ float RadiusAt(float2 uv)
 float4 main(float2 uv : TEXCOORD0) : COLOR0
 {
     float4 center = tex2Dlod(Color, float4(uv, 0, 0));
-    clip(center.a - 0.004);
+    bool asLayer = Output.x > 0.5;
+    clip(asLayer ? 1 : center.a - 0.004);
     float own = RadiusAt(uv);
     if (Texel.w > 0)
         return float4(own.xxx / Texel.z, 1);
@@ -44,7 +49,7 @@ float4 main(float2 uv : TEXCOORD0) : COLOR0
         RadiusAt(uv + float2(half_.x, 0)) + RadiusAt(uv - float2(half_.x, 0)) +
         RadiusAt(uv + float2(0, half_.y)) + RadiusAt(uv - float2(0, half_.y));
     [branch] if (any <= 0)
-        return float4(center.rgb / center.a, center.a);
+        return asLayer ? 0 : float4(center.rgb / center.a, center.a);
 
     float size = max(own, 1);
     float4 near = center * (saturate(own) * 0.32 / (size * size));  // a pixel's share of its disc
@@ -67,6 +72,8 @@ float4 main(float2 uv : TEXCOORD0) : COLOR0
     float3 behind = far.rgb / max(far.a, 0.0001);
     float3 front = near.a > 0.0001 ? near.rgb / near.a : behind;
     if (near.a <= 0.0001)
-        return float4(center.rgb / center.a, center.a);
-    return float4(lerp(behind, front, covered), center.a);
+        return asLayer ? 0 : float4(center.rgb / center.a, center.a);
+    float3 color = lerp(behind, front, covered);
+    float spill = saturate(near.a), inside = saturate(own) * center.a;
+    return asLayer ? float4(lerp(front * spill, color, inside), lerp(spill, 1, inside)) : float4(color, center.a);
 }

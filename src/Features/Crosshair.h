@@ -24,6 +24,7 @@ inline float g_spread;
 inline float g_fadeStart, g_fadeEnd;
 inline const int* g_screenHeight;
 inline void* g_return;
+inline float g_scale = 1;  // set by Supersampling: pixels drawn for each of the screen's
 
 // Returns the gap in pixels and fades *alpha by the spread.
 inline int __cdecl Gap(int spreadGap, const uint8_t* visualOptions, float* alpha)
@@ -41,7 +42,11 @@ inline int __cdecl Gap(int spreadGap, const uint8_t* visualOptions, float* alpha
             keep = (g_fadeEnd - degrees) / (g_fadeEnd - g_fadeStart);
         *alpha *= keep;
     }
-    return g_size + (int)(g_spread * (float)spreadGap + 0.5f);
+    // In whole pixels of the screen, rounded down like the game's own, so that the ring, which has one texture up to
+    // a certain size and another above, looks the same with Supersampling.
+    int spread = (int)((float)spreadGap / g_scale + 0.01f);
+    int gap = g_size + (int)(g_spread * (float)spread + 0.5f);
+    return (int)((float)gap * g_scale + 0.5f);
 }
 
 // Entered by jmp from the patched sub. ecx = VisualOptions (used after the block), [esp+1Ch] =

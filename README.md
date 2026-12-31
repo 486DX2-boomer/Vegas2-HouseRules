@@ -142,6 +142,9 @@ get a fresh one.
 | `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
 | `[BorderlessFullscreen] Enabled` | `1` | Fullscreen as a borderless window over the whole primary monitor, instead of exclusive fullscreen. Alt-tab is instant, and Windows keeps the monitor's color calibration and HDR. Switches while the game is running, but on a monitor with display scaling, restart the game after switching it on. |
+| `[Supersampling] Enabled` | `0` | The game draws at a higher resolution than the one chosen in its video options, and the picture is scaled down to the screen. Smoother edges everywhere, at a high cost in performance. Needs `[BorderlessFullscreen]`. Restart the game after a change. |
+| `[Supersampling] Factor` | `1.5` | How much higher, in each direction, 1 - 2. 1.5 = a bit over twice the pixels, 2 = four times. |
+| `[HalfResolutionEffects] Enabled` | `0` | 1 = draws ambient occlusion and near depth of field at half their usual resolution: a little coarser, but much faster. Made for `[Supersampling]`, where the difference is hard to see. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Enabled` | `0` | Frame rate cap for testing. |
@@ -306,6 +309,17 @@ picture over it. The game's Brightness is a gamma ramp for the monitor, which Di
 fullscreen, so a full-screen pass over the finished frame does the same. Switching it makes the game reset its device, as
 after a change in its display settings. Below the desktop's resolution, the mouse position is converted from
 the window's pixels to the game's, or the menu cursor would be in the wrong place.
+
+**Supersampling** (`src/Features/Supersampling.h`). The game's viewport gets the chosen resolution times `Factor`, so its
+views, HUD and menus follow by themselves, and that size is added to the display modes Direct3D lists, or the game would
+pick a smaller one. Windows would shrink the picture by skipping pixels, so a pass over the finished frame averages them
+first. The video options are given the chosen resolution back after each device update, or they'd save the higher one, and
+the crosshair's parts, which have fixed sizes in pixels, are scaled while it's drawn.
+
+**Half resolution effects** (`src/Features/HalfResolutionEffects.h`). Ambient occlusion works at a quarter of the
+resolution instead of half, and near depth of field at half, with one more pass that lays its result over the sharp scene.
+The rear sight blur always works at half. Frame times next to a planter in North Hall, on the development PC (RTX 3060,
+2560x1440), without and with it: about 5 and 4 ms without supersampling, 10.4 and 8 ms at 1.5, 19 and 13 ms at 2.
 
 **Rear sight blur** (`src/Features/RearSightBlur.h`, `src/Features/LensBlur.h`). While aiming, the farthest
 part of the gun below the screen center is taken as the front sight, and parts nearer than it blur by the

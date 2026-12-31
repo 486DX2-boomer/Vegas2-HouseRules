@@ -28,6 +28,7 @@ inline constexpr LONG Style = WS_POPUP | WS_VISIBLE | WS_CLIPSIBLINGS | WS_SYSME
 inline volatile bool g_enabled;       // set by the feature
 inline volatile HWND g_window;        // the game's window
 inline volatile bool g_covering;      // the window is borderless now
+inline void (*g_afterUpdate)();       // called after each device update, on the main thread (Supersampling)
 inline volatile float g_exponent = 1;  // the game's Brightness: every color to the power of this
 
 // Main thread state.
@@ -194,6 +195,8 @@ private:
                 SetWindowLongA(g_window, GWL_STYLE, g_gameStyle);
         }
         s_device.Original()(renderer);
+        if (g_afterUpdate)
+            g_afterUpdate();
         const HWND window = *(HWND*)(renderer + Renderer::Window);
         const bool fullscreen = *(int*)(renderer + Renderer::Fullscreen) != 0 && IsWindow(window);
         g_window = fullscreen ? window : nullptr;

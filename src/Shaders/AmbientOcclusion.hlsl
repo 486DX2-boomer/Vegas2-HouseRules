@@ -1,4 +1,4 @@
-// Ambient occlusion (see AmbientOcclusion.h), at half the screen's size: how much of each point's
+// Ambient occlusion (see AmbientOcclusion.h), at half the screen's size, or a quarter: how much of each point's
 // surroundings is hidden by what is near it.
 //
 // Around the pixel, pairs of points on opposite sides are compared with it. The angle between the
@@ -35,7 +35,7 @@ float3 Position(float2 uv, float depth)
 
 float4 main(float2 uv : TEXCOORD0, float2 pixel : VPOS) : COLOR0
 {
-    uv -= Screen.xy * 0.5;  // the center of one of the four screen pixels this one covers
+    uv -= Screen.xy * 0.5;  // the center of one of the middle screen pixels this one covers
     float depth = ViewDepth(uv);
     float fade = saturate(1 - (depth - Fade.x) * Fade.y);
     float3 center = Position(uv, depth);

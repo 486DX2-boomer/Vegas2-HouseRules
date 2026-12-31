@@ -17,7 +17,7 @@ float4 Texel : register(c0);  // xy = one pixel in uv, z = DepthScale, w = 1 to 
                               // that's the player's character
 float4 Lens  : register(c1);  // x = the aperture: the radius is this * the difference of 1 / distance, y = the
                               // largest radius, z = 1 / the distance from which on everything is sharp, unless
-                              // the focus is nearer
+                              // the focus is nearer, w = 1 at half size, with Texel.xy 1.5 screen pixels
 
 struct Output
 {
@@ -39,6 +39,9 @@ Output main(float2 uv : TEXCOORD0)
     float2 nearest = min(At(uv), min(min(At(uv + x), At(uv - x)), min(At(uv + y), At(uv - y))));
     float2 corners = min(min(At(uv + x + y), At(uv - x - y)), min(At(uv + x - y), At(uv - x + y)));
     bool takenOut = min(nearest.y, corners.y) < -0.01 && Texel.w < 0.5;
+    // A half-size pixel is interpolated over 4x4 of the screen's, so it counts them all, or the edge of something
+    // close would show through the blur.
+    nearest.x = Lens.w > 0.5 ? min(nearest.x, corners.x) : nearest.x;
     float focus = max(tex2Dlod(Focus, float4(0.5, 0.5, 0, 0)).r, Lens.z);
     float radius = Lens.x * max(1 / max(nearest.x * Texel.z, 1) - focus, 0);
 

@@ -19,6 +19,9 @@
 //   prepare  a copy of the scene and each pixel's blur radius, from the depth pass (SceneDepth.h)
 //   blur     spreads each pixel over a disc of that radius, in the scene's own color target
 //
+// With HalfResolutionEffects, prepare and blur are at half size, and a last pass, composite, lays the result over the
+// scene at full size. Everything that isn't blurred stays as sharp as it was.
+//
 // In cover the game draws the player's character like the first-person gun, so SceneDepth marks either, and the
 // focus skips them. Reticles stay sharp (ReticleMask.h).
 //
@@ -32,9 +35,11 @@
 #include "../Core/Feature.h"
 #include "../Core/ScreenPass.h"
 #include "../Shaders/NearDepthOfFieldBlur.ps.h"
+#include "../Shaders/NearDepthOfFieldComposite.ps.h"
 #include "../Shaders/NearDepthOfFieldFocus.ps.h"
 #include "../Shaders/NearDepthOfFieldPrepare.ps.h"
 #include "../Vegas2/Vegas2.h"
+#include "HalfResolutionEffects.h"
 #include "HeldScope.h"
 #include "MenuScene.h"
 #include "ReticleMask.h"
@@ -80,7 +85,7 @@ inline LONGLONG g_lastFrame;
 // Created on first use and kept: they survive device resets.
 struct Programs
 {
-    IDirect3DPixelShader9 *focus, *prepare, *blur;
+    IDirect3DPixelShader9 *focus, *prepare, *blur, *composite;
     bool failed;
 };
 inline Programs g_programs;
@@ -88,9 +93,11 @@ inline Programs g_programs;
 // Released when the device is reset, when the scene changes size, and while switched off.
 struct Targets
 {
-    UINT width, height;
+    UINT width, height;           // the scene's
+    bool half;                    // color, radius and layer are half its size
     IDirect3DTexture9* focus[2];  // 1x1 R32F, this frame's and last frame's
     IDirect3DTexture9* color;     // the scene, without what mustn't blur
+    IDirect3DTexture9* layer;     // at half size only: the blur's result
     IDirect3DTexture9* radius;    // R32F: blur radius. As many bits as color, which is set with it
     IDirect3DStateBlock9* state;
     int current;                  // which focus is this frame's
@@ -111,7 +118,7 @@ inline void Status(const char*) {}
 inline void ReleaseTargets()
 {
     Targets& t = g_targets;
-    for (IDirect3DTexture9** p : { &t.focus[0], &t.focus[1], &t.color, &t.radius })
+    for (IDirect3DTexture9** p : { &t.focus[0], &t.focus[1], &t.color, &t.radius, &t.layer })
         SafeRelease(*p);
     SafeRelease(t.state);
     t = {};
@@ -120,11 +127,12 @@ inline void ReleaseTargets()
 inline bool CreatePrograms(const D3D9Draws::Draw& d)
 {
     Programs& p = g_programs;
-    if (p.blur || p.failed)
+    if (p.composite || p.failed)
         return !p.failed;
     p.failed = !CreateQuad(d.device) || FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldFocusPS, &p.focus)) ||
                FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldPreparePS, &p.prepare)) ||
-               FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldBlurPS, &p.blur));
+               FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldBlurPS, &p.blur)) ||
+               FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldCompositePS, &p.composite));
     if (p.failed)
         Warn("near depth of field: couldn't create its shaders, it stays off");
     return !p.failed;
@@ -133,11 +141,14 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
 inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
 {
     Targets& t = g_targets;
-    if (t.state && t.width == w && t.height == h)
+    const bool half = HalfResolution::g_on;
+    if (t.state && t.width == w && t.height == h && t.half == half)
         return true;
     ReleaseTargets();
+    const UINT pw = half ? (w + 1) / 2 : w, ph = half ? (h + 1) / 2 : h;
     if (!CreateTarget(device, 1, 1, D3DFMT_R32F, &t.focus[0]) || !CreateTarget(device, 1, 1, D3DFMT_R32F, &t.focus[1]) ||
-        !CreateTarget(device, w, h, D3DFMT_A8R8G8B8, &t.color) || !CreateTarget(device, w, h, D3DFMT_R32F, &t.radius) ||
+        !CreateTarget(device, pw, ph, D3DFMT_A8R8G8B8, &t.color) || !CreateTarget(device, pw, ph, D3DFMT_R32F, &t.radius) ||
+        (half && !CreateTarget(device, pw, ph, D3DFMT_A8R8G8B8, &t.layer)) ||
         FAILED(device->CreateStateBlock(D3DSBT_ALL, &t.state)))
     {
         ReleaseTargets();
@@ -145,6 +156,7 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
     }
     t.width = w;
     t.height = h;
+    t.half = half;
     return true;
 }
 
@@ -156,6 +168,7 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     Targets& t = g_targets;
     IDirect3DDevice9* device = d.device;
     const UINT w = t.width, h = t.height;
+    const UINT pw = t.half ? (w + 1) / 2 : w, ph = t.half ? (h + 1) / 2 : h;  // of prepare and blur
     SetCommonState(device);
     SetTarget(device, 1, nullptr);
 
@@ -174,35 +187,46 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     held.worldFov = 1;
     HeldScope::Read(held);  // fills it in for guns without a magnified scope too
     const float zoom = held.worldFov > 1 / MaxZoom ? (std::max)(1 / held.worldFov, 1.0f) : MaxZoom;
-    const float scale = (float)h / ReferenceHeight;
+    const float scale = (float)ph / ReferenceHeight;
     const float strength = g_strength;
     const float limit = MaxRadius * scale * (std::max)(strength, 0.5f);
-    const float prepare[8] = { 1.0f / w, 1.0f / h, DepthScale, g_behindCover ? 1.0f : 0.0f,
-                               Aperture * (float)g_opened * strength * zoom * scale, limit, 1 / g_nearDistance, 0 };
+    const float reach = t.half ? 1.5f : 1.0f;  // see the shader
+    const float prepare[8] = { reach / w, reach / h, DepthScale, g_behindCover ? 1.0f : 0.0f,
+                               Aperture * (float)g_opened * strength * zoom * scale, limit, 1 / g_nearDistance, t.half ? 1.0f : 0.0f };
     SetTarget(device, 0, t.color);
     SetTarget(device, 1, t.radius);
-    SetSampler(device, 0, scene, false);
+    SetSampler(device, 0, scene, t.half);  // at half size, the average of four pixels
     SetSampler(device, 1, depth, false);
     SetSampler(device, 2, t.focus[t.current], false);
-    SetSampler(device, 3, mask, false);
+    SetSampler(device, 3, mask, t.half);
     device->SetPixelShaderConstantF(0, prepare, 2);
-    Pass(d, g_programs.prepare, w, h);
+    Pass(d, g_programs.prepare, pw, ph);
 
-    const float blur[4] = { 1.0f / w, 1.0f / h, limit, g_show ? 1.0f : 0.0f };
+    const float blur[8] = { 1.0f / pw, 1.0f / ph, limit, g_show ? 1.0f : 0.0f, t.half ? 1.0f : 0.0f };
     SetTarget(device, 1, nullptr);
-    SetTarget(device, 0, scene);
+    SetTarget(device, 0, t.half ? t.layer : scene);
     SetSampler(device, 0, t.color, true);
     SetSampler(device, 1, t.radius, false);
     device->SetTexture(2, nullptr);
     device->SetTexture(3, nullptr);
-    device->SetPixelShaderConstantF(0, blur, 1);
+    device->SetPixelShaderConstantF(0, blur, 2);
+    if (t.half)
+    {
+        Pass(d, g_programs.blur, pw, ph);
+        SetTarget(device, 0, scene);
+        SetSampler(device, 0, t.layer, true);
+        SetSampler(device, 1, depth, false);
+        SetSampler(device, 3, mask, false);
+        const float composite[4] = { 1.0f / w, 1.0f / h, 0, g_behindCover ? 1.0f : 0.0f };
+        device->SetPixelShaderConstantF(0, composite, 1);
+    }
     device->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
     device->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
-    device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+    device->SetRenderState(D3DRS_SRCBLEND, t.half ? D3DBLEND_ONE : D3DBLEND_SRCALPHA);
     device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
     device->SetRenderState(D3DRS_COLORWRITEENABLE,
                            D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE);
-    Pass(d, g_programs.blur, w, h);
+    Pass(d, t.half ? g_programs.composite : g_programs.blur, w, h);
 }
 
 // Asks for the gun's or character's mark and the reticle mask, or no longer. They're there from the next frame on.

@@ -62,11 +62,24 @@ inline constexpr size_t InteractionMouseDeltaY = 0x144;  // float m_fMouseDeltaY
 // as running, outgrow it, and the crosshair fades out then.
 namespace Vegas2::Hud::Reticle
 {
+typedef void(__thiscall* Render_t)(void* hud);
+inline constexpr const char* RenderSig =
+    "83 EC 58 56 8B F1 8B 8E CC 04 00 00 85 C9 0F 84 ?? ?? ?? ?? 8B 81 F0 05 00 00 85 C0 0F 84 ?? ?? ?? ?? 83 B8 E8 06 "
+    "00 00 00";
+// How it finds the parts whose size is in pixels, whatever the resolution. A texture's size is also the size it's drawn at.
+inline constexpr size_t HudController = 0x4CC;      // in the HUD: the player controller
+inline constexpr size_t ControllerPawn = 0x5F0;     // in the controller
+inline constexpr size_t PawnWeapon = 0x6E8;         // in the pawn
+inline constexpr size_t WeaponAutoAimRadius = 0x3E4;  // in the weapon: float, m_fAutoAimRadius
+inline constexpr size_t Textures[] = { 0x134, 0x138, 0x13C, 0x140, 0x144, 0x158 };  // in VisualOptions
+inline constexpr size_t TextureWidth = 0xA0, TextureHeight = 0xA4;                  // in a texture: int
+inline constexpr size_t MinGap = 0x154;             // VisualOptions: int, the 5
 // The gap's max(): mov ecx,[VisualOptions] / mov eax,[esp+10h] / sub eax,[ecx+150h] /
 // mov edi,[esp+1Ch] / cmp / cmovl / mov eax,[ecx+154h] / cmp / cmovl.
 inline constexpr const char* GapSig =
     "8B 0D ?? ?? ?? ?? 8B 44 24 10 2B 81 50 01 00 00 8B 7C 24 1C 3B F8 0F 4C F8 8B 81 54 01 00 00 "
     "3B F8 0F 4C F8";
+inline constexpr size_t VisualOptionsAddr = 2;  // the mov's operand: VisualOptions**
 inline constexpr size_t GapSub = 0x0A;      // the sub, 6 bytes; ecx = VisualOptions from here on
 inline constexpr size_t GapSubLen = 6;
 inline constexpr size_t GapEnd = 0x24;      // after the last cmovl; edi = the gap in pixels

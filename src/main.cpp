@@ -26,6 +26,7 @@
 #include "Features/FieldOfView.h"
 #include "Features/FilmGrain.h"
 #include "Features/FrameRateCap.h"
+#include "Features/HalfResolutionEffects.h"
 #include "Features/HeadMotionFix.h"
 #include "Features/LaserSight.h"
 #include "Features/MagazineSizes.h"
@@ -43,6 +44,7 @@
 #include "Features/ScopeClippingFix.h"
 #include "Features/ShadowEdgeFix.h"
 #include "Features/StairFix.h"
+#include "Features/Supersampling.h"
 #include "Features/ThermalVisionRework.h"
 #include "Features/WalkStats.h"
 #include "Features/WeaponRecentering.h"
@@ -125,6 +127,8 @@ static RealisticMuzzleFlash g_realisticMuzzleFlash;
 static FieldOfView      g_fieldOfView;
 static WeaponRecentering g_weaponRecentering;
 static BorderlessFullscreen g_borderlessFullscreen;
+static Supersampling    g_supersampling;
+static HalfResolutionEffects g_halfResolutionEffects;
 static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
@@ -154,7 +158,9 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
 #ifdef HOUSERULES_DEBUG_TOOLS
                                        &g_subtitles,  // reads its text from the repository for now
 #endif
-                                       &g_borderlessFullscreen,  // last: its Brightness goes over everything drawn before
+                                       &g_borderlessFullscreen,  // its Brightness goes over everything drawn before
+                                       &g_supersampling,         // after it: see Supersampling.h
+                                       &g_halfResolutionEffects,
 };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS

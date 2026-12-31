@@ -29,6 +29,9 @@ inline constexpr const char* SettingsSig =
     "8B 3D ?? ?? ?? ?? 83 BF 54 08 00 00 00 74 04 85 DB 75 08 85 C0";
 inline constexpr size_t SettingsAddr = 2;  // in SettingsSig: the address of the display settings pointer
 inline constexpr size_t SettingsChanged = 0x854;  // in the display settings: int
+// Also in the display settings, each a width and a height, int. UpdateDevice sets both to the size it draws at.
+inline constexpr size_t SettingsSize = 0x85C;    // the window's message handler resizes the viewport to match it
+inline constexpr size_t SettingsChoice = 0x864;  // the video options show it, change it and save it
 // The game's window looks at SettingsChanged when it gets this message (WM_EXITSIZEMOVE), among others.
 inline constexpr unsigned SettingsMessage = 0x232;
 
@@ -64,6 +67,12 @@ inline constexpr const char* GetMousePosSig =
 inline constexpr const char* SetMouseSig =
     "83 EC 08 8B 44 24 0C 8B 49 14 8B 54 24 10 89 04 24 8D 04 24 50 51 89 54 24 0C FF 15 ?? ?? ?? ?? "
     "8B 54 24 04 8B 04 24 52 50 FF 15 ?? ?? ?? ?? 83 C4 08 C2 08 00";
+// Opens the window, or gives it another size: the size the game draws at from then on, its views, HUD and menus
+// included. In fullscreen that's the menu's resolution, whatever the window's size.
+typedef void(__thiscall* Resize_t)(uint8_t* viewport, int width, int height, int fullscreen);
+inline constexpr const char* ResizeSig =
+    "6A FF 68 ?? ?? ?? ?? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 81 EC 44 01 00 00 C7 44 24 04 00 00 00 00 "
+    "83 3D ?? ?? ?? ?? 00 56 8B F1 74";
 inline constexpr size_t Window = 0x14;  // HWND
 inline constexpr size_t Width = 0x2C;   // int: the game's resolution
 inline constexpr size_t Height = 0x30;  // int
