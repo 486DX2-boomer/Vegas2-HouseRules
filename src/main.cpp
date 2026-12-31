@@ -275,8 +275,10 @@ static void InstallAll()
             if (GetMainModuleText(m))
             {
                 Hooks::Initialize();  // on failure, hook installs fail and log; patches still work
+                Hooks::BeginBatch();
                 ForEachInstallable([&](Installable& x) { x.installed = x.Install(m); });
                 ApplyAll();
+                Hooks::EndBatch();
             }
         }
     }

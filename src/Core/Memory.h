@@ -1,6 +1,7 @@
 // Finding code in the game exe by byte signature.
 #pragma once
 #include "Platform.h"
+#include <vector>
 
 struct ModuleText
 {
@@ -94,6 +95,35 @@ inline bool SafeWrite(void* p, const T& in)
     return SafeWrite(p, &in, sizeof(T));
 }
 
+// Which memory can be read, for searches that try many addresses that may be nothing: a SafeRead that fails is slow.
+// Only good for one search, and still to be read with SafeRead, since the game goes on allocating and freeing.
+class ReadableMemory
+{
+public:
+    bool Contains(const void* p)
+    {
+        uint8_t& page = m_pages[(uintptr_t)p >> 12];
+        if (page == Unknown)
+        {
+            MEMORY_BASIC_INFORMATION mbi;
+            if (!VirtualQuery(p, &mbi, sizeof(mbi)))
+            {
+                page = No;
+                return false;
+            }
+            const bool readable = mbi.State == MEM_COMMIT && !(mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD));
+            const size_t first = (uintptr_t)mbi.BaseAddress >> 12, count = mbi.RegionSize >> 12;
+            for (size_t i = first; i < first + count && i < m_pages.size(); i++)
+                m_pages[i] = readable ? Yes : No;
+        }
+        return page == Yes;
+    }
+
+private:
+    enum : uint8_t { Unknown, Yes, No };
+    std::vector<uint8_t> m_pages = std::vector<uint8_t>(1 << 20);  // of 4 KB, all a 32-bit process has
+};
+
 namespace MemoryDetail
 {
 // Parses "AA BB ?? CC" into bytes + mask. Returns pattern length.
@@ -123,47 +153,65 @@ inline size_t ParsePattern(const char* p, uint8_t* bytes, bool* mask, size_t max
 }
 }  // namespace MemoryDetail
 
+// Calls f(match) for every match of a pattern, in order, until it returns false. Every signature is searched
+// for while the game starts, so this looks for the pattern's rarest byte and only compares there.
+template <typename F>
+inline void ForEachMatch(const ModuleText& m, const char* pattern, F f)
+{
+    static uint32_t counts[256];  // of each byte in the code
+    static const uint8_t* counted;
+    if (counted != m.text)
+    {
+        memset(counts, 0, sizeof(counts));
+        for (size_t i = 0; i < m.textSize; i++)
+            counts[m.text[i]]++;
+        counted = m.text;
+    }
+    uint8_t bytes[128];
+    bool mask[128];
+    const size_t n = MemoryDetail::ParsePattern(pattern, bytes, mask, sizeof(bytes));
+    size_t rarest = n;
+    for (size_t j = 0; j < n; j++)
+        if (mask[j] && (rarest == n || counts[bytes[j]] < counts[bytes[rarest]]))
+            rarest = j;
+    if (rarest == n || n > m.textSize)
+        return;
+    const uint8_t* at = m.text + rarest;
+    const uint8_t* const end = m.text + m.textSize - n + rarest + 1;  // past the last place it can be
+    while (at < end && (at = (const uint8_t*)memchr(at, bytes[rarest], end - at)) != nullptr)
+    {
+        uint8_t* start = (uint8_t*)at - rarest;
+        size_t j = 0;
+        while (j < n && (!mask[j] || start[j] == bytes[j]))
+            j++;
+        if (j == n && !f(start))
+            return;
+        at++;
+    }
+}
+
 // Pattern like "D9 80 4C 08 00 00 ?? 0F"; returns nullptr if not found or not unique.
 inline uint8_t* FindUnique(const ModuleText& m, const char* pattern)
 {
-    uint8_t bytes[128];
-    bool mask[128];
-    size_t n = MemoryDetail::ParsePattern(pattern, bytes, mask, sizeof(bytes));
     uint8_t* found = nullptr;
-    for (size_t i = 0; i + n <= m.textSize; i++)
-    {
-        size_t j = 0;
-        while (j < n && (!mask[j] || m.text[i + j] == bytes[j]))
-            j++;
-        if (j == n)
-        {
-            if (found)
-                return nullptr;  // not unique
-            found = m.text + i;
-        }
-    }
-    return found;
+    int count = 0;
+    ForEachMatch(m, pattern, [&](uint8_t* match) {
+        found = match;
+        return ++count < 2;
+    });
+    return count == 1 ? found : nullptr;
 }
 
 // Every match of a pattern, for functions the compiler emitted more than once. False unless there are
 // exactly `count`.
 inline bool FindExactly(const ModuleText& m, const char* pattern, uint8_t** out, int count)
 {
-    uint8_t bytes[128];
-    bool mask[128];
-    size_t n = MemoryDetail::ParsePattern(pattern, bytes, mask, sizeof(bytes));
     int found = 0;
-    for (size_t i = 0; i + n <= m.textSize; i++)
-    {
-        size_t j = 0;
-        while (j < n && (!mask[j] || m.text[i + j] == bytes[j]))
-            j++;
-        if (j < n)
-            continue;
-        if (found == count)
-            return false;
-        out[found++] = m.text + i;
-    }
+    ForEachMatch(m, pattern, [&](uint8_t* match) {
+        if (found < count)
+            out[found] = match;
+        return ++found <= count;
+    });
     return found == count;
 }
 

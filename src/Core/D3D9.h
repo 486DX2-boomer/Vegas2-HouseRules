@@ -76,9 +76,14 @@ inline bool IsDevice(IUnknown* candidate)
 }
 }  // namespace Detail
 
-// The game's device, or nullptr if it doesn't exist yet.
+// The game's device, or nullptr if it doesn't exist yet. Every feature that draws asks for it until it's there, so
+// after a search without success, the others asking in the same round get nullptr at once.
 inline IDirect3DDevice9* FindDevice()
 {
+    static bool failed;
+    static DWORD failedAt;
+    if (failed && GetTickCount() - failedAt < 100)
+        return nullptr;
     HMODULE d3d9 = GetModuleHandleA("d3d9.dll");
     ModuleSection data;
     if (!d3d9 || !GetMainModuleSection(".data", data))
@@ -88,16 +93,20 @@ inline IDirect3DDevice9* FindDevice()
     const uint8_t* base = (const uint8_t*)d3d9;
     size_t size = nt->OptionalHeader.SizeOfImage;
 
+    ReadableMemory memory;
     for (size_t off = 0; off + 4 <= data.size; off += 4)
     {
         void* p;
         void* vtable;
-        if (!SafeRead(data.start + off, p) || (uintptr_t)p < 0x10000 || !SafeRead(p, vtable) ||
+        if (!SafeRead(data.start + off, p) || (uintptr_t)p < 0x10000 || ((uintptr_t)p & 3) ||
+            !memory.Contains(p) || !SafeRead(p, vtable) || !memory.Contains(vtable) ||
             !Detail::LooksLikeDeviceVtable(vtable, base, size))
             continue;
         if (Detail::IsDevice((IUnknown*)p))
             return (IDirect3DDevice9*)p;
     }
+    failed = true;
+    failedAt = GetTickCount();
     return nullptr;
 }
 

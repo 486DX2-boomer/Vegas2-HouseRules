@@ -79,10 +79,12 @@ inline bool Locate()
     ModuleSection data;
     if (!GetMainModuleSection(".data", data))
         return false;
+    ReadableMemory memory;
     for (size_t off = 0; off + sizeof(TArray) <= data.size; off += 4)
     {
         auto a = (TArray*)(data.start + off);
-        if (a->num < 1000 || a->num > 4000000 || a->max < a->num || ((uintptr_t)a->data & 3) || !a->data)
+        if (a->num < 1000 || a->num > 4000000 || a->max < a->num || ((uintptr_t)a->data & 3) || !a->data ||
+            !memory.Contains(a->data))
             continue;
         if (!g_objects && LooksLikeObjects(*a))
             g_objects = a;

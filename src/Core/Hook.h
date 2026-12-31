@@ -19,6 +19,23 @@ inline bool Initialize()
     return true;
 }
 
+// Switching a hook takes about 40 ms, because the game's threads are suspended for it. Between these two calls,
+// switches are only noted, and End makes them all at once. For startup, before anything hooked runs.
+inline bool g_batch;
+
+inline void BeginBatch()
+{
+    g_batch = true;
+}
+
+inline void EndBatch()
+{
+    g_batch = false;
+    MH_STATUS s = MH_ApplyQueued();
+    if (s != MH_OK)
+        Warn("hooks couldn't be enabled: %s", MH_StatusToString(s));
+}
+
 inline void Shutdown()
 {
     MH_Uninitialize();
@@ -68,7 +85,8 @@ private:
             return false;
         if (m_enabled == on)
             return true;
-        MH_STATUS s = on ? MH_EnableHook(m_target) : MH_DisableHook(m_target);
+        MH_STATUS s = Hooks::g_batch ? (on ? MH_QueueEnableHook(m_target) : MH_QueueDisableHook(m_target))
+                                     : (on ? MH_EnableHook(m_target) : MH_DisableHook(m_target));
         if (s != MH_OK)
         {
             Log("hook: %s %s failed: %s", on ? "enabling" : "disabling", m_name, MH_StatusToString(s));
