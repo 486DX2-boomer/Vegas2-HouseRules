@@ -74,6 +74,9 @@ get a fresh one.
 | `[NearDepthOfField] NearDistance` | `2` | How close to the camera something has to be to get soft, in meters, 0.5 - 5. The closer, the softer. About 1.5 = hardly more than your own character. |
 | `[MenuDepthOfField] Enabled` | `1` | Depth of field in the main menu and its Outfitting screen: your character is sharp, and the room behind them is softly out of focus. |
 | `[MenuDepthOfField] Strength` | `1.25` | How soft the background gets, 0 - 4. 0 = not at all, 1.25 = the normal look, over 2 = overdone. |
+| `[OutfittingLighting] Enabled` | `1` | Lights your character properly on the main menu's Outfitting screen, where the original game leaves them mostly in the dark. |
+| `[OutfittingLighting] Setup` | `Fashion` | `Fashion` = a strong light from either side and a little from the front, as in fashion photography. `Broad` = full, even light from the front, which shows colors and patterns best. |
+| `[OutfittingLighting] Brightness` | `1` | How bright the lights are, 0 - 3. 1 = the setup's normal look. |
 | `[AmbientOcclusion] Enabled` | `1` | Ambient occlusion: softly darkens corners, creases and the places where things touch. Drawn before fog, smoke, glass and the HUD, so those aren't darkened. Off in thermal vision. |
 | `[AmbientOcclusion] Strength` | `0.6` | How dark it gets, 0 - 4. 0 = not at all, higher = darker. |
 | `[AmbientOcclusion] Radius` | `80` | How far from a corner the darkening reaches, 5 - 300, in the game's units (a person is about 180 tall). |
@@ -349,6 +352,10 @@ sight blur, which fills in the background behind the gun's soft edges from the s
 screen, it focuses on the nearest substantial thing where the player's character stands and blurs the rest by the
 difference between 1/distance and 1/focus distance, as in a camera. The aperture is wider than a real one, and the blur is
 capped, and weaker in front of the focus. It does nothing in missions, the Outfitting screen at supply crates included.
+
+**Outfitting lighting** (`src/Features/OutfittingLighting.h`). Three spotlights in the menu's map light only the character
+on the Outfitting screen: from above, from behind and, dimly, from the front. `Broad` turns up the one in front.
+`Fashion` moves the other two to the character's sides, opposite each other. The room isn't affected by these lights, so it stays as it is.
 
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45
 that their front sight sticks up through the bottom of its tube. The front sight is part of the gun's

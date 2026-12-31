@@ -9,6 +9,7 @@
 #include "Engine.h"
 #include "Hud.h"
 #include "Input.h"
+#include "Lighting.h"
 #include "Mission.h"
 #include "Movies.h"
 #include "Navigation.h"
