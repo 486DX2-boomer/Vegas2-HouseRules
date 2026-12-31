@@ -59,19 +59,20 @@ struct Recipe
     float saturation;           // 1 = as it is
     Color shadows, lights;      // added to the dark and to the bright parts
     Color black, white;         // what black and white turn into
+    Color mids;                 // added to the midtones last, less and less toward black and white
 };
 
 inline constexpr Recipe Recipes[] = {
-    { "Hacker", { 0.62f, 0.12f, 0.10f }, { 0.22f, 0.90f, 0.28f }, { 0.06f, 0.08f, 0.52f }, 1, 0, 0.35f, 0.55f,
-      { -0.015f, 0.03f, 0 }, { -0.05f, 0.045f, -0.04f }, { 0, 0.018f, 0.008f }, { 0.93f, 1, 0.90f } },
+    { "Hacker", { 0.80f, 0.06f, 0.06f }, { 0.15f, 0.90f, 0.18f }, { 0.05f, 0.04f, 0.76f }, 1, 0, 0.35f, 0.60f,
+      { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0.004f, 0.002f }, { 0.985f, 1, 0.975f }, { -0.075f, 0.04f, -0.06f } },
     { "War Drama", { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 }, 0.80f, 0.65f, 0.15f, 0.45f,
-      { -0.005f, 0, 0.012f }, { 0.012f, 0.004f, -0.02f }, { 0.020f, 0.022f, 0.025f }, { 1, 0.99f, 0.96f } },
+      { -0.005f, 0, 0.012f }, { 0.012f, 0.004f, -0.02f }, { 0.020f, 0.022f, 0.025f }, { 1, 0.99f, 0.96f }, {} },
     { "Cold Thriller", { 0.84f, 0.04f, 0.02f }, { 0.10f, 0.92f, 0.14f }, { 0.04f, 0.06f, 0.90f }, 0.92f, 0.15f, 0.25f, 0.55f,
-      { -0.025f, 0, 0.045f }, { -0.03f, 0.005f, 0.035f }, { 0, 0.008f, 0.022f }, { 0.94f, 0.985f, 1 } },
+      { -0.025f, 0, 0.045f }, { -0.03f, 0.005f, 0.035f }, { 0, 0.008f, 0.022f }, { 0.94f, 0.985f, 1 }, {} },
     { "Neon Noir", { 1, -0.16f, 0.22f }, { -0.12f, 0.88f, 0 }, { 0.17f, 0.28f, 0.83f }, 0.90f, 0, 0.45f, 1.4f,
-      { -0.05f, 0.035f, 0.06f }, { 0.05f, -0.03f, 0.04f }, { 0, 0.012f, 0.03f }, { 1, 0.97f, 1 } },
-    { "Pastel Kawaii", { 0.90f, 0.06f, 0.08f }, { 0.08f, 0.86f, 0.08f }, { 0.06f, 0.06f, 0.86f }, 1, 0, -0.25f, 0.95f,
-      { 0.07f, 0.02f, 0.065f }, { 0.05f, -0.02f, 0.02f }, { 0.13f, 0.085f, 0.12f }, { 1, 0.965f, 0.985f } },
+      { -0.05f, 0.035f, 0.06f }, { 0.05f, -0.03f, 0.04f }, { 0, 0.012f, 0.03f }, { 1, 0.97f, 1 }, {} },
+    { "Pastel Kawaii", { 0.88f, 0.06f, 0.06f }, { 0.08f, 0.88f, 0.10f }, { 0.04f, 0.06f, 0.84f }, 0.82f, 0, -0.25f, 1.15f,
+      { 0.05f, -0.02f, 0.035f }, { 0.02f, -0.04f, 0.01f }, { 0.17f, 0.065f, 0.125f }, { 1, 0.885f, 0.945f }, { 0.10f, -0.085f, 0.035f } },
 };
 
 inline Color Apply(const Recipe& k, const Color& in)
@@ -95,9 +96,12 @@ inline Color Apply(const Recipe& k, const Color& in)
         v = l + (v - l) * k.saturation + shadows * dark + lights * l;
         return Clamp(black + Clamp(v) * (white - black));
     };
-    return { finish(c.r, k.shadows.r, k.lights.r, k.black.r, k.white.r),
+    c = { finish(c.r, k.shadows.r, k.lights.r, k.black.r, k.white.r),
              finish(c.g, k.shadows.g, k.lights.g, k.black.g, k.white.g),
              finish(c.b, k.shadows.b, k.lights.b, k.black.b, k.white.b) };
+    l = Brightness(c);
+    const float mid = l < 0.4f ? powf(l / 0.4f, 1.2f) : (1 - l) / 0.6f;
+    return { Clamp(c.r + k.mids.r * mid), Clamp(c.g + k.mids.g * mid), Clamp(c.b + k.mids.b * mid) };
 }
 
 // A picture as in the files: size squares of size x size, 24-bit BGR.
