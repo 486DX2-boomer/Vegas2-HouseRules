@@ -11,9 +11,9 @@
 // thread, a couple of frames are let through so it's really gone, and it's toggled back after.
 #pragma once
 #include "../Core/D3D9Draws.h"
+#include "../Core/Png.h"
 #include "CommandListener.h"
 #include <thread>
-#include <wincodec.h>
 
 // Copies requested frames out of the back buffer as they are presented.
 class ScreenshotCapture
@@ -179,38 +179,6 @@ public:
         m_hooked = false;
     }
 
-    // Writes 24-bit BGR pixels as a PNG. Returns an error, or nullptr. Any thread.
-    static const char* WritePng(const std::string& path, const std::vector<uint8_t>& bgr, UINT width, UINT height)
-    {
-        HRESULT init = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-        IWICImagingFactory* factory = nullptr;
-        IWICStream* stream = nullptr;
-        IWICBitmapEncoder* encoder = nullptr;
-        IWICBitmapFrameEncode* frame = nullptr;
-        IPropertyBag2* options = nullptr;
-        std::wstring wpath(path.begin(), path.end());
-        WICPixelFormatGUID format = GUID_WICPixelFormat24bppBGR;
-        UINT stride = width * 3;
-        bool ok =
-            SUCCEEDED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&factory))) &&
-            SUCCEEDED(factory->CreateStream(&stream)) &&
-            SUCCEEDED(stream->InitializeFromFilename(wpath.c_str(), GENERIC_WRITE)) &&
-            SUCCEEDED(factory->CreateEncoder(GUID_ContainerFormatPng, nullptr, &encoder)) &&
-            SUCCEEDED(encoder->Initialize(stream, WICBitmapEncoderNoCache)) &&
-            SUCCEEDED(encoder->CreateNewFrame(&frame, &options)) && SUCCEEDED(frame->Initialize(options)) &&
-            SUCCEEDED(frame->SetSize(width, height)) && SUCCEEDED(frame->SetPixelFormat(&format)) &&
-            IsEqualGUID(format, GUID_WICPixelFormat24bppBGR) &&
-            SUCCEEDED(frame->WritePixels(height, stride, stride * height, (BYTE*)bgr.data())) &&
-            SUCCEEDED(frame->Commit()) && SUCCEEDED(encoder->Commit());
-        for (IUnknown* p : { (IUnknown*)options, (IUnknown*)frame, (IUnknown*)encoder, (IUnknown*)stream,
-                             (IUnknown*)factory })
-            if (p)
-                p->Release();
-        if (SUCCEEDED(init))
-            CoUninitialize();
-        return ok ? nullptr : "writing the PNG failed";
-    }
-
 private:
     // Frames let through after hiding the HUD, so the captured frame was drawn without it.
     static constexpr int HiddenHudFrames = 2;
@@ -276,8 +244,8 @@ private:
                                        }
                                        // Encoding takes a while; keep it off the render thread.
                                        std::thread([r, path, bgr = std::move(bgr), width, height] {
-                                           if (const char* e = WritePng(path, bgr, width, height))
-                                               r->Fail("%s: %s", e, path.c_str());
+                                           if (!Png::Write(path, bgr, width, height))
+                                               r->Fail("writing the PNG failed: %s", path.c_str());
                                            else
                                                r->Reply(CommandPipe::Json()
                                                             .Str("path", path)

@@ -21,7 +21,7 @@ SHADERS = {"LaserBeam": "ps_3_0", "ReflexDot": "ps_3_0", "ScreenQuad": "vs_3_0",
            "SupersamplingShrink": "ps_3_0", "NearDepthOfFieldFocus": "ps_3_0", "NearDepthOfFieldPrepare": "ps_3_0", "NearDepthOfFieldBlur": "ps_3_0",
            "NearDepthOfFieldComposite": "ps_3_0", "MenuDepthOfFieldPrepare": "ps_3_0", "MenuDepthOfFieldBlur": "ps_3_0",
            "MuzzleFlash": "ps_3_0", "MuzzleFlashHeat": "ps_3_0",
-           "MuzzleSmokeHeat": "ps_3_0"}
+           "MuzzleSmokeHeat": "ps_3_0", "ColorGrade": "ps_3_0"}
 
 
 class Blob:

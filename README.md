@@ -17,7 +17,7 @@ Copy `dinput8.dll` into the game's `Binaries` folder, e.g.
 The first time the game starts, the mod creates `HouseRules.ini` next to it with every setting
 at its default.
 
-Uninstall by deleting `dinput8.dll` and `HouseRules.ini`.
+Uninstall by deleting `dinput8.dll` and `HouseRules.ini`, and the `ColorGrades` folder if there is one.
 
 ## Settings (`HouseRules.ini`)
 
@@ -80,6 +80,9 @@ get a fresh one.
 | `[AmbientOcclusion] Enabled` | `1` | Ambient occlusion: softly darkens corners, creases and the places where things touch. Drawn before fog, smoke, glass and the HUD, so those aren't darkened. Off in thermal vision. |
 | `[AmbientOcclusion] Strength` | `0.6` | How dark it gets, 0 - 4. 0 = not at all, higher = darker. |
 | `[AmbientOcclusion] Radius` | `80` | How far from a corner the darkening reaches, 5 - 300, in the game's units (a person is about 180 tall). |
+| `[ColorGrades] Enabled` | `0` | Color grades: a look for the whole picture, except the HUD, menus, night vision and thermal vision. |
+| `[ColorGrades] Grade` | `Hacker` | `Hacker` = green tint, `War Drama` = washed out and high contrast, `Cold Thriller` = blue with little color, `Neon Noir` = rich magentas and teals, `Pastel Kawaii` = pink and soft, or the name of one of your own (see [Your own color grades](#your-own-color-grades)). |
+| `[ColorGrades] Strength` | `1` | How much of the grade, 0 - 1: 0 = none, 0.5 = half, 1 = all of it. |
 | `[ThermalVisionRework] Enabled` | `1` | Everything the mod changes in thermal vision: a flat picture instead of the fisheye lens, the smoke of suppressed guns, and other color palettes. |
 | `[ThermalVisionRework] FisheyeDistortion` | `0` | How much of the original fisheye lens thermal vision keeps, 0 - 1. 0 = flat, 1 = original. |
 | `[ThermalVisionRework] Palette` | `Original` | The colors of thermal vision: `Original` = the game's blue to yellow, `WhiteHot` = black and white, the hotter the brighter, `BlackHot` = black and white, the hotter the darker. In black and white, reticles look hot, too, and turn to the opposite over something hot, so they stay visible. |
@@ -161,6 +164,15 @@ get a fresh one.
 | `[WalkStats] Enabled` | `0` | Log the player's movement speed once a second (needs `Log=1`). |
 | `[ExeDump] Enabled` | `0` | Write the decrypted game exe next to it (reverse engineering only). Read at game start. |
 
+### Your own color grades
+
+1. Switch `[ColorGrades]` on once. The mod creates a `ColorGrades` folder next to `HouseRules.ini`, with `Blank.png` in it.
+2. Take a screenshot without a grade, and adjust its colors in a photo editor until you like it.
+3. Do exactly the same to a copy of `Blank.png`, and save it as a PNG of the same size in that folder.
+4. Set `Grade` to its file name, without `.png`. While the game runs, saving the file again updates the picture.
+
+Only changes of color carry over, not blur, grain or vignettes. A file named like one of the mod's grades replaces it.
+
 ## Online play / PunkBuster
 
 Single player only. **Remove `dinput8.dll` before playing online.** The game always loads its
@@ -211,6 +223,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py dof [show 0\|1]` | Near depth of field: whether it was drawn, or why not, its focus distance (Unreal units), whether the player is in cover and leaning out, how many draws were marked as the character's, and whether a reticle was masked. `show 1` shows the blur radius instead of the scene, white = the largest. |
 | `hr.py menudof [show 0\|1]` | Menu depth of field: whether it was drawn, or why not, and its focus distance (Unreal units). `show 1` shows the blur radius instead of the scene: red beyond the focus, blue in front of it. |
 | `hr.py ao [show 0\|1]` | Ambient occlusion: whether it was drawn, or why not. `show 1` shows the occlusion alone. |
+| `hr.py grade` | Color grades: whether one was drawn, or why not. |
 | `hr.py voices [N]` / `hr.py voices show 0\|1` / `hr.py voices style hud\|debug` / `hr.py voices names 0\|1` / `hr.py voices wordless 0\|1` / `hr.py voices split 0\|1` / `hr.py voices say CUE SECONDS` | The last N voice lines (default 20): cue, speaker, when it started, how long it played / caption playing voice lines on the screen, from `subtitles/English.tsv`, or by cue name if not transcribed (on by default) / the captions' look: like the game's objective messages (`hud`, the default), or plain with cue names (`debug`) / show the cue name under each caption (on in the debug style) / show crying, screams and dying too (off by default) / show long captions in parts of at most two rows, in time with the voice (`subtitles/splits.tsv`; on by default) / caption a pretend line, to try the layout. |
 | `hr.py videos` | The videos opened so far: name, whether it has timed captions (`subtitles/videos.tsv`), whether it is still open, frame and time. |
 | `hr.py screenshot [nohud] [fire PS] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. `fire` fires a shot and saves the first frame that draws with pixel shader PS, to catch effects as short as a muzzle flash. |
@@ -313,6 +326,11 @@ the game's own scene target, from the depth pass the game already makes. It comp
 each point to pairs of points on opposite sides of it: 180 degrees apart on a flat surface, less in a
 corner. That takes no surface normals, which the game doesn't store. It costs about 0.9 ms a frame at
 2560x1440 on the development PC.
+
+**Color grades** (`src/Features/ColorGrades.h`). Each grade is a lookup table, a 32 x 32 x 32 volume texture that says what
+each color turns into, so they all cost the same: too little to measure at 2560x1440 on the development PC. The pass goes over
+the picture right after the game's post-processing for normal vision and before the HUD. Night and thermal vision have
+post-processing shaders of their own, which it doesn't touch.
 
 **Borderless fullscreen** (`src/Features/BorderlessFullscreen.h`). The game stays in its own fullscreen mode, with the
 resolution chosen in its menu, but its Direct3D device is made a windowed one (a patch of one instruction where the game

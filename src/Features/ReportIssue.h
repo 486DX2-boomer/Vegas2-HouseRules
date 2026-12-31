@@ -391,9 +391,9 @@ private:
                 return;
             }
             std::thread([saved, path, bgr = std::move(bgr), width, height] {  // encoding takes a while
-                const char* failed = Screenshot::WritePng(path, bgr, width, height);
+                const bool failed = !Png::Write(path, bgr, width, height);
                 if (failed)
-                    Warn("report issue: %s: %s", failed, path.c_str());
+                    Warn("report issue: writing the PNG failed: %s", path.c_str());
                 Notice::Show(failed ? saved + ", without a screenshot" : saved);
             }).detach();
         } });

@@ -56,6 +56,10 @@ public:
     {
         m_v.Choice(key, value, def, names, count, comment);
     }
+    void Text(const char* key, std::string& value, const char* def, const char* comment)
+    {
+        m_v.Text(key, value, def, comment);
+    }
 
 private:
     SettingsVisitor& m_v;

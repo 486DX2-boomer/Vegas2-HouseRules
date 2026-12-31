@@ -4,7 +4,7 @@ rem "build.bat debug" adds the debugging tools (command listener, driven by tool
 rem never give a debug build to players.
 setlocal
 set "DEFS="
-set "LIBS="
+set "LIBS=ole32.lib windowscodecs.lib"
 if /i "%~1"=="debug" (
     set "DEFS=/DHOUSERULES_DEBUG_TOOLS /FC"
     set "LIBS=ole32.lib windowscodecs.lib gdi32.lib shell32.lib"

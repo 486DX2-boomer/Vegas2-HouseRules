@@ -19,6 +19,8 @@ public:
     // One of count named options, stored as its index; names are matched case-insensitively.
     virtual void Choice(const char* key, int& value, int def, const char* const* names, int count,
                         const char* comment) = 0;
+    // Free text, such as a file's name. The feature checks it and warns itself.
+    virtual void Text(const char* key, std::string& value, const char* def, const char* comment) = 0;
 
 protected:
     ~SettingsVisitor() = default;
@@ -157,6 +159,12 @@ public:
         Problem(key, buf, why.c_str(), names[def]);
     }
 
+    void Text(const char* key, std::string& value, const char* def, const char*) override
+    {
+        char buf[128];
+        value = ReadRaw(m_section, key, buf, sizeof(buf)) ? buf : def;
+    }
+
 private:
     void Problem(const char* key, const char* text, const char* why, const char* def)
     {
@@ -208,7 +216,9 @@ public:
         Key(key, names[def], comment);
     }
 
-    const std::string& Text() const { return m_text; }
+    void Text(const char* key, std::string&, const char* def, const char* comment) override { Key(key, def, comment); }
+
+    const std::string& Contents() const { return m_text; }
 
 private:
     void Comment(const char* comment)
@@ -257,7 +267,7 @@ void LoadSettings(DescribeAll describeAll)
         FILE* f = nullptr;
         if (fopen_s(&f, IniPath(), "wb") == 0 && f)
         {
-            fwrite(w.Text().data(), 1, w.Text().size(), f);
+            fwrite(w.Contents().data(), 1, w.Contents().size(), f);
             fclose(f);
             g_problems += "HouseRules.ini was missing, created it with default settings\n";
         }
