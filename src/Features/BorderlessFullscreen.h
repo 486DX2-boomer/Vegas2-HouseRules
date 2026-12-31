@@ -294,8 +294,7 @@ public:
         : Feature("BorderlessFullscreen",
                   "Fullscreen as a borderless window over the whole primary monitor, instead of exclusive\n"
                   "fullscreen. Alt-tab is instant, and Windows keeps the monitor's color calibration and HDR.\n"
-                  "Does nothing if the game itself runs in a window.",
-                  false)
+                  "Does nothing if the game itself runs in a window.")
     {
     }
 

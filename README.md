@@ -137,7 +137,7 @@ get a fresh one.
 | `[RealisticMuzzleFlash] ThermalSmokeHeat` | `0.4` | How hot smoke looks in thermal vision, a suppressed gun's too, 0 - 1: 0.2 = like a wall, 1 = white-hot. It never hides anything hotter than itself, such as people. 0 = no smoke there, as in the original game. |
 | `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
-| `[BorderlessFullscreen] Enabled` | `0` | Fullscreen as a borderless window over the whole primary monitor, instead of exclusive fullscreen. Alt-tab is instant, and Windows keeps the monitor's color calibration and HDR. Switches while the game is running, but on a monitor with display scaling, restart the game after switching it on. |
+| `[BorderlessFullscreen] Enabled` | `1` | Fullscreen as a borderless window over the whole primary monitor, instead of exclusive fullscreen. Alt-tab is instant, and Windows keeps the monitor's color calibration and HDR. Switches while the game is running, but on a monitor with display scaling, restart the game after switching it on. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Enabled` | `0` | Frame rate cap for testing. |
