@@ -24,6 +24,8 @@ inline constexpr size_t ObjectOuter = 0x20;
 inline constexpr size_t ObjectName = 0x24;
 inline constexpr size_t ObjectClass = 0x28;
 inline constexpr size_t PropertyOffset = 0x50;
+inline constexpr size_t StructSuper = 0x30;           // UStruct* on a UStruct: the class a class derives from
+inline constexpr size_t StructPropertyStruct = 0x78;  // UStruct* on the UStructProperty, e.g. Vector
 
 inline constexpr uint32_t NameIndexBits = 19;
 inline constexpr size_t NameRecordSize = 12;

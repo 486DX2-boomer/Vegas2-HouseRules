@@ -179,30 +179,7 @@ public:
         m_hooked = false;
     }
 
-private:
-    // Frames let through after hiding the HUD, so the captured frame was drawn without it.
-    static constexpr int HiddenHudFrames = 2;
-
-    static std::string DefaultPath()
-    {
-        char dir[MAX_PATH], path[MAX_PATH];
-        sprintf_s(dir, "%sScreenshots", ModuleDir());
-        CreateDirectoryA(dir, nullptr);
-        SYSTEMTIME t;
-        GetLocalTime(&t);
-        sprintf_s(path, "%s\\HouseRules_%04d%02d%02d_%02d%02d%02d_%03d.png", dir, t.wYear, t.wMonth, t.wDay, t.wHour,
-                  t.wMinute, t.wSecond, t.wMilliseconds);
-        return path;
-    }
-
-    static void ToggleHud()
-    {
-        std::string output, error;
-        for (const char* command : Vegas2::Actors::Hud::ToggleCommands)
-            CommandListener::ConsoleCommand(command, output, error);
-    }
-
-    // Writes 24-bit BGR pixels as a PNG. Returns an error, or nullptr.
+    // Writes 24-bit BGR pixels as a PNG. Returns an error, or nullptr. Any thread.
     static const char* WritePng(const std::string& path, const std::vector<uint8_t>& bgr, UINT width, UINT height)
     {
         HRESULT init = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
@@ -232,6 +209,29 @@ private:
         if (SUCCEEDED(init))
             CoUninitialize();
         return ok ? nullptr : "writing the PNG failed";
+    }
+
+private:
+    // Frames let through after hiding the HUD, so the captured frame was drawn without it.
+    static constexpr int HiddenHudFrames = 2;
+
+    static std::string DefaultPath()
+    {
+        char dir[MAX_PATH], path[MAX_PATH];
+        sprintf_s(dir, "%sScreenshots", ModuleDir());
+        CreateDirectoryA(dir, nullptr);
+        SYSTEMTIME t;
+        GetLocalTime(&t);
+        sprintf_s(path, "%s\\HouseRules_%04d%02d%02d_%02d%02d%02d_%03d.png", dir, t.wYear, t.wMonth, t.wDay, t.wHour,
+                  t.wMinute, t.wSecond, t.wMilliseconds);
+        return path;
+    }
+
+    static void ToggleHud()
+    {
+        std::string output, error;
+        for (const char* command : Vegas2::Actors::Hud::ToggleCommands)
+            CommandListener::ConsoleCommand(command, output, error);
     }
 
     void OnScreenshot(const CommandPipe::RequestPtr& r)

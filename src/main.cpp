@@ -59,6 +59,7 @@
 #include "Features/DrawInspector.h"
 #include "Features/GamepadControl.h"
 #include "Features/InventoryControl.h"
+#include "Features/ReportIssue.h"
 #include "Features/SceneLaunch.h"
 #include "Features/Screenshot.h"
 #include "Features/Subtitles.h"
@@ -151,6 +152,7 @@ static Screenshot       g_screenshot;
 static DrawInspector    g_drawInspector;
 static CoverControl     g_coverControl;
 static GamepadControl   g_gamepadControl;
+static ReportIssue      g_reportIssue;
 #endif
 
 // Each listed once, NearDepthOfField before RearSightBlur (see NearDepthOfField.h), RearSightBlur before
@@ -174,7 +176,7 @@ static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_ex
 #ifdef HOUSERULES_DEBUG_TOOLS
 static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
                                            &g_videoCaptions, &g_screenshot, &g_drawInspector, &g_coverControl,
-                                           &g_gamepadControl };
+                                           &g_gamepadControl, &g_reportIssue };
 #endif
 
 template <typename F>

@@ -43,6 +43,25 @@ public:
         s_setState.Remove();
     }
 
+    // The connected controllers as the game sees them, as a JSON array.
+    static std::string Pads()
+    {
+        std::string pads;
+        for (DWORD slot = 0; slot < XUSER_MAX_COUNT; slot++)
+        {
+            XINPUT_STATE state = {};
+            if (!s_getState.Original() || GetState(slot, &state) != ERROR_SUCCESS)
+                continue;
+            const XINPUT_GAMEPAD& g = state.Gamepad;
+            const double sticks[] = { (double)g.sThumbLX, (double)g.sThumbLY, (double)g.sThumbRX, (double)g.sThumbRY };
+            CommandPipe::Json j;
+            j.Int("slot", slot).Int("buttons", g.wButtons).Int("leftTrigger", g.bLeftTrigger);
+            j.Int("rightTrigger", g.bRightTrigger).Nums("sticks", sticks, 4);
+            pads += (pads.empty() ? "" : ",") + j.Object();
+        }
+        return "[" + pads + "]";
+    }
+
 private:
     typedef DWORD(WINAPI* GetState_t)(DWORD, XINPUT_STATE*);
     typedef DWORD(WINAPI* SetState_t)(DWORD, XINPUT_VIBRATION*);

@@ -168,6 +168,7 @@ private:
                                                                               : std::to_string(action);
     }
 
+public:
     static CommandPipe::Json State(uint8_t* pc)
     {
         using namespace Vegas2;
@@ -194,6 +195,10 @@ private:
             if (pawn && offset >= 0 && SafeRead(pawn + offset, action))
                 j.Str(keys[i], ActionName(action));
         }
+        int offset = CommandListener::PropertyOffset(Pawn::Class, Pawn::TakeCoverActionProperty, "ByteProperty");
+        uint8_t action;
+        if (pawn && offset >= 0 && SafeRead(pawn + offset, action))
+            j.Str("action", ActionName(action));  // None unless really in cover; the others are for changes
         return j;
     }
 };

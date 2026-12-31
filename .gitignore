@@ -13,3 +13,6 @@ re/bin/
 re/ghidra_quick/
 re/decomp/
 __pycache__/
+# reported issues: only the report itself is kept in the repository
+docs/issues/*/screenshot.png
+docs/issues/*/R6_SaveCHECKPOINT
