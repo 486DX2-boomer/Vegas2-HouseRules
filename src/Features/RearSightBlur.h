@@ -59,9 +59,8 @@ namespace RearSightBlurDetail
 {
 using namespace ScreenPass;
 
-// Auto-focus: the front sight is a part of the gun nearer than this (the farthest measured, the PSG1
-// scope's, is at 96 units; see Vegas2::Rendering::DepthPass).
-inline constexpr float WeaponDepth = 120.0f;
+// Auto-focus: the front sight is a part of the gun nearer than this (see Vegas2::Rendering::DepthPass).
+inline constexpr float WeaponDepth = 250.0f;
 // Where the front sight is looked for, in screen heights from the center: the center column down
 // to ColumnLength, and a box HalfWidth to either side, down to BoxDepth.
 inline constexpr float ColumnLength = 0.25f;

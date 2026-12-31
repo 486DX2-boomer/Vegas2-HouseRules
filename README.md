@@ -47,6 +47,7 @@ get a fresh one.
 | `[FilmGrain] Enabled` | `1` | Turns the game's film grain off, or (with `Strength` above 0) keeps it and fixes the areas where it stands still on the screen like dirt on a lens. Night vision, thermal vision and the snake cam keep their own noise. |
 | `[FilmGrain] Strength` | `0` | How strong the film grain is, 0 - 2. 0 = no film grain, 1 = the original game's, but always moving. |
 | `[ScopeClippingFix] Enabled` | `1` | Stops the front sight of the MP5 and UMP45 from sticking through the rifle scope while aiming. |
+| `[IronSightAlignment] Enabled` | `1` | Lines up the front and rear iron sights while aiming with the Mk46, M249, HK21E, MP5, MP9, MAC-11, G3KA4, 552 Commando, FAMAS, FNC, M468, AK47, AKS-74U and M3. Only for looks: shots go to the same place either way. |
 | `[LaserSight] Enabled` | `1` | Laser sight overhaul. 0 = the original laser sight; the settings below are ignored. |
 | `[LaserSight] Thickness` | `2` | Laser sight beam thickness, 0.1 - 20. The original game uses 6. |
 | `[LaserSight] Brightness` | `2` | Glow of the beam, 0 - 10. 1 = original. Higher values widen the glow more than they brighten it. |
@@ -343,6 +344,12 @@ sight blur, which fills in the background behind the gun's soft edges from the s
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45
 that their front sight sticks up through the bottom of its tube. The front sight is part of the gun's
 mesh, so while you aim through that scope, the fix draws your gun without the front sight's triangles.
+
+**Iron sight alignment** (`src/Features/IronSightAlignment.h`). Each weapon's config holds the position and angle of the
+gun while aiming with iron sights, and on some guns they leave the front and rear sights out of line. The feature writes corrected ones,
+worked out from the sights' own geometry, into the config in memory, never into the game's files. The G36C and Type 05 are left alone: their sights
+are modeled wrong and need new geometry first. Mods that edit `DefaultWeaponsConfig.ini` can move the guns too. The sight alignment and
+the laser's built-in turns are measured with the game's original file.
 
 **Visual recoil reduction** (`src/Features/VisualRecoil.h`). Only changes how recoil looks: bullets follow the aim,
 which the kick never touches. The game jumps to each shot's

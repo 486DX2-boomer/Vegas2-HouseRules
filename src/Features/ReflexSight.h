@@ -38,7 +38,7 @@ namespace ReflexSightDetail
 // Sight line of a weapon without a measured one: the gun's -X tilted this far up (typical of the
 // weapons measured, see Vegas2::Weapons::Gadgets::ReflexSight).
 inline constexpr double DefaultUpDegrees = 0.9;
-// First-person aiming puts the eye on the gun's center line, 29.3 - 34.2 units behind its origin
+// First-person aiming puts the eye on the gun's center line, 14.3 - 39.3 units behind its origin
 // (see Vegas2::Weapons::Gadgets::ReflexSight); over the shoulder it is far off both.
 inline constexpr double FirstPersonEyeOffCenter = 2.0;
 inline constexpr double FirstPersonEyeBehind = 50.0;

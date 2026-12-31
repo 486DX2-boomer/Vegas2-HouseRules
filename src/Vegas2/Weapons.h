@@ -234,7 +234,7 @@ inline constexpr int Count = 14;
 //
 // The mesh points along its Y axis. Translation: +X = left, +Y = forward, +Z = up. Rotation: Yaw
 // turns the gun sideways, Roll tips it up or down, Pitch rolls it about the barrel. At the hip, guns
-// point up and to the left of the view, by about 2 and 3.5 degrees (MTAR-21, UMP45, MK46).
+// point up and to the left of the view, by 2.5 - 7.7 and 1 - 8.1 degrees depending on the gun.
 namespace Vegas2::Weapons::FirstPersonMesh
 {
 inline constexpr const char* UpdateSig =
@@ -249,6 +249,11 @@ inline constexpr const char* TranslationProperties[2] = { "m_vFirstPersonMeshTra
                                                           "m_vJogFirstPersonMeshTranslation" };
 inline constexpr const char* RotationProperties[2] = { "m_rFirstPersonMeshRotation",
                                                        "m_rJogFirstPersonMeshRotation" };
+// Aiming with iron sights. The game reads them every frame, so a change shows at once. Each weapon's are in
+// the default object of its config class, e.g. Default__ConfigR6LMGMK46 (see Ammunition for the names).
+// Aimed in, the view looks along Y: moving the gun along it changes its distance, not its alignment.
+inline constexpr const char* IronSightsTranslationProperty = "m_vIronSightsFPMeshTranslation";
+inline constexpr const char* IronSightsRotationProperty = "m_rIronSightsFPMeshRotation";
 }  // namespace Vegas2::Weapons::FirstPersonMesh
 
 // Whether the player is aimed in, from R6Weapon fields (no script calls, so readable from any
@@ -284,8 +289,8 @@ inline constexpr float SniperScopeFov = 0.04f;
 // center): the view direction in the frame of the sight's mesh, as degrees from the gun's -X towards its +Z
 // (up) and +Y (sideways). For reflex sights also the eye, along the gun's axes from its origin (Unreal units).
 //
-// Measured in play on 2026-12-28 for every gun with every sight it takes, at 7 view angles each. It comes from
-// the gun's aiming pose, so it doesn't depend on the field of view, on how the gun is held at the hip or on the
+// Measured in play on 2026-12-31 for every gun with every sight it takes, at 7 view angles each, with the
+// game's original weapon config. It comes from the gun's aiming pose, so it doesn't depend on the field of view, on how the gun is held at the hip or on the
 // laser. The game's angles move in steps of 0.022 degrees, so it can be off by one. Rifle and sniper scopes
 // (6x, 12x and both) are all straight: 0, 0. Pistols take no sights.
 namespace Vegas2::Weapons::SightLines
@@ -302,27 +307,27 @@ struct ReflexLine
 };
 
 inline constexpr Line Acog[] = {
-    { "R6AssaultM8", -0.1067f, -0.0247f },
+    { "R6AssaultM8", -0.3264f, -0.0245f },
     { "R6AssaultG36C", -0.2004f, -0.0107f },
-    { "R6AssaultMTAR21", -0.0330f, -0.0436f },
+    { "R6AssaultMTAR21", 0.1208f, -0.0433f },
     { "R6AssaultFamas", -0.0369f, 0.0053f },
     { "R6AssaultAK47", -0.0340f, -0.0041f },
     { "R6AssaultSCARHCQC", 0.0097f, -0.0023f },
-    { "R6AssaultAUGA3", -0.0258f, 0.0641f },
-    { "R6AssaultG3KA4", 0.0923f, 0.0701f },
+    { "R6AssaultAUGA3", -0.0258f, 0.1739f },
+    { "R6AssaultG3KA4", 0.5826f, -0.2092f },
     { "R6Assault552Commando", 0.0017f, -0.0022f },
-    { "R6AssaultFNC", -0.0121f, -0.0041f },
+    { "R6AssaultFNC", 0.2296f, -0.0040f },
     { "R6AssaultL85A2", -0.0588f, -0.0826f },
     { "R6AssaultAKS74U", -0.0340f, -0.0041f },
     { "R6AssaultM468", -0.2098f, -0.0041f },
     { "R6ShotgunSpas12", -0.0331f, -0.0267f },
     { "R6Shotgun870MCS", -0.5551f, -0.0307f },
-    { "R6Shotgun500Tactical", -0.3353f, -0.0302f },
-    { "R6SubMP5N", 0.1005f, 0.1283f },
+    { "R6Shotgun500Tactical", -0.5551f, -0.0307f },
+    { "R6SubMP5N", 0.3205f, -0.0259f },
     { "R6SubMP7A1", -0.0301f, -0.0298f },
     { "R6SubP90", -0.0279f, -0.0081f },
     { "R6SubMP9", -0.0521f, -0.0299f },
-    { "R6SubAUGPara", -0.0258f, -0.0019f },
+    { "R6SubAUGPara", -0.0258f, 0.1739f },
     { "R6SubType05JS", -0.0369f, 0.0053f },
 };
 
@@ -333,20 +338,20 @@ inline constexpr ReflexLine ReflexSight[] = {
     { "R6AssaultAK47", 0.0319f, -0.0041f, { 32.79f, 0.00f, 3.57f } },
     { "R6AssaultSCARHCQC", 0.8007f, -0.0021f, { 29.32f, -0.03f, 3.12f } },
     { "R6AssaultAUGA3", 0.7872f, -0.0017f, { 30.80f, -0.03f, 3.16f } },
-    { "R6AssaultG3KA4", 0.6411f, 0.2754f, { 29.73f, -0.14f, 3.13f } },
+    { "R6AssaultG3KA4", 0.5820f, -0.0554f, { 29.72f, 0.04f, 3.18f } },
     { "R6Assault552Commando", 0.9025f, -0.0020f, { 31.94f, -0.01f, 3.06f } },
     { "R6AssaultFNC", 0.3175f, -0.0040f, { 28.62f, 0.00f, 3.44f } },
     { "R6AssaultL85A2", 0.1389f, 0.0054f, { 28.29f, 0.02f, 3.55f } },
-    { "R6AssaultAKS74U", 0.0319f, -0.0041f, { 30.77f, -0.01f, 3.55f } },
-    { "R6AssaultM468", 0.0319f, -0.0041f, { 29.11f, 0.00f, 3.60f } },
+    { "R6AssaultAKS74U", 0.0319f, -0.0041f, { 14.27f, -0.01f, 3.57f } },
+    { "R6AssaultM468", 0.0319f, -0.0041f, { 22.11f, 0.00f, 3.61f } },
     { "R6ShotgunM3", 0.9117f, -0.0265f, { 34.23f, -0.02f, 3.02f } },
     { "R6ShotgunSpas12", 0.7799f, -0.0265f, { 30.41f, -0.03f, 3.15f } },
     { "R6Shotgun870MCS", 0.5436f, -0.0283f, { 31.78f, -0.01f, 3.31f } },
     { "R6ShotgunXM26LSS", 0.9883f, 0.0464f, { 34.74f, -0.07f, 2.94f } },
     { "R6Shotgun500Tactical", 0.2579f, -0.0289f, { 33.79f, -0.01f, 3.41f } },
-    { "R6LMGMK46", 0.8555f, -0.0053f, { 33.26f, 0.02f, 3.05f } },
+    { "R6LMGMK46", 0.8555f, -0.0052f, { 38.26f, 0.02f, 2.97f } },
     { "R6LMG21E", 1.3446f, -0.0033f, { 36.55f, -0.02f, 2.66f } },
-    { "R6LMGM249SPW", 1.1411f, -0.0046f, { 33.32f, -0.01f, 2.90f } },
+    { "R6LMGM249SPW", 1.1412f, -0.0046f, { 39.32f, -0.01f, 2.78f } },
     { "R6LMGMG36", 0.7838f, 0.0029f, { 31.24f, -0.03f, 3.14f } },
     { "R6SubMP5N", 0.9358f, -0.0264f, { 30.12f, 0.00f, 3.07f } },
     { "R6SubMP7A1", 0.8053f, -0.0742f, { 29.44f, 0.01f, 3.17f } },

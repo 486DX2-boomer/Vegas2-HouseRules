@@ -25,7 +25,8 @@
 
 namespace GunPose
 {
-// Degrees added to the config's Yaw (positive = right) and Roll (down).
+// Degrees added to the resting pose's Yaw (positive = right) and Roll (down). The gun points the same way
+// while jogging.
 struct Turn
 {
     float yaw, roll;
@@ -59,8 +60,7 @@ inline void __fastcall Update(uint8_t* weapon, void*, float dt)
     }
     Turn turn = {};
     TurnFunction getTurn = g_turn;
-    if (getTurn && !getTurn(weapon, dt, turn))
-        turn = {};
+    const bool turned = getTurn && getTurn(weapon, dt, turn);
 
     // Resting and jogging, only during the call: other players' weapons share the config.
     float translation[2][3];
@@ -73,8 +73,13 @@ inline void __fastcall Update(uint8_t* weapon, void*, float dt)
         memcpy(rotation[i], r, sizeof(rotation[i]));
         t[0] += g_center;  // left
         t[2] -= g_lower;   // up
-        r[1] += Units(turn.yaw);
-        r[2] += Units(turn.roll);
+        // The turn is from the resting angle. Jogging has its own, up to 6 degrees away, so it gets the same
+        // direction, not the same turn.
+        if (turned)
+        {
+            r[1] = rotation[0][1] + Units(turn.yaw);
+            r[2] = rotation[0][2] + Units(turn.roll);
+        }
     }
     original(weapon, dt);
     for (int i = 0; i < 2; i++)
