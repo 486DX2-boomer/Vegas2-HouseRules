@@ -156,6 +156,17 @@ exactly what PunkBuster looks for, so don't play on PunkBuster servers with this
 Requires Visual Studio with the C++ x86 tools. Run `build.bat`; output is `build\dinput8.dll`.
 `install.bat` copies it into the game folder (found through Steam, or pass the `Binaries` path).
 
+## Experimental features (debug builds only)
+
+Features that work but aren't ready for players. `build.bat debug` includes them, off by default, with their
+settings in `HouseRules.ini`; player builds leave them out entirely.
+
+| Setting | Default | |
+|---|---|---|
+| `[DepthOfField] Enabled` | `0` | Depth of field: a camera lens's soft focus. What you aim at is sharp, and what's much nearer or farther is slightly soft, at the hip as well as aimed. Your own gun is left to `[RearSightBlur]`; either works without the other. Off in thermal vision. |
+| `[DepthOfField] Strength` | `1.25` | How soft it gets, 0 - 4. 0 = not at all, 1 = barely there, 1.5 = easy to see, over 2 = overdone. |
+| `[DepthOfField] FocusTime` | `0.15` | How long it takes to refocus when you aim at something nearer or farther, in seconds, 0 - 2. 0 = at once. Slower than your own eyes, about 0.3, can feel uncomfortable. |
+
 ## Debugging tools (debug builds only)
 
 `build.bat debug` builds a DLL with debugging tools for development and automated testing; player
@@ -189,6 +200,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py states PS [SKIP]` | Every render state and sampler state at the next draw with pixel shader `PS`, by their D3D9 numbers. |
 | `hr.py recoil` | The last frames with a weapon in hand: milliseconds, the game's kick (up, right), the kick shown, the aim's pitch and yaw, and whether the view matrix was made by the mod. Rotator units (182 = 1 degree). |
 | `hr.py motionblur` | The motion blur fix: how many frames of camera movement the last frame's blur covers, and the average frame time (ms). |
+| `hr.py dof [show 0\|1]` | Depth of field: whether it was drawn, or why not, its focus distance (Unreal units), how many draws were marked as the gun's, and whether a reticle was masked. `show 1` shows the blur radius instead of the scene: red beyond the focus, blue in front of it. |
 | `hr.py ao [show 0\|1]` | Ambient occlusion: whether it was drawn, or why not. `show 1` shows the occlusion alone. |
 | `hr.py voices [N]` / `hr.py voices show 0\|1` / `hr.py voices style hud\|debug` / `hr.py voices names 0\|1` / `hr.py voices wordless 0\|1` / `hr.py voices split 0\|1` / `hr.py voices say CUE SECONDS` | The last N voice lines (default 20): cue, speaker, when it started, how long it played / caption playing voice lines on the screen, from `subtitles/English.tsv`, or by cue name if not transcribed (on by default) / the captions' look: like the game's objective messages (`hud`, the default), or plain with cue names (`debug`) / show the cue name under each caption (on in the debug style) / show crying, screams and dying too (off by default) / show long captions in parts of at most two rows, in time with the voice (`subtitles/splits.tsv`; on by default) / caption a pretend line, to try the layout. |
 | `hr.py videos` | The videos opened so far: name, whether it has timed captions (`subtitles/videos.tsv`), whether it is still open, frame and time. |
@@ -292,6 +304,14 @@ the game's own scene target, from the depth pass the game already makes. It comp
 each point to pairs of points on opposite sides of it: 180 degrees apart on a flat surface, less in a
 corner. That takes no surface normals, which the game doesn't store. It costs about 0.9 ms a frame at
 2560x1440 on the development PC.
+
+**Depth of field** (`src/Features/DepthOfField.h`, experimental: debug builds only). Focuses on the nearest substantial thing in a small area
+around the screen center, where shots go, and blurs the rest of the world by the difference between
+1/distance and 1/focus distance, as in a camera. A real lens this wide would blur by a pixel at most, so the
+aperture is wider than a real one and opens with the focus distance; the blur is capped, and weaker in front
+of the focus. In the menus it focuses on your character instead. The player's own gun is marked in the depth pass (`src/Features/SceneDepth.h`) and left out, as
+are reticles (`src/Features/ReticleMask.h`). It runs before the rear sight blur, which fills in the background behind the gun's
+soft edges from the scene around it. It costs up to about 1 ms a frame at 2560x1440 on the development PC.
 
 **Rear sight blur** (`src/Features/RearSightBlur.h`, `src/Features/LensBlur.h`). While aiming, the farthest
 part of the gun below the screen center is taken as the front sight, and parts nearer than it blur by the

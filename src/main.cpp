@@ -9,7 +9,8 @@
 // refuses to run (and reverts its patches) whenever they are loaded.
 //
 // Debug builds (build.bat debug, HOUSERULES_DEBUG_TOOLS) add the debugging tools: a command
-// listener on a named pipe, driven by tools/hr.py. Player builds leave them out entirely.
+// listener on a named pipe, driven by tools/hr.py. They also have the experimental features, which
+// work but aren't ready for players. Player builds leave both out entirely.
 #include "Core/Feature.h"
 #include "Core/Hook.h"
 #include "Core/Log.h"
@@ -47,6 +48,7 @@
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "Features/CommandListener.h"
 #include "Features/CoverControl.h"
+#include "Features/DepthOfField.h"
 #include "Features/DrawInspector.h"
 #include "Features/GamepadControl.h"
 #include "Features/InventoryControl.h"
@@ -124,6 +126,7 @@ static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
 #ifdef HOUSERULES_DEBUG_TOOLS
+static DepthOfField     g_depthOfField;  // experimental
 static CommandListener  g_commandListener;
 static SceneLaunch      g_sceneLaunch;
 static InventoryControl g_inventoryControl;
@@ -136,11 +139,17 @@ static CoverControl     g_coverControl;
 static GamepadControl   g_gamepadControl;
 #endif
 
-// Each listed once, RearSightBlur before OpticsRework (see OpticsRework.h) and after MotionBlurFix, whose Strength
+// Each listed once, DepthOfField before RearSightBlur (see DepthOfField.h), RearSightBlur before OpticsRework (see
+// OpticsRework.h) and after MotionBlurFix, whose Strength
 // it has to see. Features in HouseRules.ini order: player-facing ones, then (after the mod's
-// own settings) the debug ones.
+// own settings) the debug ones. Those under HOUSERULES_DEBUG_TOOLS aren't ready for players: they sit
+// among the others because the order matters, but only debug builds have them, settings included.
 static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_obstacleFix, &g_doorwayOcclusionFix, &g_motionBlurFix, &g_filmGrain,
-                                       &g_scopeClippingFix, &g_laserSight, &g_reflexSight, &g_rearSightBlur, &g_opticsRework, &g_ambientOcclusion,
+                                       &g_scopeClippingFix, &g_laserSight, &g_reflexSight,
+#ifdef HOUSERULES_DEBUG_TOOLS
+                                       &g_depthOfField,  // experimental
+#endif
+                                       &g_rearSightBlur, &g_opticsRework, &g_ambientOcclusion,
                                        &g_thermalVisionRework, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_fieldOfView,
                                        &g_weaponRecentering,
 #ifdef HOUSERULES_DEBUG_TOOLS

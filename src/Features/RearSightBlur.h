@@ -22,9 +22,7 @@
 // The post-processing then runs as usual on the result, and the HUD is drawn after it. Only its motion
 // blur would end at the gun's sharp outline, a line in the middle of the soft edge, so just before it
 // RearSightMotion.hlsl blurs the background behind the layer in its place, by as much. Reticles
-// are masked by drawing each reticle draw a second time, with the game's own shader, into a mask
-// target. The game draws the scene multisampled and resolves it into a texture, so the mask is
-// drawn into a multisampled surface like the scene's and resolved too.
+// are left alone by their mask (ReticleMask.h).
 //
 // Simple's blur radius is SimpleRadius * (focus / depth - 1) pixels (at 1440 lines; scaled with the
 // screen's height), up to SimpleMaxRadius: a part half as far as the front sight gets SimpleRadius. The
@@ -51,6 +49,7 @@
 #include "HeldScope.h"
 #include "LensBlur.h"
 #include "MouseSensitivity.h"
+#include "ReticleMask.h"
 #include "SceneDepth.h"
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "CommandListener.h"
@@ -124,14 +123,10 @@ struct Targets
     IDirect3DTexture9* radius;       // half size: the horizontal pass's radius (in red; 64-bit like
                                      // the layer, as native D3D9 needs for two targets at once)
     IDirect3DTexture9* layer;        // half size: the near layer
-    IDirect3DTexture9* mask;         // full size: reticle coverage in alpha
     IDirect3DTexture9* copy;         // full size: the scene, for the motion blur to read
-    IDirect3DSurface9* maskSamples;  // the same, multisampled like the scene, when it is
-    D3DMULTISAMPLE_TYPE samples;
-    DWORD sampleQuality;
     IDirect3DStateBlock9* state;
     int current;                     // which focus is this frame's
-    bool maskDrawn, focusValid;
+    bool focusValid;
     bool layered;                    // a layer was laid over this frame's scene
 };
 inline Targets g_targets;
@@ -145,9 +140,7 @@ inline void ReleaseTargets()
     SafeRelease(t.horizontal);
     SafeRelease(t.radius);
     SafeRelease(t.layer);
-    SafeRelease(t.mask);
     SafeRelease(t.copy);
-    SafeRelease(t.maskSamples);
     SafeRelease(t.state);
     t = {};
     LensBlur::ReleaseTargets();
@@ -169,23 +162,7 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
     return !p.failed;
 }
 
-inline void Clear(IDirect3DDevice9* device, IDirect3DSurface9* surface)
-{
-    device->SetRenderTarget(0, surface);
-    device->Clear(0, nullptr, D3DCLEAR_TARGET, 0, 0, 0);
-}
-
-inline void Clear(IDirect3DDevice9* device, IDirect3DTexture9* texture)
-{
-    IDirect3DSurface9* surface = nullptr;
-    if (SUCCEEDED(texture->GetSurfaceLevel(0, &surface)))
-    {
-        Clear(device, surface);
-        surface->Release();
-    }
-}
-
-// For a scene of w x h. Call with the game's render targets saved: it clears through them.
+// For a scene of w x h.
 inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
 {
     Targets& t = g_targets;
@@ -199,7 +176,6 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.horizontal) &&
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.radius) &&
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.layer) &&
-              CreateTarget(device, w, h, D3DFMT_A8R8G8B8, &t.mask) &&
               CreateTarget(device, w, h, D3DFMT_A8R8G8B8, &t.copy) &&
               SUCCEEDED(device->CreateStateBlock(D3DSBT_ALL, &t.state));
     if (!ok)
@@ -209,13 +185,12 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
     }
     t.width = w;
     t.height = h;
-    Clear(device, t.mask);
     return true;
 }
 
 // Blurs the scene's color texture in place.
-inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTexture9* depth, UINT w, UINT h,
-                 double focusWeight)
+inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTexture9* depth,
+                 IDirect3DTexture9* mask, UINT w, UINT h, double focusWeight)
 {
     using namespace Vegas2::Rendering;
     Targets& t = g_targets;
@@ -241,7 +216,7 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
 
     if (g_style == Lens)
     {
-        LensBlur::Draw(d, scene, depth, t.focus[t.current], t.mask, w, h,
+        LensBlur::Draw(d, scene, depth, t.focus[t.current], mask, w, h,
                        (float)(g_blurStrength * g_amount) * Vegas2::Weapons::Aiming::IronSightFov / g_gunFov);
         return;
     }
@@ -280,7 +255,7 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     // Composite into the scene's color.
     SetTarget(device, 0, scene);
     SetSampler(device, 0, t.layer, true);
-    SetSampler(device, 1, t.mask, false);
+    SetSampler(device, 1, mask, false);
     device->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
     device->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
     device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
@@ -329,7 +304,7 @@ inline double Raised()
 inline double Fade(double seconds)
 {
     g_raised = Raised();
-    SceneDepth::MarkGun(g_raised > 0);  // for the next frame, well before the blur starts
+    SceneDepth::MarkGun(SceneDepth::RearSight, g_raised > 0);  // for the next frame, well before the blur starts
     double x = (g_raised - BlurFrom) / (1 - BlurFrom);
     double wanted = x <= 0 ? 0 : x * x * (3 - 2 * x);
     if (HeldScope::InCover())
@@ -349,7 +324,6 @@ inline double Fade(double seconds)
 #ifdef HOUSERULES_DEBUG_TOOLS
 inline CommandPipe::RequestPtr g_request;  // a `rearsight` command waiting for the next frame
 inline bool g_reticleMasked;               // a reticle was masked in the frame being reported
-inline const char* g_reticleSkipped = "no reticle drawn";  // why the last reticle wasn't masked
 
 inline void Report(IDirect3DDevice9* device)
 {
@@ -375,7 +349,7 @@ inline void Report(IDirect3DDevice9* device)
                  .Num("gunDraws", SceneDepth::Detail::g_marked)
                  .Bool("beforeCopies", g_blurredEarly)
                  .Bool("reticleMasked", g_reticleMasked)
-                 .Str("reticleSkipped", g_reticleSkipped)
+                 .Str("reticleSkipped", ReticleMask::WhySkipped())
                  .Int("width", g_targets.width)
                  .Int("height", g_targets.height));
 }
@@ -408,8 +382,9 @@ inline void BlurFrame(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase
     if (seconds > 0.1)
         seconds = 0.1;
     double amount = Fade(seconds);
+    ReticleMask::Want(ReticleMask::RearSight, amount > 0);
 #ifdef HOUSERULES_DEBUG_TOOLS
-    g_reticleMasked = false;
+    g_reticleMasked = ReticleMask::Drawn();
 #endif
     if (amount <= 0)
         g_targets.focusValid = false;  // start from a fresh focus when aiming next
@@ -422,27 +397,16 @@ inline void BlurFrame(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase
                   (scene.Usage & D3DUSAGE_RENDERTARGET) && depth.Format == D3DFMT_A16B16G16R16F &&
                   depth.Width == scene.Width && depth.Height == scene.Height;
 
-    if (usable && (amount > 0 || g_targets.maskDrawn) && CreatePrograms(d))
+    if (usable && amount > 0 && CreatePrograms(d))
     {
         SavedState saved(d.device);
         if (CreateTargets(d.device, scene.Width, scene.Height))
         {
             saved.Capture(g_targets.state);
-            if (g_targets.maskDrawn && g_targets.maskSamples)
-            {
-                IDirect3DSurface9* mask = nullptr;
-                if (SUCCEEDED(g_targets.mask->GetSurfaceLevel(0, &mask)))
-                {
-                    d.device->StretchRect(g_targets.maskSamples, nullptr, mask, nullptr, D3DTEXF_NONE);
-                    mask->Release();
-                }
-            }
-            if (amount > 0)
-                Blur(d, (IDirect3DTexture9*)sceneBase, (IDirect3DTexture9*)depthBase, scene.Width, scene.Height,
+            IDirect3DTexture9* mask = ReticleMask::Prepare(d.device, scene.Width, scene.Height);
+            if (mask)
+                Blur(d, (IDirect3DTexture9*)sceneBase, (IDirect3DTexture9*)depthBase, mask, scene.Width, scene.Height,
                      seconds > 0 ? 1 - exp(-seconds / (g_raised < 1 ? MovingFocusSeconds : FocusSeconds)) : 1);
-#ifdef HOUSERULES_DEBUG_TOOLS
-            g_reticleMasked = g_targets.maskDrawn;
-#endif
             saved.Restore(d);
         }
     }
@@ -458,7 +422,8 @@ inline bool BlurMotion(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBas
     d.device->GetTexture(Vegas2::Rendering::PostProcess::DepthSampler, &velocity);
     const bool on = velocity && velocity == depth;  // or the menu's motion blur option is off
     SafeRelease(velocity);
-    if (!on || !sceneBase || sceneBase->GetType() != D3DRTYPE_TEXTURE)
+    IDirect3DTexture9* mask = ReticleMask::Prepare(d.device, t.width, t.height);  // made by Blur's frame already
+    if (!on || !mask || !sceneBase || sceneBase->GetType() != D3DRTYPE_TEXTURE)
         return false;
     IDirect3DTexture9* scene = (IDirect3DTexture9*)sceneBase;
     IDirect3DSurface9 *from = nullptr, *to = nullptr;
@@ -481,7 +446,7 @@ inline bool BlurMotion(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBas
     SetTarget(d.device, 0, scene);
     SetSampler(d.device, 0, t.copy, true);
     SetSampler(d.device, 1, lens ? LensBlur::g_targets.smoothed : t.layer, true);
-    SetSampler(d.device, 2, t.mask, false);
+    SetSampler(d.device, 2, mask, false);
     SetSampler(d.device, 3, t.focus[t.current], false);
     SetSampler(d.device, 4, depth, false);
     d.device->SetPixelShaderConstantF(0, constants, 2);
@@ -490,18 +455,6 @@ inline bool BlurMotion(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBas
     Pass(d, g_programs.motion, t.width, t.height);
     saved.Restore(d);
     return true;
-}
-
-// Empties the reticle mask for the next frame.
-inline void ClearMask(const D3D9Draws::Draw& d)
-{
-    SavedState saved(d.device);
-    saved.Capture(g_targets.state);
-    Clear(d.device, g_targets.mask);
-    if (g_targets.maskSamples)
-        Clear(d.device, g_targets.maskSamples);
-    g_targets.maskDrawn = false;
-    saved.Restore(d);
 }
 
 // The game's draw that makes a small copy of the scene, or of a bigger copy.
@@ -531,7 +484,8 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat, UINT amountRegister
     if (!g_enabled)
     {
         g_amount = 0;
-        SceneDepth::MarkGun(false);
+        SceneDepth::MarkGun(SceneDepth::RearSight, false);
+        ReticleMask::Want(ReticleMask::RearSight, false);
         if (g_targets.state)
             ReleaseTargets();
     }
@@ -545,8 +499,6 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat, UINT amountRegister
         if (g_targets.layered && SUCCEEDED(d.device->GetPixelShaderConstantF(amountRegister, amount, 1)))
             motionDone = BlurMotion(d, scene, amount);
         g_targets.layered = false;
-        if (g_targets.maskDrawn && g_targets.state)
-            ClearMask(d);
         SafeRelease(scene);
     }
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -571,86 +523,6 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
     return PostDraw(d, Shaders[Index].hash == ThermalVision.hash, Shaders[Index].motionBlurAmount);
 }
 
-// The surface to draw the mask into, like the game's target (desc): multisampled or not.
-inline bool MaskSurface(IDirect3DDevice9* device, const D3DSURFACE_DESC& desc, IDirect3DSurface9** out)
-{
-    Targets& t = g_targets;
-    if (desc.MultiSampleType == D3DMULTISAMPLE_NONE)
-        return SUCCEEDED(t.mask->GetSurfaceLevel(0, out));
-    if (t.maskSamples && (t.samples != desc.MultiSampleType || t.sampleQuality != desc.MultiSampleQuality))
-        SafeRelease(t.maskSamples);
-    if (!t.maskSamples)
-    {
-        if (FAILED(device->CreateRenderTarget(t.width, t.height, D3DFMT_A8R8G8B8, desc.MultiSampleType,
-                                              desc.MultiSampleQuality, FALSE, &t.maskSamples, nullptr)))
-            return false;
-        t.samples = desc.MultiSampleType;
-        t.sampleQuality = desc.MultiSampleQuality;
-        IDirect3DSurface9* saved = nullptr;
-        device->GetRenderTarget(0, &saved);
-        Clear(device, t.maskSamples);
-        device->SetRenderTarget(0, saved);
-        SafeRelease(saved);
-    }
-    *out = t.maskSamples;
-    t.maskSamples->AddRef();
-    return true;
-}
-
-// A scope's reticle: drawn as the game does, then again into the mask, its coverage in alpha. Only the
-// player's own: squadmates' scopes have the same reticles.
-inline HRESULT ReticleDraw(const D3D9Draws::Draw& d)
-{
-    HRESULT hr = d.Original();
-    Targets& t = g_targets;
-#ifdef HOUSERULES_DEBUG_TOOLS
-    g_reticleSkipped = !g_enabled ? "off" : g_amount <= 0 ? "not aimed" : !t.mask ? "no mask" : "not the player's";
-#endif
-    if (!g_enabled || g_amount <= 0 || !t.mask || !HeldScope::IsFirstPersonDraw(d.device))
-        return hr;
-    IDirect3DSurface9 *target = nullptr, *mask = nullptr;
-    D3DSURFACE_DESC desc = {};
-    D3DVIEWPORT9 viewport;
-    if (SUCCEEDED(d.device->GetViewport(&viewport)) && SUCCEEDED(d.device->GetRenderTarget(0, &target)) &&
-        SUCCEEDED(target->GetDesc(&desc)) && desc.Width == t.width && desc.Height == t.height &&
-        MaskSurface(d.device, desc, &mask))
-    {
-        DWORD separate, srcAlpha, dstAlpha, write;
-        d.device->GetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, &separate);
-        d.device->GetRenderState(D3DRS_SRCBLENDALPHA, &srcAlpha);
-        d.device->GetRenderState(D3DRS_DESTBLENDALPHA, &dstAlpha);
-        d.device->GetRenderState(D3DRS_COLORWRITEENABLE, &write);
-        d.device->SetRenderTarget(0, mask);
-        d.device->SetViewport(&viewport);
-        d.device->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, TRUE);
-        d.device->SetRenderState(D3DRS_SRCBLENDALPHA, D3DBLEND_ONE);  // alpha = coverage, accumulated
-        d.device->SetRenderState(D3DRS_DESTBLENDALPHA, D3DBLEND_INVSRCALPHA);
-        d.device->SetRenderState(D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_ALPHA);
-        d.Original();
-        d.device->SetRenderState(D3DRS_COLORWRITEENABLE, write);
-        d.device->SetRenderState(D3DRS_DESTBLENDALPHA, dstAlpha);
-        d.device->SetRenderState(D3DRS_SRCBLENDALPHA, srcAlpha);
-        d.device->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, separate);
-        d.device->SetRenderTarget(0, target);
-        d.device->SetViewport(&viewport);
-        t.maskDrawn = true;
-#ifdef HOUSERULES_DEBUG_TOOLS
-        g_reticleSkipped = "";
-#endif
-    }
-#ifdef HOUSERULES_DEBUG_TOOLS
-    else
-    {
-        static char why[96];
-        snprintf(why, sizeof(why), "target %ux%u format %u multisample %u", desc.Width, desc.Height, desc.Format,
-                 desc.MultiSampleType);
-        g_reticleSkipped = why;
-    }
-#endif
-    SafeRelease(mask);
-    SafeRelease(target);
-    return hr;
-}
 }  // namespace RearSightBlurDetail
 
 class RearSightBlur final : public Feature
@@ -667,7 +539,7 @@ public:
     bool Install(const ModuleText&) override
     {
         using namespace Vegas2;
-        if (!SceneDepth::Install())
+        if (!SceneDepth::Install() || !ReticleMask::Install())
             return false;
         const Rendering::PostProcess::Shader* s = Rendering::PostProcess::Shaders;
         static_assert(sizeof(Rendering::PostProcess::Shaders) / sizeof(*s) == 3, "one handler per shader");
@@ -676,8 +548,6 @@ public:
         D3D9Draws::Register(s[2].size, s[2].hash, &RearSightBlurDetail::PostDraw<2>);
         D3D9Draws::Register(Rendering::PostProcess::ShrinkSize, Rendering::PostProcess::ShrinkHash,
                             &RearSightBlurDetail::ShrinkDraw);
-        D3D9Draws::Register(Weapons::Gadgets::Scopes::ReticlePixelShader::Size,
-                            Weapons::Gadgets::Scopes::ReticlePixelShader::Hash, &RearSightBlurDetail::ReticleDraw);
         D3D9Draws::OnReset(&RearSightBlurDetail::ReleaseTargets);
 #ifdef HOUSERULES_DEBUG_TOOLS
         CommandPipe::Register("rearsight",

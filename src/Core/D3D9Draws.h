@@ -104,7 +104,7 @@ struct MeshRegistration
 inline MeshRegistration g_meshes[8];
 inline volatile LONG g_meshCount;  // entries of g_meshes in use; written before it's raised
 
-inline Registration g_registered[64];
+inline Registration g_registered[96];
 inline volatile LONG g_count;       // entries of g_registered in use; written before it's raised
 inline volatile LONG g_generation;  // raised by Register: the render thread then forgets the cache
 
@@ -115,7 +115,7 @@ inline FunctionHook<DrawPrimitiveUP_t>      g_drawPrimitiveUP;
 inline FunctionHook<DrawPrimitive_t>        g_drawPrimitive;
 inline FunctionHook<DrawIndexedPrimitiveUP_t> g_drawIndexedPrimitiveUP;
 inline FunctionHook<Reset_t>                g_reset;
-inline void (*g_resetHandlers[8])();
+inline void (*g_resetHandlers[16])();
 inline volatile LONG g_resetCount;
 inline FunctionHook<Present_t>              g_present;
 inline void (*g_presentHandlers[8])(IDirect3DDevice9*);

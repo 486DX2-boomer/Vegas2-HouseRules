@@ -6,8 +6,10 @@
 //
 //   Install  from the Install of every feature that uses it; the first one does the work
 //   Get      the texture, or nullptr if this frame has none (yet). No reference is added
-//   MarkGun  whether the player's own gun and arms are marked in it, from the next depth pass on: blue
-//            is 1 where they are seen, and 0 elsewhere. Each of their draws is made a second time for it
+//   MarkGun  whether a feature needs the player's own gun and arms marked in it, from the next depth pass
+//            on: blue is 1 where they are seen, and 0 elsewhere. Each of their draws is made a second time
+//            for it, while any feature needs it. In cover, seen over the shoulder, the player's own
+//            character is drawn like the gun, and marked with it
 //
 // Everything but Install runs on the render thread.
 #pragma once
@@ -19,13 +21,19 @@
 
 namespace SceneDepth
 {
+enum User : unsigned
+{
+    RearSight = 1,
+    DepthOfField = 2,
+};
+
 namespace Detail
 {
 inline bool g_installed;
 inline IDirect3DTexture9* g_texture;  // holds a reference
 inline IDirect3DDevice9* g_device;    // no reference held
 inline bool g_drawn;                  // in this frame
-inline bool g_markGun;
+inline unsigned g_markUsers;
 inline IDirect3DPixelShader9* g_mark;  // created on first use and kept: it survives device resets
 inline bool g_markFailed;
 inline int g_marked;  // draws marked in this frame's depth pass
@@ -64,12 +72,12 @@ inline HRESULT BeginDraw(const D3D9Draws::Draw& d)
 inline HRESULT SolidDraw(const D3D9Draws::Draw& d)
 {
     HRESULT hr = d.Original();
-    if (!g_markGun || !g_drawn || g_markFailed || !HeldScope::IsFirstPersonDraw(d.device))
+    if (!g_markUsers || !g_drawn || g_markFailed || !HeldScope::IsFirstPersonDraw(d.device))
         return hr;
     if (!g_mark && FAILED(d.CreatePixelShader((const DWORD*)GunMarkPS, &g_mark)))
     {
         g_markFailed = true;
-        Warn("scene depth: couldn't create the shader that marks the gun, the sights stay sharp");
+        Warn("scene depth: couldn't create the shader that marks the gun, it isn't told apart from the world");
         return hr;
     }
     // The same triangles at the same depths, which pass the game's less-or-equal depth test again.
@@ -113,9 +121,9 @@ inline IDirect3DTexture9* Get()
     return Detail::g_drawn ? Detail::g_texture : nullptr;
 }
 
-inline void MarkGun(bool mark)
+inline void MarkGun(User user, bool mark)
 {
-    Detail::g_markGun = mark;
+    Detail::g_markUsers = mark ? Detail::g_markUsers | user : Detail::g_markUsers & ~user;
 }
 
 inline IDirect3DDevice9* Device()

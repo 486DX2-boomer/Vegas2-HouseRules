@@ -1,4 +1,4 @@
-// The mission: its objectives, and whether it has failed.
+// The mission: its objectives, and whether it has failed. And the menu's map.
 #pragma once
 
 namespace Vegas2::Mission
@@ -9,4 +9,8 @@ namespace Vegas2::Mission
 inline constexpr const char* ManagerOuter = "R6Game";
 inline constexpr const char* ManagerClass = "R6ObjectiveManager";
 inline constexpr const char* FailedProperty = "m_bMissionFailed";  // BoolProperty
+
+// The map behind the main menu and the character screens. The player's character stands on the right
+// of the screen there, about 150 units away, and is an ordinary mesh: not drawn like a first-person gun.
+inline constexpr const char* MenuMap = "PEC_HQ_Map";
 }  // namespace Vegas2::Mission

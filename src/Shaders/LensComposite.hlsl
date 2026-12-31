@@ -26,7 +26,7 @@ float4 main(float2 uv : TEXCOORD0) : COLOR0
     float nearest = 65504;
     for (int y = -1; y <= 1; y++)
         for (int x = -1; x <= 1; x++)
-            nearest = min(nearest, tex2Dlod(Depth, float4(uv + Texel.xy * float2(x, y), 0, 0)).a);
+            nearest = min(nearest, GunDepth(tex2Dlod(Depth, float4(uv + Texel.xy * float2(x, y), 0, 0))));
     float focus = tex2Dlod(Focus, float4(0.5, 0.5, 0, 0)).r;
     float replaced = InLayer(LensRadius(nearest, focus, Lens));
     float around = smoothstep(0, 1, tex2D(Near, uv).g) * smoothstep(Aim.z, Aim.w, length((uv - 0.5) * Aim.xy));

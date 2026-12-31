@@ -9,6 +9,13 @@ float LensRadius(float depth, float focus, float4 lens)
     return focus > 0 ? clamp(lens.y * (1 / max(depth * lens.x, 1) - 1 / focus), 0, lens.z) : 0;
 }
 
+// The depth of the player's own gun at a sample of the depth pass (SceneDepth.h marks it in blue), and very
+// far elsewhere: the world is never blurred here, however close it is.
+float GunDepth(float4 depthPass)
+{
+    return depthPass.b > 0.5 ? depthPass.a : 65504;
+}
+
 // How much of a pixel belongs to the blurred layer: none while its disc is smaller than a pixel of the
 // scene, where the half-size layer would only cost sharpness.
 float InLayer(float radius)

@@ -29,7 +29,7 @@ Output main(float2 uv : TEXCOORD0)
     for (int i = 0; i < 4; i++)
     {
         float2 at = uv + Texel.xy * (float2(i % 2, i / 2) - 0.5);
-        float r = LensRadius(tex2Dlod(Depth, float4(at, 0, 0)).a, focus, Lens);
+        float r = LensRadius(GunDepth(tex2Dlod(Depth, float4(at, 0, 0))), focus, Lens);
         float w = InLayer(r) / 4;
         layer += w * float4(tex2Dlod(Scene, float4(at, 0, 0)).rgb, 1);
         radius += w * r;

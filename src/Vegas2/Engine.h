@@ -314,6 +314,7 @@ inline constexpr const char* Class = "Engine";
 inline constexpr const char* GamePlayersProperty = "GamePlayers";  // ArrayProperty
 inline constexpr const char* PlayerClass = "Player";
 inline constexpr const char* PlayerActorProperty = "Actor";  // ObjectProperty
+inline constexpr const char* LocalPlayerClass = "LocalPlayer";  // GamePlayers' only one; stays through map changes
 }  // namespace GameEngine
 
 // Each loaded level has one; the main level's keeps the time.

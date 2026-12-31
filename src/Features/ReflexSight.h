@@ -26,6 +26,7 @@
 #include "../Shaders/ReflexDot.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "MouseSensitivity.h"
+#include "ReticleMask.h"
 #include <math.h>
 #include <string>
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -250,6 +251,8 @@ inline void DrawDot(const D3D9Draws::Draw& d, const Constants& k, const SightLin
     if (heatVision)  // heat and the reticle mark only: keep the depth in green
         d.device->SetRenderState(D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_BLUE);
     d.Original();
+    if (!heatVision)
+        ReticleMask::Add(d);
     d.device->SetRenderState(D3DRS_COLORWRITEENABLE, writes);
     d.device->SetRenderState(D3DRS_ALPHABLENDENABLE, blend);
     d.device->SetRenderState(D3DRS_SRCBLEND, src);
@@ -308,7 +311,9 @@ inline HRESULT DotDraw(const D3D9Draws::Draw& d)
     ReleaseSRWLockExclusive(&g_lock);
     if (g_enabled && !g_shaderFailed)
         return D3D_OK;
-    return d.Original();
+    HRESULT hr = d.Original();
+    ReticleMask::Add(d);
+    return hr;
 }
 
 // The dot's mesh widened to cover the glass: the gun's LocalToWorld (c0 - c3) with the mesh

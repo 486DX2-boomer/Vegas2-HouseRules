@@ -23,8 +23,8 @@
 // its dark edges, and the reticle is drawn at the screen center into the scene, just before the
 // game's post-processing, so its colors come out as on the gun.
 //
-// RearSightBlur handles the reticle's draw and the post-processing too: it keeps the reticle sharp, drawing it
-// twice. It has to be registered first (listed first in main.cpp), so that both of its draws come here.
+// ReticleMask handles the reticle's draw too: it draws it twice, to keep it sharp in DepthOfField and
+// RearSightBlur. Those have to be registered first (listed first in main.cpp), so that both draws come here.
 //
 // In heat vision the scene target doesn't hold colors (see Vegas2::Rendering::PostProcess): the
 // reticle then marks its pixels in blue, and the post-processing paints them the game's heat vision

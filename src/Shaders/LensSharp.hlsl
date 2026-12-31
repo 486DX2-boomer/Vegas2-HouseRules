@@ -18,6 +18,6 @@ float4 main(float2 uv : TEXCOORD0) : COLOR0
     float nearest = 65504;
     for (int y = 0; y < 4; y++)
         for (int x = 0; x < 4; x++)
-            nearest = min(nearest, tex2Dlod(Depth, float4(uv + Texel.xy * (float2(x, y) - 1.5), 0, 0)).a);
+            nearest = min(nearest, GunDepth(tex2Dlod(Depth, float4(uv + Texel.xy * (float2(x, y) - 1.5), 0, 0))));
     return float4(tex2D(Scene, uv).rgb, 1) * (1 - InLayer(LensRadius(nearest, focus, Lens)));
 }
