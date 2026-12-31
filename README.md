@@ -81,8 +81,8 @@ get a fresh one.
 | `[AmbientOcclusion] Strength` | `0.6` | How dark it gets, 0 - 4. 0 = not at all, higher = darker. |
 | `[AmbientOcclusion] Radius` | `80` | How far from a corner the darkening reaches, 5 - 300, in the game's units (a person is about 180 tall). |
 | `[ColorGrades] Enabled` | `0` | Color grades: a look for the whole picture, except the HUD, menus, night vision and thermal vision. |
-| `[ColorGrades] Grade` | `Hacker` | `Hacker` = green tint, `War Drama` = washed out and high contrast, `Cold Thriller` = blue with little color, `Neon Noir` = rich magentas and teals, `Pastel Kawaii` = pink and soft, or the name of one of your own (see [Your own color grades](#your-own-color-grades)). |
-| `[ColorGrades] Strength` | `1` | How much of the grade, 0 - 1: 0 = none, 0.5 = half, 1 = all of it. |
+| `[ColorGrades] Grade` | `Hacker` | `Hacker` = green tint, `WarDrama` = washed out and high contrast, `Thriller` = blue with little color, `Neon` = rich magentas and teals, `Kawaii` = pink and soft, or the name of one of your own (see [Your own color grades](#your-own-color-grades)). |
+| `[ColorGrades] Strength` | `0.75` | How much of the grade, 0 - 1: 0 = none, 0.75 = the normal look, 1 = all of it. |
 | `[ThermalVisionRework] Enabled` | `1` | Everything the mod changes in thermal vision: a flat picture instead of the fisheye lens, the smoke of suppressed guns, and other color palettes. |
 | `[ThermalVisionRework] FisheyeDistortion` | `0` | How much of the original fisheye lens thermal vision keeps, 0 - 1. 0 = flat, 1 = original. |
 | `[ThermalVisionRework] Palette` | `Original` | The colors of thermal vision: `Original` = the game's blue to yellow, `WhiteHot` = black and white, the hotter the brighter, `BlackHot` = black and white, the hotter the darker. In black and white, reticles look hot, too, and turn to the opposite over something hot, so they stay visible. |

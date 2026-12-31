@@ -65,13 +65,13 @@ struct Recipe
 inline constexpr Recipe Recipes[] = {
     { "Hacker", { 0.80f, 0.06f, 0.06f }, { 0.15f, 0.90f, 0.18f }, { 0.05f, 0.04f, 0.76f }, 1, 0, 0.35f, 0.60f,
       { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0.004f, 0.002f }, { 0.985f, 1, 0.975f }, { -0.075f, 0.04f, -0.06f } },
-    { "War Drama", { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 }, 0.80f, 0.65f, 0.15f, 0.45f,
+    { "WarDrama", { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 }, 0.80f, 0.65f, 0.15f, 0.45f,
       { -0.005f, 0, 0.012f }, { 0.012f, 0.004f, -0.02f }, { 0.020f, 0.022f, 0.025f }, { 1, 0.99f, 0.96f }, {} },
-    { "Cold Thriller", { 0.84f, 0.04f, 0.02f }, { 0.10f, 0.92f, 0.14f }, { 0.04f, 0.06f, 0.90f }, 0.92f, 0.15f, 0.25f, 0.55f,
+    { "Thriller", { 0.84f, 0.04f, 0.02f }, { 0.10f, 0.92f, 0.14f }, { 0.04f, 0.06f, 0.90f }, 0.92f, 0.15f, 0.25f, 0.55f,
       { -0.025f, 0, 0.045f }, { -0.03f, 0.005f, 0.035f }, { 0, 0.008f, 0.022f }, { 0.94f, 0.985f, 1 }, {} },
-    { "Neon Noir", { 1, -0.16f, 0.22f }, { -0.12f, 0.88f, 0 }, { 0.17f, 0.28f, 0.83f }, 0.90f, 0, 0.45f, 1.4f,
+    { "Neon", { 1, -0.16f, 0.22f }, { -0.12f, 0.88f, 0 }, { 0.17f, 0.28f, 0.83f }, 0.90f, 0, 0.45f, 1.4f,
       { -0.05f, 0.035f, 0.06f }, { 0.05f, -0.03f, 0.04f }, { 0, 0.012f, 0.03f }, { 1, 0.97f, 1 }, {} },
-    { "Pastel Kawaii", { 0.88f, 0.06f, 0.06f }, { 0.08f, 0.88f, 0.10f }, { 0.04f, 0.06f, 0.84f }, 0.82f, 0, -0.25f, 1.15f,
+    { "Kawaii", { 0.88f, 0.06f, 0.06f }, { 0.08f, 0.88f, 0.10f }, { 0.04f, 0.06f, 0.84f }, 0.82f, 0, -0.25f, 1.15f,
       { 0.05f, -0.02f, 0.035f }, { 0.02f, -0.04f, 0.01f }, { 0.17f, 0.065f, 0.125f }, { 1, 0.885f, 0.945f }, { 0.10f, -0.085f, 0.035f } },
 };
 
@@ -135,7 +135,7 @@ inline Table Make(const Recipe* recipe)
 
 // Set by the feature.
 inline volatile bool g_on;  // enabled, and there's a table
-inline volatile float g_strength = 1;
+inline volatile float g_strength = 0.75f;
 inline SRWLOCK g_lock = SRWLOCK_INIT;  // guards g_new
 inline Table g_new;                    // for the render thread to turn into a texture; size 0 = none
 
@@ -351,10 +351,10 @@ protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
         v.Text("Grade", m_grade, ColorGradesDetail::Recipes[0].name,
-               "Hacker = green tint, War Drama = washed out and high contrast, Cold Thriller = blue with little color,\n"
-               "Neon Noir = rich magentas and teals, Pastel Kawaii = pink and soft, or the name of a file in the\n"
+               "Hacker = green tint, WarDrama = washed out and high contrast, Thriller = blue with little color,\n"
+               "Neon = rich magentas and teals, Kawaii = pink and soft, or the name of a file in the\n"
                "ColorGrades folder, without .png.");
-        v.Float("Strength", m_strength, 1.0f, 0.0f, 1.0f, "How much of the grade: 0 = none, 0.5 = half, 1 = all of it.");
+        v.Float("Strength", m_strength, 0.75f, 0.0f, 1.0f, "How much of the grade: 0 = none, 0.75 = the normal look, 1 = all of it.");
     }
 
 private:
@@ -437,7 +437,7 @@ private:
     }
 
     std::string m_grade;
-    float m_strength = 1;
+    float m_strength = 0.75f;
     std::string m_loaded;         // the grade in use, or that was tried last
     FILETIME m_loadedTime = {};   // its file's
     FILETIME m_seenTime = {};
