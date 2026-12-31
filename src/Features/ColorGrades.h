@@ -68,14 +68,16 @@ inline constexpr Recipe Recipes[] = {
       { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0.004f, 0.002f }, { 0.985f, 1, 0.975f }, { -0.075f, 0.04f, -0.06f } },
     { "WarDrama", { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 }, 0.80f, 0.65f, 0.15f, 0.45f,
       { -0.005f, 0, 0.012f }, { 0.012f, 0.004f, -0.02f }, { 0.020f, 0.022f, 0.025f }, { 1, 0.99f, 0.96f }, {} },
-    { "Thriller", { 0.84f, 0.04f, 0.02f }, { 0.10f, 0.92f, 0.14f }, { 0.04f, 0.06f, 0.90f }, 0.92f, 0.15f, 0.25f, 0.55f,
-      { -0.025f, 0, 0.045f }, { -0.03f, 0.005f, 0.035f }, { 0, 0.008f, 0.022f }, { 0.94f, 0.985f, 1 }, {} },
+    { "Thriller", { 0.66f, 0.05f, 0.08f }, { 0.16f, 0.88f, 0.24f }, { 0.06f, 0.07f, 0.80f }, 0.90f, 0.15f, 0.25f, 0.72f,
+      { -0.03f, 0, 0.05f }, { -0.03f, 0, 0.03f }, { 0, 0.008f, 0.022f }, { 0.90f, 0.97f, 1 }, { -0.07f, -0.005f, 0.085f } },
     { "Neon", { 1, -0.16f, 0.22f }, { -0.12f, 0.88f, 0 }, { 0.17f, 0.28f, 0.83f }, 0.90f, 0, 0.45f, 1.4f,
       { -0.05f, 0.035f, 0.06f }, { 0.05f, -0.03f, 0.04f }, { 0, 0.012f, 0.03f }, { 1, 0.97f, 1 }, {} },
     { "Kawaii", { 0.88f, 0.06f, 0.06f }, { 0.08f, 0.88f, 0.10f }, { 0.04f, 0.06f, 0.84f }, 0.82f, 0, -0.25f, 1.15f,
       { 0.05f, -0.02f, 0.035f }, { 0.02f, -0.04f, 0.01f }, { 0.17f, 0.065f, 0.125f }, { 1, 0.885f, 0.945f }, { 0.10f, -0.085f, 0.035f } },
     { "Noir", { 0.5f, 0.5f, 0.5f }, { 0.4f, 0.4f, 0.4f }, { 0.1f, 0.1f, 0.1f }, 0.82f, 0, 0.6f, 0,
       {}, {}, { 0.012f, 0.012f, 0.012f }, { 1, 1, 1 }, {}, true },
+    { "Desert", { 0.92f, 0.08f, 0.08f }, { 0.10f, 0.86f, 0.18f }, { 0, 0.02f, 0.58f }, 0.92f, 0, 0.20f, 0.80f,
+      {}, { 0.04f, 0.015f, -0.06f }, { 0.03f, 0.02f, 0.01f }, { 1, 0.97f, 0.86f }, { 0.05f, 0.015f, -0.05f } },
 };
 
 inline Color Apply(const Recipe& k, const Color& in)
@@ -358,8 +360,8 @@ protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
         v.Text("Grade", m_grade, ColorGradesDetail::Recipes[0].name,
-               "Hacker = green tint, WarDrama = washed out and high contrast, Thriller = blue with little color,\n"
-               "Neon = rich magentas and teals, Kawaii = pink and soft, Noir = black and white,\n"
+               "Hacker = green tint, WarDrama = washed out and high contrast, Thriller = cold blue,\n"
+               "Neon = rich magentas and teals, Kawaii = pink and soft, Noir = black and white, Desert = hot and dusty,\n"
                "or the name of a file in the ColorGrades folder, without .png.");
         v.Float("Strength", m_strength, 0.75f, 0.0f, 1.0f, "How much of the grade: 0 = none, 0.75 = the normal look, 1 = all of it.");
     }
