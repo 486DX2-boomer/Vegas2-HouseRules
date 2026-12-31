@@ -1,6 +1,6 @@
 // Where the player's first-person gun is held at the hip, for the features that change it:
 //
-//   SetShift   how far to move it (WeaponRecentering)
+//   SetShift   a function giving how far to move it (WeaponRecentering)
 //   SetTurn    a function giving the angle to turn it by (the laser sight's Aim=Reorient)
 //
 // Neither knows about the other. They share this because the game sets position and angle in one function,
@@ -34,12 +34,24 @@ struct Turn
 // The turn of a weapon this frame. Called on the game thread; false if it has none.
 typedef bool (*TurnFunction)(uint8_t* weapon, float dt, Turn& turn);
 
+// How far to move the gun from where the original game has it, in Unreal units.
+struct Shift
+{
+    float left, forward, up;
+};
+struct Shifts
+{
+    Shift rest, jog;
+};
+// The shifts of a weapon class (not its config class). Called on the game thread.
+typedef Shifts (*ShiftFunction)(const uint8_t* weaponClass);
+
 namespace Detail
 {
 inline FunctionHook<Vegas2::Weapons::FirstPersonMesh::Update_t> g_update;
 inline int g_users;
 inline volatile bool g_ready;
-inline volatile float g_lower, g_center;  // Unreal units
+inline ShiftFunction volatile g_shift;
 inline TurnFunction volatile g_turn;
 inline int g_configClass = -1, g_owner = -1, g_controller = -1;
 inline int g_translation[2] = { -1, -1 }, g_rotation[2] = { -1, -1 };
@@ -62,6 +74,9 @@ inline void __fastcall Update(uint8_t* weapon, void*, float dt)
     TurnFunction getTurn = g_turn;
     const bool turned = getTurn && getTurn(weapon, dt, turn);
 
+    ShiftFunction getShift = g_shift;
+    const Shifts shifts = getShift ? getShift(Vegas2::Engine::ClassOf(weapon)) : Shifts{};
+
     // Resting and jogging, only during the call: other players' weapons share the config.
     float translation[2][3];
     int   rotation[2][3];
@@ -71,8 +86,10 @@ inline void __fastcall Update(uint8_t* weapon, void*, float dt)
         int*   r = (int*)(config + g_rotation[i]);
         memcpy(translation[i], t, sizeof(translation[i]));
         memcpy(rotation[i], r, sizeof(rotation[i]));
-        t[0] += g_center;  // left
-        t[2] -= g_lower;   // up
+        const Shift& shift = i ? shifts.jog : shifts.rest;
+        t[0] += shift.left;
+        t[1] += shift.forward;
+        t[2] += shift.up;
         // The turn is from the resting angle. Jogging has its own, up to 6 degrees away, so it gets the same
         // direction, not the same turn.
         if (turned)
@@ -91,7 +108,7 @@ inline void __fastcall Update(uint8_t* weapon, void*, float dt)
 
 inline void EnableIfUsed()
 {
-    if (g_turn || g_lower != 0.0f || g_center != 0.0f)
+    if (g_turn || g_shift)
         g_update.Enable();
     else
         g_update.Disable();
@@ -143,15 +160,19 @@ inline void Resolve()
 // The gun's position data has been found, so shifts and turns take effect.
 inline bool Ready() { return Detail::g_ready; }
 
-inline void SetShift(float lower, float center)
+// nullptr = no shift.
+inline void SetShift(ShiftFunction shift)
 {
-    Detail::g_lower = lower;
-    Detail::g_center = center;
+    Detail::g_shift = shift;
     Detail::EnableIfUsed();
 }
 
-inline float Lower() { return Detail::g_lower; }
-inline float Center() { return Detail::g_center; }
+// Where a weapon class rests, from where the original game has it. Game thread.
+inline Shift RestShift(const uint8_t* weaponClass)
+{
+    ShiftFunction shift = Detail::g_shift;
+    return shift ? shift(weaponClass).rest : Shift{};
+}
 
 // nullptr = no turn.
 inline void SetTurn(TurnFunction turn)

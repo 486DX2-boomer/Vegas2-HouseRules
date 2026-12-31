@@ -244,7 +244,7 @@ private:
         int   name;  // of the class, 0 = free
         Turn  turn, applied;
         bool  measured;
-        float lower, center;  // what the turn was measured with
+        GunPose::Shift shift;  // what the turn was measured with
     };
 
     static float Clamp(float v) { return fmaxf(-MaxTurn, fminf(MaxTurn, v)); }
@@ -260,8 +260,9 @@ private:
         for (const KnownTurn& known : Turns)
             if (name == known.weapon)
                 turn = known.turn;
-        turn.yaw += DegreesOf(atanf(GunPose::Center() / ZeroDistance));
-        turn.roll -= DegreesOf(atanf(GunPose::Lower() / ZeroDistance));
+        const GunPose::Shift shift = GunPose::RestShift(weaponClass);
+        turn.yaw += DegreesOf(atanf(shift.left / ZeroDistance));
+        turn.roll += DegreesOf(atanf(shift.up / ZeroDistance));
         return turn;
     }
 
@@ -270,22 +271,21 @@ private:
         namespace Engine = Vegas2::Engine;
         const uint8_t* cls = Engine::ClassOf(weapon);
         int name = cls ? Engine::NameIndexOf(cls) : 0;
-        const float lower = GunPose::Lower(), center = GunPose::Center();
         if (name <= 0)
             return nullptr;
+        const GunPose::Shift shift = GunPose::RestShift(cls);
         for (Gun& gun : s_guns)
         {
             if (!gun.name)
             {
                 Turn turn = Start(cls);
-                gun = { name, turn, turn, false, lower, center };
+                gun = { name, turn, turn, false, shift };
             }
             if (gun.name != name)
                 continue;
-            if (gun.lower != lower || gun.center != center)
+            if (gun.shift.left != shift.left || gun.shift.up != shift.up || gun.shift.forward != shift.forward)
             {
-                gun.lower = lower;
-                gun.center = center;
+                gun.shift = shift;
                 gun.turn = Start(cls);
                 gun.measured = false;
             }
