@@ -8,7 +8,10 @@
 // values back.
 //
 // Color palettes: the post-processing draws the picture's heat through a palette texture. ThermalPalette puts another
-// one in its place for that draw, so everything else about the picture stays.
+// one in its place for that draw, so everything else about the picture stays. In black and white, reticles have the
+// color of the hottest things instead of the game's red, lit or not, and whoever drew them. Over something hot they
+// turn to the opposite, or they'd disappear on people: the game's turn from red to green there. That second color is
+// written into the game's shader, so the draw uses a copy with one operand changed.
 //
 // Suppressed gun smoke: shown with SmokeHeat, while RealisticMuzzleFlash is off. Otherwise that feature decides.
 #pragma once
@@ -18,7 +21,9 @@
 #include "../Vegas2/Engine.h"
 #include "../Vegas2/Rendering.h"
 #include "SmokeHeat.h"
+#include <algorithm>
 #include <cmath>
+#include <vector>
 
 // Distortion d (0 - 1) keeps the shape of the original lens at a fraction of its bend:
 //     strength = d * original strength
@@ -140,11 +145,55 @@ private:
         IDirect3DBaseTexture9* game = nullptr;
         d.device->GetTexture(HeatPaletteSampler, &game);
         d.device->SetTexture(HeatPaletteSampler, texture);
+        const float hot = Brightness(palette, 1), reticle[4] = { hot, hot, hot, 0 };
+        float color[4];
+        d.device->GetPixelShaderConstantF(HeatReticleColorRegister, color, 1);
+        IDirect3DPixelShader9* shader = Shader(d, palette);
+        if (shader)
+        {
+            d.device->SetPixelShaderConstantF(HeatReticleColorRegister, reticle, 1);
+            d.SetPixelShader(shader);
+        }
         const HRESULT hr = d.Original();
+        if (shader)
+        {
+            d.SetPixelShader(d.Shader());
+            d.device->SetPixelShaderConstantF(HeatReticleColorRegister, color, 1);
+        }
         d.device->SetTexture(HeatPaletteSampler, game);
         if (game)
             game->Release();
         return hr;
+    }
+
+    // The game's shader with the palette's coldest shade for reticles over something hot; nullptr if that failed.
+    static IDirect3DPixelShader9* Shader(const D3D9Draws::Draw& d, int palette)
+    {
+        using namespace Vegas2::Rendering::PostProcess;
+        IDirect3DPixelShader9*& shader = s_shaders[palette];
+        if (shader || s_shaderFailed)
+            return shader;
+        UINT size = 0;
+        std::vector<uint32_t> code;
+        if (SUCCEEDED(d.Shader()->GetFunction(nullptr, &size)))
+        {
+            code.resize(size / sizeof(uint32_t));
+            if (FAILED(d.Shader()->GetFunction(code.data(), &size)))
+                code.clear();
+        }
+        const auto at = std::search(code.begin(), code.end(), std::begin(HeatReticleColors), std::end(HeatReticleColors));
+        if (at != code.end())
+        {
+            *at = palette == WhiteHot ? HeatReticleOverHotBlack : HeatReticleOverHotWhite;
+            if (FAILED(d.CreatePixelShader((const DWORD*)code.data(), &shader)))
+                shader = nullptr;
+        }
+        if (!shader)
+        {
+            s_shaderFailed = true;
+            Warn("thermal palette: couldn't change the shader, reticles keep the game's colors");
+        }
+        return shader;
     }
 
     // Rooms are only 0 - 0.15 hot and people 0.6 - 1, so in even steps a room would be all black, or all white. The
@@ -182,7 +231,8 @@ private:
 
     static inline volatile int s_palette = Original;
     static inline IDirect3DTexture9* s_textures[Count];  // live as long as the device
-    static inline bool s_failed;
+    static inline IDirect3DPixelShader9* s_shaders[Count];
+    static inline bool s_failed, s_shaderFailed;
 };
 
 class ThermalVisionRework final : public Feature
@@ -259,7 +309,8 @@ protected:
                 "In between, the lens bends less and magnifies the center less. Range 0 - 1.");
         v.Choice("Palette", m_palette, ThermalPalette::Original, ThermalPalette::Names, ThermalPalette::Count,
                  "The colors of thermal vision: Original = the game's blue to yellow, WhiteHot = black and white, the\n"
-                 "hotter the brighter, BlackHot = black and white, the hotter the darker.");
+                 "hotter the brighter, BlackHot = black and white, the hotter the darker. In black and white, reticles\n"
+                 "look hot, too, and turn to the opposite over something hot, so they stay visible.");
         v.Bool("SuppressedSmoke", m_smoke, true,
                "Only used while [RealisticMuzzleFlash] is off. While that is on, its ThermalSmokeHeat decides instead.\n"
                "1 = the smoke of suppressed guns shows in thermal vision, 0 = it doesn't, as in the original game.");

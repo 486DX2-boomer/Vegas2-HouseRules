@@ -112,6 +112,14 @@ inline constexpr unsigned DepthSampler = 2;       // CurFramePixelVelSampler: th
 inline constexpr unsigned HeatPaletteSampler = 6;  // HeatVisionMapping, heat vision only: the color of each heat,
                                                    // cold to hot, plus noise. Reticles are painted after it.
 inline constexpr unsigned HeatPaletteWidth = 256;  // by 1, A8R8G8B8
+// The heat vision variant's reticles: HeatReticuleColor over something cold, and the hotter it is, the more of a
+// second color, so that they stand out from people, too. That one, green, is written into the shader, as
+// r1.yzy with 0 in y and 1 in z:
+//     lrp r3.xyz, r0.x, r1.yzyw, c19    (r0.x = the heat)
+inline constexpr unsigned HeatReticleColorRegister = 19;
+inline constexpr uint32_t HeatReticleColors[] = { 0x80D90001, 0xA0E40013 };  // that instruction's last two operands
+inline constexpr uint32_t HeatReticleOverHotBlack = 0x80550001;              // the first one as r1.yyyy
+inline constexpr uint32_t HeatReticleOverHotWhite = 0x80AA0001;              // and r1.zzzz
 
 // Makes each of the scene's small copies, the first from the scene's color itself (sampler 0). The
 // post-processing uses them for bloom, and for the soft edge of the picture while aimed, so a change to
