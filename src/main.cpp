@@ -17,6 +17,7 @@
 #include "Core/Settings.h"
 #include "Features/AmbientOcclusion.h"
 #include "Features/AmmoPools.h"
+#include "Features/BorderlessFullscreen.h"
 #include "Features/CrossMenu.h"
 #include "Features/Crosshair.h"
 #include "Features/DoorwayOcclusionFix.h"
@@ -122,6 +123,7 @@ static VisualRecoil     g_visualRecoil;
 static RealisticMuzzleFlash g_realisticMuzzleFlash;
 static FieldOfView      g_fieldOfView;
 static WeaponRecentering g_weaponRecentering;
+static BorderlessFullscreen g_borderlessFullscreen;
 static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
@@ -155,6 +157,7 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
 #ifdef HOUSERULES_DEBUG_TOOLS
                                        &g_subtitles,  // reads its text from the repository for now
 #endif
+                                       &g_borderlessFullscreen,  // last: its Brightness goes over everything drawn before
 };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS

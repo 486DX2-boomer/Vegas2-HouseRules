@@ -137,6 +137,7 @@ get a fresh one.
 | `[RealisticMuzzleFlash] ThermalSmokeHeat` | `0.4` | How hot smoke looks in thermal vision, a suppressed gun's too, 0 - 1: 0.2 = like a wall, 1 = white-hot. It never hides anything hotter than itself, such as people. 0 = no smoke there, as in the original game. |
 | `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, your squad and your own orders. Debug builds only for now, since the text is read from this repository. |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
+| `[BorderlessFullscreen] Enabled` | `0` | Fullscreen as a borderless window over the whole primary monitor, instead of exclusive fullscreen. Alt-tab is instant, and Windows keeps the monitor's color calibration and HDR. Switches while the game is running, but on a monitor with display scaling, restart the game after switching it on. |
 | `[Safety] PunkBusterGuard` | `0` | `1` = never run while PunkBuster's DLLs are loaded. |
 | `[Debug] Log` | `0` | Write `HouseRules.log`. Warnings are always written. |
 | `[FrameRateCap] Enabled` | `0` | Frame rate cap for testing. |
@@ -304,6 +305,14 @@ the game's own scene target, from the depth pass the game already makes. It comp
 each point to pairs of points on opposite sides of it: 180 degrees apart on a flat surface, less in a
 corner. That takes no surface normals, which the game doesn't store. It costs about 0.9 ms a frame at
 2560x1440 on the development PC.
+
+**Borderless fullscreen** (`src/Features/BorderlessFullscreen.h`). The game stays in its own fullscreen mode, with the
+resolution chosen in its menu, but its Direct3D device is made a windowed one (a patch of one instruction where the game
+fills in the present parameters), and its window loses its frame and covers the primary monitor. Direct3D stretches the
+picture over it. The game's Brightness is a gamma ramp for the monitor, which Direct3D only uses in exclusive
+fullscreen, so a full-screen pass over the finished frame does the same. Switching it makes the game reset its device, as
+after a change in its display settings. Below the desktop's resolution, the mouse position is converted from
+the window's pixels to the game's, or the menu cursor would be in the wrong place.
 
 **Depth of field** (`src/Features/DepthOfField.h`, experimental: debug builds only). Focuses on the nearest substantial thing in a small area
 around the screen center, where shots go, and blurs the rest of the world by the difference between

@@ -5,6 +5,7 @@
 #include "Animation.h"
 #include "Audio.h"
 #include "Camera.h"
+#include "Display.h"
 #include "Engine.h"
 #include "Hud.h"
 #include "Input.h"
