@@ -31,6 +31,7 @@
 #include "Features/IronSightAlignment.h"
 #include "Features/LaserSight.h"
 #include "Features/MagazineSizes.h"
+#include "Features/MenuDepthOfField.h"
 #include "Features/MotionBlurFix.h"
 #include "Features/MouseSensitivity.h"
 #include "Features/ObstacleFix.h"
@@ -116,6 +117,7 @@ static LaserSight       g_laserSight;
 static ReflexSight      g_reflexSight;
 static RearSightBlur    g_rearSightBlur;
 static NearDepthOfField g_nearDepthOfField;
+static MenuDepthOfField g_menuDepthOfField;
 static OpticsRework     g_opticsRework;
 static AmbientOcclusion g_ambientOcclusion;
 static ThermalVisionRework g_thermalVisionRework;
@@ -154,7 +156,7 @@ static GamepadControl   g_gamepadControl;
 // among the others because the order matters, but only debug builds have them, settings included.
 static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_obstacleFix, &g_doorwayOcclusionFix, &g_motionBlurFix, &g_filmGrain,
                                        &g_ironSightAlignment, &g_scopeClippingFix, &g_laserSight, &g_reflexSight,
-                                       &g_nearDepthOfField, &g_rearSightBlur, &g_opticsRework, &g_ambientOcclusion,
+                                       &g_nearDepthOfField, &g_rearSightBlur, &g_menuDepthOfField, &g_opticsRework, &g_ambientOcclusion,
                                        &g_thermalVisionRework, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_fieldOfView,
                                        &g_weaponRecentering,
 #ifdef HOUSERULES_DEBUG_TOOLS

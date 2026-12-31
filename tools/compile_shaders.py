@@ -19,7 +19,7 @@ SHADERS = {"LaserBeam": "ps_3_0", "ReflexDot": "ps_3_0", "ScreenQuad": "vs_3_0",
            "LensTiles": "ps_3_0", "LensReach": "ps_3_0", "LensGather": "ps_3_0", "LensSmooth": "ps_3_0",
            "GunMark": "ps_3_0", "LensBackdrop": "ps_3_0", "LensComposite": "ps_3_0",
            "SupersamplingShrink": "ps_3_0", "NearDepthOfFieldFocus": "ps_3_0", "NearDepthOfFieldPrepare": "ps_3_0", "NearDepthOfFieldBlur": "ps_3_0",
-           "NearDepthOfFieldComposite": "ps_3_0",
+           "NearDepthOfFieldComposite": "ps_3_0", "MenuDepthOfFieldPrepare": "ps_3_0", "MenuDepthOfFieldBlur": "ps_3_0",
            "MuzzleFlash": "ps_3_0", "MuzzleFlashHeat": "ps_3_0",
            "MuzzleSmokeHeat": "ps_3_0"}
 

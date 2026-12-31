@@ -72,6 +72,8 @@ get a fresh one.
 | `[NearDepthOfField] OutOfCover` | `1` | 1 = also out of cover, in first person: things right next to you, such as the corner of a wall, are soft while you look past them. 0 = only while aiming from cover. |
 | `[NearDepthOfField] Strength` | `1` | How soft it gets, 0 - 2. 1 = the normal look, 0.5 = half as soft, 0 = not at all. |
 | `[NearDepthOfField] NearDistance` | `2` | How close to the camera something has to be to get soft, in meters, 0.5 - 5. The closer, the softer. About 1.5 = hardly more than your own character. |
+| `[MenuDepthOfField] Enabled` | `1` | Depth of field in the main menu and its Outfitting screen: your character is sharp, and the room behind them is softly out of focus. |
+| `[MenuDepthOfField] Strength` | `1.25` | How soft the background gets, 0 - 4. 0 = not at all, 1.25 = the normal look, over 2 = overdone. |
 | `[AmbientOcclusion] Enabled` | `1` | Ambient occlusion: softly darkens corners, creases and the places where things touch. Drawn before fog, smoke, glass and the HUD, so those aren't darkened. Off in thermal vision. |
 | `[AmbientOcclusion] Strength` | `0.6` | How dark it gets, 0 - 4. 0 = not at all, higher = darker. |
 | `[AmbientOcclusion] Radius` | `80` | How far from a corner the darkening reaches, 5 - 300, in the game's units (a person is about 180 tall). |
@@ -200,6 +202,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py recoil` | The last frames with a weapon in hand: milliseconds, the game's kick (up, right), the kick shown, the aim's pitch and yaw, and whether the view matrix was made by the mod. Rotator units (182 = 1 degree). |
 | `hr.py motionblur` | The motion blur fix: how many frames of camera movement the last frame's blur covers, and the average frame time (ms). |
 | `hr.py dof [show 0\|1]` | Near depth of field: whether it was drawn, or why not, its focus distance (Unreal units), whether the player is in cover and leaning out, how many draws were marked as the character's, and whether a reticle was masked. `show 1` shows the blur radius instead of the scene, white = the largest. |
+| `hr.py menudof [show 0\|1]` | Menu depth of field: whether it was drawn, or why not, and its focus distance (Unreal units). `show 1` shows the blur radius instead of the scene: red beyond the focus, blue in front of it. |
 | `hr.py ao [show 0\|1]` | Ambient occlusion: whether it was drawn, or why not. `show 1` shows the occlusion alone. |
 | `hr.py voices [N]` / `hr.py voices show 0\|1` / `hr.py voices style hud\|debug` / `hr.py voices names 0\|1` / `hr.py voices wordless 0\|1` / `hr.py voices split 0\|1` / `hr.py voices say CUE SECONDS` | The last N voice lines (default 20): cue, speaker, when it started, how long it played / caption playing voice lines on the screen, from `subtitles/English.tsv`, or by cue name if not transcribed (on by default) / the captions' look: like the game's objective messages (`hud`, the default), or plain with cue names (`debug`) / show the cue name under each caption (on in the debug style) / show crying, screams and dying too (off by default) / show long captions in parts of at most two rows, in time with the voice (`subtitles/splits.tsv`; on by default) / caption a pretend line, to try the layout. |
 | `hr.py videos` | The videos opened so far: name, whether it has timed captions (`subtitles/videos.tsv`), whether it is still open, frame and time. |
@@ -341,6 +344,11 @@ cover action, not the take-cover button, which can be held with nothing to take 
 frame at 2560x1440 on the development PC, and nothing while tucked in. `OutOfCover` adds the same in first person, except on the way into
 cover and in the menus. The gun is marked in the depth pass (`src/Features/SceneDepth.h`) and left out there. It runs before the rear
 sight blur, which fills in the background behind the gun's soft edges from the scene around it.
+
+**Menu depth of field** (`src/Features/MenuDepthOfField.h`). In the main menu's map, which is also behind the Outfitting
+screen, it focuses on the nearest substantial thing where the player's character stands and blurs the rest by the
+difference between 1/distance and 1/focus distance, as in a camera. The aperture is wider than a real one, and the blur is
+capped, and weaker in front of the focus. It does nothing in missions, the Outfitting screen at supply crates included.
 
 **Scope clipping** (`src/Features/ScopeClippingFix.h`). The rifle scope sits so low on the MP5 and UMP45
 that their front sight sticks up through the bottom of its tube. The front sight is part of the gun's

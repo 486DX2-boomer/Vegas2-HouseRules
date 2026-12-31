@@ -173,7 +173,7 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     SetTarget(device, 1, nullptr);
 
     const float smoothing = t.focusValid ? (float)(1 - exp(-3 * seconds / FocusTime)) : 1.0f;
-    const float focus[8] = { FocusRadius * h / w, FocusRadius, Substantial, 0, DepthScale, Nearest, smoothing, 0 };
+    const float focus[8] = { FocusRadius * h / w, FocusRadius, Substantial, 0, DepthScale, Nearest, smoothing, 0.5f };
     const int previous = t.current;
     t.current = 1 - t.current;
     SetTarget(device, 0, t.focus[t.current]);

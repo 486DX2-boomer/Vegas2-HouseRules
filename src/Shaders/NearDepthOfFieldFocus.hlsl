@@ -1,4 +1,4 @@
-// Near depth of field (see NearDepthOfField.h): auto-focus, drawn into a 1x1 R32F target as 1 / distance, the
+// Near depth of field (see NearDepthOfField.h) and menu depth of field (see MenuDepthOfField.h): auto-focus, drawn into a 1x1 R32F target as 1 / distance, the
 // scale a lens focuses in: 0 = infinitely far.
 //
 // It focuses on the nearest substantial thing around the aiming point. A single pixel would jump to the
@@ -17,7 +17,8 @@ sampler2D Depth    : register(s0);  // the game's depth pass target: view depth 
 sampler2D Previous : register(s1);  // last frame's focus
 
 float4 Disc   : register(c0);  // xy = the disc's radius in uv, z = Substantial
-float4 Params : register(c1);  // x = DepthScale, y = Nearest, z = Smoothing: 1 = there's no last frame
+float4 Params : register(c1);  // x = DepthScale, y = Nearest, z = Smoothing: 1 = there's no last frame,
+                               // w = the disc's center in u: 0.5, the aiming point, except in the menus
 
 static const int Samples = 64;
 static const int Steps = 12;                         // of the search, each halving the range
@@ -32,7 +33,7 @@ float WeightNearer(float limit)
     [loop] for (int i = 0; i < Samples; i++)
     {
         float r = sqrt((i + 0.5) / Samples);
-        float4 s = tex2Dlod(Depth, float4(0.5 + direction * r * Disc.xy, 0, 0));
+        float4 s = tex2Dlod(Depth, float4(float2(Params.w, 0.5) + direction * r * Disc.xy, 0, 0));
         float distance = s.a * Params.x;
         if (s.b < 0.5 && distance > Params.y && 1 / distance >= limit)
             weight += 1 - 0.75 * r;
