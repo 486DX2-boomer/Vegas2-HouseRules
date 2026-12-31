@@ -20,7 +20,7 @@ def arg(a):
         return a
 
 
-def main():
+def run():
     script_path, fn, *rest = sys.argv[1:]
     session = frida.attach(PROCESS)
     try:
@@ -31,6 +31,13 @@ def main():
         print(res if isinstance(res, str) else json.dumps(res, indent=1))
     finally:
         session.detach()
+
+
+def main():
+    try:
+        run()
+    finally:
+        frida.shutdown()  # otherwise its unpacked helpers (52 MB) stay in the temp folder after every run
 
 
 if __name__ == "__main__":
