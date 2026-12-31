@@ -60,6 +60,7 @@ struct Recipe
     Color shadows, lights;      // added to the dark and to the bright parts
     Color black, white;         // what black and white turn into
     Color mids;                 // added to the midtones last, less and less toward black and white
+    bool blackAndWhite;         // at any Strength
 };
 
 inline constexpr Recipe Recipes[] = {
@@ -73,6 +74,8 @@ inline constexpr Recipe Recipes[] = {
       { -0.05f, 0.035f, 0.06f }, { 0.05f, -0.03f, 0.04f }, { 0, 0.012f, 0.03f }, { 1, 0.97f, 1 }, {} },
     { "Kawaii", { 0.88f, 0.06f, 0.06f }, { 0.08f, 0.88f, 0.10f }, { 0.04f, 0.06f, 0.84f }, 0.82f, 0, -0.25f, 1.15f,
       { 0.05f, -0.02f, 0.035f }, { 0.02f, -0.04f, 0.01f }, { 0.17f, 0.065f, 0.125f }, { 1, 0.885f, 0.945f }, { 0.10f, -0.085f, 0.035f } },
+    { "Noir", { 0.5f, 0.5f, 0.5f }, { 0.4f, 0.4f, 0.4f }, { 0.1f, 0.1f, 0.1f }, 0.82f, 0, 0.6f, 0,
+      {}, {}, { 0.012f, 0.012f, 0.012f }, { 1, 1, 1 }, {}, true },
 };
 
 inline Color Apply(const Recipe& k, const Color& in)
@@ -109,6 +112,7 @@ struct Table
 {
     UINT size = 0;
     std::vector<uint8_t> bgr;
+    bool blackAndWhite = false;
 };
 
 inline constexpr UINT TableSize = 32, SmallestTable = 8, BiggestTable = 64;
@@ -118,6 +122,7 @@ inline Table Make(const Recipe* recipe)
 {
     Table t;
     t.size = TableSize;
+    t.blackAndWhite = recipe && recipe->blackAndWhite;
     t.bgr.reserve(TableSize * TableSize * TableSize * 3);
     const float top = TableSize - 1;
     for (UINT g = 0; g < TableSize; g++)
@@ -145,6 +150,7 @@ inline IDirect3DPixelShader9* g_shader;
 inline bool g_failed;
 inline IDirect3DVolumeTexture9* g_table;
 inline UINT g_tableSize;
+inline bool g_blackAndWhite;
 struct Targets
 {
     UINT width, height;
@@ -229,6 +235,7 @@ inline bool UpdateTable(IDirect3DDevice9* device)
         }
     g_table->UnlockBox(0);
     g_tableSize = n;
+    g_blackAndWhite = table.blackAndWhite;
     return true;
 }
 
@@ -264,7 +271,7 @@ inline void Grade(const D3D9Draws::Draw& d)
     SetSampler(device, 1, nullptr, true);
     device->SetSamplerState(1, D3DSAMP_ADDRESSW, D3DTADDRESS_CLAMP);
     device->SetTexture(1, g_table);
-    const float params[4] = { g_strength, (float)g_tableSize, 0, 0 };
+    const float params[4] = { g_strength, (float)g_tableSize, g_blackAndWhite ? 1.0f : 0.0f, 0 };
     device->SetPixelShaderConstantF(0, params, 1);
     device->SetRenderState(D3DRS_COLORWRITEENABLE,
                            D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE);
@@ -352,8 +359,8 @@ protected:
     {
         v.Text("Grade", m_grade, ColorGradesDetail::Recipes[0].name,
                "Hacker = green tint, WarDrama = washed out and high contrast, Thriller = blue with little color,\n"
-               "Neon = rich magentas and teals, Kawaii = pink and soft, or the name of a file in the\n"
-               "ColorGrades folder, without .png.");
+               "Neon = rich magentas and teals, Kawaii = pink and soft, Noir = black and white,\n"
+               "or the name of a file in the ColorGrades folder, without .png.");
         v.Float("Strength", m_strength, 0.75f, 0.0f, 1.0f, "How much of the grade: 0 = none, 0.75 = the normal look, 1 = all of it.");
     }
 
