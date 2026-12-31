@@ -7,6 +7,10 @@
 // The game's Brightness is a gamma ramp for the monitor, which Direct3D ignores for a windowed device.
 // Here a full-screen pass over the finished frame does the same.
 //
+// In exclusive fullscreen, Direct3D brings the game to the front when its window opens. That can be 20 seconds after
+// the start, so if anything else was clicked meanwhile, a borderless window would open behind it. So this brings
+// it to the front too, once.
+//
 // Below the desktop's resolution, the menus' mouse cursor would be in the wrong place, because the desktop
 // no longer has the game's resolution. So its place is converted between the two.
 #pragma once
@@ -33,6 +37,7 @@ inline volatile float g_exponent = 1;  // the game's Brightness: every color to 
 
 // Main thread state.
 inline LONG g_gameStyle;  // the window's style before it was made borderless
+inline bool g_opened;     // the game has been in fullscreen, borderless or not
 
 inline RECT Monitor()
 {
@@ -53,6 +58,18 @@ inline void Cover(HWND window, UINT flags)
         return;
     SetWindowPos(window, HWND_NOTOPMOST, want.left, want.top, want.right - want.left, want.bottom - want.top,
                  flags | SWP_NOACTIVATE);
+}
+
+// Windows only lets a program take the front if it had the last input, so it gets an empty mouse event first.
+inline void BringToFront(HWND window)
+{
+    if (GetForegroundWindow() == window)
+        return;
+    INPUT nothing = {};
+    nothing.type = INPUT_MOUSE;
+    SendInput(1, &nothing, sizeof(nothing));
+    if (!SetForegroundWindow(window))
+        Log("borderless fullscreen: Windows didn't let the game come to the front");
 }
 
 // Released when the device is reset and while there is nothing to do.
@@ -200,6 +217,8 @@ private:
         const HWND window = *(HWND*)(renderer + Renderer::Window);
         const bool fullscreen = *(int*)(renderer + Renderer::Fullscreen) != 0 && IsWindow(window);
         g_window = fullscreen ? window : nullptr;
+        const bool opening = fullscreen && !g_opened;
+        g_opened |= fullscreen;
         if (!on || !fullscreen)
         {
             g_covering = false;
@@ -214,6 +233,8 @@ private:
             SetWindowLongA(window, GWL_STYLE, Style | (style & (WS_MINIMIZE | WS_DISABLED)));
         }
         Cover(window, restyle ? SWP_FRAMECHANGED : 0);
+        if (opening)
+            BringToFront(window);
     }
 
     static void __fastcall UpdateGamma(uint8_t* renderer, void*)

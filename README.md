@@ -318,7 +318,9 @@ fills in the present parameters), and its window loses its frame and covers the 
 picture over it. The game's Brightness is a gamma ramp for the monitor, which Direct3D only uses in exclusive
 fullscreen, so a full-screen pass over the finished frame does the same. Switching it makes the game reset its device, as
 after a change in its display settings. Below the desktop's resolution, the mouse position is converted from
-the window's pixels to the game's, or the menu cursor would be in the wrong place.
+the window's pixels to the game's, or the menu cursor would be in the wrong place. When the game's window opens, the mod
+brings it to the front once, as Direct3D does in exclusive fullscreen; otherwise it would open behind any window clicked
+while the game was loading.
 
 **Supersampling** (`src/Features/Supersampling.h`). The game's viewport gets the chosen resolution times `Factor`, so its
 views, HUD and menus follow by themselves, and that size is added to the display modes Direct3D lists, or the game would
