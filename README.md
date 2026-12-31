@@ -114,6 +114,8 @@ get a fresh one.
 | `[CrossMenu] Enabled` | `1` | Hold-R and hold-E cross menus with a mouse: each flick selects once, like a thumbstick, instead of selecting again every 100 mouse counts while the mouse keeps moving. 0 = original. |
 | `[CrossMenu] Distance` | `100` | Mouse counts to move to select a slot, 20 - 2000. The original game uses 100. |
 | `[CrossMenu] ReturnTime` | `150` | Milliseconds the mouse has to rest before the next flick selects again, 20 - 2000. |
+| `[CharacterRotation] Enabled` | `1` | Turning around your character with the mouse, in the main menu and on the character screens: the view turns as far as you drag. The original game needs about ten drags for a full turn. |
+| `[CharacterRotation] Speed` | `1` | How far a drag turns, 0.1 - 5. 1 = a full turn for half the width of a 16:9 screen. Doesn't depend on the in-game mouse sensitivity. |
 | `[Crosshair] Enabled` | `1` | The crosshair shows the weapon's spread: tight when the shot is settled, wider while firing and turning, and faded out when the spread is too wide to aim with. 0 = original, which mostly shows the auto-aim radius and so widens as the aim settles. |
 | `[Crosshair] Size` | `12` | Gap between the center and the arrows at the smallest spread, in pixels, 0 - 200. The original's settled crosshair has about 22. |
 | `[Crosshair] Spread` | `1` | How far the spread pushes the arrows out, 0 - 10. 1 = the game's own scale, where the arrows mark about the farthest a shot can land; 0 = a fixed crosshair. |
@@ -352,6 +354,11 @@ sight blur, which fills in the background behind the gun's soft edges from the s
 screen, it focuses on the nearest substantial thing where the player's character stands and blurs the rest by the
 difference between 1/distance and 1/focus distance, as in a camera. The aperture is wider than a real one, and the blur is
 capped, and weaker in front of the focus. It does nothing in missions, the Outfitting screen at supply crates included.
+
+**Character rotation** (`src/Features/CharacterRotation.h`). The menu's camera circles the character on a matinee, and a drag
+sets its play rate, from the last mouse step of each frame. So the distance dragged hardly mattered, and the frame rate did.
+The mod adds up the distance instead and sets the rate that covers it. Positions are the Windows cursor's, which the
+in-game sensitivity doesn't affect. The controller's stick goes through another function and is unchanged.
 
 **Outfitting lighting** (`src/Features/OutfittingLighting.h`). Three spotlights in the menu's map light only the character
 on the Outfitting screen: from above, from behind and, dimly, from the front. `Broad` turns up the one in front.

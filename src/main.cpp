@@ -19,6 +19,7 @@
 #include "Features/AmmoPools.h"
 #include "Features/BorderlessFullscreen.h"
 #include "Features/NearDepthOfField.h"
+#include "Features/CharacterRotation.h"
 #include "Features/CrossMenu.h"
 #include "Features/Crosshair.h"
 #include "Features/DoorwayOcclusionFix.h"
@@ -124,6 +125,7 @@ static OpticsRework     g_opticsRework;
 static AmbientOcclusion g_ambientOcclusion;
 static ThermalVisionRework g_thermalVisionRework;
 static CrossMenu        g_crossMenu;
+static CharacterRotation g_characterRotation;
 static Crosshair        g_crosshair;
 static AmmoPools        g_ammoPools;
 static MagazineSizes    g_magazineSizes;
@@ -159,7 +161,7 @@ static GamepadControl   g_gamepadControl;
 static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_obstacleFix, &g_doorwayOcclusionFix, &g_motionBlurFix, &g_filmGrain,
                                        &g_ironSightAlignment, &g_scopeClippingFix, &g_laserSight, &g_reflexSight,
                                        &g_nearDepthOfField, &g_rearSightBlur, &g_menuDepthOfField, &g_outfittingLighting, &g_opticsRework, &g_ambientOcclusion,
-                                       &g_thermalVisionRework, &g_crossMenu, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_fieldOfView,
+                                       &g_thermalVisionRework, &g_crossMenu, &g_characterRotation, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_fieldOfView,
                                        &g_weaponRecentering,
 #ifdef HOUSERULES_DEBUG_TOOLS
                                        &g_subtitles,  // reads its text from the repository for now

@@ -10,6 +10,7 @@
 #include "Hud.h"
 #include "Input.h"
 #include "Lighting.h"
+#include "Menus.h"
 #include "Mission.h"
 #include "Movies.h"
 #include "Navigation.h"
