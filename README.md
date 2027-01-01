@@ -247,12 +247,21 @@ without anyone at the keyboard. Single player only.
 | `hr.py screenshot [nohud] [fire PS] [PATH]` | Save the next frame as a PNG (default `Binaries\Screenshots`) and print its path. `fire` fires a shot and saves the first frame that draws with pixel shader PS, to catch effects as short as a muzzle flash. |
 | `hr.py cinematic 0\|1` | End or start cinematic mode, which locks the player's weapon and action buttons, e.g. after teleporting out of the prologue's opening. |
 | `hr.py exec COMMAND` | Any console command, including R6's cheat commands; `exec exit` closes the game. |
+| `hr.py crash main\|render\|thread` | Crash the game on that thread, to test the crash dumps. |
 | `hr.py help` | Every command the running game accepts. |
 
 Each prints the game's JSON reply and exits with 1 if the command failed. Known limits of starting
 a map directly (with `launch` or `open`) instead of through the game's own loading: some maps have
 a black sky (e.g. `01_OldVegas_01`, whose sky level isn't streamed in), and the engine can cull
 visible objects (North Hall's resupply boxes stop being drawn from some spots). Neither is the mod.
+
+**Crash dumps** (`src/Features/CrashDumps.h`). When the game crashes, a debug build writes
+`crash_DATE_TIME.dmp` (some 25 MB) and a `.txt` summary to `Binaries\CrashDumps`, however the game was started, and a
+`CRASH:` line to the log. The 10 newest are kept. `python tools\crash.py` reads the newest: where it crashed, the
+registers and the calls that led there (`list` shows all, `all` adds the other threads). The mod's functions are
+shown by name if the dump is from the installed build, whose `dinput8.pdb` `install.bat` copies along. There is
+no dump if the game freezes or something ends its process from outside, or in the first moment of a start, until the
+mod is loaded.
 
 The test map is `03_Convention_03` (North Hall), which has resupply boxes for changing the loadout
 in game. `teleport 6470 -1343 759 0 -90` puts the player in front of one (`R6InteractiveReplenish_3`).
@@ -455,6 +464,7 @@ writes it to `HouseRules.ini`, and the mod reloads it as usual. The menu's limit
   (`tools/pack_subtitles.ps1`): approved lines only, without the notes
 - `src/Shaders/` - the mod's HLSL shaders and their compiled headers (`tools/compile_shaders.py`)
 - `third_party/minhook` - MinHook v1.3.4, unmodified, for function hooks
+- `tools/crash.py` - reads the crash dumps of a debug build
 - `tools/hr.py` - client for the debugging tools of a debug build
 - `docs/weapon-properties.md` / `.csv` - every weapon's damage, spread, recoil and so on in the unmodified
   game, and how the game uses them (written by `tools/weapon_properties.py`)

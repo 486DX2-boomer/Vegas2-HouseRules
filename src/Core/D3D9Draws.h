@@ -457,7 +457,17 @@ inline bool Acquire()
     {
         IDirect3DDevice9* device = D3D9::FindDevice();
         if (!device)
+        {
+            // Normally it's there some 2 seconds after the first search.
+            static const ULONGLONG first = GetTickCount64();
+            static bool warned;
+            if (!warned && GetTickCount64() - first > 15000)
+            {
+                warned = true;
+                Warn("d3d9: the game still has no Direct3D device, 15 seconds after the first search for it");
+            }
             return false;
+        }
         bool ok = g_setPixelShader.Create(D3D9::Method(device, D3D9::SetPixelShader), (void*)&SetPixelShader,
                                           "SetPixelShader") &&
                   g_createPixelShader.Create(D3D9::Method(device, D3D9::CreatePixelShader),

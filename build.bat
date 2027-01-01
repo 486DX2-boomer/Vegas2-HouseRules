@@ -6,8 +6,8 @@ setlocal
 set "DEFS="
 set "LIBS=ole32.lib windowscodecs.lib gdi32.lib"
 if /i "%~1"=="debug" (
-    set "DEFS=/DHOUSERULES_DEBUG_TOOLS /FC"
-    set "LIBS=ole32.lib windowscodecs.lib gdi32.lib shell32.lib"
+    set "DEFS=/DHOUSERULES_DEBUG_TOOLS /FC /Zi"
+    set "LIBS=ole32.lib windowscodecs.lib gdi32.lib shell32.lib /DEBUG /OPT:REF /OPT:ICF"
 )
 set "VCVARS=G:\Microsoft\VisualStudio\VC\Auxiliary\Build\vcvars32.bat"
 if exist "%VCVARS%" goto havevc

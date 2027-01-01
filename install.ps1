@@ -36,5 +36,13 @@ if (Get-Process -Name 'R6Vegas2_Game' -ErrorAction SilentlyContinue) {
 }
 
 Copy-Item -Path $dll -Destination $GameDir -Force
+# A debug build's symbols, for reading its crash dumps
+$pdb = Join-Path $PSScriptRoot 'build\dinput8.pdb'
+$installedPdb = Join-Path $GameDir 'dinput8.pdb'
+if ((Test-Path $pdb) -and (Get-Item $pdb).LastWriteTime -gt (Get-Item $dll).LastWriteTime.AddSeconds(-5)) {
+    Copy-Item -Path $pdb -Destination $GameDir -Force
+} elseif (Test-Path $installedPdb) {
+    Remove-Item $installedPdb
+}
 $built = (Get-Item $dll).LastWriteTime
 Write-Host "Installed dinput8.dll (built $built) to $GameDir"

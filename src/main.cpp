@@ -58,6 +58,7 @@
 #ifdef HOUSERULES_DEBUG_TOOLS
 #include "Features/CommandListener.h"
 #include "Features/CoverControl.h"
+#include "Features/CrashDumps.h"
 #include "Features/DrawInspector.h"
 #include "Features/FirstPersonShadow.h"
 #include "Features/GamepadControl.h"
@@ -149,6 +150,7 @@ static ExeDump          g_exeDump;
 #ifdef HOUSERULES_DEBUG_TOOLS
 static OptionsMenu      g_optionsMenu;
 static FirstPersonShadow g_firstPersonShadow;
+static CrashDumps       g_crashDumps;
 static CommandListener  g_commandListener;
 static SceneLaunch      g_sceneLaunch;
 static InventoryControl g_inventoryControl;
@@ -181,7 +183,7 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
 };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
-static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
+static DebugTool* const g_debugTools[] = { &g_crashDumps, &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
                                            &g_screenshot, &g_drawInspector, &g_coverControl,
                                            &g_gamepadControl, &g_reportIssue, &g_promptClaude };
 #endif
@@ -302,6 +304,11 @@ static DWORD WINAPI WatchThread(LPVOID)
     {
         Sleep(250);
         EnterCriticalSection(&g_lock);
+#ifdef HOUSERULES_DEBUG_TOOLS
+        ModuleText m;
+        if (!g_installed && !(g_core.punkBusterGuard && PunkBusterLoaded()) && GetMainModuleText(m))
+            CrashDumps::InstallEarly(m);
+#endif
         if (SettingsChanged())
         {
             ReloadSettings();
@@ -374,6 +381,9 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID)
         Log("Vegas 2 House Rules loaded (debug build, with debugging tools)");
 #else
         Log("Vegas 2 House Rules loaded");
+#endif
+#ifdef HOUSERULES_DEBUG_TOOLS
+        CrashDumps::Prepare();
 #endif
         CloseHandle(CreateThread(nullptr, 0, WatchThread, nullptr, 0, nullptr));
     }
