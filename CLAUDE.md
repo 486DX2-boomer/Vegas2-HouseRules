@@ -17,6 +17,14 @@ https://claude.ai/artifact/JrUCJYCiDXR598xmqYYoWr
   `git checkout master` then `git merge --no-ff dev`, never a fast-forward. Never commit to or
   update `master` otherwise.
 
+## Issues
+F9 in a debug build reports an issue: a row in `docs/issues.tsv` and a folder `docs/issues/NNN`.
+
+- A resolved issue is cleared from the repo: once the fix is checked, delete its row and its folder, in the
+  same commit as the fix. Don't keep it with a "fixed" status.
+- The commit is the only record, so its message says what the issue was, its cause and what was done.
+  Describe the issue instead of citing its number: numbers are reused after clearing.
+
 ## Build
 Run `build.bat` from PowerShell (`& .\build.bat`); Git Bash can't run it directly. Output is
 `build\dinput8.dll` plus a copy of `HouseRules.ini`. A "'vswhere.exe' is not recognized" line
