@@ -294,12 +294,25 @@ inline HRESULT WINAPI Reset(IDirect3DDevice9* device, D3DPRESENT_PARAMETERS* par
     return g_reset.Original()(device, parameters);
 }
 
+#ifdef HOUSERULES_DEBUG_TOOLS
+inline LONGLONG g_presentTime;  // spent in Direct3D's Present so far, for profiling (render thread)
+#endif
+
 inline HRESULT WINAPI Present(IDirect3DDevice9* device, const RECT* src, const RECT* dst, HWND window,
                               const RGNDATA* dirty)
 {
     for (LONG i = 0; i < g_presentCount; i++)
         g_presentHandlers[i](device);
+#ifdef HOUSERULES_DEBUG_TOOLS
+    LARGE_INTEGER before, after;
+    QueryPerformanceCounter(&before);
+    const HRESULT hr = g_present.Original()(device, src, dst, window, dirty);
+    QueryPerformanceCounter(&after);
+    g_presentTime += after.QuadPart - before.QuadPart;
+    return hr;
+#else
     return g_present.Original()(device, src, dst, window, dirty);
+#endif
 }
 
 inline HRESULT WINAPI SetRenderTarget(IDirect3DDevice9* device, DWORD index, IDirect3DSurface9* surface)

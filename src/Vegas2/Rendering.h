@@ -56,6 +56,15 @@ inline constexpr uint64_t SolidHash = 0x0aef45c75cd80544ull;  // FNV-1a 64 of th
 // The first-person weapon is in every one of these passes together with the world, so whatever it hides
 // is never lit: there is no picture of the scene behind it.
 //
+// From the lit scene to the translucency, everything is drawn into a plain surface (CreateRenderTarget), A8R8G8B8 and
+// multisampled with anti-aliasing on. StretchRect then copies it into a texture, which the small copies and the
+// post-processing read. The game creates the texture right after the surface, at a device reset and again when it loads
+// a level. The lit shaders don't cut their colors off at white, only the 8 bits do: in 16 bits, sunlit walls reach
+// 1.3 - 2, lamps and polished metal 3 - 6, and small highlights over 100.
+//
+// The scene's alpha is how much a surface glows: the bloom takes its color times 2^(8 * alpha). Lamps and neon have
+// up to 0.4.
+//
 // Called once for every view between its lit scene and its fog, whether there is fog or not. (It draws a
 // list of its own that is usually empty.) The function that calls it draws the lit scene, this, and the
 // fog, in that order; everything translucent comes after.
@@ -82,7 +91,7 @@ inline constexpr size_t CurrentViewAddr = 2;  // in CurrentViewSig
 }  // namespace Vegas2::Rendering::BeforeFog
 
 // Post-processing: one full-screen DrawPrimitiveUP after the lit scene, fog and translucency,
-// before the HUD. It reads the scene's color (A8R8G8B8, the size of the screen) and applies
+// before the HUD. It reads the scene's color (A8R8G8B8, the size of the screen), cuts it off at white again, and applies
 // motion blur, bloom, the edge blur while aimed, tone mapping and saturation, and the vision
 // modes; one shader per vision mode (Globals.shaders).
 //

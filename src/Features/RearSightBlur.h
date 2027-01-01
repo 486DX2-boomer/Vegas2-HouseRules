@@ -116,6 +116,7 @@ inline Programs g_programs;
 struct Targets
 {
     UINT width, height;
+    D3DFORMAT format;  // of copy
     IDirect3DTexture9* focus[2];     // 1x1 R32F, this frame's and last frame's
     IDirect3DTexture9* prepared;     // half size: scene color, blur radius
     IDirect3DTexture9* horizontal;   // half size: the horizontal pass's layer
@@ -161,11 +162,11 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
     return !p.failed;
 }
 
-// For a scene of w x h.
-inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
+// For a scene of w x h in this format (16 bits with HdrOutput).
+inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h, D3DFORMAT format)
 {
     Targets& t = g_targets;
-    if (t.state && t.width == w && t.height == h)
+    if (t.state && t.width == w && t.height == h && t.format == format)
         return true;
     ReleaseTargets();
     UINT hw = (w + 1) / 2, hh = (h + 1) / 2;
@@ -175,7 +176,7 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.horizontal) &&
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.radius) &&
               CreateTarget(device, hw, hh, D3DFMT_A16B16G16R16F, &t.layer) &&
-              CreateTarget(device, w, h, D3DFMT_A8R8G8B8, &t.copy) &&
+              CreateTarget(device, w, h, format, &t.copy) &&
               SUCCEEDED(device->CreateStateBlock(D3DSBT_ALL, &t.state));
     if (!ok)
     {
@@ -184,6 +185,7 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
     }
     t.width = w;
     t.height = h;
+    t.format = format;
     return true;
 }
 
@@ -399,7 +401,7 @@ inline void BlurFrame(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase
     if (usable && amount > 0 && CreatePrograms(d))
     {
         SavedState saved(d.device);
-        if (CreateTargets(d.device, scene.Width, scene.Height))
+        if (CreateTargets(d.device, scene.Width, scene.Height, scene.Format))
         {
             saved.Capture(g_targets.state);
             IDirect3DTexture9* mask = ReticleMask::Prepare(d.device, scene.Width, scene.Height);

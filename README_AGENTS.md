@@ -225,6 +225,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py dof [show 0\|1]` | Near depth of field: whether it was drawn, or why not, its focus distance (Unreal units), whether the player is in cover and leaning out, how many draws were marked as the character's, and whether a reticle was masked. `show 1` shows the blur radius instead of the scene, white = the largest. |
 | `hr.py menudof [show 0\|1]` | Menu depth of field: whether it was drawn, or why not, and its focus distance (Unreal units). `show 1` shows the blur radius instead of the scene: red beyond the focus, blue in front of it. |
 | `hr.py ao [show 0\|1]` | Ambient occlusion: whether it was drawn, or why not. `show 1` shows the occlusion alone. |
+| `hr.py hdr [measure\|shot [FILE] \| trace X Y \| profile FRAMES SKIP]` | HDR output: whether it's shown, or why not. `measure` tells how bright the picture is, in nits, and the scene's largest color values; `shot` does so in a muzzle flash. FILE (no spaces) gets the pixels as raw half floats, 1 = 80 nits. `trace` follows one pixel of the 16-bit scene through a frame's draws. `profile` times frames, also with HDR off, and leaves out parts of HDR (SKIP: the sum of 1 = excess, 2 = composition, 4 = showing) to find their cost. |
 | `hr.py grade` | Color grades: whether one was drawn, or why not. |
 | `hr.py voices [N]` / `hr.py voices show 0\|1` / `hr.py voices style hud\|debug` / `hr.py voices names 0\|1` / `hr.py voices wordless 0\|1` / `hr.py voices split 0\|1` / `hr.py voices say CUE SECONDS` | The last N voice lines (default 20): cue, speaker, when it started, how long it played / caption playing voice lines on the screen, from `subtitles/English.tsv`, or by cue name if not transcribed (on by default) / the captions' look: like the game's objective messages (`hud`, the default), or plain with cue names (`debug`) / show the cue name under each caption (on in the debug style) / show crying, screams and dying too (off by default) / show long captions in parts of at most two rows, in time with the voice (`subtitles/splits.tsv`; on by default) / caption a pretend line, to try the layout. |
 | `hr.py videos` | The videos opened so far: name, whether it has timed captions (`subtitles/videos.tsv`), whether it is still open, frame and time. |
@@ -439,6 +440,21 @@ shader that gives it one warmth, however many puffs overlap, and fades it out in
 Enabled=1`). The player's body is there in first person, animated but hidden, and the game leaves hidden meshes out when
 it picks what casts a shadow. The feature lets the player's own body through there, and keeps the body from shadowing
 itself, which would be drawn across the view. Only lights with realtime shadows show it.
+
+**HDR output** (`src/Features/HdrOutput.h`, debug builds only, experimental, `[HdrOutput] Enabled=1`). The game works out
+light brighter than white, but its 8-bit scene cuts it off. The feature gives the scene 16 bits, makes the game's picture
+from a copy that is cut off as before, and adds what was cut off at the end, under the HUD. Direct3D 9 can't show HDR, so
+the result is shared with a Direct3D 11 device and laid over the window with DirectComposition. Needs HDR on in Windows and
+`[BorderlessFullscreen]`.
+
+- Cost at 2560x1440 on an RTX 3060, V-sync off: 0.95 ms a frame in North Hall (5.55 to 6.50), 1.2 in Three Kingdoms Casino,
+  1.25 in Presidio, 1.6 in Theater. The render thread must never wait for the graphics card or for Direct3D 11: that
+  cost 3 ms more.
+- It shows best where the map is dark with lamps in it (Theater, `Mb02_Dantes_01`), and hardly at all in dark offices.
+- Clouds near the sun come out brighter in the game's own picture too, since 16-bit blending isn't cut off at white.
+- Not seen on an HDR monitor yet. Small shiny spots may flicker, above all in Presidio (`Mb13_Presidio`).
+- To compare frame times, turn the game's V-sync off and wait 12 seconds after any change of `Enabled`: it resets the
+  device, and the game runs 2 ms slower for up to 10 seconds after a reset.
 
 **Options menu** (`src/Features/OptionsMenu.h`, debug builds only, experimental, `[OptionsMenu] Enabled=1`, restart after
 a change). A HOUSE RULES tab in the game's own options menu, in the main menu and in the pause menu, with a first selection

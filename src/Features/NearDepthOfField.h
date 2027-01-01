@@ -95,11 +95,12 @@ inline Programs g_programs;
 struct Targets
 {
     UINT width, height;           // the scene's
+    D3DFORMAT format;            // of color and layer: the scene's
     bool half;                    // color, radius and layer are half its size
     IDirect3DTexture9* focus[2];  // 1x1 R32F, this frame's and last frame's
     IDirect3DTexture9* color;     // the scene, without what mustn't blur
     IDirect3DTexture9* layer;     // at half size only: the blur's result
-    IDirect3DTexture9* radius;    // R32F: blur radius. As many bits as color, which is set with it
+    IDirect3DTexture9* radius;    // R32F, or 16 bits x 4: blur radius. As many bits as color, which is set with it
     IDirect3DStateBlock9* state;
     int current;                  // which focus is this frame's
     bool focusValid;
@@ -139,17 +140,19 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
     return !p.failed;
 }
 
-inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
+// format: the scene's, 16 bits with HdrOutput.
+inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h, D3DFORMAT format)
 {
     Targets& t = g_targets;
     const bool half = HalfResolution::g_on;
-    if (t.state && t.width == w && t.height == h && t.half == half)
+    if (t.state && t.width == w && t.height == h && t.half == half && t.format == format)
         return true;
     ReleaseTargets();
     const UINT pw = half ? (w + 1) / 2 : w, ph = half ? (h + 1) / 2 : h;
+    const D3DFORMAT radius = format == D3DFMT_A16B16G16R16F ? format : D3DFMT_R32F;
     if (!CreateTarget(device, 1, 1, D3DFMT_R32F, &t.focus[0]) || !CreateTarget(device, 1, 1, D3DFMT_R32F, &t.focus[1]) ||
-        !CreateTarget(device, pw, ph, D3DFMT_A8R8G8B8, &t.color) || !CreateTarget(device, pw, ph, D3DFMT_R32F, &t.radius) ||
-        (half && !CreateTarget(device, pw, ph, D3DFMT_A8R8G8B8, &t.layer)) ||
+        !CreateTarget(device, pw, ph, format, &t.color) || !CreateTarget(device, pw, ph, radius, &t.radius) ||
+        (half && !CreateTarget(device, pw, ph, format, &t.layer)) ||
         FAILED(device->CreateStateBlock(D3DSBT_ALL, &t.state)))
     {
         ReleaseTargets();
@@ -158,6 +161,7 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h)
     t.width = w;
     t.height = h;
     t.half = half;
+    t.format = format;
     return true;
 }
 
@@ -274,7 +278,7 @@ inline void BlurFrame(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase
         !(sceneDesc.Usage & D3DUSAGE_RENDERTARGET) || depthDesc.Width != sceneDesc.Width ||
         depthDesc.Height != sceneDesc.Height)
         return Status("no scene and depth of the same size");
-    if (!CreatePrograms(d) || !CreateTargets(d.device, sceneDesc.Width, sceneDesc.Height))
+    if (!CreatePrograms(d) || !CreateTargets(d.device, sceneDesc.Width, sceneDesc.Height, sceneDesc.Format))
         return Status("couldn't create its resources");
     SavedState saved(d.device);
     saved.Capture(g_targets.state);

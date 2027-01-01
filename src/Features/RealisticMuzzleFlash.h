@@ -50,8 +50,10 @@ inline constexpr float LengthMin = 0.7f, LengthMax = 1.3f;
 
 inline volatile bool  g_on, g_originalInHeat;  // set by Apply
 inline volatile float g_size = 1, g_brightness = 1;
+inline volatile float g_glow = 1;  // the colors times this, above white with HdrOutput
 
 // Render thread.
+inline int g_drawn;  // sprites, counted for HdrOutput
 inline IDirect3DPixelShader9 *g_shader, *g_heatShader;  // live as long as the device
 inline bool g_shaderFailed, g_heatShaderFailed;
 // The shot being drawn: its sprites are drawn one after the other and have the same LocalToWorld.
@@ -197,9 +199,10 @@ inline HRESULT DrawSprite(const D3D9Draws::Draw& d, Sprite kind, float across, f
     }
     const float brightness = g_brightness, scale = g_size * (0.8f + 0.35f * Random(shot, 3));
     const float *hot = heat ? HeatHot : Hot, *edge = heat ? HeatEdge : Edge;
+    const float light = heat ? brightness : brightness * g_glow;
     const float c[16] = { across, down, scale < 1 ? scale : 1.0f, FullStrength * brightness * strength,
-                          hot[0] * brightness, hot[1] * brightness, hot[2] * brightness, 0,
-                          edge[0] * brightness, edge[1] * brightness, edge[2] * brightness, Covering,
+                          hot[0] * light, hot[1] * light, hot[2] * light, 0,
+                          edge[0] * light, edge[1] * light, edge[2] * light, Covering,
                           Random(sprite, 4), broken, sparks, kind == Sprite::Flare ? 1.0f : 0.0f };
     float saved[16];
     DWORD src, dst, write;
@@ -207,6 +210,7 @@ inline HRESULT DrawSprite(const D3D9Draws::Draw& d, Sprite kind, float across, f
     d.device->GetRenderState(D3DRS_SRCBLEND, &src);
     d.device->GetRenderState(D3DRS_DESTBLEND, &dst);
     d.device->GetRenderState(D3DRS_COLORWRITEENABLE, &write);
+    g_drawn++;
     d.SetPixelShader(shader);
     d.device->SetPixelShaderConstantF(FirstConstant, c, 4);
     if (heat)

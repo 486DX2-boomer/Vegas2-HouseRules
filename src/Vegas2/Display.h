@@ -9,6 +9,10 @@
 // was lost, always on its main thread, which also renders. In fullscreen it takes the display mode nearest
 // to the resolution chosen in the menu, on the primary monitor.
 //
+// The present interval is ONE if the window wants fullscreen and the menu's VERTICAL SYNCHRONIZATION is on
+// (SettingsVSync), and IMMEDIATE otherwise. In exclusive fullscreen at 240 Hz, frames that take 5.5 ms then come at
+// exactly 120 fps. The console's `get D3DRenderDevice VSync` doesn't show the menu's choice.
+//
 // The game's Brightness is DisplayGamma: just before each frame is shown, after any change, the game makes
 // a gamma ramp of pow(x, BaseGamma / DisplayGamma) and hands it to Direct3D for the monitor. Direct3D only
 // uses it in exclusive fullscreen.
@@ -28,6 +32,7 @@ inline constexpr size_t WindowedLength = 3;
 inline constexpr const char* SettingsSig =
     "8B 3D ?? ?? ?? ?? 83 BF 54 08 00 00 00 74 04 85 DB 75 08 85 C0";
 inline constexpr size_t SettingsAddr = 2;  // in SettingsSig: the address of the display settings pointer
+inline constexpr size_t SettingsVSync = 0x850;    // in the display settings: int
 inline constexpr size_t SettingsChanged = 0x854;  // in the display settings: int
 // Also in the display settings, each a width and a height, int. UpdateDevice sets both to the size it draws at.
 inline constexpr size_t SettingsSize = 0x85C;    // the window's message handler resizes the viewport to match it

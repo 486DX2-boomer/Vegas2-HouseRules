@@ -57,6 +57,7 @@
 #include "Features/WeaponRecentering.h"
 #include "Features/XInputController.h"
 #ifdef HOUSERULES_DEBUG_TOOLS
+#include "Features/HdrOutput.h"
 #include "Features/CommandListener.h"
 #include "Features/CoverControl.h"
 #include "Features/CrashDumps.h"
@@ -152,6 +153,7 @@ static ExeDump          g_exeDump;
 #ifdef HOUSERULES_DEBUG_TOOLS
 static OptionsMenu      g_optionsMenu;
 static FirstPersonShadow g_firstPersonShadow;
+static HdrOutput        g_hdrOutput;
 static CrashDumps       g_crashDumps;
 static CommandListener  g_commandListener;
 static SceneLaunch      g_sceneLaunch;
@@ -181,6 +183,7 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
                                        &g_halfResolutionEffects,
 #ifdef HOUSERULES_DEBUG_TOOLS
                                        &g_optionsMenu, &g_firstPersonShadow,
+                                       &g_hdrOutput,  // last: it takes the picture when everything else is drawn
 #endif
 };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
