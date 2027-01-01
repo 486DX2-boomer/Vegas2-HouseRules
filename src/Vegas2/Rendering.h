@@ -290,3 +290,50 @@ inline constexpr Shader Shaders[] = {
 };
 inline constexpr uint32_t Samplers = 3;  // the most textures one of them reads, the depth pass included
 }  // namespace Vegas2::Rendering::ShadowMask
+
+// Which meshes cast a shadow. For every light in view, the game goes through the meshes the light reaches
+// and asks each one whether it's visible in this view (PrimitiveComponent's vtable +0x168). If so, it adds
+// the mesh to the light's list, and if the mesh casts shadows and has no ShadowParent (a character's legs,
+// armor and guns do), it sets up a shadow. Every mesh in the list is then drawn into the shadow it or its
+// parent casts, and, if ShadowsItself says so, drawn again in the view to darken it where that shadow falls
+// on the character itself. A mesh that isn't in the list is missing from its own shadow.
+//
+// The player's pawn has its whole body at all times, in first person too, where it's animated but not
+// drawn: its meshes are ThirdPerson, the arms and gun in view FirstPerson. So in first person the body
+// answers that it isn't visible, and casts no shadow.
+namespace Vegas2::Rendering::ShadowCasters
+{
+//     mov eax, [esp+24h] / mov edx, [ebp] / add eax, 20h / push eax
+//     mov eax, [edx+168h] / mov ecx, ebp / call eax      <- VisibleCall, VisibleCallSize bytes
+//     test eax, eax / je (next mesh)
+inline constexpr const char* VisibleSig =
+    "8B 44 24 24 8B 55 00 83 C0 20 50 8B 82 68 01 00 00 8B CD FF D0 85 C0 0F 84 93 00 00 00";
+inline constexpr size_t VisibleCall = 11;
+inline constexpr size_t VisibleCallSize = 10;
+inline constexpr int VisibleSlot = 0x168 / 4;
+//     int __thiscall IsVisible(const SceneContext* context), on the component
+typedef int(__thiscall* IsVisible_t)(void* component, void* const* context);  // context[0] is the view
+
+// Whether a mesh gets its own shadow on itself.
+inline constexpr const char* ShadowsItselfSig =
+    "8B 4C 24 04 F7 81 48 01 00 00 00 80 00 00 56 74 36 8B 74 24 0C 8B 46 40 85 C0 74 2B F7 40 40 00 00 00 40 74";
+typedef int(__cdecl* ShadowsItself_t)(void* light, uint8_t* component);
+
+// A character's torso, legs and armor are meshes of their own, posed by the head's skeleton. The game passes
+// that pose on to them only while they've been drawn within the last 5 ticks:
+//     mov eax, [tick] / sub eax, [edi+280h] / xor ecx, ecx / cmp eax, 5 / setl cl
+inline constexpr const char* DrawnLatelySig = "A1 ?? ?? ?? ?? 2B 87 80 02 00 00 33 C9 83 F8 05 0F 9C C1";
+inline constexpr size_t DrawnLatelyTick = 1;  // the address of the engine's tick number
+
+// On the component
+inline constexpr size_t ComponentOwner = 0x40;       // the actor
+inline constexpr size_t ComponentVisibility = 0x44;  // m_eComponentVisibility, a byte, EComponentVisibility:
+inline constexpr uint8_t ThirdPerson = 2;            // ECV_UseThirdPerson; 0 always, 1 first person
+inline constexpr size_t ComponentFlags = 0x1D8;
+inline constexpr size_t ComponentDrawnTick = 0x280;  // m_iLastRenderTick: the tick it was last drawn in
+inline constexpr uint32_t HiddenGame = 1;
+// On the view
+inline constexpr size_t ViewActor = 0x12C;  // whose eyes it's seen through: the player's pawn
+inline constexpr size_t ViewFlags = 0xE8;
+inline constexpr uint32_t FirstPersonView = 8;
+}  // namespace Vegas2::Rendering::ShadowCasters

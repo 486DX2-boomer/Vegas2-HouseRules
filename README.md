@@ -435,6 +435,11 @@ hot, and for `WhiteHot` and `BlackHot` the feature swaps in its own for the draw
 suppressed flash's smoke came without one, so it wasn't drawn there. The feature fills it in and draws the smoke with a
 shader that gives it one warmth, however many puffs overlap, and fades it out in front of anything hotter.
 
+**First-person shadow** (`src/Features/FirstPersonShadow.h`, debug builds only, experimental, `[FirstPersonShadow]
+Enabled=1`). The player's body is there in first person, animated but hidden, and the game leaves hidden meshes out when
+it picks what casts a shadow. The feature lets the player's own body through there, and keeps the body from shadowing
+itself, which would be drawn across the view. Only lights with realtime shadows show it.
+
 **Options menu** (`src/Features/OptionsMenu.h`, debug builds only, experimental, `[OptionsMenu] Enabled=1`, restart after
 a change). A HOUSE RULES tab in the game's own options menu, in the main menu and in the pause menu, with a first selection
 of settings. The page is an object of the game's own page class, with copies of the VIDEO page's function tables in which

@@ -59,6 +59,7 @@
 #include "Features/CommandListener.h"
 #include "Features/CoverControl.h"
 #include "Features/DrawInspector.h"
+#include "Features/FirstPersonShadow.h"
 #include "Features/GamepadControl.h"
 #include "Features/InventoryControl.h"
 #include "Features/OptionsMenu.h"
@@ -147,6 +148,7 @@ static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
 #ifdef HOUSERULES_DEBUG_TOOLS
 static OptionsMenu      g_optionsMenu;
+static FirstPersonShadow g_firstPersonShadow;
 static CommandListener  g_commandListener;
 static SceneLaunch      g_sceneLaunch;
 static InventoryControl g_inventoryControl;
@@ -174,7 +176,7 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
                                        &g_supersampling,         // after it: see Supersampling.h
                                        &g_halfResolutionEffects,
 #ifdef HOUSERULES_DEBUG_TOOLS
-                                       &g_optionsMenu,
+                                       &g_optionsMenu, &g_firstPersonShadow,
 #endif
 };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
