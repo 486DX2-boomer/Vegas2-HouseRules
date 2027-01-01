@@ -1,0 +1,5 @@
+// The subtitles' text, written to build\ by tools/pack_subtitles.ps1 before this is compiled. Transcripts.h
+// reads these by name. 10 = RT_RCDATA.
+English.tsv 10 "..\\build\\subtitles\\English.tsv"
+splits.tsv  10 "..\\build\\subtitles\\splits.tsv"
+videos.tsv  10 "..\\build\\subtitles\\videos.tsv"

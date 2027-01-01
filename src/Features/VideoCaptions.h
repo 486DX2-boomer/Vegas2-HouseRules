@@ -1,8 +1,8 @@
-// Debug builds only: captions the dialogue in the soundtracks of the game's videos, which no sound cue
+// Captions the dialogue in the soundtracks of the game's videos, which no sound cue
 // plays for. subtitles/videos.tsv says when each line of a video starts and ends; the text comes from
-// subtitles/English.tsv like any other line's (see Subtitles.h, which also draws them).
+// Transcripts.h like any other line's. Subtitles.h switches this on and off and draws the captions.
 //
-//   videos    the videos opened so far: name, frame, time, whether it's still open, how it was opened
+// Debug builds: videos    the videos opened so far: name, frame, time, whether it's still open, how it was opened
 //
 // The game hands Bink an open file (the story videos) or a video already in memory, not a name, so the video's
 // header is compared with those of the files in the game's Movies folder. Hooks on Bink's functions (Vegas2::Movies) say which video is open and which frame it is on. The frame
@@ -10,7 +10,10 @@
 #pragma once
 #include "../Core/Hook.h"
 #include "../Vegas2/Vegas2.h"
-#include "Subtitles.h"
+#include "VoiceLines.h"
+#ifdef HOUSERULES_DEBUG_TOOLS
+#include "../Core/CommandPipe.h"
+#endif
 #include <filesystem>
 #include <fstream>
 
@@ -101,12 +104,22 @@ public:
         }
     }
 
+    // For when nothing says any more which frame a video is on.
+    static void Forget()
+    {
+        std::lock_guard<std::mutex> lock(s_lock);
+        for (Video& v : s_videos)
+            if (v.bink)
+                CloseLocked(v.bink);
+    }
+
     static void Closed(uint8_t* bink)
     {
         std::lock_guard<std::mutex> lock(s_lock);
         CloseLocked(bink);
     }
 
+#ifdef HOUSERULES_DEBUG_TOOLS
     static std::string List()
     {
         std::lock_guard<std::mutex> lock(s_lock);
@@ -122,6 +135,7 @@ public:
         }
         return "[" + list + "]";
     }
+#endif
 
 private:
     struct Header
@@ -197,21 +211,43 @@ public:
     {
         namespace Movies = Vegas2::Movies;
         s_active = this;
+        VideoLines::Load();
         const HMODULE bink = GetModuleHandleA(Movies::BinkDll);
         void* open = bink ? (void*)GetProcAddress(bink, Movies::OpenExport) : nullptr;
         void* next = bink ? (void*)GetProcAddress(bink, Movies::NextFrameExport) : nullptr;
         void* close = bink ? (void*)GetProcAddress(bink, Movies::CloseExport) : nullptr;
         if (open && next && close && m_open.Create(open, (void*)&Open, "BinkOpen") &&
-            m_next.Create(next, (void*)&NextFrame, "BinkNextFrame") && m_close.Create(close, (void*)&Close, "BinkClose") &&
-            m_close.Enable() && m_next.Enable() && m_open.Enable())
+            m_next.Create(next, (void*)&NextFrame, "BinkNextFrame") && m_close.Create(close, (void*)&Close, "BinkClose"))
+        {
+            m_created = true;
             return true;
+        }
         Log("video captions: Bink's functions not found or not hooked (%p, %p, %p, %p)", bink, open, next, close);
         Remove();
         return false;
     }
 
+    void Enable(bool on)
+    {
+        if (!m_created || on == m_enabled)
+            return;
+        m_enabled = on;
+        if (on)
+        {
+            m_close.Enable();
+            m_next.Enable();
+            m_open.Enable();
+            return;
+        }
+        m_open.Disable();
+        m_next.Disable();
+        m_close.Disable();
+        VideoLines::Forget();
+    }
+
     void Remove()
     {
+        m_created = m_enabled = false;
         m_open.Remove();
         m_next.Remove();
         m_close.Remove();
@@ -240,28 +276,8 @@ private:
     }
 
     static inline VideoCaptionsHooks* s_active;
+    bool m_created = false, m_enabled = false;
     FunctionHook<Vegas2::Movies::Open_t> m_open;
     FunctionHook<Vegas2::Movies::NextFrame_t> m_next;
     FunctionHook<Vegas2::Movies::Close_t> m_close;
-};
-
-class VideoCaptions final : public DebugTool
-{
-public:
-    bool Install(const ModuleText&) override
-    {
-        VideoLines::Load();
-        if (!m_hooks.Create())
-            return false;
-        CommandPipe::Register("videos", "videos  (the videos opened so far, and how far each has played)",
-                              [](const CommandPipe::RequestPtr& r) {
-                                  r->Reply(CommandPipe::Json().Raw("videos", VideoLines::List()));
-                              });
-        return true;
-    }
-
-    void Remove() override { m_hooks.Remove(); }
-
-private:
-    VideoCaptionsHooks m_hooks;
 };

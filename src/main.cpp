@@ -49,6 +49,7 @@
 #include "Features/ScopeClippingFix.h"
 #include "Features/ShadowEdgeFix.h"
 #include "Features/StairFix.h"
+#include "Features/Subtitles.h"
 #include "Features/Supersampling.h"
 #include "Features/ThermalVisionRework.h"
 #include "Features/WalkStats.h"
@@ -63,9 +64,7 @@
 #include "Features/ReportIssue.h"
 #include "Features/SceneLaunch.h"
 #include "Features/Screenshot.h"
-#include "Features/Subtitles.h"
 #include "Features/Teleport.h"
-#include "Features/VideoCaptions.h"
 #endif
 #include <unknwn.h>
 
@@ -137,6 +136,7 @@ static VisualRecoil     g_visualRecoil;
 static RealisticMuzzleFlash g_realisticMuzzleFlash;
 static FieldOfView      g_fieldOfView;
 static WeaponRecentering g_weaponRecentering;
+static Subtitles        g_subtitles;
 static BorderlessFullscreen g_borderlessFullscreen;
 static Supersampling    g_supersampling;
 static HalfResolutionEffects g_halfResolutionEffects;
@@ -148,8 +148,6 @@ static CommandListener  g_commandListener;
 static SceneLaunch      g_sceneLaunch;
 static InventoryControl g_inventoryControl;
 static Teleport         g_teleport;
-static Subtitles        g_subtitles;
-static VideoCaptions    g_videoCaptions;
 static Screenshot       g_screenshot;
 static DrawInspector    g_drawInspector;
 static CoverControl     g_coverControl;
@@ -167,9 +165,7 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
                                        &g_nearDepthOfField, &g_rearSightBlur, &g_menuDepthOfField, &g_outfittingLighting, &g_opticsRework, &g_ambientOcclusion, &g_colorGrades,
                                        &g_thermalVisionRework, &g_crossMenu, &g_characterRotation, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_fieldOfView,
                                        &g_weaponRecentering,
-#ifdef HOUSERULES_DEBUG_TOOLS
-                                       &g_subtitles,  // reads its text from the repository for now
-#endif
+                                       &g_subtitles,
                                        &g_borderlessFullscreen,  // its Brightness goes over everything drawn before
                                        &g_supersampling,         // after it: see Supersampling.h
                                        &g_halfResolutionEffects,
@@ -177,7 +173,7 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
 static DebugTool* const g_debugTools[] = { &g_commandListener, &g_sceneLaunch, &g_inventoryControl, &g_teleport,
-                                           &g_videoCaptions, &g_screenshot, &g_drawInspector, &g_coverControl,
+                                           &g_screenshot, &g_drawInspector, &g_coverControl,
                                            &g_gamepadControl, &g_reportIssue };
 #endif
 
