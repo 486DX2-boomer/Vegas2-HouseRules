@@ -126,10 +126,10 @@ get a fresh one.
 | `[Crosshair] FadeEnd` | `7` | Spread in degrees at which the crosshair is gone, 0 - 20. Both 20 = never (the game still fades it while moving). |
 | `[QuickdrawPistol] Enabled` | `1` | Firing an empty primary or secondary weapon quickly draws the pistol instead of reloading (or switching to the secondary when it's out of ammo): the long gun is put away at once and the pistol comes up faster. Only when the pistol has rounds loaded. Reload still reloads, and the pistol key switches as usual. Mouse (or any button bound to Fire) only for now, not a gamepad trigger. |
 | `[QuickdrawPistol] DrawSpeed` | `2` | How many times faster than normal the pistol comes up on an emergency draw, 1 - 10. 1 = the normal draw (0.67 s). |
-| `[FieldOfView] Enabled` | `1` | Separate fields of view for first person, third person and the weapon in your hands. All are vertical degrees, the game's own unit: across a 16:9 screen, 60 is 91 degrees, 70 is 102, 77 is 109, 85 is 117 and 90 is 121. The defaults are the original game's. |
-| `[FieldOfView] FirstPerson` | `77` | The view in first person, 40 - 120. Sights zoom in from it by their usual factor. |
-| `[FieldOfView] ThirdPerson` | `77` | The view in third person: in cover, on ropes and ladders, 40 - 120. Aiming from cover zooms in from it by the usual factor. |
-| `[FieldOfView] Weapon` | `47.7` | The first-person arms and weapon, 20 - 100. Higher makes them smaller and further away; from about 55 the ends of the sleeves can show. |
+| `[FieldOfView] Enabled` | `1` | Separate fields of view for first person, third person and the weapon in your hands. All are vertical degrees, the game's own unit: across a 16:9 screen, 51 is 81 degrees, 60 is 91, 70 is 102, 77 is 109 and 90 is 121. The defaults are the original game's. |
+| `[FieldOfView] FirstPerson` | `51` | The view in first person, 40 - 120. Sights zoom in from it by their usual factor. |
+| `[FieldOfView] ThirdPerson` | `51` | The view in third person: in cover, on ropes and ladders, 40 - 120. Aiming from cover zooms in from it by the usual factor. |
+| `[FieldOfView] Weapon` | `29.7` | The first-person arms and weapon, 20 - 100. Higher makes them smaller and further away; from about 55 the ends of the sleeves can show. |
 | `[WeaponRecentering] Enabled` | `1` | Where the gun is held at the hip. Holds most guns closer to the camera than the original game, which shows the cut-off ends of the arms on some of them. Only for looks, and it works with any laser sight setting. |
 | `[WeaponRecentering] Closer` | `1` | How much closer to hold the guns, each by its own amount, 0 - 2. 0 = the original distance. |
 | `[WeaponRecentering] Lower` | `0` | How far to lower every gun, -10 - 10. 0 = not at all. |

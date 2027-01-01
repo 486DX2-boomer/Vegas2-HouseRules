@@ -162,8 +162,8 @@ public:
     FieldOfView()
         : Feature("FieldOfView",
                   "Separate fields of view for first person, third person and the weapon in your hands.\n"
-                  "All are vertical degrees, the game's own unit. Across a 16:9 screen, 60 is 91 degrees,\n"
-                  "70 is 102, 77 is 109, 85 is 117 and 90 is 121. The defaults are the original game's.")
+                  "All are vertical degrees, the game's own unit. Across a 16:9 screen, 51 is 81 degrees,\n"
+                  "60 is 91, 70 is 102, 77 is 109 and 90 is 121. The defaults are the original game's.")
     {
     }
 
@@ -182,17 +182,17 @@ public:
 protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
-        v.Float("FirstPerson", m_firstPerson, 77.0f, 40.0f, 120.0f,
+        v.Float("FirstPerson", m_firstPerson, 51.0f, 40.0f, 120.0f,
                 "The view in first person, 40 - 120. Sights zoom in from it by their usual factor.");
-        v.Float("ThirdPerson", m_thirdPerson, 77.0f, 40.0f, 120.0f,
+        v.Float("ThirdPerson", m_thirdPerson, 51.0f, 40.0f, 120.0f,
                 "The view in third person: in cover, on ropes and ladders, 40 - 120. Aiming from cover\n"
                 "zooms in from it by the usual factor.");
-        v.Float("Weapon", m_weapon, 47.7f, 20.0f, 100.0f,
+        v.Float("Weapon", m_weapon, 29.7f, 20.0f, 100.0f,
                 "The first-person arms and weapon, 20 - 100. Higher makes them smaller and further away;\n"
                 "from about 55 the ends of the sleeves can show.");
     }
 
 private:
     FieldOfViewHooks m_hooks;
-    float m_firstPerson = 77, m_thirdPerson = 77, m_weapon = 47.7f;
+    float m_firstPerson = 51, m_thirdPerson = 51, m_weapon = 29.7f;
 };

@@ -1,7 +1,7 @@
 // The player's camera and its field of view (Steam build).
 //
 // Every FOV here is vertical, in degrees: the projection's y scale is 1 / tan(FOV / 2) and its x scale
-// follows from the aspect ratio. The game's 77 is 109.5 degrees across at 16:9.
+// follows from the aspect ratio. The game's 51 is 81 degrees across at 16:9.
 //
 // The camera (R6Camera) blends camera modes, each with an R6CameraModeConfig: first person
 // (CameraConfig.FirstPerson.*), in cover (TakeCoverCameraConfig.*), ropes, ladders, turrets, death.
@@ -40,7 +40,7 @@ inline constexpr size_t Fov = 0xB8;                   // m_fFOV
 namespace CameraConfig
 {
 inline constexpr size_t DefaultFov = 0x94;  // m_fDefaultFOV
-inline constexpr float VanillaDefaultFov = 77.0f;
+inline constexpr float VanillaDefaultFov = 51.0f;
 }  // namespace CameraConfig
 
 // void R6Camera::UpdateCamera(float DeltaTime), __thiscall, once a frame: runs the modes and leaves the
@@ -58,8 +58,8 @@ inline constexpr uint8_t FirstPersonMode = 1;
 }  // namespace R6Camera
 
 // The first-person arms and weapon are drawn with the view's projection, its x and y scales multiplied
-// by R6WeaponsConfig.m_fFirstPersonFOV. Despite the name it's a magnification: 1.8 makes the 77 degree
-// view 47.7 degrees for the weapon. The code sets up a frame's projection:
+// by R6WeaponsConfig.m_fFirstPersonFOV. Despite the name it's a magnification: 1.8 makes the 51 degree
+// view 29.7 degrees for the weapon. The code sets up a frame's projection:
 //     mov eax,[R6WeaponsConfig] / fld [eax+120h] / add esp,0Ch / fmul [esp+10h] / add eax,120h / fstp [esi+13Ch]
 namespace FirstPersonWeapon
 {
