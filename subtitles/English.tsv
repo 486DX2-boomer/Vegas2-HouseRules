@@ -6954,10 +6954,10 @@ enemy/VO_Terro01_SpaAcc_Bp_CommandInvestig_CH1_2	SpaAcc_Bp_CommandInvestig_CH1_2
 enemy/VO_Terro01_SpaAcc_G_Bp_CommandInvestig_CH1_2	SpaAcc_Bp_CommandInvestig_CH1_2	approved	Terro01_SpaAcc	Why me? You always pick me. What did I ever do to you?	
 enemy/VO_Terro02_SpaAcc_Bp_CommandInvestig_CH1_2	enemy/VO_Terro02_SpaAcc_Bp_CommandInvestig_CH1_2#	approved	Terro02_SpaAcc	Why me, eh? You always pick me. What I ever do to you?	
 enemy/VO_Terro02_SpaAcc_G_Bp_CommandInvestig_CH1_2	enemy/VO_Terro02_SpaAcc_G_Bp_CommandInvestig_CH1_2#	approved	Terro02_SpaAcc	Why me, eh? You always pick me. What I ever do to you?	
-enemy/VO_Terro01_SpaAcc_Bp_CommandInvestig_CH2_2	SpaAcc_Bp_CommandInvestig_CH2_2	approved	Terro01_SpaAcc	Don't I get back up?	
-enemy/VO_Terro01_SpaAcc_G_Bp_CommandInvestig_CH2_2	SpaAcc_Bp_CommandInvestig_CH2_2	approved	Terro01_SpaAcc	Don't I get back up?	
-enemy/VO_Terro02_SpaAcc_Bp_CommandInvestig_CH2_2	SpaAcc_Bp_CommandInvestig_CH2_2	approved	Terro02_SpaAcc	Don't I get back up?	
-enemy/VO_Terro02_SpaAcc_G_Bp_CommandInvestig_CH2_2	SpaAcc_Bp_CommandInvestig_CH2_2	approved	Terro02_SpaAcc	Don't I get back up?	
+enemy/VO_Terro01_SpaAcc_Bp_CommandInvestig_CH2_2	SpaAcc_Bp_CommandInvestig_CH2_2	approved	Terro01_SpaAcc	Don't I get backup?	
+enemy/VO_Terro01_SpaAcc_G_Bp_CommandInvestig_CH2_2	SpaAcc_Bp_CommandInvestig_CH2_2	approved	Terro01_SpaAcc	Don't I get backup?	
+enemy/VO_Terro02_SpaAcc_Bp_CommandInvestig_CH2_2	SpaAcc_Bp_CommandInvestig_CH2_2	approved	Terro02_SpaAcc	Don't I get backup?	
+enemy/VO_Terro02_SpaAcc_G_Bp_CommandInvestig_CH2_2	SpaAcc_Bp_CommandInvestig_CH2_2	approved	Terro02_SpaAcc	Don't I get backup?	
 enemy/VO_Terro01_SpaAcc_Bp_CommandInvestig_CH3_2	SpaAcc_Bp_CommandInvestig_CH3_2	approved	Terro01_SpaAcc	Okay. I'm a killing machine. I'm a killing machine.	
 enemy/VO_Terro01_SpaAcc_G_Bp_CommandInvestig_CH3_2	SpaAcc_Bp_CommandInvestig_CH3_2	approved	Terro01_SpaAcc	Okay. I'm a killing machine. I'm a killing machine.	
 enemy/VO_Terro02_SpaAcc_Bp_CommandInvestig_CH3_2	SpaAcc_Bp_CommandInvestig_CH3_2	approved	Terro02_SpaAcc	Okay. I'm a killing machine. I'm a killing machine.	
@@ -7140,9 +7140,9 @@ enemy/VO_Terro02_SpaAcc_Bp_SmallTalk_CH19_10	enemy/VO_Terro02_SpaAcc_Bp_SmallTal
 enemy/VO_Terro01_SpaAcc_Bp_SmallTalk_CH20_1	SpaAcc_Bp_SmallTalk_CH20_1	approved	Terro01_SpaAcc	How much more abuse can we take from those hired guns, I ask you?	
 enemy/VO_Terro01_SpaAcc_G_Bp_SmallTalk_CH20_1	SpaAcc_Bp_SmallTalk_CH20_1	approved	Terro01_SpaAcc	How much more abuse can we take from those hired guns, I ask you?	
 enemy/VO_Terro02_SpaAcc_Bp_SmallTalk_CH20_1	SpaAcc_Bp_SmallTalk_CH20_1	approved	Terro02_SpaAcc	How much more abuse can we take from those hired guns, I ask you?	
-enemy/VO_Terro01_SpaAcc_Bp_SmallTalk_CH20_2	SpaAcc_Bp_SmallTalk_CH20_2	approved	Terro01_SpaAcc	I don't know. They're kinda cool, if you ask me. I mean have you seen the gizmos they have? And those amazing guns. Top class stuff. And they have cool names like Bravo and Big Ten Four and Roger.	
-enemy/VO_Terro01_SpaAcc_G_Bp_SmallTalk_CH20_2	SpaAcc_Bp_SmallTalk_CH20_2	approved	Terro01_SpaAcc	I don't know. They're kinda cool, if you ask me. I mean have you seen the gizmos they have? And those amazing guns. Top class stuff. And they have cool names like Bravo and Big Ten Four and Roger.	
-enemy/VO_Terro02_SpaAcc_Bp_SmallTalk_CH20_2	SpaAcc_Bp_SmallTalk_CH20_2	approved	Terro02_SpaAcc	I don't know. They're kinda cool, if you ask me. I mean have you seen the gizmos they have? And those amazing guns. Top class stuff. And they have cool names like Bravo and Big Ten Four and Roger.	
+enemy/VO_Terro01_SpaAcc_Bp_SmallTalk_CH20_2	SpaAcc_Bp_SmallTalk_CH20_2	approved	Terro01_SpaAcc	I don't know. They're kinda cool, if you ask me. I mean, have you seen the gizmos they have? And those amazing guns. Top class stuff. And they have cool names like Bravo and Big Ten Four and Roger.	
+enemy/VO_Terro01_SpaAcc_G_Bp_SmallTalk_CH20_2	SpaAcc_Bp_SmallTalk_CH20_2	approved	Terro01_SpaAcc	I don't know. They're kinda cool, if you ask me. I mean, have you seen the gizmos they have? And those amazing guns. Top class stuff. And they have cool names like Bravo and Big Ten Four and Roger.	
+enemy/VO_Terro02_SpaAcc_Bp_SmallTalk_CH20_2	SpaAcc_Bp_SmallTalk_CH20_2	approved	Terro02_SpaAcc	I don't know. They're kinda cool, if you ask me. I mean, have you seen the gizmos they have? And those amazing guns. Top class stuff. And they have cool names like Bravo and Big Ten Four and Roger.	
 enemy/VO_Terro01_SpaAcc_Bp_SmallTalk_CH20_3	SpaAcc_Bp_SmallTalk_CH20_3	approved	Terro01_SpaAcc	Those are codes, you idiota!	
 enemy/VO_Terro01_SpaAcc_G_Bp_SmallTalk_CH20_3	SpaAcc_Bp_SmallTalk_CH20_3	approved	Terro01_SpaAcc	Those are codes, you idiota!	
 enemy/VO_Terro02_SpaAcc_Bp_SmallTalk_CH20_3	SpaAcc_Bp_SmallTalk_CH20_3	approved	Terro02_SpaAcc	Those are codes, you idiota!	
