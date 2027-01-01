@@ -17,7 +17,11 @@
 // What changes in the game's own picture: blending isn't cut off at white either, so a bright layer over the scene
 // (clouds in front of the sun) comes out brighter than it did.
 //
-// Limits: no ColorGrades, one monitor and graphics card (the first). Seen only through its numbers so far, not on the
+// A color grade (ColorGrades) only knows colors up to white. So what was cut off gets its own share of it: a color above
+// white is scaled down until its brightest channel is white, graded, and scaled up again. The picture before the HUD is
+// taken after the grade, or the grade would look like a HUD that covers the scene.
+//
+// Limits: one monitor and graphics card (the first). Seen only through its numbers so far, not on the
 // monitor. Small shiny spots can be many times brighter than white and may flicker.
 #pragma once
 #include "../Core/Feature.h"
@@ -28,6 +32,7 @@
 #include "../Shaders/HdrExcess.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "BorderlessFullscreen.h"
+#include "ColorGrades.h"
 #include "CommandListener.h"
 #include "RealisticMuzzleFlash.h"
 #include <d3d11.h>
@@ -119,6 +124,7 @@ struct Targets
 };
 inline Targets g_targets;
 inline bool g_haveCut, g_haveExcess;  // in this frame
+inline bool g_drawnFromCut;           // the picture, and its excess is still to come
 inline bool g_sceneIs16;              // at the last post-processing
 
 // Direct3D 11's side.
@@ -657,20 +663,44 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
     g_haveCut = false;  // other effects may have drawn on the scene since the small copies
     const HRESULT hr = DrawFromCut(d, scene);
     g_haveCut = false;
-    const bool copied = Copy(d.device, saved.target0, g_targets.before);
+    scene->Release();
+    g_drawnFromCut = true;
+    return hr;
+}
+
+// Right after that, when the color grade is on the picture, too: what was cut off.
+inline void AfterGrade(const D3D9Draws::Draw& d)
+{
+    if (!g_drawnFromCut)
+        return;
+    g_drawnFromCut = false;
+    IDirect3DTexture9* scene = SceneOf(d.device);
+    if (!scene || !g_targets.width)
+        return SafeRelease(scene);
+    namespace Grades = ColorGradesDetail;
+    SavedState saved(d.device);
+    const bool copied = saved.target0 && Copy(d.device, saved.target0, g_targets.before);
 
     saved.Capture(g_targets.state);
     SetCommonState(d.device);
     SetTarget(d.device, 1, nullptr);
     SetTarget(d.device, 0, g_targets.excess);
     SetSampler(d.device, 0, scene, false);
-    const float params[4] = { g_glow, g_highlights, 16, 0 };
-    d.device->SetPixelShaderConstantF(100, params, 1);
-    Pass(d, g_excessShader, desc.Width, desc.Height);
+    const bool graded = Grades::g_graded && Grades::g_table;
+    if (graded)
+    {
+        SetSampler(d.device, 1, nullptr, true);
+        d.device->SetSamplerState(1, D3DSAMP_ADDRESSW, D3DTADDRESS_CLAMP);
+        d.device->SetTexture(1, Grades::g_table);
+    }
+    const float params[8] = { g_glow, g_highlights, 16, 0,
+                              graded ? Grades::g_strength : 0.0f, (float)(std::max)(Grades::g_tableSize, 1u),
+                              graded && Grades::g_blackAndWhite ? 1.0f : 0.0f };
+    d.device->SetPixelShaderConstantF(100, params, 2);
+    Pass(d, g_excessShader, g_targets.width, g_targets.height);
     saved.Restore(d);
     scene->Release();
     g_haveExcess = copied;
-    return hr;
 }
 
 // The debug command's trace: a pixel of the scene through the draws of a frame or two.
@@ -990,6 +1020,7 @@ public:
         g_highlights = m_highlights;
         g_split = m_split;
         RealisticMuzzleFlashDetail::g_glow = Enabled() ? m_muzzleFlash : 1;
+        ColorGradesDetail::g_afterGrade = &AfterGrade;
         if (!Enabled() && g_on)
             g_wantReset = true;  // gives the scene its 8 bits back
         g_on = Enabled();
@@ -1031,6 +1062,7 @@ public:
         using namespace HdrOutputDetail;
         g_on = false;
         RealisticMuzzleFlashDetail::g_glow = 1;
+        ColorGradesDetail::g_afterGrade = nullptr;
         g_createTexture.Remove();
         g_createRenderTarget.Remove();
         if (m_drawsAcquired)

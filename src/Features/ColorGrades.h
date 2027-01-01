@@ -161,6 +161,8 @@ struct Targets
     IDirect3DStateBlock9* state;
 };
 inline Targets g_targets;
+inline bool g_graded;  // the picture that's just been drawn
+inline void (*g_afterGrade)(const D3D9Draws::Draw& d);  // called with every finished picture, graded or not (HdrOutput)
 
 #ifdef HOUSERULES_DEBUG_TOOLS
 inline const char* volatile g_status = "not drawn yet";
@@ -279,6 +281,7 @@ inline void Grade(const D3D9Draws::Draw& d)
                            D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE);
     Pass(d, g_shader, screen.Width, screen.Height);
     saved.Restore(d);
+    g_graded = true;
     Status("drawn");
 }
 
@@ -286,6 +289,7 @@ inline void Grade(const D3D9Draws::Draw& d)
 inline HRESULT PostDraw(const D3D9Draws::Draw& d)
 {
     const HRESULT hr = d.Original();
+    g_graded = false;
     if (g_on && g_strength > 0)
         Grade(d);
     else
@@ -294,6 +298,8 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
             ReleaseTargets();
         Status("off");
     }
+    if (g_afterGrade)
+        g_afterGrade(d);
     return hr;
 }
 }  // namespace ColorGradesDetail

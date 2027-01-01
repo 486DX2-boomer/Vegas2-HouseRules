@@ -452,6 +452,9 @@ the result is shared with a Direct3D 11 device and laid over the window with Dir
   cost 3 ms more.
 - It shows best where the map is dark with lamps in it (Theater, `Mb02_Dantes_01`), and hardly at all in dark offices.
 - Clouds near the sun come out brighter in the game's own picture too, since 16-bit blending isn't cut off at white.
+- Color grades apply to what was cut off, too. Their tables end at white, so a brighter color is scaled down until its
+  brightest channel is white, graded, and scaled up again. The copy that tells the HUD from the scene is taken after the
+  grade (`g_afterGrade` in `ColorGrades.h`); taken before it, the grade counts as HUD and hides the highlights.
 - Not seen on an HDR monitor yet. Small shiny spots may flicker, above all in Presidio (`Mb13_Presidio`).
 - To compare frame times, turn the game's V-sync off and wait 12 seconds after any change of `Enabled`: it resets the
   device, and the game runs 2 ms slower for up to 10 seconds after a reset.
