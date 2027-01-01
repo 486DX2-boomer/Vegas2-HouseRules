@@ -35,6 +35,7 @@ get a fresh one.
 | `[Controller] SmoothAiming` | `1` | Keep the small stick movements the game rounds away, so slow aiming works through scopes. |
 | `[StairFix] Enabled` | `1` | Stairs fix. |
 | `[ReflectionFix] Enabled` | `1` | Removes the black, shimmering pixels along the Desert Eagle's edges. |
+| `[TextureBlotchFix] Enabled` | `1` | Removes the black blotches on weapon parts shown with very simple textures, such as the MTAR-21's sight and the magazines of squadmates' guns. |
 | `[ShadowEdgeFix] Enabled` | `1` | Removes the dashed, bright lines along the outlines of characters and objects in shadow. |
 | `[HeadMotionFix] Enabled` | `1` | Stops characters' heads and eyes from twitching at high frame rates. |
 | `[HeadMotionFix] Rate` | `30` | Head and eye movement steps per second, 15 - 120. 30 = as on the consoles, 60 = as in the original game at 60 fps. Always shown smoothly. |
@@ -307,6 +308,13 @@ behavior; stair speed is then 340 u/s at any frame rate.
 smallest level (1x1) is black, and the GPU samples that level wherever the gun's normal map changes
 sharply, which leaves hard black pixels that shimmer as the gun moves. The fix fills the 1x1 level
 of any cube map with this flaw with the average color of the level above it.
+
+**Texture blotches** (`src/Features/TextureBlotchFix.h`). The game's weapons package holds most weapon
+textures only as 4x4 placeholders, and the full ones in `weapons.usdx`. The MTAR-21's sight has no full
+ones, and a squadmate's gun shows its full ones only while the player carries the same gun. Nearly all placeholders have junk, often
+black, in three of their 16 pixels. Stretched over a whole part that makes a dark blotch, and in a normal
+map black also points into the surface, so no light reaches it. The fix gives those pixels the color of the
+other 13. The parts stay as plain as the placeholder is.
 
 **Shadow edges** (`src/Features/ShadowEdgeFix.h`). The game collects its shadows in a mask the size of
 the screen, looking up each pixel's place in a shadow map or in a picture projected by a light. The GPU

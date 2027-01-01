@@ -199,6 +199,18 @@ namespace Vegas2::Rendering::ReflectionCubes
 inline constexpr uint32_t Format = 0x31545844;  // D3DFMT_DXT1, the flawed cube map's format
 }  // namespace Vegas2::Rendering::ReflectionCubes
 
+// Placeholder textures: RS5Weapons.uppc has most weapon textures only as a 4x4 DXT1 stand-in, until the
+// full ones are loaded from weapons.usdx. The MTAR-21's sight (W_ReflexMars) has no full ones at all.
+// The stand-in is really the texture's 1x1 level, so only the top left pixel means anything: nearly all
+// have that color everywhere but in the first pixel of rows 2 to 4, which have the block's last choice, black
+// or the darker end of the block. In a normal map black points into the surface, which then gets no light.
+namespace Vegas2::Rendering::Placeholders
+{
+inline constexpr uint32_t Format = 0x31545844;      // D3DFMT_DXT1
+inline constexpr uint32_t Size = 4;                 // width and height
+inline constexpr uint32_t JunkPixels = 0x03030300;  // the block's choice bits of those three pixels
+}  // namespace Vegas2::Rendering::Placeholders
+
 // Film grain: the post-processing blends a noise texture over the picture. Its settings are the
 // R6PostProcessParam's m_NoiseTexture, m_fNoiseScale, m_fNoiseBrightness and m_fNoiseSpeed. The texture
 // is moved to a new random place whenever floor(time * speed) changes, whatever the frame rate, so a

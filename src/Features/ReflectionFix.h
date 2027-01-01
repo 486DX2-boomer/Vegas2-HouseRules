@@ -4,54 +4,63 @@
 // face, see Vegas2::Rendering::ReflectionCubes. The feature looks for that flaw in every cube map
 // the game binds, and gives each black 1x1 level the average color of the 2x2 level above it.
 //
-// One hook, the device's SetTexture, because textures may only be touched on the render thread
-// and cube maps can already be loaded when the device is found. Each cube map is inspected once;
-// the result is kept on the texture itself as private data, so it goes away with the texture.
+// Cube maps are looked at when the game binds them, see D3D9Textures.h. Each is inspected once; the
+// result is kept on the texture itself as private data, so it goes away with the texture.
 // Switched off, a filled level is made black again the next time the game binds the cube map.
 // Remove only unhooks: levels already filled stay so until the game frees the texture.
 #pragma once
-#include "../Core/D3D9.h"
+#include "../Core/D3D9Textures.h"
 #include "../Core/Feature.h"
-#include "../Core/Hook.h"
 #include "../Core/Log.h"
 #include "../Vegas2/Rendering.h"
 
-class ReflectionFixHooks
+class ReflectionFix final : public Feature
 {
 public:
-    // False until the game's device exists.
-    bool Create()
+    ReflectionFix()
+        : Feature("ReflectionFix",
+                  "Removes the black, shimmering pixels along the Desert Eagle's edges, caused by a flaw in the\n"
+                  "reflection it shares with some glass and other shiny surfaces.")
     {
-        IDirect3DDevice9* device = D3D9::FindDevice();
-        return device && m_setTexture.Create(D3D9::Method(device, D3D9::SetTexture), (void*)&SetTexture, "SetTexture");
     }
-    bool Enable() { return m_setTexture.Enable(); }
-    void Remove() { m_setTexture.Remove(); }
 
-    static inline volatile bool s_fill;  // fill black levels, or put them back
+    bool Install(const ModuleText&) override { return D3D9Textures::OnBind(&OnBind); }
+
+    void Apply() override
+    {
+        s_fill = Enabled();
+        if (Enabled())
+            Tick();
+    }
+
+    // The device appears after the game has started.
+    void Tick() override
+    {
+        if (!m_acquired)
+            m_acquired = D3D9Textures::Acquire();
+    }
+
+    void Remove() override
+    {
+        if (m_acquired)
+            D3D9Textures::Release();
+        m_acquired = false;
+    }
 
 private:
-    typedef HRESULT(WINAPI* SetTexture_t)(IDirect3DDevice9*, DWORD, IDirect3DBaseTexture9*);
-
     // What a cube map was found to be, kept as its private data.
     enum State : DWORD { Unknown, Sound, Black, Filled };
     // {6F0C9B1E-3A57-4D0B-9C1D-52B7E1A4F803}
     static inline const GUID StateId = { 0x6F0C9B1E, 0x3A57, 0x4D0B, { 0x9C, 0x1D, 0x52, 0xB7, 0xE1, 0xA4, 0xF8, 0x03 } };
     static constexpr int Faces = 6;
 
-    // A DXT1 block: two RGB565 colors and a 2-bit choice per pixel of 4x4, row by row.
-    struct Block
-    {
-        uint16_t color[2];
-        uint32_t pixels;
-    };
+    using Block = D3D9Textures::Dxt1Block;
 
     // Render thread.
-    static HRESULT WINAPI SetTexture(IDirect3DDevice9* device, DWORD stage, IDirect3DBaseTexture9* texture)
+    static void OnBind(IDirect3DBaseTexture9* texture)
     {
-        if (texture && texture->GetType() == D3DRTYPE_CUBETEXTURE)
+        if (texture->GetType() == D3DRTYPE_CUBETEXTURE)
             Check((IDirect3DCubeTexture9*)texture);
-        return s_hook->Original()(device, stage, texture);
     }
 
     static void Check(IDirect3DCubeTexture9* cube)
@@ -148,43 +157,6 @@ private:
         return true;
     }
 
-    FunctionHook<SetTexture_t> m_setTexture;
-    static inline FunctionHook<SetTexture_t>* s_hook;
-
-public:
-    ReflectionFixHooks() { s_hook = &m_setTexture; }
-};
-
-class ReflectionFix final : public Feature
-{
-public:
-    ReflectionFix()
-        : Feature("ReflectionFix",
-                  "Removes the black, shimmering pixels along the Desert Eagle's edges, caused by a flaw in the\n"
-                  "reflection it shares with some glass and other shiny surfaces.")
-    {
-    }
-
-    void Apply() override
-    {
-        ReflectionFixHooks::s_fill = Enabled();
-        if (Enabled())
-            Tick();
-    }
-
-    // The device appears after the game has started.
-    void Tick() override
-    {
-        if (m_tried || !m_hooks.Create())
-            return;
-        m_tried = true;
-        if (!m_hooks.Enable())
-            Warn("reflection fix: couldn't hook SetTexture, the fix is off");
-    }
-
-    void Remove() override { m_hooks.Remove(); }
-
-private:
-    ReflectionFixHooks m_hooks;
-    bool m_tried = false;
+    static inline volatile bool s_fill;  // fill black levels, or put them back
+    bool m_acquired = false;
 };

@@ -51,6 +51,7 @@
 #include "Features/StairFix.h"
 #include "Features/Subtitles.h"
 #include "Features/Supersampling.h"
+#include "Features/TextureBlotchFix.h"
 #include "Features/ThermalVisionRework.h"
 #include "Features/WalkStats.h"
 #include "Features/WeaponRecentering.h"
@@ -111,6 +112,7 @@ static MouseSensitivity g_mouse;
 static XInputController g_controller;
 static StairFix         g_stairFix;
 static ReflectionFix    g_reflectionFix;
+static TextureBlotchFix g_textureBlotchFix;
 static ShadowEdgeFix    g_shadowEdgeFix;
 static HeadMotionFix    g_headMotionFix;
 static RopeFix          g_ropeFix;
@@ -168,7 +170,7 @@ static PromptClaude     g_promptClaude;  // after ReportIssue, which it needs
 // it has to see. Features in HouseRules.ini order: player-facing ones, then (after the mod's
 // own settings) the debug ones. Those under HOUSERULES_DEBUG_TOOLS aren't ready for players: they sit
 // among the others because the order matters, but only debug builds have them, settings included.
-static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_obstacleFix, &g_doorwayOcclusionFix, &g_motionBlurFix, &g_filmGrain,
+static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_textureBlotchFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_obstacleFix, &g_doorwayOcclusionFix, &g_motionBlurFix, &g_filmGrain,
                                        &g_ironSightAlignment, &g_scopeClippingFix, &g_laserSight, &g_reflexSight,
                                        &g_nearDepthOfField, &g_rearSightBlur, &g_menuDepthOfField, &g_outfittingLighting, &g_opticsRework, &g_ambientOcclusion, &g_colorGrades,
                                        &g_thermalVisionRework, &g_crossMenu, &g_characterRotation, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_fieldOfView,

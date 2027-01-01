@@ -47,7 +47,7 @@ list (or pass the folder as an argument). It refuses while the game is running, 
 - Every function hook goes through MinHook (`third_party/minhook`), wrapped by `Core/Hook.h`.
 - MinHook hooks a function only once, so the Direct3D device's draw methods are hooked once, in
   `Core/D3D9Draws.h`: a feature registers a handler for a game pixel shader (by its bytecode)
-  instead of hooking the device itself.
+  instead of hooking the device itself. `SetTexture` is shared the same way in `Core/D3D9Textures.h`.
 - MinHook only hooks function entry points. Patches in the middle of a function (replacing an
   instruction block, rewriting a jump) use `Core/Patch.h`.
 - Each feature owns its hooks and patches: it installs them, and it removes them in its own
