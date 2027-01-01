@@ -2,6 +2,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "Engine.h"
 
 // The cross menus: hold Reload for weapon options (R6MagmaWeaponOptionsSelectorManager), hold
 // Switch Weapon for weapons and gadgets (R6MagmaItemSelectManager), and the other selectors built
@@ -151,6 +152,45 @@ inline constexpr float PanelRadius = 26 / 1440.0f;
 inline constexpr float PanelEdge = 3 / 1440.0f;  // width of its soft rim
 inline constexpr float PadX = 31 / 1440.0f, PadTop = 9 / 1440.0f, PadBottom = 11 / 1440.0f;
 }  // namespace Vegas2::Hud::ObjectiveText
+
+// The text chat of multiplayer (R6MagmaChatBox, page P_ChatBox_HUD). The HUD has it in single player too, and the
+// console command opens it there. Opening it takes the keyboard from the player's character, also while paused.
+namespace Vegas2::Hud::TextChat
+{
+inline constexpr const char* OpenCommand = "OpenTextChat";  // an exec of R6PlayerController; to everybody
+
+// void Open(int team), __thiscall (box). Does nothing if the box is open already or the HUD isn't shown.
+inline constexpr const char* OpenSig =
+    "64 A1 00 00 00 00 6A FF 68 ?? ?? ?? ?? 50 64 89 25 00 00 00 00 83 EC 34 56 8B F1 E8 ?? ?? ?? ?? 8B 10 6A 00 "
+    "6A 00 8B C8 8B 42 2C 6A FF FF D0 3B 46 50 74 09 3B 46 48 74 04 32 C9 EB 02 B1 01 83 7E 0C 00";
+typedef void(__thiscall* Open_t)(void* box, int team);
+
+// FString* Label(FString* out, int team), __cdecl, returns out: the text before the cursor, "TO ALL:". Open calls
+// it once it's sure to open the box.
+inline constexpr const char* LabelSig =
+    "51 83 7C 24 0C 00 C7 04 24 00 00 00 00 B8 ?? ?? ?? ?? 75 05 B8 ?? ?? ?? ?? 56 8B 74 24 0C 6A 00 6A 00 68 "
+    "?? ?? ?? ?? 50 68 ?? ?? ?? ?? 56 E8 ?? ?? ?? ?? 83 C4 18 8B C6 5E 59 C3";
+typedef Engine::FString*(__cdecl* Label_t)(Engine::FString* out, int team);
+
+// void Send(int team, FString* text), __thiscall (the PlayerController): ServerSendTextChat. Called on Enter,
+// after the box has closed, unless it's empty.
+inline constexpr const char* SendSig =
+    "6A FF 68 ?? ?? ?? ?? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 83 EC 10 53 33 DB 56 57 8B F1 89 5C 24 10 89 "
+    "5C 24 14 89 5C 24 18 8B 4C 24 30 33 C0 39 5C 24 2C 51 0F 95 C0";
+typedef void(__thiscall* Send_t)(void* controller, int team, Engine::FString* text);
+
+// bool Cancel(field), __thiscall (the box's listener part): Esc in one of its text fields.
+inline constexpr const char* CancelSig =
+    "64 A1 00 00 00 00 6A FF 68 ?? ?? ?? ?? 50 64 89 25 00 00 00 00 83 EC 3C 56 8B F1 8B 46 20 39 44 24 50 0F 85 "
+    "50 01 00 00 80 60 18 FE 8B 4E 20 8B 01";
+typedef bool(__thiscall* Cancel_t)(void* listener, void* field);
+
+// Whether it's open: box -> menu -> page, a flag.
+inline constexpr size_t BoxMenu = 0x04;
+inline constexpr size_t MenuPage = 0x0C;
+inline constexpr size_t PageFlags = 0x60;  // uint32_t
+inline constexpr uint32_t PageTyping = 0x100;
+}  // namespace Vegas2::Hud::TextChat
 
 // The font texture of the HUD's text, next to ObjectiveText::FontFile: capitals 13 pixels high, scaled up on
 // the screen. Numbers in the .mft are big-endian. The glyphs' count (2 bytes) comes CountAfterPath bytes after

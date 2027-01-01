@@ -75,12 +75,18 @@ inline bool OnTick(Handler handler)
     return false;
 }
 
-// After a successful Create, once each.
-inline void Remove(Handler handler)
+// Undoes OnTick.
+inline void Forget(Handler handler)
 {
     for (Handler volatile& slot : Detail::g_handlers)
         if (slot == handler)
             slot = nullptr;
+}
+
+// After a successful Create, once each.
+inline void Remove(Handler handler)
+{
+    Forget(handler);
     if (Detail::g_users > 0 && --Detail::g_users == 0)
         Detail::g_tick.Remove();
 }

@@ -326,5 +326,11 @@ namespace WorldInfo
 {
 inline constexpr const char* Class = "WorldInfo";
 inline constexpr const char* TimeProperty = "TimeSeconds";  // FloatProperty, stands still while paused
+inline constexpr const char* PauserProperty = "Pauser";     // ObjectProperty: who paused the game, or none
+inline constexpr const char* NetModeProperty = "NetMode";   // ByteProperty, ENetMode
+inline constexpr uint8_t Standalone = 0;                    // single player
+inline constexpr const char* OwnerClass = "Actor";          // every actor points to it
+inline constexpr const char* OwnerProperty = "WorldInfo";   // ObjectProperty
+inline constexpr const char* PauseCommand = "pause";        // console command; pauses, or resumes if paused
 }  // namespace WorldInfo
 }  // namespace Vegas2::Engine

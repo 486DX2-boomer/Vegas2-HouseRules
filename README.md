@@ -216,7 +216,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py open MAP` / `hr.py wait [MAP]` | Travel in a running game / wait until a map is loaded. |
 | `hr.py state` | Map, location, view rotation, weapon, rounds loaded and in reserve. |
 | `hr.py mark NOTE` | Save the player's map, location, view and weapon with a note to `docs/locations.tsv`, to find the place of an issue again: `open` the map, then `teleport` with the saved numbers. |
-| `hr.py report [NOTE]` | The same as pressing F9 in the game: save this moment as an issue, to describe later. Adds a row to `docs/issues.tsv` and a folder `docs/issues/NNN` with a screenshot, the checkpoint save, the mod's settings and log, and `report.json` (position, weapon, cover, held keys, who and what is nearby, and the player's properties). |
+| F9 in the game, or `hr.py report [NOTE]` | Save this moment as an issue. F9 then pauses the game (in single player) and opens a text box for a description: Enter saves it, Esc leaves it for later. Adds a row to `docs/issues.tsv` and a folder `docs/issues/NNN` with a screenshot, the checkpoint save, the mod's settings and log, and `report.json` (position, weapon, cover, held keys, who and what is nearby, and the player's properties). |
 | `hr.py teleport X Y Z [PITCH YAW [ROLL]]` | Move the player (Unreal units) and optionally set the view (degrees). |
 | `hr.py aim PITCH YAW [ROLL]` | Set the view. |
 | `hr.py weapons` / `hr.py gadgets [FILTER]` | What can be given. |

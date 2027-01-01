@@ -1,10 +1,11 @@
 // Debug builds only: "report issue here", for playtesting. F9 saves what's needed to find and repeat an
-// issue, and the player describes it later.
+// issue, then pauses the game (in single player) and asks the player to describe it (TextPrompt.h). Enter
+// saves the description, Esc leaves it for later. Where the game can't ask, such as in its menus, it's only saved.
 //
-//   report [NOTE]   the same as F9, from outside; replies with the issue's number
+//   report [NOTE]   the same from outside, without asking; replies with the issue's number
 //
-// Each report is a row in the repository's docs/issues.tsv, with the status "new" until it's described, and a
-// folder docs/issues/NNN:
+// Each report is a row in the repository's docs/issues.tsv, with the status "new" until it's described, then
+// "open", and a folder docs/issues/NNN:
 //   report.json        map, position, weapon, cover, held keys, characters and objects nearby, and every simple
 //                      property of the player's pawn, controller and weapon
 //   screenshot.png     the next frame
@@ -17,10 +18,12 @@
 #include "GamepadControl.h"
 #include "Notice.h"
 #include "Screenshot.h"
+#include "TextPrompt.h"
 #include <algorithm>
 #include <deque>
 #include <fstream>
 #include <shlobj.h>
+#include <sstream>
 
 // The game's objects as JSON. Game thread only.
 class ObjectReport
@@ -195,10 +198,12 @@ public:
             GameThread::Remove(&OnTick);
             return false;
         }
+        if (!TextPrompt::Create(m))
+            Warn("report issue: can't ask for descriptions in the game, only save issues");
         CommandPipe::Register("report", "report [NOTE]  (save everything about this moment as an issue, like F9 in the game)",
                               [](const CommandPipe::RequestPtr& r) {
                                   std::string error;
-                                  const int number = Report(r->rest, error);
+                                  const int number = Report(r->rest, false, error);
                                   if (number)
                                       r->Reply(CommandPipe::Json().Int("issue", number).Str("folder", Folder(number)));
                                   else
@@ -215,6 +220,7 @@ public:
 
     void Remove() override
     {
+        TextPrompt::Remove();
         GameThread::Remove(&OnTick);
         if (m_drawing)
             D3D9Draws::Release();
@@ -231,10 +237,10 @@ private:
         const bool down = (GetAsyncKeyState(Key) & 0x8000) != 0;
         DWORD process = 0;
         GetWindowThreadProcessId(GetForegroundWindow(), &process);
-        if (down && !wasDown && process == GetCurrentProcessId())
+        if (down && !wasDown && process == GetCurrentProcessId() && !TextPrompt::IsOpen())
             CommandPipe::Post([] {  // so a crash in it is caught
                 std::string error;
-                if (!Report("", error))
+                if (!Report("", true, error))
                 {
                     Warn("report issue: %s", error.c_str());
                     Notice::Show("Issue NOT saved: " + error);
@@ -280,7 +286,8 @@ private:
     }
 
     // Saves everything but the screenshot, which follows with the next frame. Returns the issue's number, or 0.
-    static int Report(const std::string& note, std::string& error)
+    // With ask, the player is then asked for a description.
+    static int Report(const std::string& note, bool ask, std::string& error)
     {
         using namespace Vegas2;
         const std::string list = DocsFolder() + "issues.tsv";
@@ -333,7 +340,7 @@ private:
             return 0;
         }
         Log("report issue: saved issue %d", number);
-        SaveScreenshot(number, folder + "\\screenshot.png");
+        SaveScreenshot(number, folder + "\\screenshot.png", ask);
         return number;
     }
 
@@ -358,7 +365,8 @@ private:
                   CommandListener::Degrees(view[1]));
         std::replace(note.begin(), note.end(), '\t', ' ');
         file << number << '\t' << time << '\t' << CommandListener::MapName() << '\t' << numbers << '\t'
-             << (weapon ? Engine::ObjectNameOf(Engine::ClassOf(weapon)) : "") << "\tnew\t" << note << '\n';
+             << (weapon ? Engine::ObjectNameOf(Engine::ClassOf(weapon)) : "") << (note.empty() ? "\tnew\t" : "\topen\t")
+             << note << '\n';
         file.close();
         return !file.fail();
     }
@@ -378,23 +386,113 @@ private:
             out << line << '\n';
     }
 
-    // The frame is copied before the notice is drawn over it.
-    static void SaveScreenshot(int number, const std::string& path)
+    // Opens the text box, and pauses the game meanwhile if it's single player and not paused already.
+    static void Ask(int number)
     {
-        ScreenshotCapture::Request({ 0, "", [number, path](std::vector<uint8_t> bgr, UINT width, UINT height,
-                                                           const char* error) {
+        const std::string name = "Issue " + std::to_string(number);
+        const bool asked = TextPrompt::Open(L"ISSUE " + std::to_wstring(number) + L": ",
+                                            [number, name](bool sent, const std::string& text) {
+                                                CommandPipe::Post(Resume);  // not from inside the game's menu code
+                                                if (!sent)
+                                                    Notice::Show(name + " saved, without a description");
+                                                else if (Describe(number, text))
+                                                    Notice::Show(name + " saved");
+                                                else
+                                                    Notice::Show(name + " saved, but the list is locked: see description.txt");
+                                            });
+        if (!asked)
+            return Notice::Show(name + " saved");
+        uint8_t* world = World();
+        uint8_t netMode;
+        const int mode = CommandListener::PropertyOffset(Vegas2::Engine::WorldInfo::Class, Vegas2::Engine::WorldInfo::NetModeProperty, "ByteProperty");
+        s_paused = world && mode >= 0 && SafeRead(world + mode, netMode) && netMode == Vegas2::Engine::WorldInfo::Standalone &&
+                   !Paused(world);
+        if (s_paused)
+            TogglePause();
+    }
+
+    static void Resume()
+    {
+        uint8_t* world = World();
+        if (s_paused && world && Paused(world))
+            TogglePause();
+        s_paused = false;
+    }
+
+    static uint8_t* World()
+    {
+        return CommandListener::ObjectProperty(CommandListener::LocalController(), Vegas2::Engine::WorldInfo::OwnerClass,
+                                               Vegas2::Engine::WorldInfo::OwnerProperty);
+    }
+
+    static bool Paused(uint8_t* world)
+    {
+        return CommandListener::ObjectProperty(world, Vegas2::Engine::WorldInfo::Class, Vegas2::Engine::WorldInfo::PauserProperty) != nullptr;
+    }
+
+    static void TogglePause()
+    {
+        std::string output, error;
+        if (!CommandListener::ConsoleCommand(Vegas2::Engine::WorldInfo::PauseCommand, output, error))
+            Warn("report issue: pausing failed: %s", error.c_str());
+    }
+
+    // Puts the description in the issue's row. If the list can't be written, it goes into the issue's folder.
+    static bool Describe(int number, std::string text)
+    {
+        std::replace(text.begin(), text.end(), '\t', ' ');
+        const std::string list = DocsFolder() + "issues.tsv", changed = list + ".tmp";
+        std::stringstream rows;
+        rows << std::ifstream(list, std::ios::binary).rdbuf();
+        std::string all;
+        bool found = false;
+        for (std::string row; std::getline(rows, row);)
+        {
+            const size_t description = row.rfind('\t');
+            const size_t status = description == std::string::npos || !description ? std::string::npos
+                                                                                    : row.rfind('\t', description - 1);
+            if (atoi(row.c_str()) == number && status != std::string::npos)
+            {
+                const bool cr = row.back() == '\r';
+                row = row.substr(0, status) + "\topen\t" + text + (cr ? "\r" : "");
+                found = true;
+            }
+            all += row + "\n";
+        }
+        if (found)
+        {
+            std::ofstream file(changed, std::ios::binary);
+            file << all;
+            file.close();
+            if (file && MoveFileExA(changed.c_str(), list.c_str(), MOVEFILE_REPLACE_EXISTING))
+                return true;
+            DeleteFileA(changed.c_str());
+        }
+        Warn("report issue: can't write the description of issue %d to %s", number, list.c_str());
+        std::ofstream(Folder(number) + "\\description.txt", std::ios::binary) << text << "\n";
+        return false;
+    }
+
+    // The frame is copied before the notice or the text box is drawn over it.
+    static void SaveScreenshot(int number, const std::string& path, bool ask)
+    {
+        ScreenshotCapture::Request({ 0, "", [number, path, ask](std::vector<uint8_t> bgr, UINT width, UINT height,
+                                                                const char* error) {
             const std::string saved = "Issue " + std::to_string(number) + " saved";
+            if (ask)
+                CommandPipe::Post([number] { Ask(number); });
             if (error)
             {
                 Warn("report issue: no screenshot: %s", error);
                 Notice::Show(saved + ", without a screenshot");
                 return;
             }
-            std::thread([saved, path, bgr = std::move(bgr), width, height] {  // encoding takes a while
+            std::thread([saved, ask, path, bgr = std::move(bgr), width, height] {  // encoding takes a while
                 const bool failed = !Png::Write(path, bgr, width, height);
                 if (failed)
                     Warn("report issue: writing the PNG failed: %s", path.c_str());
-                Notice::Show(failed ? saved + ", without a screenshot" : saved);
+                if (failed || !ask)
+                    Notice::Show(failed ? saved + ", without a screenshot" : saved);
             }).detach();
         } });
     }
@@ -420,4 +518,5 @@ private:
     }
 
     bool m_drawing = false;
+    static inline bool s_paused = false;  // by Ask
 };
