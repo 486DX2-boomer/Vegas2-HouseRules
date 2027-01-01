@@ -67,7 +67,7 @@ private:
 
     static void Ask(const std::shared_ptr<Picture>& picture)
     {
-        const bool asked = TextPrompt::Open(L"CLAUDE: ", [picture](bool sent, const std::string& text) {
+        const bool asked = TextPrompt::Open(L"TO CLAUDE: ", [picture](bool sent, const std::string& text) {
             if (sent)
                 CommandPipe::Post([picture, text] { Send(picture, text); });
         });
