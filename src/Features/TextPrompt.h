@@ -158,6 +158,9 @@ private:
     {
         if (!IsOpen())
             return s_send.Original()(controller, team, text);
+        // The message won't come back as a new line, so the history's background would stay forever.
+        using namespace Vegas2::Hud::TextChat;
+        *(float*)(s_box + BoxFadeTimer) = HistorySeconds;
         std::wstring typed;
         for (int i = 0; text->data && i < text->num && text->data[i]; i++)
             typed += text->data[i];

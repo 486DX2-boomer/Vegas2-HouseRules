@@ -203,7 +203,10 @@ inline constexpr const char* SetAlphaSig =
     "51 56 8B F1 8B 4E 38 85 C9 74 37 83 7E 54 00 74 31 B0 FF 88 44 24 04 88 44 24 05 88 44 24 06 8A 44 24 0C";
 typedef void(__thiscall* SetAlpha_t)(void* box, int alpha);
 
-inline constexpr size_t BoxFadeTimer = 0x24;  // float, seconds until the history is gone
+// float, seconds until the history is gone. At 0 it no longer fades: opening the box sets 0 and shows the history,
+// and only Esc or a new line starts the timer again. Enter doesn't; the game expects the message to come back.
+inline constexpr size_t BoxFadeTimer = 0x24;
+inline constexpr float HistorySeconds = 10;  // what Esc and every message set it to
 inline constexpr size_t BoxHistory = 0x44;    // the HUD's history label; null for a box without a HUD
 
 // Whether it's open: box -> menu -> page, a flag.

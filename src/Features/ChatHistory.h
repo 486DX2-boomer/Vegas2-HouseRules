@@ -51,7 +51,7 @@ public:
     }
 
 private:
-    static constexpr float ShownSeconds = 10, SecondsPerCharacter = 0.06f;  // the game shows every message for 10 s
+    static constexpr float SecondsPerCharacter = 0.06f;  // long lines show longer than the game's 10 s
 
     struct Line
     {
@@ -81,7 +81,7 @@ private:
             s_addLine(box, label, &text, line.highlighted, 1);
             s_setAlpha(box, 255);
             if (!(flags & PageTyping))  // while it's open there's no fading
-                *(float*)(box + BoxFadeTimer) = (std::max)(ShownSeconds, size * SecondsPerCharacter);
+                *(float*)(box + BoxFadeTimer) = (std::max)(HistorySeconds, size * SecondsPerCharacter);
         }
     }
 
