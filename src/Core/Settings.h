@@ -186,8 +186,7 @@ public:
     IniWriter()
     {
         m_text = "; Vegas 2 House Rules settings.\r\n"
-                 "; Changes apply while the game is running unless a setting says otherwise.\r\n"
-                 "; Delete this file to get a fresh one with every setting at its default.\r\n";
+                 "; Changes apply while the game is running, unless specified.\r\n";
     }
 
     void Section(const char* name, const char* comment) override

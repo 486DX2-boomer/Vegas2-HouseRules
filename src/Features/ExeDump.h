@@ -11,7 +11,7 @@ public:
     ExeDump()
         : Feature("ExeDump",
                   "Debug: write the decrypted game exe to R6Vegas2_Game.exe.dump, for reverse engineering.\n"
-                  "Read at game start.",
+                  "Requires restart.",
                   false)
     {
     }

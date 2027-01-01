@@ -297,7 +297,8 @@ public:
         : Feature("Supersampling",
                   "Supersampling: the game draws at a higher resolution than the one chosen in its video\n"
                   "options, and the picture is scaled down to the screen. Smoother edges everywhere, at a high cost in\n"
-                  "performance: HalfResolutionEffects wins some of it back. Needs BorderlessFullscreen. Changes take effect after a restart of the game.",
+                  "performance: HalfResolutionEffects wins some of it back. Needs BorderlessFullscreen.\n"
+                  "Requires restart.",
                   false)
     {
     }
