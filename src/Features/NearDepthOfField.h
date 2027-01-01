@@ -1,9 +1,10 @@
-// Depth of field for what's close to the camera ([NearDepthOfField]), above all while aiming from cover. The camera is
+// Depth of field for what's close to the camera ([NearDepthOfField]), above all in cover. The camera is
 // right behind the player's shoulder then, and focuses past them: their character and gun, and anything else close to the camera, are softly out of
 // focus, and everything farther away is sharp. RearSightBlur does the same for aiming in first person.
 //
-// It follows the pawn's cover action, so it's there from the moment the player leans out, zoomed in or not, until
-// they pull back. Tucked in, it does nothing.
+// Tucked in, the camera swings around to face the character when the player looks towards the cover. They're what the
+// player looks at then, so everything stays sharp. The game draws them like the first-person gun only in the view over
+// the shoulder, which tells the two apart.
 //
 // With OutOfCover it's there in first person too, at the hip and aimed: the corner of a wall right beside the player
 // is soft while they look past it. Not on the way into cover, though, when they look at the cover, nor in the
@@ -64,7 +65,7 @@ inline constexpr float MaxZoom = 2.0f;  // zooming in blurs more, as a longer le
 inline constexpr float FocusRadius = 0.035f, Substantial = 0.3f;
 inline constexpr float Nearest = 30.0f;    // what's nearer than this is never focused on
 inline constexpr double FocusTime = 0.1;   // seconds until a change of focus is all but done (95%)
-inline constexpr double LeanTime = 0.35;   // the same for leaning out or back: a little less than the game takes for it
+inline constexpr double LeanTime = 0.35;   // the same for the blur, in and out: a little less than the game takes to lean
 
 // Set by Apply.
 inline volatile bool g_enabled;
@@ -78,7 +79,7 @@ inline IDirect3DBaseTexture9* g_scene;  // the scene's color in the last post-pr
 inline bool g_done;                     // in this frame
 inline bool g_heat;                     // the last post-processing was heat vision's
 inline bool g_marking;                  // the gun or character is marked in this frame, if it's in view
-inline double g_opened;                 // how much of the blur there is: 0 tucked in, 1 leaning out
+inline double g_opened;                 // how much of the blur there is: 0 to 1
 inline bool g_behindCover;              // seen over the shoulder
 inline LONGLONG g_lastFrame;
 
@@ -250,14 +251,15 @@ inline void BlurFrame(const D3D9Draws::Draw& d, IDirect3DBaseTexture9* sceneBase
 
     g_behindCover = HeldScope::BehindCover();
     // InCover without BehindCover: on the way into cover, or holding the button with none there.
-    const bool wanted = g_behindCover ? HeldScope::LeaningOut() : g_outOfCover && !HeldScope::InCover() && !g_menu;
+    const bool overShoulder = HeldScope::LeaningOut() || (g_marking && SceneDepth::Detail::g_marked > 0);
+    const bool wanted = g_behindCover ? overShoulder : g_outOfCover && !HeldScope::InCover() && !g_menu;
     if (!g_behindCover && !g_outOfCover)
         g_opened = 0;  // at once: the camera is back at the player's eyes
     else
         g_opened += ((wanted ? 1 : 0) - g_opened) * (1 - exp(-3 * seconds / LeanTime));
     if (g_heat || g_strength <= 0 || (!wanted && g_opened < 0.01))
     {
-        Mark(false);
+        Mark(g_behindCover && !g_heat && g_strength > 0);  // in cover, the mark tells when to start
         return Status(g_heat ? "heat vision" : g_strength <= 0 ? "no strength" : "nothing to blur now");
     }
     if (!g_marking)
@@ -377,7 +379,8 @@ public:
     NearDepthOfField()
         : Feature("NearDepthOfField",
                   "Depth of field for what's close to the camera: it's softly out of focus while you look past it, and\n"
-                  "everything farther away stays sharp. While you aim from cover, that's mostly your own character.\n"
+                  "everything farther away stays sharp. In cover, that's mostly your own character, while the camera\n"
+                  "is behind their shoulder.\n"
                   "Your gun in first person is left to RearSightBlur. Off in thermal vision.")
     {
     }
@@ -427,7 +430,7 @@ protected:
     {
         v.Bool("OutOfCover", m_outOfCover, true,
                "1 = also out of cover, in first person: things right next to you, such as the corner of a wall, are soft\n"
-               "while you look past them. 0 = only while aiming from cover.");
+               "while you look past them. 0 = only in cover.");
         v.Float("Strength", m_strength, 1.0f, 0.0f, 2.0f,
                 "How soft it gets. 1 = the normal look, 0.5 = half as soft, 0 = not at all.");
         v.Float("NearDistance", m_nearDistance, 2.0f, 0.5f, 5.0f,

@@ -68,8 +68,8 @@ get a fresh one.
 | `[RearSightBlur] Enabled` | `1` | While aiming, the eye focuses on the front sight, so everything nearer (the rear sight, the receiver, the hands, an optic's eyepiece) is softly out of focus. The front sight, the target and scope reticles stay sharp. Off while in cover, where aiming is over the shoulder, and in thermal vision, whose sensor has everything in focus. |
 | `[RearSightBlur] Style` | `Lens` | `Lens` = blurred like a camera lens focused on the front sight, with edges that fade into the background. `Simple` = a subtle softening that keeps the gun's outline. Costs less performance. |
 | `[RearSightBlur] BlurStrength` | `1` | How strong the blur is, in either style, 0 - 4. 1 = the style's normal look, 2 = twice as wide. The nearer a part is to the eye, the more it blurs, so the AK47's rear sight, far forward, blurs less than most. |
-| `[NearDepthOfField] Enabled` | `1` | Depth of field for what's close to the camera: it's softly out of focus while you look past it, and everything farther away stays sharp. While you aim from cover, that's mostly your own character. Your gun in first person is left to `[RearSightBlur]`. Off in thermal vision. |
-| `[NearDepthOfField] OutOfCover` | `1` | 1 = also out of cover, in first person: things right next to you, such as the corner of a wall, are soft while you look past them. 0 = only while aiming from cover. |
+| `[NearDepthOfField] Enabled` | `1` | Depth of field for what's close to the camera: it's softly out of focus while you look past it, and everything farther away stays sharp. In cover, that's mostly your own character, while the camera is behind their shoulder. Your gun in first person is left to `[RearSightBlur]`. Off in thermal vision. |
+| `[NearDepthOfField] OutOfCover` | `1` | 1 = also out of cover, in first person: things right next to you, such as the corner of a wall, are soft while you look past them. 0 = only in cover. |
 | `[NearDepthOfField] Strength` | `1` | How soft it gets, 0 - 2. 1 = the normal look, 0.5 = half as soft, 0 = not at all. |
 | `[NearDepthOfField] NearDistance` | `2` | How close to the camera something has to be to get soft, in meters, 0.5 - 5. The closer, the softer. About 1.5 = hardly more than your own character. |
 | `[MenuDepthOfField] Enabled` | `1` | Depth of field in the main menu and its Outfitting screen: your character is sharp, and the room behind them is softly out of focus. |
@@ -382,11 +382,11 @@ that, except around the aiming point, so the gun's outline doesn't show in it. T
 stop at that outline as well, so while aiming, the mod blurs the background behind the gun in its place. It costs about 1.1 ms a frame while aiming and turning (`Style=Simple` about 0.6), at
 2560x1440 on the development PC.
 
-**Near depth of field** (`src/Features/NearDepthOfField.h`). While the player leans out of cover, zoomed in or not, what is
+**Near depth of field** (`src/Features/NearDepthOfField.h`). While the player is in cover with the camera behind their shoulder, leaning out or not, what is
 closer to the camera than `NearDistance` blurs, more the closer it is, and spreads softly over the sharp scene behind. If
 what the player aims at is closer than that, it's sharp, and only what is still closer blurs. It goes by the pawn's
 cover action, not the take-cover button, which can be held with nothing to take cover behind. It costs about 1 ms a
-frame at 2560x1440 on the development PC, and nothing while tucked in. `OutOfCover` adds the same in first person, except on the way into
+frame at 2560x1440 on the development PC, and nothing while the camera faces the character, which it does when a tucked-in player looks towards the cover. `OutOfCover` adds the same in first person, except on the way into
 cover and in the menus. The gun is marked in the depth pass (`src/Features/SceneDepth.h`) and left out there. It runs before the rear
 sight blur, which fills in the background behind the gun's soft edges from the scene around it.
 
