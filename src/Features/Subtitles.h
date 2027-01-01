@@ -732,7 +732,7 @@ public:
     Subtitles()
         : Feature("Subtitles", "Subtitles for the voice lines: story, radio, videos, your squad and your own orders.\n"
                   "To correct or translate lines, put a Subtitles folder with an English.tsv next to this file;\n"
-                  "the README says what goes in it.")
+                  "docs/subtitles.md in the mod's GitHub repository says what goes in it.")
     {
     }
 

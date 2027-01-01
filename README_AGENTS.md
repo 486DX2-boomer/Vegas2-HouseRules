@@ -152,7 +152,7 @@ get a fresh one.
 | `[RealisticMuzzleFlash] SmokeSpread` | `60` | How fast puffs drift sideways, 0 - 500. A suppressed gun's are 5. |
 | `[RealisticMuzzleFlash] SmokeTime` | `0.8` | How long the longest puffs last, in seconds, 0.1 - 5. A suppressed gun's are 0.8. |
 | `[RealisticMuzzleFlash] ThermalSmokeHeat` | `0.4` | How hot smoke looks in thermal vision, a suppressed gun's too, 0 - 1: 0.2 = like a wall, 1 = white-hot. It never hides anything hotter than itself, such as people. 0 = no smoke there, as in the original game. |
-| `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, videos, your squad and your own orders. To correct or translate lines, see [Changing the subtitles](#changing-the-subtitles). |
+| `[Subtitles] Enabled` | `1` | Subtitles for the voice lines: story, radio, videos, your squad and your own orders. To correct or translate lines, see [docs/subtitles.md](docs/subtitles.md). |
 | `[Subtitles] Style` | `Sharp` | `Sharp` = smooth letters at the screen's full resolution. `Soft` = the game's own low resolution letters, scaled up like the rest of its HUD. |
 | `[BorderlessFullscreen] Enabled` | `1` | Fullscreen as a borderless window over the whole primary monitor, instead of exclusive fullscreen. Alt-tab is instant, and Windows keeps the monitor's color calibration and HDR. Switches while the game is running, but on a monitor with display scaling, restart the game after switching it on. |
 | `[Supersampling] Enabled` | `0` | The game draws at a higher resolution than the one chosen in its video options, and the picture is scaled down to the screen. Smoother edges everywhere, at a high cost in performance. Needs `[BorderlessFullscreen]`. Restart the game after a change. |
@@ -164,23 +164,6 @@ get a fresh one.
 | `[FrameRateCap] Limit` | `60` | Frames per second, 1 - 1000. |
 | `[WalkStats] Enabled` | `0` | Log the player's movement speed once a second (needs `Log=1`). |
 | `[ExeDump] Enabled` | `0` | Write the decrypted game exe next to it (reverse engineering only). Read at game start. |
-
-### Changing the subtitles
-
-The English text is built into the mod. To correct lines, or to translate them, make a folder called
-`Subtitles` next to `HouseRules.ini` with a text file called `English.tsv` in it, saved as UTF-8. It has one
-line per recording: its name, the speaker and the text, separated by tabs.
-
-```
-story/Play_VO_BISH_L0T_T-1_001_03SIX_GRV	Six	Bishop.
-```
-
-- Lines that aren't in the file keep the built-in text, so it only needs the ones you change.
-- The names are in the first column of this repository's `subtitles/English.tsv`.
-- Leave the speaker empty to keep the name.
-- A `|` in the text splits a long caption there, and the parts are shown one after the other. With as many
-  parts as the English caption has, they change exactly when its parts do; otherwise the times are estimated.
-- Restart the game after a change. The log says how many lines were used.
 
 ### Your own color grades
 
@@ -476,6 +459,7 @@ writes it to `HouseRules.ini`, and the mod reloads it as usual. The menu's limit
 - `tools/hr.py` - client for the debugging tools of a debug build
 - `docs/weapon-properties.md` / `.csv` - every weapon's damage, spread, recoil and so on in the unmodified
   game, and how the game uses them (written by `tools/weapon_properties.py`)
+- `docs/subtitles.md` - how players correct or translate subtitles; the ini's `[Subtitles]` comment points to it
 - `docs/locations.tsv` - places of issues found while playing, saved with `hr.py mark`
 - `docs/issues.tsv`, `docs/issues/` - issues reported with F9 while playing a debug build; the screenshots and saves aren't in the repository
 - `tools/transcripts.py` - review page for the drafted voice lines (`python tools\transcripts.py`; needs the
