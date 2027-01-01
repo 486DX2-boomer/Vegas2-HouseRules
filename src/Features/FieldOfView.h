@@ -63,6 +63,7 @@ public:
         s_firstPerson = firstPerson;
         s_thirdPerson = thirdPerson;
         s_weaponScale = HalfTan(firstPerson) / HalfTan(weapon);
+        s_weaponFov = weapon;
         return m_getFov.Enable() && m_update.Enable() && DoorwaySize::Want(DoorwaySize::FieldOfView, true);
     }
 
@@ -72,6 +73,7 @@ public:
         using namespace Vegas2::Camera;
         if (!m_getFov.Enabled() && !m_update.Enabled())
             return;
+        s_weaponFov = Vegas2::Camera::FirstPersonWeapon::VanillaFov;
         DoorwaySize::Want(DoorwaySize::FieldOfView, false);
         m_update.Disable();
         m_getFov.Disable();
@@ -85,6 +87,8 @@ public:
         m_update.Remove();
         m_getFov.Remove();
     }
+
+    static float WeaponFov() { return s_weaponFov; }
 
 private:
     static float HalfTan(float degrees) { return tanf(degrees * 0.5f * Radians); }
@@ -149,6 +153,7 @@ private:
     static inline uint8_t** s_cameraConfig;  // where the game keeps its R6CameraConfig and R6WeaponsConfig
     static inline uint8_t** s_weaponsConfig;
     static inline float s_firstPerson, s_thirdPerson, s_weaponScale;
+    static inline volatile float s_weaponFov = Vegas2::Camera::FirstPersonWeapon::VanillaFov;
     static inline FunctionHook<Vegas2::Camera::CameraMode::GetFov_t>* s_getFov;
     static inline FunctionHook<Vegas2::Camera::R6Camera::Update_t>* s_update;
 
@@ -178,6 +183,9 @@ public:
     }
 
     void Remove() override { m_hooks.Remove(); }
+
+    // The field of view the first-person weapon is drawn with at the hip: the setting, or the original game's. Any thread.
+    static float WeaponFov() { return FieldOfViewHooks::WeaponFov(); }
 
 protected:
     void DescribeOptions(OptionsVisitor& v) override

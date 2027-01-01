@@ -1,17 +1,19 @@
 // Weapon recentering ([WeaponRecentering]): where the first-person gun is held at the hip. Only for looks: shots
 // still go where the crosshair is, and aiming down the sights and sprinting stay the game's own.
 //
-//   Closer          the original game holds most guns so far out that they look small, and on some the cut-off
-//                   ends of the arms show in the corner of a wide screen. Others, like the M40A1, are close. So each
-//                   gun has its own correction (Corrections), and the setting scales them all.
-//   Lower, Center   the same shift for every gun, on top.
+//   Corrections             with a wider [FieldOfView] Weapon than the original game's, most guns look small, and on
+//                           some the cut-off ends of the arms show. Others, like the M40A1, are close. So each gun has
+//                           its own correction, which grows with that setting: none at the original, all from FullFov.
+//   Closer, Lower, Center   the same shift for every gun, on top.
 //
 // GunPose.h moves the gun. The laser sight needs nothing from here: the game aims the beam from wherever the
 // laser is, and Aim=Reorient takes the gun's position from GunPose.
 #pragma once
 #include "../Core/Feature.h"
 #include "../Vegas2/Vegas2.h"
+#include "FieldOfView.h"
 #include "GunPose.h"
+#include <algorithm>
 #include <string>
 
 class WeaponRecentering final : public Feature
@@ -19,9 +21,10 @@ class WeaponRecentering final : public Feature
 public:
     WeaponRecentering()
         : Feature("WeaponRecentering",
-                  "Where the gun is held at the hip. Holds most guns closer to the camera than the original game,\n"
-                  "which shows the cut-off ends of the arms on some of them. Lower and Center move every gun as you\n"
-                  "like. Only for looks, and it works with any laser sight setting.")
+                  "Where the gun is held at the hip. Closer, Lower and Center move every gun as you like. With\n"
+                  "[FieldOfView] Weapon wider than the original, most guns are also held closer to the camera,\n"
+                  "each by its own amount, or the cut-off ends of the arms would show on some of them. Only for\n"
+                  "looks, and it works with any laser sight setting.")
     {
     }
 
@@ -32,8 +35,7 @@ public:
         s_closer = m_closer;
         s_lower = m_lower;
         s_center = m_center;
-        const bool moves = m_closer != 0.0f || m_lower != 0.0f || m_center != 0.0f;
-        GunPose::SetShift(Enabled() && moves ? &ShiftsOf : nullptr);
+        GunPose::SetShift(Enabled() ? &ShiftsOf : nullptr);
         if (Enabled())
             Tick();
     }
@@ -49,16 +51,16 @@ public:
 protected:
     void DescribeOptions(OptionsVisitor& v) override
     {
-        v.Float("Closer", m_closer, 1.0f, 0.0f, 2.0f,
-                "How much closer to hold the guns, each by its own amount. 0 = the original distance.\n"
-                "Range 0 - 2.");
+        v.Float("Closer", m_closer, 0.0f, -10.0f, 10.0f,
+                "How far to move the gun towards the camera. 0 = not at all, less than 0 = further away.\n"
+                "Range -10 - 10.");
         v.Float("Lower", m_lower, 0.0f, -10.0f, 10.0f, "How far to lower the gun. 0 = not at all. Range -10 - 10.");
         v.Float("Center", m_center, 0.0f, -10.0f, 10.0f,
                 "How far to move the gun towards the center of the view. 0 = not at all. Range -10 - 10.");
     }
 
 private:
-    // At Closer=1: about halfway from the original positions to those of an old community config, checked by eye in
+    // At FullFov: about halfway from the original positions to those of an old community config, checked by eye in
     // play on 2026-12-31 at 16:9. Standing, then jogging, for which the game has a position of its own. Where the
     // end of an arm still showed, with or without the laser sight's turn, the gun is a little lower.
     // Not listed: the M40A1, already as close as the others get, and the riot shield, which would block the view.
@@ -113,16 +115,26 @@ private:
         { "R6SniperL96ArticWarfare", { { -0.7f, -5.8f, 0.3f }, { -0.5f, -6.0f, 0.6f } } },
     };
 
-    static GunPose::Shift Scaled(const GunPose::Shift& s)
+    static constexpr float FullFov = 47.7f;  // the weapon's field of view the corrections were checked at
+
+    // How much of the corrections applies now.
+    static float Share()
     {
-        return { s.left * s_closer + s_center, s.forward * s_closer, s.up * s_closer - s_lower };
+        constexpr float Original = Vegas2::Camera::FirstPersonWeapon::VanillaFov;
+        return (std::min)((std::max)((FieldOfView::WeaponFov() - Original) / (FullFov - Original), 0.0f), 1.0f);
+    }
+
+    static GunPose::Shift Shifted(const GunPose::Shift& s, float share)
+    {
+        return { s.left * share + s_center, s.forward * share - s_closer, s.up * share - s_lower };
     }
 
     // GunPose's shift function. Game thread.
     static GunPose::Shifts ShiftsOf(const uint8_t* weaponClass)
     {
         const GunPose::Shifts found = Find(weaponClass);
-        return { Scaled(found.rest), Scaled(found.jog) };
+        const float share = Share();
+        return { Shifted(found.rest, share), Shifted(found.jog, share) };
     }
 
     // The correction of a weapon class, remembered by its name's index: this runs every frame.
@@ -143,7 +155,7 @@ private:
         return s_found;
     }
 
-    float m_closer = 1, m_lower = 0, m_center = 0;
+    float m_closer = 0, m_lower = 0, m_center = 0;
     static inline volatile float s_closer, s_lower, s_center;
     static inline int             s_name;
     static inline GunPose::Shifts s_found;

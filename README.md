@@ -130,8 +130,8 @@ get a fresh one.
 | `[FieldOfView] FirstPerson` | `51` | The view in first person, 40 - 120. Sights zoom in from it by their usual factor. |
 | `[FieldOfView] ThirdPerson` | `51` | The view in third person: in cover, on ropes and ladders, 40 - 120. Aiming from cover zooms in from it by the usual factor. |
 | `[FieldOfView] Weapon` | `29.7` | The first-person arms and weapon, 20 - 100. Higher makes them smaller and further away; from about 55 the ends of the sleeves can show. |
-| `[WeaponRecentering] Enabled` | `1` | Where the gun is held at the hip. Holds most guns closer to the camera than the original game, which shows the cut-off ends of the arms on some of them. Only for looks, and it works with any laser sight setting. |
-| `[WeaponRecentering] Closer` | `1` | How much closer to hold the guns, each by its own amount, 0 - 2. 0 = the original distance. |
+| `[WeaponRecentering] Enabled` | `1` | Where the gun is held at the hip. With `[FieldOfView] Weapon` wider than the original, most guns are also held closer to the camera, each by its own amount (all of it from 47.7), or the cut-off ends of the arms would show on some of them. Only for looks, and it works with any laser sight setting. |
+| `[WeaponRecentering] Closer` | `0` | How far to move every gun towards the camera, -10 - 10. 0 = not at all, less than 0 = further away. |
 | `[WeaponRecentering] Lower` | `0` | How far to lower every gun, -10 - 10. 0 = not at all. |
 | `[WeaponRecentering] Center` | `0` | How far to move every gun towards the center of the view, -10 - 10. 0 = not at all. |
 | `[VisualRecoil] Enabled` | `1` | Calmer-looking recoil on every weapon: the view moves smoothly to each shot's kick instead of jumping there, and a scope's reticle kicks up instead of dipping. Bullets go where they always did. |
