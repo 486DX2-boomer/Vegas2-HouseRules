@@ -47,6 +47,9 @@ struct CoreSettings
 
 inline CoreSettings g_core;
 
+// Describes every setting of the mod to a visitor, in HouseRules.ini order. Set by the first LoadSettings.
+inline void (*g_describeAllSettings)(SettingsVisitor&);
+
 namespace SettingsDetail
 {
 inline const char* IniPath()
@@ -256,9 +259,9 @@ inline bool SettingsChanged()
 
 // Reads every setting described by describeAll(visitor). If HouseRules.ini doesn't exist, writes
 // one with all defaults first. Problems found while reading are returned by TakeSettingsProblems().
-template <typename DescribeAll>
-void LoadSettings(DescribeAll describeAll)
+inline void LoadSettings(void (*describeAll)(SettingsVisitor&))
 {
+    g_describeAllSettings = describeAll;
     using namespace SettingsDetail;
     if (GetFileAttributesA(IniPath()) == INVALID_FILE_ATTRIBUTES)
     {

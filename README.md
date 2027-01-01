@@ -434,6 +434,12 @@ hot, and for `WhiteHot` and `BlackHot` the feature swaps in its own for the draw
 suppressed flash's smoke came without one, so it wasn't drawn there. The feature fills it in and draws the smoke with a
 shader that gives it one warmth, however many puffs overlap, and fades it out in front of anything hotter.
 
+**Options menu** (`src/Features/OptionsMenu.h`, debug builds only, experimental, `[OptionsMenu] Enabled=1`, restart after
+a change). A HOUSE RULES tab in the game's own options menu, in the main menu and in the pause menu, with a first selection
+of settings. The page is an object of the game's own page class, with copies of the VIDEO page's function tables in which
+the functions that fill and answer it are replaced, and a layout from the game's files that no menu uses. Choosing a value
+writes it to `HouseRules.ini`, and the mod reloads it as usual. The menu's limit of five tabs is raised by one.
+
 ## Repository layout
 
 - `src/` - the DLL: `main.cpp` (proxy exports, install/remove), `Core/` (config, log, signature

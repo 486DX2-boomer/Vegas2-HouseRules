@@ -61,6 +61,7 @@
 #include "Features/DrawInspector.h"
 #include "Features/GamepadControl.h"
 #include "Features/InventoryControl.h"
+#include "Features/OptionsMenu.h"
 #include "Features/ReportIssue.h"
 #include "Features/SceneLaunch.h"
 #include "Features/Screenshot.h"
@@ -144,6 +145,7 @@ static FrameRateCap     g_frameRateCap;
 static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
 #ifdef HOUSERULES_DEBUG_TOOLS
+static OptionsMenu      g_optionsMenu;
 static CommandListener  g_commandListener;
 static SceneLaunch      g_sceneLaunch;
 static InventoryControl g_inventoryControl;
@@ -169,6 +171,9 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
                                        &g_borderlessFullscreen,  // its Brightness goes over everything drawn before
                                        &g_supersampling,         // after it: see Supersampling.h
                                        &g_halfResolutionEffects,
+#ifdef HOUSERULES_DEBUG_TOOLS
+                                       &g_optionsMenu,
+#endif
 };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };
 #ifdef HOUSERULES_DEBUG_TOOLS
