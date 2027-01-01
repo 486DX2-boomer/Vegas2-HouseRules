@@ -1,1 +1,2 @@
 issue	time	map	x	y	z	pitch	yaw	weapon	status	description
+2	2026-12-31 23:41:38	03_Convention_03	8615.1	-465.7	759.0	-0.5	15.7	R6AssaultM468	logged	night vision starts temporarily darker before changing to its intended look. Logged in the design doc's known issues: maybe intended, left alone for now. Cause (the game's own behavior, same with the mod's effects off): switched on while wounded, it fades in for 3 s, during which the post-processing's blur, which makes the glow, is 0; then it jumps to its proper value. No fade at full health.
