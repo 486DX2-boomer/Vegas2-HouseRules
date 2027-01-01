@@ -236,6 +236,8 @@ namespace Vegas2::Rendering::PostProcessParam
 {
 inline constexpr const char* Class = "R6PostProcessParam";
 inline constexpr const char* ClassOuter = "Engine";  // the class object's package
+inline constexpr const char* ManagerClass = "R6PostProcessManager";  // same package
+inline constexpr const char* PresetsOuter = "PostEffectsConfig";     // the presets' outermost object; they never change
 inline constexpr const char* HeatVisionMappingProperty = "m_HeatVisionMapping";      // ObjectProperty
 inline constexpr const char* DistortionStrengthProperty = "m_fDistortionStrength";  // FloatProperty
 inline constexpr const char* DistortionScaleProperty = "m_fDistortionScale";        // FloatProperty

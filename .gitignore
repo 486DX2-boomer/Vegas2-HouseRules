@@ -14,5 +14,7 @@ re/ghidra_quick/
 re/decomp/
 __pycache__/
 # reported issues: only the report itself is kept in the repository
-docs/issues/*/screenshot.png
+docs/issues/*/screenshot*.png
 docs/issues/*/R6_SaveCHECKPOINT
+# prompts typed in the game (F8)
+docs/prompts/

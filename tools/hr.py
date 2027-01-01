@@ -9,6 +9,8 @@
     python tools/hr.py wait [MAP]               wait until MAP (or any map) is loaded with a pawn
     python tools/hr.py maps [FILTER]            map names, from the game's files
     python tools/hr.py mark NOTE                save where the player is to docs/locations.tsv
+    python tools/hr.py listen                   wait for the next prompt the player types with F8
+    python tools/hr.py say TEXT                 answer it in the game
 
 Each command prints the game's JSON reply; the exit code is 1 if it failed. Single player only.
 """
@@ -17,6 +19,7 @@ import glob, json, os, re, subprocess, sys, time
 PIPE = r"\\.\pipe\HouseRules"
 EXE = "R6Vegas2_Game.exe"
 LOCATIONS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "locations.tsv")
+PROMPTS = os.path.join(os.path.dirname(LOCATIONS), "prompts")
 
 
 def game_dir():
@@ -102,6 +105,27 @@ def mark(note):
     return {"ok": True, "saved": row, "file": LOCATIONS, "return": "teleport " + " ".join([x, y, z, pitch, yaw])}
 
 
+def listen():
+    """Waits for a prompt that wasn't taken yet, oldest first, marks it as taken and returns it. See PromptClaude.h."""
+    os.makedirs(PROMPTS, exist_ok=True)
+    listening = os.path.join(PROMPTS, "listening")
+    try:
+        while True:
+            for path in sorted(glob.glob(os.path.join(PROMPTS, "*.json"))):
+                taken = path[:-len("json")] + "taken"
+                if not os.path.exists(taken):
+                    with open(path, encoding="utf-8", errors="replace") as f:
+                        prompt = json.load(f)
+                    open(taken, "w").close()
+                    return dict(prompt, ok=True)
+            with open(listening, "w"):
+                pass
+            time.sleep(1)
+    finally:
+        if os.path.exists(listening):
+            os.remove(listening)
+
+
 def launch(url=None, timeout=240):
     if running():
         return {"ok": False, "error": "the game is already running; use `open MAP` to travel"}
@@ -123,6 +147,8 @@ def main():
         reply = wait(rest[0] if rest else None)
     elif cmd == "maps":
         reply = {"ok": True, "maps": maps(rest[0] if rest else "")}
+    elif cmd == "listen":
+        reply = listen()
     elif cmd == "mark":
         reply = mark(" ".join(rest))
     else:

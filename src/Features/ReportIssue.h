@@ -7,7 +7,7 @@
 // Each report is a row in the repository's docs/issues.tsv, with the status "new" until it's described, then
 // "open", and a folder docs/issues/NNN:
 //   report.json        map, position, weapon, cover, held keys, characters and objects nearby, and every simple
-//                      property of the player's pawn, controller and weapon
+//                      property of the player's pawn, controller and weapon, and of the post-processing
 //   screenshot.png     the next frame
 //   R6_SaveCHECKPOINT  the campaign checkpoint at that time
 //   HouseRules.ini, log.txt   the mod's settings and its last log lines
@@ -65,6 +65,29 @@ public:
                 j.Raw(ObjectNameOf(c).c_str(), own.Object());
         }
         return j.Object();
+    }
+
+    // The post-processing's live settings: the managers and every param object that isn't a preset.
+    std::string PostProcessing()
+    {
+        using namespace Vegas2;
+        namespace Param = Rendering::PostProcessParam;
+        std::string all;
+        for (const char* name : { Param::ManagerClass, Param::Class })
+            Engine::ForEachObjectOfClass(Engine::FindObject("Class", Param::ClassOuter, name), [&](uint8_t* o) {
+                uint8_t *outer = Engine::OuterOf(o), *outermost = outer;
+                while (uint8_t* next = outermost ? Engine::OuterOf(outermost) : nullptr)
+                    outermost = next;
+                if (outermost && Engine::ObjectNameOf(outermost) == Param::PresetsOuter)
+                    return;
+                char address[16];
+                sprintf_s(address, "%p", (void*)o);
+                Json one;
+                one.Str("class", name).Str("address", address).Str("outer", outer ? Engine::ObjectNameOf(outer) : "");
+                one.Raw("properties", Properties(o));
+                all += (all.empty() ? "" : ",") + one.Object();
+            });
+        return "[" + all + "]";
     }
 
     // The characters anywhere on the map, and the closest other actors within Radius.
@@ -227,26 +250,15 @@ public:
         m_drawing = false;
     }
 
-private:
-    static constexpr int Key = VK_F9;
-    static constexpr size_t LogLines = 150;
-
-    static void OnTick(uint8_t*)
+    // Whether key was just pressed, with the game in front and no text box open. wasDown is the key's state, kept
+    // by the caller.
+    static bool Pressed(int key, bool& wasDown)
     {
-        static bool wasDown = false;
-        const bool down = (GetAsyncKeyState(Key) & 0x8000) != 0;
+        const bool down = (GetAsyncKeyState(key) & 0x8000) != 0, pressed = down && !wasDown;
+        wasDown = down;
         DWORD process = 0;
         GetWindowThreadProcessId(GetForegroundWindow(), &process);
-        if (down && !wasDown && process == GetCurrentProcessId() && !TextPrompt::IsOpen())
-            CommandPipe::Post([] {  // so a crash in it is caught
-                std::string error;
-                if (!Report("", true, error))
-                {
-                    Warn("report issue: %s", error.c_str());
-                    Notice::Show("Issue NOT saved: " + error);
-                }
-            });
-        wasDown = down;
+        return pressed && process == GetCurrentProcessId() && !TextPrompt::IsOpen();
     }
 
     static std::string DocsFolder()
@@ -256,6 +268,24 @@ private:
         for (int up = 0; up < 3; up++)  // ReportIssue.h, Features, src
             path.resize((std::min)(path.size(), path.find_last_of("\\/")));
         return path + "\\docs\\";
+    }
+
+private:
+    static constexpr int Key = VK_F9;
+    static constexpr size_t LogLines = 150;
+
+    static void OnTick(uint8_t*)
+    {
+        static bool wasDown = false;
+        if (Pressed(Key, wasDown))
+            CommandPipe::Post([] {  // so a crash in it is caught
+                std::string error;
+                if (!Report("", true, error))
+                {
+                    Warn("report issue: %s", error.c_str());
+                    Notice::Show("Issue NOT saved: " + error);
+                }
+            });
     }
 
     static std::string Folder(int number)
@@ -319,6 +349,7 @@ private:
                 j.Raw("playerController", objects.Properties(pc));
             if (weapon)
                 j.Raw("weapon", objects.Properties(weapon));
+            j.Raw("postProcessing", objects.PostProcessing());
         }
         std::ofstream report(folder + "\\report.json", std::ios::binary);
         report << j.Object() << "\n";
@@ -386,13 +417,11 @@ private:
             out << line << '\n';
     }
 
-    // Opens the text box, and pauses the game meanwhile if it's single player and not paused already.
     static void Ask(int number)
     {
         const std::string name = "Issue " + std::to_string(number);
         const bool asked = TextPrompt::Open(L"ISSUE " + std::to_wstring(number) + L": ",
                                             [number, name](bool sent, const std::string& text) {
-                                                CommandPipe::Post(Resume);  // not from inside the game's menu code
                                                 if (!sent)
                                                     Notice::Show(name + " saved, without a description");
                                                 else if (Describe(number, text))
@@ -401,40 +430,7 @@ private:
                                                     Notice::Show(name + " saved, but the list is locked: see description.txt");
                                             });
         if (!asked)
-            return Notice::Show(name + " saved");
-        uint8_t* world = World();
-        uint8_t netMode;
-        const int mode = CommandListener::PropertyOffset(Vegas2::Engine::WorldInfo::Class, Vegas2::Engine::WorldInfo::NetModeProperty, "ByteProperty");
-        s_paused = world && mode >= 0 && SafeRead(world + mode, netMode) && netMode == Vegas2::Engine::WorldInfo::Standalone &&
-                   !Paused(world);
-        if (s_paused)
-            TogglePause();
-    }
-
-    static void Resume()
-    {
-        uint8_t* world = World();
-        if (s_paused && world && Paused(world))
-            TogglePause();
-        s_paused = false;
-    }
-
-    static uint8_t* World()
-    {
-        return CommandListener::ObjectProperty(CommandListener::LocalController(), Vegas2::Engine::WorldInfo::OwnerClass,
-                                               Vegas2::Engine::WorldInfo::OwnerProperty);
-    }
-
-    static bool Paused(uint8_t* world)
-    {
-        return CommandListener::ObjectProperty(world, Vegas2::Engine::WorldInfo::Class, Vegas2::Engine::WorldInfo::PauserProperty) != nullptr;
-    }
-
-    static void TogglePause()
-    {
-        std::string output, error;
-        if (!CommandListener::ConsoleCommand(Vegas2::Engine::WorldInfo::PauseCommand, output, error))
-            Warn("report issue: pausing failed: %s", error.c_str());
+            Notice::Show(name + " saved");
     }
 
     // Puts the description in the issue's row. If the list can't be written, it goes into the issue's folder.
@@ -518,5 +514,4 @@ private:
     }
 
     bool m_drawing = false;
-    static inline bool s_paused = false;  // by Ask
 };

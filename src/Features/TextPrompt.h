@@ -3,6 +3,8 @@
 // our label, and what's typed comes to the mod and is never sent to other players. The player's own chat is
 // left alone.
 //
+// In single player the game is paused meanwhile, unless it was already.
+//
 //   Open  shows the box and calls done once: with the text after Enter, or without one after Esc or when
 //         the box went away, e.g. with the map. Enter does nothing while the box is empty (the game's rule).
 //
@@ -65,6 +67,13 @@ public:
         if (!s_shown)
             return false;
         s_done = std::move(done);
+        uint8_t* world = World();
+        uint8_t netMode;
+        const int mode = CommandListener::PropertyOffset(Vegas2::Engine::WorldInfo::Class, Vegas2::Engine::WorldInfo::NetModeProperty, "ByteProperty");
+        s_paused = world && mode >= 0 && SafeRead(world + mode, netMode) && netMode == Vegas2::Engine::WorldInfo::Standalone &&
+                   !Paused(world);
+        if (s_paused)
+            TogglePause();
         return true;
     }
 
@@ -75,8 +84,35 @@ private:
     {
         Done done = std::move(s_done);
         s_done = nullptr;
+        CommandPipe::Post(Resume);  // not from inside the game's menu code
         if (done)
             done(sent, text);
+    }
+
+    static void Resume()
+    {
+        uint8_t* world = World();
+        if (s_paused && world && Paused(world))
+            TogglePause();
+        s_paused = false;
+    }
+
+    static uint8_t* World()
+    {
+        return CommandListener::ObjectProperty(CommandListener::LocalController(), Vegas2::Engine::WorldInfo::OwnerClass,
+                                               Vegas2::Engine::WorldInfo::OwnerProperty);
+    }
+
+    static bool Paused(uint8_t* world)
+    {
+        return CommandListener::ObjectProperty(world, Vegas2::Engine::WorldInfo::Class, Vegas2::Engine::WorldInfo::PauserProperty) != nullptr;
+    }
+
+    static void TogglePause()
+    {
+        std::string output, error;
+        if (!CommandListener::ConsoleCommand(Vegas2::Engine::WorldInfo::PauseCommand, output, error))
+            Warn("text prompt: pausing failed: %s", error.c_str());
     }
 
     static bool Visible()
@@ -151,6 +187,6 @@ private:
     static inline Vegas2::Engine::Realloc_t s_realloc;
     static inline uint8_t* s_box;
     static inline std::wstring s_text;
-    static inline bool s_opening, s_shown;
+    static inline bool s_opening, s_shown, s_paused;
     static inline Done s_done;
 };

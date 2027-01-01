@@ -185,6 +185,27 @@ inline constexpr const char* CancelSig =
     "50 01 00 00 80 60 18 FE 8B 4E 20 8B 01";
 typedef bool(__thiscall* Cancel_t)(void* listener, void* field);
 
+// void Tick(float deltaSeconds), __thiscall (box): fades the history out.
+inline constexpr const char* TickSig =
+    "83 EC 08 0F 57 C0 56 8B F1 F3 0F 10 4E 24 0F 2F C8 F3 0F 11 4C 24 08 76 6F D9 44 24 08 D8 64 24 10 D9 5C 24 10 "
+    "D9 EE D9 44 24 10 DF F1 DD D8 72 06";
+typedef void(__thiscall* Tick_t)(void* box, float deltaSeconds);
+
+// void AddLine(label, FString* text, int team, int sameTeam), __thiscall (box): adds a line to a history and drops
+// the oldest ones when it's full. It's gray, or the team's color with team. Only reads text.
+inline constexpr const char* AddLineSig =
+    "64 A1 00 00 00 00 6A FF 68 ?? ?? ?? ?? 50 64 89 25 00 00 00 00 83 EC 0C 56 8B 74 24 20 85 F6 57 8B F9 0F 84 70 "
+    "01 00 00 53 55 56 E8 ?? ?? ?? ?? 83 7E 28 08";
+typedef void(__thiscall* AddLine_t)(void* box, void* label, const Engine::FString* text, int team, int sameTeam);
+
+// void SetAlpha(int alpha), __thiscall (box): the history's opacity, 0..255.
+inline constexpr const char* SetAlphaSig =
+    "51 56 8B F1 8B 4E 38 85 C9 74 37 83 7E 54 00 74 31 B0 FF 88 44 24 04 88 44 24 05 88 44 24 06 8A 44 24 0C";
+typedef void(__thiscall* SetAlpha_t)(void* box, int alpha);
+
+inline constexpr size_t BoxFadeTimer = 0x24;  // float, seconds until the history is gone
+inline constexpr size_t BoxHistory = 0x44;    // the HUD's history label; null for a box without a HUD
+
 // Whether it's open: box -> menu -> page, a flag.
 inline constexpr size_t BoxMenu = 0x04;
 inline constexpr size_t MenuPage = 0x0C;
