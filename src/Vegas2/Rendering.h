@@ -335,10 +335,35 @@ inline constexpr int VisibleSlot = 0x168 / 4;
 //     int __thiscall IsVisible(const SceneContext* context), on the component
 typedef int(__thiscall* IsVisible_t)(void* component, void* const* context);  // context[0] is the view
 
-// Whether a mesh gets its own shadow on itself.
+// Whether a light reaches a mesh. Three places call it: two that draw the light on the mesh, so a mesh that's
+// drawn goes dark if the answer is no, and the one that draws a mesh's own shadow on it. For the player's
+// hidden body only the last matters.
 inline constexpr const char* ShadowsItselfSig =
     "8B 4C 24 04 F7 81 48 01 00 00 00 80 00 00 56 74 36 8B 74 24 0C 8B 46 40 85 C0 74 2B F7 40 40 00 00 00 40 74";
 typedef int(__cdecl* ShadowsItself_t)(void* light, uint8_t* component);
+
+// A shadow is laid over everything in the depth buffer inside a box. Lights with SparesCasterFlag keep it off the
+// character that casts it; in the light of others, such as the sun in Presidio, it falls on that too. For the
+// first, each character that casts one gets a number in each view, counted up from SceneNextNumber. Its meshes
+// are drawn into the stencil buffer with the number * 4, and the box is drawn where the stencil isn't that.
+// The first-person arms are the ShadowParent of the gun in view, and the head that of the body's other
+// meshes, so the two have different numbers.
+//     mov ecx, [scene] / mov dl, [ecx+228h] / mov [eax+118h], dl
+inline constexpr const char* TakeNumberSig = "8B 0D ?? ?? ?? ?? 8A 91 28 02 00 00 88 90 18 01 00 00";
+inline constexpr size_t TakeNumberScene = 2;         // the address of the pointer to the scene being drawn
+inline constexpr size_t SceneNextNumber = 0x228;     // an int
+inline constexpr size_t ComponentLighting = 0x200;   // what the renderer keeps about the light on a mesh
+inline constexpr size_t LightingNumber = 0x118;      // in there: the shadow number, a byte, 0 = none yet
+
+//     mov eax, [esi+0CCh] / test byte ptr [eax+148h], 2     <- SparesCasterSize bytes; esi is the shadow
+//     mov eax, [device] / je (draw the box everywhere)
+inline constexpr const char* SparesCasterSig =
+    "8B 86 CC 00 00 00 F6 80 48 01 00 00 02 A1 ?? ?? ?? ?? 74 7C 8B 10 8B 8E D0 00 00 00";
+inline constexpr size_t SparesCasterSize = 13;
+inline constexpr size_t ShadowLight = 0xCC;
+inline constexpr size_t ShadowCaster = 0xD0;  // the component
+inline constexpr size_t LightFlags = 0x148;
+inline constexpr uint8_t SparesCasterFlag = 2;
 
 // A character's torso, legs and armor are meshes of their own, posed by the head's skeleton. The game passes
 // that pose on to them only while they've been drawn within the last 5 ticks:

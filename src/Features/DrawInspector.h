@@ -4,7 +4,7 @@
 //               distinct one, in the order first seen: its pixel shader (bytecode size and FNV-1a
 //               64 hash, as D3D9Draws::Register takes them), vertex and triangle counts ("up" for
 //               a DrawPrimitiveUP, the game's full-screen passes), blending (source and
-//               destination blend factors, 0 = off), render target (format and size) and how
+//               destination blend factors, 0 = off), stencil test if it's on, render target (format and size) and how
 //               many times it was drawn.
 //   textures PS [STAGES] [PREFIX]
 //               at the next draw with pixel shader PS (as `draws` prints it), saves level 0 of
@@ -88,6 +88,7 @@ private:
         D3D9Draws::Call call;
         DWORD write;     // color channels written, D3DCOLORWRITEENABLE_*
         DWORD src, dst;  // 0, 0 = no blending
+        std::string stencil;
         D3DFORMAT target;
         UINT  width, height;
         int   count;
@@ -111,6 +112,23 @@ private:
         s_remaining = n;
         s_request = r;
         D3D9Draws::SetObserver(&Observe);
+    }
+
+    // The stencil test: compare function, reference value, mask, and what passing does (D3DCMP_*, D3DSTENCILOP_*).
+    static std::string Stencil(IDirect3DDevice9* device)
+    {
+        DWORD on = 0, func = 0, ref = 0, mask = 0, pass = 0, writeMask = 0;
+        device->GetRenderState(D3DRS_STENCILENABLE, &on);
+        if (!on)
+            return "";
+        device->GetRenderState(D3DRS_STENCILFUNC, &func);
+        device->GetRenderState(D3DRS_STENCILREF, &ref);
+        device->GetRenderState(D3DRS_STENCILMASK, &mask);
+        device->GetRenderState(D3DRS_STENCILPASS, &pass);
+        device->GetRenderState(D3DRS_STENCILWRITEMASK, &writeMask);
+        char text[96];
+        snprintf(text, sizeof(text), "func %lu ref %lu mask %lx pass %lu write %lx", func, ref, mask & 0xff, pass, writeMask & 0xff);
+        return text;
     }
 
     // Render thread.
@@ -149,15 +167,16 @@ private:
         }
         DWORD write = 0;
         d.device->GetRenderState(D3DRS_COLORWRITEENABLE, &write);
+        std::string stencil = Stencil(d.device);
         Entry* found = nullptr;
         for (Entry& e : s_entries)
             if (e.shader == shader && e.vertices == d.numVertices && e.triangles == d.primCount && e.call == d.call && e.write == write &&
-                e.src == src && e.dst == dst && e.target == rt.Format && e.width == rt.Width && e.height == rt.Height)
+                e.stencil == stencil && e.src == src && e.dst == dst && e.target == rt.Format && e.width == rt.Width && e.height == rt.Height)
                 found = &e;
         if (found)
             found->count++;
         else
-            s_entries.push_back({ shader, d.numVertices, d.primCount, d.call, write, src, dst, rt.Format, rt.Width, rt.Height, 1 });
+            s_entries.push_back({ shader, d.numVertices, d.primCount, d.call, write, src, dst, stencil, rt.Format, rt.Width, rt.Height, 1 });
         if (--s_remaining == 0)
             Finish();
     }
@@ -174,6 +193,8 @@ private:
             if (e.call != D3D9Draws::Call::Indexed)
                 j.Str("call", Calls[(int)e.call]);
             j.Int("write", e.write);
+            if (!e.stencil.empty())
+                j.Str("stencil", e.stencil);
             j.Int("vertices", e.vertices)
                 .Int("triangles", e.triangles)
                 .Str("blend", e.src ? std::to_string(e.src) + "," + std::to_string(e.dst) : "")

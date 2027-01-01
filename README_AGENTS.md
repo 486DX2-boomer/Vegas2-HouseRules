@@ -214,7 +214,7 @@ without anyone at the keyboard. Single player only.
 | `hr.py cover [take | leave | peek left|right|up [aim] | ready]` | Take cover (holds the take-cover button until `leave`, or until the real button is pressed), lean or peek out, go back behind cover, leave; replies with the cover state. Aim and fire from cover with `exec NextScope` and `exec StartFire` / `exec StopFire`. |
 | `hr.py pad [plug SLOT | unplug | real | hold BUTTONS [MS] | stick LX LY RX RY [MS] | option 0|1]` | The controller option, the slot in use and the vibration sent; simulate a controller in a slot, or none (`real` goes back to the real ones), press its buttons, move its sticks, or set the option. |
 | `hr.py rearsight [trace]` | The rear sight blur: how much of it there is (0 at the hip, 1 aimed in), its focus distance (Unreal units), how many draws were marked as the gun's, whether the blur ran before the scene's small copies were made, and whether a scope reticle was masked. `trace` lists the last 500 frames instead: milliseconds, how far the gun is raised to the eye, and how much blur there is. |
-| `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`call` is the draw method if it isn't DrawIndexedPrimitive: `up` marks the game's full-screen passes; `write` the color channels written, 1 2 4 8 = R G B A), blending, render target and count. |
+| `hr.py draws [N]` | The next N draws (default 2000): each distinct one's pixel shader (size and hash), vertices, triangles (`call` is the draw method if it isn't DrawIndexedPrimitive: `up` marks the game's full-screen passes; `write` the color channels written, 1 2 4 8 = R G B A; `stencil` the stencil test, if it's on), blending, render target and count. |
 | `hr.py gundraws [N] [sprites [fire]]` | Fires a shot and describes the blended draws of the first-person gun, such as the muzzle flash: shaders, textures, constants and vertices. `sprites` takes every draw of a few particle sprites instead, whoever's, and fires only with `fire`. |
 | `hr.py textures PS [STAGES] [PREFIX]` | At the next draw with pixel shader `PS` (as `draws` prints it), save the textures bound to its first STAGES stages (default 4) as raw pixels, with their format, size and filtering (`D3DTEXTUREFILTERTYPE` numbers). |
 | `hr.py vsconstants PS [COUNT] [SKIP]` | At the next draw with pixel shader `PS` (after skipping SKIP of them), its vertex shader (size and hash; the bytecode is saved to `Binaries\Screenshotss_<hash>.bin`) and its vertex shader constants c0 .. c(COUNT-1) (default 32). |
@@ -439,7 +439,8 @@ shader that gives it one warmth, however many puffs overlap, and fades it out in
 **First-person shadow** (`src/Features/FirstPersonShadow.h`, debug builds only, experimental, `[FirstPersonShadow]
 Enabled=1`). The player's body is there in first person, animated but hidden, and the game leaves hidden meshes out when
 it picks what casts a shadow. The feature lets the player's own body through there, and keeps the body from shadowing
-itself, which would be drawn across the view. Only lights with realtime shadows show it.
+itself, which would be drawn across the view. It also keeps the body's shadow off the arms and gun in
+view, which it would darken. Only lights with realtime shadows show it.
 
 **HDR output** (`src/Features/HdrOutput.h`, debug builds only, experimental, `[HdrOutput] Enabled=1`). The game works out
 light brighter than white, but its 8-bit scene cuts it off. The feature gives the scene 16 bits, makes the game's picture
