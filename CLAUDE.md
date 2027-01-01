@@ -11,6 +11,9 @@ https://claude.ai/artifact/JrUCJYCiDXR598xmqYYoWr
 - Ask me before changing design decisions or presets.
 - Don't keep a second copy of the design in this repo.
 
+## READMEs
+README.md is human-written: read it, never edit it. Agent documentation goes in README_AGENTS.md.
+
 ## Branches
 - `dev` is the working branch: commit work there.
 - `master` only moves at release milestones, when I say so, with a merge commit from `dev`:
@@ -32,7 +35,7 @@ during the build is harmless.
 
 `& .\build.bat debug` adds the debugging tools (`HOUSERULES_DEBUG_TOOLS`): a command listener on
 `\\.\pipe\HouseRules`, driven by `python tools\hr.py` (launch into a map, state, teleport, aim,
-inventory, screenshots, console commands; see the README). Use it to run and check the game
+inventory, screenshots, console commands; see README_AGENTS.md). Use it to run and check the game
 without manual input. Player builds must not include it.
 Debug builds also have any experimental features (see Features and settings).
 
