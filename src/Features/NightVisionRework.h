@@ -14,7 +14,7 @@
 // game's setting for it, scaled.
 //
 // Depth of field: a real device has a wide aperture to gather light, so less of what it sees is in focus. That's
-// NearDepthOfField's blur, multiplied while night vision is on.
+// NearDepthOfField's blur, and RearSightBlur's on the gun while aiming, multiplied while night vision is on.
 #pragma once
 #include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
@@ -25,6 +25,7 @@
 #include "../Vegas2/Engine.h"
 #include "../Vegas2/Rendering.h"
 #include "NearDepthOfField.h"
+#include "RearSightBlur.h"
 #include "VisionFisheye.h"
 #include <cmath>
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -370,6 +371,7 @@ public:
         SetAmbientLight(Enabled() ? m_ambient : 1);
         NearDepthOfFieldDetail::g_nightStrength = Enabled() ? m_blurStrength : 1.0f;
         NearDepthOfFieldDetail::g_nightDistance = Enabled() ? m_blurDistance : 1.0f;
+        RearSightBlurDetail::g_nightStrength = Enabled() ? m_rearSight : 1.0f;
     }
 
     void Tick() override
@@ -384,6 +386,7 @@ public:
     {
         NightVisionDetail::g_on = false;
         NearDepthOfFieldDetail::g_nightStrength = NearDepthOfFieldDetail::g_nightDistance = 1;
+        RearSightBlurDetail::g_nightStrength = 1;
         m_fisheye.Restore();
         SetAmbientLight(1);
         if (m_drawsAcquired)
@@ -421,6 +424,9 @@ protected:
                 "1 = no change. Range 1 - 3.");
         v.Float("DepthOfFieldDistance", m_blurDistance, 2.0f, 1.0f, 5.0f,
                 "The same for its NearDistance: how far away things still get soft. 1 = no change. Range 1 - 5.");
+        v.Float("RearSightStrength", m_rearSight, 2.0f, 1.0f, 3.0f,
+                "The same for your gun while aiming: multiplies the BlurStrength of [RearSightBlur] in night vision, and\n"
+                "has no effect while that is off. The front sight stays sharp. 1 = no change. Range 1 - 3.");
     }
 
 private:
@@ -449,6 +455,6 @@ private:
     int m_tint = NightVisionDetail::Green;
     bool m_exposure = true, m_automatic = true, m_honeycomb = false;
     float m_brightness = 1, m_gating = 0.5f, m_bloom = 0.5f, m_ambient = 0.2f, m_distortion = 0;
-    float m_blurStrength = 2, m_blurDistance = 2;
+    float m_blurStrength = 2, m_blurDistance = 2, m_rearSight = 2;
     bool m_drawsInstalled = false, m_drawsAcquired = false;
 };

@@ -29,7 +29,8 @@
 // AK47's rear sight is far forward (about 0.4 - 0.5 of the front sight's distance), most rifles'
 // nearer the eye (about 0.3), so they blur more.
 //
-// BlurStrength multiplies either style's radius. 1 is each style's normal look.
+// BlurStrength multiplies either style's radius. 1 is each style's normal look. In night vision, NightVisionRework can
+// multiply it once more, for the wide aperture of a real device.
 //
 // It follows the aiming movement: it comes in over the last part of the way to the eye, and is gone again
 // soon after the gun leaves it. It stays off while in cover, where aiming is over the shoulder,
@@ -93,6 +94,8 @@ enum Style
 inline volatile bool g_enabled;
 inline volatile int g_style;
 inline volatile float g_blurStrength;
+// The multiplier in night vision, set by NightVisionRework: 1 = no change.
+inline volatile float g_nightStrength = 1;
 
 // Render thread state.
 inline double g_amount;  // how much of the blur there is: 0 at the hip, 1 aimed in
@@ -102,6 +105,7 @@ inline LONGLONG g_lastFrame;
 inline IDirect3DBaseTexture9* g_scene;  // the scene's color in the last post-processing, only to compare
 inline bool g_blurredEarly;             // this frame is done, before its small copies were made
 inline bool g_heat;                     // the last post-processing was heat vision's
+inline bool g_night;                    // the same for night vision's
 
 // Created on first use and kept: shaders and declarations survive device resets.
 struct Programs
@@ -189,6 +193,11 @@ inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h, D3DFORMAT fo
     return true;
 }
 
+inline float Strength()
+{
+    return g_blurStrength * (g_night ? g_nightStrength : 1.0f);
+}
+
 // Blurs the scene's color texture in place.
 inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTexture9* depth,
                  IDirect3DTexture9* mask, UINT w, UINT h, double focusWeight)
@@ -218,15 +227,15 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     if (g_style == Lens)
     {
         LensBlur::Draw(d, scene, depth, t.focus[t.current], mask, w, h,
-                       (float)(g_blurStrength * g_amount) * Vegas2::Weapons::Aiming::IronSightFov / g_gunFov);
+                       (float)(Strength() * g_amount) * Vegas2::Weapons::Aiming::IronSightFov / g_gunFov);
         return;
     }
 
     // Prepare: radii in half-size pixels.
     float scale = (float)h / ReferenceHeight / 2;
-    float maxRadius = SimpleMaxRadius * g_blurStrength * scale;
+    float maxRadius = SimpleMaxRadius * Strength() * scale;
     const float prepare[8] = { 1.0f / w, 1.0f / h, 0, 0, DepthPass::DepthScale,
-                               (float)(SimpleRadius * g_blurStrength * scale * g_amount),
+                               (float)(SimpleRadius * Strength() * scale * g_amount),
                                maxRadius < MaxHalfRadius ? maxRadius : MaxHalfRadius, 0 };
     SetTarget(device, 0, t.prepared);
     SetSampler(device, 0, scene, true);
@@ -476,9 +485,10 @@ inline HRESULT ShrinkDraw(const D3D9Draws::Draw& d)
 }
 
 // The game's post-processing draw.
-inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat, UINT amountRegister)
+inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat, bool night, UINT amountRegister)
 {
     g_heat = heat;
+    g_night = night;
     bool motionDone = false;
     float amount[4];
     using namespace Vegas2::Rendering;
@@ -521,7 +531,8 @@ template <int Index>
 inline HRESULT PostDraw(const D3D9Draws::Draw& d)
 {
     using namespace Vegas2::Rendering::PostProcess;
-    return PostDraw(d, Shaders[Index].hash == ThermalVision.hash, Shaders[Index].motionBlurAmount);
+    return PostDraw(d, Shaders[Index].hash == ThermalVision.hash, Shaders[Index].hash == NightVision.hash,
+                    Shaders[Index].motionBlurAmount);
 }
 
 }  // namespace RearSightBlurDetail

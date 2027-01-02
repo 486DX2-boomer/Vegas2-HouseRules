@@ -101,6 +101,7 @@ get a fresh one.
 | `[NightVisionRework] FisheyeDistortion` | `0` | How much of the original fisheye lens night vision keeps, 0 - 1. 0 = flat, 1 = original. |
 | `[NightVisionRework] DepthOfFieldStrength` | `2` | Multiplies `[NearDepthOfField] Strength` in night vision, 1 - 3, for the wide aperture of a real device. No effect while `[NearDepthOfField]` is off. 1 = no change. |
 | `[NightVisionRework] DepthOfFieldDistance` | `2` | The same for its `NearDistance`, 1 - 5. |
+| `[NightVisionRework] RearSightStrength` | `2` | Multiplies `[RearSightBlur] BlurStrength` in night vision, 1 - 3: the rear sight and the rest of the gun nearer than the front sight blur more. No effect while `[RearSightBlur]` is off. 1 = no change. |
 | `[OpticsRework] Enabled` | `1` | Clear glass and sharp, realistic reticles for the magnified scopes: a red chevron in the ACOG, a Duplex in the 6x, a mil-dot in the 6-12x and a fine milling reticle in the 12x. They also replace the crosshair of the scope view when aiming from cover. 0 = the original scopes. |
 | `[OpticsRework] GlassReflections` | `0` | Reflections on the glass while aiming, 0 - 1. 0 = clear, 1 = original. |
 | `[OpticsRework] Scale` | `1` | Size of every reticle, 0.5 - 3. |
