@@ -115,7 +115,8 @@ inline constexpr const char* SelectRowSig = "56 57 66 8B 7C 24 0C 66 83 FF FF 8B
 typedef int(__thiscall* SelectRow_t)(uint8_t* list, int row, int redraw, int notify);
 inline constexpr const char* LayOutListSig = "83 EC 0C 55 56 8B F1 8B 4E 04 33 ED 66 89 6C 24 08";
 typedef void(__thiscall* LayOutList_t)(uint8_t* list);
-inline constexpr size_t ListVisibleRows = 0x10;  // uint8
+inline constexpr size_t ListVisibleRows = 0x10;  // uint8; the list scrolls when it has more. SetRow sets it to all rows
+inline constexpr size_t ListFirstRow = 0xAA;     // int16; the first row shown
 inline constexpr size_t ListRows = 0x74;         // the rows' first and one past the last
 inline constexpr size_t ListRowsEnd = 0x78;
 inline constexpr size_t ListRowSize = 0x50;

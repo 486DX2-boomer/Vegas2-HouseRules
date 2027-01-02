@@ -15,6 +15,7 @@
 #include "../Core/Log.h"
 #include "../Core/Patch.h"
 #include "../Vegas2/Vegas2.h"
+#include <algorithm>
 #include <math.h>
 #include <string>
 #include <vector>
@@ -28,11 +29,13 @@ struct Row
     const char* section;
     const char* key;
     float step;                 // between the choices of a number
-    const char* const* names;   // the choices of a text setting
+    const char* const* names;   // the choices of a text setting, or of a number that even steps don't suit, rising
     int count;
 };
 
 inline constexpr const char* Grades[] = { "Hacker", "WarDrama", "Thriller", "Neon", "Kawaii", "Noir", "Desert" };
+
+inline constexpr const char* Peaks[] = { "300", "400", "500", "600", "800", "1000", "1500", "2000", "3000", "4000" };
 
 inline constexpr Row Rows[] = {
     { L"COLOR GRADING", "ColorGrades", "Enabled" },
@@ -49,6 +52,11 @@ inline constexpr Row Rows[] = {
     { L"CROSSHAIR", "Crosshair", "Enabled" },
     { L"SUPERSAMPLING", "Supersampling", "Enabled" },
     { L"VISUAL RECOIL", "VisualRecoil", "Enabled" },
+    { L"HDR", "HdrOutput", "Enabled" },
+    { L"HDR WHITE LEVEL", "HdrOutput", "White", 40 },
+    { L"HDR PEAK BRIGHTNESS", "HdrOutput", "Peak", 0, Peaks, _countof(Peaks) },
+    { L"HDR HIGHLIGHTS", "HdrOutput", "Highlights", 0.5f },
+    { L"HDR GLOW", "HdrOutput", "Glow", 0.25f },
 };
 
 // A row's value in HouseRules.ini and the values to choose from, as the ini writes them.
@@ -140,7 +148,7 @@ private:
         result.value = SettingsDetail::ReadRaw(m_row.section, m_row.key, buf, sizeof(buf)) ? buf : def;
     }
 
-    // Steps through the range, with the value itself among them if it lies between two.
+    // Steps through the range, or the row's own choices, with the value itself among them if it lies between two.
     void Number(float def, float min, float max)
     {
         Read(Format(def).c_str());
@@ -148,9 +156,9 @@ private:
         result.value = Format(value);
         const float step = m_row.step > 0 ? m_row.step : (max - min) / 10;
         bool placed = false;
-        for (int i = 0; min + i * step <= max + step * 0.01f; i++)
+        for (int i = 0; m_row.names ? i < m_row.count : min + i * step <= max + step * 0.01f; i++)
         {
-            const float v = min + i * step;
+            const float v = m_row.names ? strtof(m_row.names[i], nullptr) : min + i * step;
             const bool same = fabsf(v - value) < step * 0.001f;
             if (!placed && !same && v > value)
                 result.options.push_back(result.value);
@@ -248,6 +256,9 @@ public:
 
 private:
     static constexpr int NumRows = _countof(OptionsMenuDetail::Rows);
+    static constexpr uint8_t VisibleRows = 14;  // as many as fit in the menu's frame
+    // Values that fit on the screen below the last visible row; they're 5/6 as tall as the page's rows.
+    static constexpr int ValuesBelowLastRow = 4;
 
     static uint8_t* Target(const uint8_t* call) { return (uint8_t*)call + 5 + *(const int32_t*)(call + 1); }
     static void Replace(int table, int slot, void* with) { s_vtables[table][1 + slot] = with; }
@@ -270,12 +281,20 @@ private:
 
     static void __fastcall Refresh(uint8_t* page, void*)
     {
+        using namespace Vegas2::Menus::Options;
+        uint8_t* list = List(page);
+        const int16_t first = *(int16_t*)(list + ListFirstRow);
         for (int i = 0; i < NumRows; i++)
         {
             const OptionsMenuDetail::Row& row = OptionsMenuDetail::Rows[i];
             const OptionsMenuDetail::Choices c = OptionsMenuDetail::Lookup(row);
-            s_setRow(List(page), i, row.label, c.found ? c.Shown(c.value).c_str() : L"-");
+            s_setRow(list, i, row.label, c.found ? c.Shown(c.value).c_str() : L"-");
         }
+        // SetRow makes the list as tall as all its rows, which also scrolls it back to the top. With fewer
+        // visible rows than it has, the game scrolls it.
+        list[ListVisibleRows] = VisibleRows;
+        *(int16_t*)(list + ListFirstRow) = first;
+        s_layOutList(list);
     }
 
     static bool __fastcall Clicked(uint8_t* self, void*, void*)
@@ -294,7 +313,8 @@ private:
     static int __fastcall Fill(uint8_t* self, void*, void*, uint8_t* list, void*, void*, void*, void*)
     {
         using namespace Vegas2::Menus::Options;
-        const int row = *(int16_t*)(List(self - PageDropdown) + ListSelected);
+        uint8_t* rows = List(self - PageDropdown);
+        const int row = *(int16_t*)(rows + ListSelected);
         s_clearList(list);
         if (row < 0 || row >= NumRows)
             return 0;
@@ -303,8 +323,9 @@ private:
             s_addRow(list, c.Shown(option).c_str(), row);
         s_selectRow(list, c.Current(), 0, 0);
         list[ListFlags] |= ListFlagDropdown;
-        list[ListVisibleRows] =
-            (uint8_t)((*(uint32_t*)(list + ListRowsEnd) - *(uint32_t*)(list + ListRows)) / ListRowSize);
+        // The dropdown opens below its row. It scrolls when its values would run off the screen.
+        const int rowsBelow = VisibleRows - 1 - (row - *(int16_t*)(rows + ListFirstRow));
+        list[ListVisibleRows] = (uint8_t)(std::min)((int)c.options.size(), ValuesBelowLastRow + rowsBelow * 6 / 5);
         s_layOutList(list);
         return 1;
     }

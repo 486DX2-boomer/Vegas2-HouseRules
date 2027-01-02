@@ -491,6 +491,8 @@ a change). A HOUSE RULES tab in the game's own options menu, in the main menu an
 of settings. The page is an object of the game's own page class, with copies of the VIDEO page's function tables in which
 the functions that fill and answer it are replaced, and a layout from the game's files that no menu uses. Choosing a value
 writes it to `HouseRules.ini`, and the mod reloads it as usual. The menu's limit of five tabs is raised by one.
+The game scrolls a list when it has more rows than its visible row count (`ListVisibleRows`): 14 on the page, and in a dropdown as
+many as fit on the screen below its row. The game's `SetRow` resets that count to all rows, so `Refresh` sets it again.
 
 ## Repository layout
 
