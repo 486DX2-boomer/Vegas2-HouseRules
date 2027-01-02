@@ -493,6 +493,8 @@ the functions that fill and answer it are replaced, and a layout from the game's
 writes it to `HouseRules.ini`, and the mod reloads it as usual. The menu's limit of five tabs is raised by one.
 The game scrolls a list when it has more rows than its visible row count (`ListVisibleRows`): 14 on the page, and in a dropdown as
 many as fit on the screen below its row. The game's `SetRow` resets that count to all rows, so `Refresh` sets it again.
+A dropdown is centered on the current value only when it opens (`ListFlagCentered`): pointing at a value selects it, so a list that
+stayed centered would run away under the pointer.
 
 **Menu scrolling** (`src/Features/MenuScrolling.h`, debug builds only, experimental, `[MenuScrolling] Enabled=1`, live). The mouse
 wheel in the game's menus. The game sends each notch as a key press and a release, and its menus count both: a notch moved two

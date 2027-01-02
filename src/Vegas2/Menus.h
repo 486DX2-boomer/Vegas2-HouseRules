@@ -121,8 +121,10 @@ inline constexpr size_t ListRows = 0x74;         // the rows' first and one past
 inline constexpr size_t ListRowsEnd = 0x78;
 inline constexpr size_t ListRowSize = 0x50;
 inline constexpr size_t ListSelected = 0xAC;     // int16
-inline constexpr size_t ListFlags = 0xB8;        // uint8; the dropdowns set ListFlagDropdown
-inline constexpr uint8_t ListFlagDropdown = 8;
+inline constexpr size_t ListFlags = 0xB8;        // uint8
+// LayOutList keeps the selected row in the middle of the list, instead of only in view. The game sets it for its
+// dropdowns, which show all their rows, so nothing moves there.
+inline constexpr uint8_t ListFlagCentered = 8;
 
 // Adds a page with a tab at the end, or at an index. Both only work while there are fewer than 5 tabs (cmp eax, 6
 // after adding 1), the most the game itself has; the bar shows 4 and scrolls.

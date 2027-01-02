@@ -322,11 +322,14 @@ private:
         for (const std::string& option : c.options)
             s_addRow(list, c.Shown(option).c_str(), row);
         s_selectRow(list, c.Current(), 0, 0);
-        list[ListFlags] |= ListFlagDropdown;
         // The dropdown opens below its row. It scrolls when its values would run off the screen.
         const int rowsBelow = VisibleRows - 1 - (row - *(int16_t*)(rows + ListFirstRow));
         list[ListVisibleRows] = (uint8_t)(std::min)((int)c.options.size(), ValuesBelowLastRow + rowsBelow * 6 / 5);
+        // Centered on the current value to start with, and then not anymore: pointing at a value selects it, so the
+        // list would move another value under the pointer, select that one too, and run on to its end.
+        list[ListFlags] |= ListFlagCentered;
         s_layOutList(list);
+        list[ListFlags] &= ~ListFlagCentered;
         return 1;
     }
 

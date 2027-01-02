@@ -4,7 +4,7 @@
 // The game counts each notch of the wheel twice and wraps around at the ends of a list (see Vegas2::Menus::Wheel).
 // This counts it once and stops at the ends. A list with more rows than it shows scrolls by RowsPerNotch, and the
 // row under the pointer is selected: the game keeps the selected row in view, so it has to move along. In a list
-// that fits, and in a dropdown, a notch selects the next row, like in the original game.
+// that fits, a notch selects the next row, like in the original game.
 //
 // Keyboard and controller aren't affected. The settings apply live; Enabled=0 removes the hooks' effect at once.
 #pragma once
@@ -98,7 +98,7 @@ private:
         const int direction = flags & EventUp ? -1 : flags & EventDown ? 1 : 0;
         const int rows = (int)(*(uint8_t**)(list + ListRowsEnd) - *(uint8_t**)(list + ListRows)) / (int)ListRowSize;
         const int shown = list[ListShownRows];
-        if (!direction || (list[ListFlags] & ListFlagDropdown) || !shown || rows <= shown)
+        if (!direction || (list[ListFlags] & ListFlagCentered) || !shown || rows <= shown)
         {
             const uint8_t behavior = list[ListBehavior];
             list[ListBehavior] = behavior & ~ListBehaviorWraps;
