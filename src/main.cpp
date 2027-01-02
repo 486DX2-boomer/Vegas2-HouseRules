@@ -37,6 +37,7 @@
 #include "Features/MotionBlurFix.h"
 #include "Features/MouseSensitivity.h"
 #include "Features/ObstacleFix.h"
+#include "Features/NightVisionRework.h"
 #include "Features/OpticsRework.h"
 #include "Features/OutfittingLighting.h"
 #include "Features/QuickdrawPistol.h"
@@ -133,6 +134,7 @@ static OpticsRework     g_opticsRework;
 static AmbientOcclusion g_ambientOcclusion;
 static ColorGrades      g_colorGrades;
 static ThermalVisionRework g_thermalVisionRework;
+static NightVisionRework g_nightVisionRework;
 static CrossMenu        g_crossMenu;
 static CharacterRotation g_characterRotation;
 static Crosshair        g_crosshair;
@@ -175,7 +177,7 @@ static PromptClaude     g_promptClaude;  // after ReportIssue, which it needs
 static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_reflectionFix, &g_textureBlotchFix, &g_shadowEdgeFix, &g_headMotionFix, &g_ropeFix, &g_obstacleFix, &g_doorwayOcclusionFix, &g_motionBlurFix, &g_filmGrain,
                                        &g_ironSightAlignment, &g_scopeClippingFix, &g_laserSight, &g_reflexSight,
                                        &g_nearDepthOfField, &g_rearSightBlur, &g_menuDepthOfField, &g_outfittingLighting, &g_opticsRework, &g_ambientOcclusion, &g_colorGrades,
-                                       &g_thermalVisionRework, &g_crossMenu, &g_characterRotation, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_fieldOfView,
+                                       &g_thermalVisionRework, &g_nightVisionRework, &g_crossMenu, &g_characterRotation, &g_crosshair, &g_ammoPools, &g_magazineSizes, &g_quickdrawPistol, &g_visualRecoil, &g_realisticMuzzleFlash, &g_fieldOfView,
                                        &g_weaponRecentering,
                                        &g_subtitles,
                                        &g_borderlessFullscreen,  // its Brightness goes over everything drawn before

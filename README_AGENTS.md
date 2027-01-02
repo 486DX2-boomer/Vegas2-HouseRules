@@ -89,6 +89,16 @@ get a fresh one.
 | `[ThermalVisionRework] Palette` | `Original` | The colors of thermal vision: `Original` = the game's blue to yellow, `WhiteHot` = black and white, the hotter the brighter, `BlackHot` = black and white, the hotter the darker. In black and white, reticles look hot, too, and turn to the opposite over something hot, so they stay visible. |
 | `[ThermalVisionRework] SuppressedSmoke` | `1` | The smoke of suppressed guns shows in thermal vision, where the original game leaves it out. Only used while `[RealisticMuzzleFlash]` is off: while that is on, its `ThermalSmokeHeat` decides, even at 0. |
 | `[ThermalVisionRework] SuppressedSmokeHeat` | `0.4` | How hot that smoke looks, 0.1 - 1. Also only used while `[RealisticMuzzleFlash]` is off. |
+| `[NightVisionRework] Enabled` | `1` | Everything the mod changes in night vision: dark places keep their contrast and bright ones their detail, no honeycomb pattern, no fisheye lens, and a second color. |
+| `[NightVisionRework] Tint` | `Green` | The color of night vision: `Green` = the original game's, `WhitePhosphor` = the pale blue-green white of newer devices. |
+| `[NightVisionRework] Exposure` | `1` | The mod's gain and brightness curve. 0 = the original game's brightness, without `Brightness`, `AutoGain` and `Gating`. |
+| `[NightVisionRework] Brightness` | `1` | How bright the picture is, 0.3 - 3. |
+| `[NightVisionRework] AutoGain` | `1` | Night vision adapts to the light: strong in the dark, turned down in bright rooms. |
+| `[NightVisionRework] Gating` | `0.5` | How much a sudden bright light, such as a muzzle flash, darkens the picture for a moment, 0 - 1. |
+| `[NightVisionRework] Bloom` | `0.5` | How much bright things glow, 0 - 1. 1 = original. |
+| `[NightVisionRework] AmbientLight` | `0.2` | How much of the original game's extra light night vision adds everywhere, 0 - 1. It makes the picture flat. 1 = original. |
+| `[NightVisionRework] Honeycomb` | `0` | 1 = the original game's honeycomb pattern over the picture. |
+| `[NightVisionRework] FisheyeDistortion` | `0` | How much of the original fisheye lens night vision keeps, 0 - 1. 0 = flat, 1 = original. |
 | `[OpticsRework] Enabled` | `1` | Clear glass and sharp, realistic reticles for the magnified scopes: a red chevron in the ACOG, a Duplex in the 6x, a mil-dot in the 6-12x and a fine milling reticle in the 12x. They also replace the crosshair of the scope view when aiming from cover. 0 = the original scopes. |
 | `[OpticsRework] GlassReflections` | `0` | Reflections on the glass while aiming, 0 - 1. 0 = clear, 1 = original. |
 | `[OpticsRework] Scale` | `1` | Size of every reticle, 0.5 - 3. |
@@ -428,6 +438,16 @@ is a kick: the game's comes from a sine table with steps of 0.02 degrees, 20 pix
 of each other, which makes it solid white. The feature draws the same sprites with its own shader: smaller, a muted
 orange, and some shots a soft glow, others a broken flare with sparks. The smoke (`MuzzleSmoke.h`) is a copy of the
 suppressed flash's particle emitter with faster, bigger puffs, added to every other flash.
+
+**Night vision rework** (`src/Features/NightVisionRework.h`). The original picture is pale because of extra light from
+everywhere, a color strip that is steep at the dark end, and a fixed gain of 1.5 that cuts off at white. The mod draws the
+post-processing with its own copy of the game's shader (`src/Shaders/NightVision.hlsl`), where the gain adapts and a curve
+leaves room at the top. `NightVisionGain.hlsl` measures the scene's smallest copy into a 1x1 target that eases from frame to
+frame, so nothing is read back from the graphics card. Gating compares how much bright light is in view now with its slow
+average, so a quick turn towards a lamp dims the picture for about a second too. The honeycomb is a HUD draw with a 16x16
+tile, recognized by its content and skipped. The lens is game data, like thermal vision's (`VisionFisheye.h`, shared).
+In debug builds `python tools\hr.py nightvision` tells the scene's average brightness, the gain and the gate. Many places
+aren't dark even so: the parking garage at the start of `01_OldVegas_05` is the darkest tested.
 
 **Thermal vision rework** (`src/Features/ThermalVisionRework.h`). The fisheye lens is two numbers in the game's
 post-processing data, which the feature overwrites. The colors come from a palette texture, 256 steps from cold to

@@ -1,7 +1,7 @@
 // Thermal Vision Rework ([ThermalVisionRework]): everything the mod changes in thermal vision, each part with its
 // own setting.
 //
-// Fisheye: straightens the lens, fully or in part (ThermalFisheye). The distortion is game data, not code: each heat
+// Fisheye: straightens the lens, fully or in part (VisionFisheye.h). The distortion is game data, not code: each heat
 // vision R6PostProcessParam carries a strength and a scale (see Vegas2::Rendering::PostProcessParam). Tick writes the
 // configured values into every heat vision param: the presets the game copies from when the vision mode or health
 // state changes, and the copies already made. The next frame uses them. Switched off, the params get the game's
@@ -21,95 +21,10 @@
 #include "../Vegas2/Engine.h"
 #include "../Vegas2/Rendering.h"
 #include "SmokeHeat.h"
+#include "VisionFisheye.h"
 #include <algorithm>
 #include <cmath>
 #include <vector>
-
-// Distortion d (0 - 1) keeps the shape of the original lens at a fraction of its bend:
-//     strength = d * original strength
-//     scale    = 1 + d^2 * (original scale - 1)
-// The scale grows with the bend's own d^2 term, so the corners stay filled at every setting.
-// d = 0 is flat (strength 0, scale 1), d = 1 is the original lens.
-class ThermalFisheye
-{
-public:
-    void Set(float distortion)
-    {
-        using namespace Vegas2::Rendering::PostProcessParam;
-        Set(distortion * HeatDistortionStrength, 1.0f + distortion * distortion * (HeatDistortionScale - 1.0f));
-    }
-
-    // The game's own values, exactly.
-    void Restore()
-    {
-        using namespace Vegas2::Rendering::PostProcessParam;
-        Set(HeatDistortionStrength, HeatDistortionScale);
-    }
-
-    // Writes m_strength and m_scale into every heat vision param that differs.
-    void Write()
-    {
-        using namespace Vegas2::Rendering::PostProcessParam;
-        namespace Engine = Vegas2::Engine;
-        if (!Resolve())
-            return;
-        int changed = 0;
-        Engine::ForEachObjectOfClass(m_class, [&](uint8_t* param) {
-            uint8_t* heatMapping;
-            float strength, scale;
-            if (!SafeRead(param + m_heatOffset, heatMapping) || !heatMapping ||
-                !SafeRead(param + m_strengthOffset, strength) || !SafeRead(param + m_scaleOffset, scale))
-                return;
-            if (strength == m_strength && scale == m_scale)
-                return;
-            if (SafeWrite(param + m_strengthOffset, m_strength) && SafeWrite(param + m_scaleOffset, m_scale))
-                changed++;
-        });
-        if (changed)
-            Log("thermal fisheye: set %d heat vision param%s", changed, changed == 1 ? "" : "s");
-    }
-
-private:
-    void Set(float strength, float scale)
-    {
-        if (strength != m_strength || scale != m_scale)
-            Log("thermal fisheye: strength %g, scale %g", strength, scale);
-        m_strength = strength;
-        m_scale = scale;
-        Write();
-    }
-
-    // Finds the param class and its fields. False until the Engine package is loaded.
-    bool Resolve()
-    {
-        using namespace Vegas2::Rendering::PostProcessParam;
-        namespace Engine = Vegas2::Engine;
-        if (m_class)
-            return true;
-        uint8_t* cls = Engine::FindObject("Class", ClassOuter, Class);
-        m_strengthOffset = Engine::FindPropertyOffset(Class, DistortionStrengthProperty, "FloatProperty");
-        m_scaleOffset = Engine::FindPropertyOffset(Class, DistortionScaleProperty, "FloatProperty");
-        m_heatOffset = Engine::FindPropertyOffset(Class, HeatVisionMappingProperty, "ObjectProperty");
-        if (!cls || m_strengthOffset < 0 || m_scaleOffset < 0 || m_heatOffset < 0)
-        {
-            if (!m_warned)
-                Warn("thermal fisheye: %s or its distortion fields not found yet", Class);
-            m_warned = true;
-            return false;
-        }
-        m_class = cls;
-        Log("thermal fisheye: %s at %p, strength +0x%X, scale +0x%X, heat mapping +0x%X", Class, m_class,
-            m_strengthOffset, m_scaleOffset, m_heatOffset);
-        return true;
-    }
-
-    float m_strength = Vegas2::Rendering::PostProcessParam::HeatDistortionStrength;
-    float m_scale = Vegas2::Rendering::PostProcessParam::HeatDistortionScale;
-
-    uint8_t* m_class = nullptr;
-    bool     m_warned = false;
-    int      m_strengthOffset = -1, m_scaleOffset = -1, m_heatOffset = -1;
-};
 
 // The colors of thermal vision, when they aren't the game's.
 class ThermalPalette
@@ -323,7 +238,9 @@ private:
     bool SmokeOn() const { return Enabled() && m_smoke && m_smokeInstalled; }
     bool PaletteOn() const { return Enabled() && m_palette != ThermalPalette::Original && m_paletteInstalled; }
 
-    ThermalFisheye m_fisheye;
+    VisionFisheye m_fisheye{ "thermal fisheye", Vegas2::Rendering::PostProcessParam::HeatVisionMappingProperty,
+                             Vegas2::Rendering::PostProcessParam::HeatDistortionStrength,
+                             Vegas2::Rendering::PostProcessParam::HeatDistortionScale };
     float m_distortion = 0, m_smokeHeat = 0.4f;
     int m_palette = ThermalPalette::Original;
     bool m_smoke = true, m_smokeInstalled = false, m_paletteInstalled = false;

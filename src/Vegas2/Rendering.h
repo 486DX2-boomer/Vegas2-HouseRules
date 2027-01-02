@@ -108,9 +108,10 @@ struct Shader
     unsigned motionBlurAmount;  // MotionBlurAmount's register, see MotionBlur below
 };
 inline constexpr Shader ThermalVision = { 3084, 0xbe2f62ad83ddd7cdull, 12 };
+inline constexpr Shader NightVision = { 3044, 0x8db798d9d4fa9075ull, 12 };
 inline constexpr Shader Shaders[] = {
     { 3428, 0x014644db0cadd417ull, 13 },  // normal vision
-    { 3044, 0x8db798d9d4fa9075ull, 12 },  // night vision
+    NightVision,
     ThermalVision,
 };
 
@@ -129,6 +130,14 @@ inline constexpr unsigned HeatReticleColorRegister = 19;
 inline constexpr uint32_t HeatReticleColors[] = { 0x80D90001, 0xA0E40013 };  // that instruction's last two operands
 inline constexpr uint32_t HeatReticleOverHotBlack = 0x80550001;              // the first one as r1.yyyy
 inline constexpr uint32_t HeatReticleOverHotWhite = 0x80AA0001;              // and r1.zzzz
+
+// Night vision multiplies the picture's brightness by NightVisionScale (1.5, R6VisualConfig's
+// m_fNightVisionSensitivity), cuts it off at white, and looks up its color in a strip, NvMapping_TEX: black, a muted
+// green, white. The strip is steep at the dark end (a brightness of 64 of 255 already shows as 112) and pale from
+// the middle on. The bloom comes before the scale.
+inline constexpr unsigned SmallestCopySampler = 5;  // BlurTexture1: the scene at 1/8 size, blurred
+inline constexpr unsigned NightStripSampler = 6;    // NightVisionMapping
+inline constexpr unsigned NightStripWidth = 256;    // by 1, A8R8G8B8
 
 // Makes each of the scene's small copies, the first from the scene's color itself (sampler 0). The
 // post-processing uses them for bloom, and for the soft edge of the picture while aimed, so a change to
@@ -266,8 +275,36 @@ inline constexpr const char* DistortionScaleProperty = "m_fDistortionScale";    
 // Every heat vision param, in every health state.
 inline constexpr float HeatDistortionStrength = 1.3f;
 inline constexpr float HeatDistortionScale = 1.8f;
-// Night vision's, for comparison: 0.5 and 1.12.
+
+// Night vision's are those with an m_NightVisionMapping, its color strip. All have this lens but the preset for an
+// incapacitated player, whose strength is 0.05.
+inline constexpr const char* NightVisionMappingProperty = "m_NightVisionMapping";  // ObjectProperty
+inline constexpr float NightDistortionStrength = 0.5f;
+inline constexpr float NightDistortionScale = 1.12f;
 }  // namespace Vegas2::Rendering::PostProcessParam
+
+// Night vision's light: while it's on, the lit scene gets extra light from everywhere, so nothing is black. It's in
+// visualConfig.VisualOptions, the only R6VisualConfig besides the class default, and a change shows at once.
+namespace Vegas2::Rendering::NightVisionLight
+{
+inline constexpr const char* Class = "R6VisualConfig";
+inline constexpr const char* ObjectOuter = "visualConfig";
+inline constexpr const char* Object = "VisualOptions";
+inline constexpr const char* AmbientBoostProperty = "m_fNightVisionAmbiantBoost";  // FloatProperty
+inline constexpr float AmbientBoost = 0.25f;
+}  // namespace Vegas2::Rendering::NightVisionLight
+
+// Night vision's honeycomb: not part of the picture but of the HUD, which fills the screen with a small tile, a
+// 16x16 DXT5 texture, drawn with its shader for pictures.
+namespace Vegas2::Rendering::NightVisionHoneycomb
+{
+inline constexpr unsigned ShaderSize = 528;
+inline constexpr uint64_t ShaderHash = 0x81dc1cfbd560b740ull;  // FNV-1a 64 of the bytecode
+inline constexpr unsigned TileSize = 16;
+inline constexpr uint32_t TileFormat = 0x35545844;             // D3DFMT_DXT5
+inline constexpr unsigned TileBytes = 256;
+inline constexpr uint64_t TileHash = 0xaeb371dbaadf4631ull;    // FNV-1a 64 of its largest level
+}  // namespace Vegas2::Rendering::NightVisionHoneycomb
 
 // The shadow mask, the buffer the shadows are multiplied into (see the order of a frame): each color
 // channel belongs to one light. Two kinds of shaders draw into it, and both find a pixel's place in the
