@@ -22,6 +22,7 @@
 //              state blocks), or the reset fails.
 //   OnPresent  at Install: a function called on the render thread just before each finished frame is
 //              shown, in the order registered. It draws between its own BeginScene and EndScene.
+//              AfterPresentHandlers is for the one that has to come after all of them.
 //
 //   OnTarget   at Install: a function called on the render thread before the first render target changes,
 //              with the surface it changes to. It may draw into the target that is still set.
@@ -32,6 +33,7 @@
 #include "D3D9.h"
 #include "Hook.h"
 #include "Log.h"
+#include <algorithm>
 
 namespace D3D9Draws
 {
@@ -120,6 +122,7 @@ inline volatile LONG g_resetCount;
 inline FunctionHook<Present_t>              g_present;
 inline void (*g_presentHandlers[8])(IDirect3DDevice9*);
 inline volatile LONG g_presentCount;
+inline void (*volatile g_lastPresentHandler)(IDirect3DDevice9*);
 inline FunctionHook<SetRenderTarget_t>      g_setRenderTarget;
 inline void (*g_targetHandlers[8])(IDirect3DDevice9*, IDirect3DSurface9*);
 inline volatile LONG g_targetCount;
@@ -303,6 +306,8 @@ inline HRESULT WINAPI Present(IDirect3DDevice9* device, const RECT* src, const R
 {
     for (LONG i = 0; i < g_presentCount; i++)
         g_presentHandlers[i](device);
+    if (g_lastPresentHandler)
+        g_lastPresentHandler(device);
 #ifdef HOUSERULES_DEBUG_TOOLS
     LARGE_INTEGER before, after;
     QueryPerformanceCounter(&before);
@@ -397,6 +402,17 @@ inline bool Register(UINT size, uint64_t hash, Handler handler)
     return true;
 }
 
+// As Register, but before every handler there is, for what has to see the scene first. Only at Install, when no hook is
+// in place yet and nothing reads the table.
+inline bool RegisterFirst(UINT size, uint64_t hash, Handler handler)
+{
+    using namespace Detail;
+    if (g_hooked || !Register(size, hash, handler))
+        return false;
+    std::rotate(g_registered, g_registered + g_count - 1, g_registered + g_count);
+    return true;
+}
+
 // False if the table is full. One handler per mesh.
 inline bool RegisterMesh(UINT numVertices, UINT primCount, Handler handler)
 {
@@ -457,6 +473,19 @@ inline bool OnPresent(void (*handler)(IDirect3DDevice9*))
     return true;
 }
 
+// As OnPresent, but after every handler there, whatever was registered when. Only one. False if there is one.
+inline bool AfterPresentHandlers(void (*handler)(IDirect3DDevice9*))
+{
+    using namespace Detail;
+    if (g_lastPresentHandler)
+    {
+        Warn("d3d9: a second last present handler");
+        return false;
+    }
+    g_lastPresentHandler = handler;
+    return true;
+}
+
 // Debug tools: watch every draw (nullptr stops). Only one observer at a time.
 inline void SetObserver(Observer observer)
 {
@@ -496,12 +525,12 @@ inline bool Acquire()
                   g_reset.Create(D3D9::Method(device, D3D9::Reset), (void*)&Reset, "Reset") &&
                   (!g_targetCount || g_setRenderTarget.Create(D3D9::Method(device, D3D9::SetRenderTarget),
                                                               (void*)&SetRenderTarget, "SetRenderTarget")) &&
-                  (!g_presentCount ||
+                  ((!g_presentCount && !g_lastPresentHandler) ||
                    g_present.Create(D3D9::Method(device, D3D9::Present), (void*)&Present, "Present"));
         if (!ok || !g_createPixelShader.Enable() || !g_setPixelShader.Enable() || !g_drawIndexedPrimitive.Enable() ||
             !g_drawPrimitiveUP.Enable() || !g_drawPrimitive.Enable() || !g_drawIndexedPrimitiveUP.Enable() ||
             !g_reset.Enable() || (g_targetCount && !g_setRenderTarget.Enable()) ||
-            (g_presentCount && !g_present.Enable()))
+            ((g_presentCount || g_lastPresentHandler) && !g_present.Enable()))
         {
             RemoveHooks();
             return false;

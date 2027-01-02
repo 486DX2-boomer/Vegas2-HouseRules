@@ -185,7 +185,7 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
                                        &g_halfResolutionEffects,
 #ifdef HOUSERULES_DEBUG_TOOLS
                                        &g_optionsMenu, &g_firstPersonShadow,
-                                       &g_hdrOutput,  // last: it takes the picture when everything else is drawn
+                                       &g_hdrOutput,
 #endif
 };
 static Feature* const g_debugFeatures[] = { &g_frameRateCap, &g_walkStats, &g_exeDump };

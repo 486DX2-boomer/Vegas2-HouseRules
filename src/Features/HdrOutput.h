@@ -17,6 +17,8 @@
 // What changes in the game's own picture: blending isn't cut off at white either, so a bright layer over the scene
 // (clouds in front of the sun) comes out brighter than it did.
 //
+// Anti-aliasing averages samples that aren't cut off at white, so thin shiny things would sparkle: see HdrSpecks.hlsl.
+//
 // A color grade (ColorGrades) only knows colors up to white. So what was cut off gets its own share of it: a color above
 // white is scaled down until its brightest channel is white, graded, and scaled up again. The picture before the HUD is
 // taken after the grade, or the grade would look like a HUD that covers the scene.
@@ -30,11 +32,13 @@
 #include "../Core/ScreenPass.h"
 #include "../Shaders/HdrCompose.ps.h"
 #include "../Shaders/HdrExcess.ps.h"
+#include "../Shaders/HdrSpecks.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "BorderlessFullscreen.h"
 #include "ColorGrades.h"
 #include "CommandListener.h"
 #include "RealisticMuzzleFlash.h"
+#include "SceneDepth.h"
 #include <d3d11.h>
 #include <dcomp.h>
 #include <dxgi1_6.h>
@@ -64,6 +68,9 @@ inline FunctionHook<CreateTexture_t> g_createTexture;
 inline FunctionHook<CreateRenderTarget_t> g_createRenderTarget;
 inline UINT g_surfaceWidth, g_surfaceHeight;  // of the surface just created; 0 once its texture is, too
 inline volatile bool g_wantReset;
+inline volatile bool g_fail;    // the debug command's
+inline volatile bool g_retry;   // switched on again after a failure
+inline volatile bool g_gaveUp;  // after a failure the scene gets 8 bits, or the game's bloom would glow too much
 inline volatile int g_resets;  // in a row without getting a 16-bit scene
 
 // The mod's other features create targets as well.
@@ -92,7 +99,7 @@ inline HRESULT WINAPI CreateTexture(IDirect3DDevice9* device, UINT w, UINT h, UI
 inline HRESULT WINAPI CreateRenderTarget(IDirect3DDevice9* device, UINT w, UINT h, D3DFORMAT format, D3DMULTISAMPLE_TYPE samples,
                                          DWORD quality, BOOL lockable, IDirect3DSurface9** out, HANDLE* shared)
 {
-    if (g_on && format == D3DFMT_A8R8G8B8 && w >= 640 && h >= 480 && w != h && IsGame(_ReturnAddress()))
+    if (g_on && !g_gaveUp && format == D3DFMT_A8R8G8B8 && w >= 640 && h >= 480 && w != h && IsGame(_ReturnAddress()))
     {
         const HRESULT hr = g_createRenderTarget.Original()(device, w, h, D3DFMT_A16B16G16R16F, samples, quality, FALSE, out, shared);
         if (SUCCEEDED(hr))
@@ -107,7 +114,8 @@ inline HRESULT WINAPI CreateRenderTarget(IDirect3DDevice9* device, UINT w, UINT 
 }
 
 // Render thread state.
-inline IDirect3DPixelShader9 *g_excessShader, *g_composeShader;
+inline IDirect3DPixelShader9 *g_specksShader, *g_excessShader, *g_composeShader;
+inline volatile bool g_limitSpecks = true;  // the debug command can switch it off
 inline bool g_failed;
 constexpr int Shared = 4;
 
@@ -124,6 +132,7 @@ struct Targets
 };
 inline Targets g_targets;
 inline bool g_haveCut, g_haveExcess;  // in this frame
+inline bool g_specksRemoved;          // in this frame
 inline bool g_drawnFromCut;           // the picture, and its excess is still to come
 inline bool g_sceneIs16;              // at the last post-processing
 
@@ -265,6 +274,7 @@ inline void ReleaseSizes()
 inline void OnReset()
 {
     ReleaseSizes();
+    g_wantReset = false;  // frames drawn while waiting for this one asked again
     g_sceneIs16 = false;
     g_surfaceWidth = 0;
 }
@@ -272,6 +282,9 @@ inline void OnReset()
 inline bool Fail(const char* what, HRESULT hr = E_FAIL)
 {
     g_output.failed = true;
+    g_gaveUp = true;
+    if (g_sceneIs16)
+        g_wantReset = true;
     g_status = what;
     Warn("hdr: %s (%08lx), HDR stays off", what, hr);
     return false;
@@ -279,49 +292,80 @@ inline bool Fail(const char* what, HRESULT hr = E_FAIL)
 
 // The flag that makes an IDirect3D9 a Direct3D9Ex one, or nullptr. CheckResourceResidency and others test it:
 //     mov r32, [r32+A] / cmp dword ptr [eax+B], 0 or r32 / jnz
-// A = where the device keeps its IDirect3D9, B = the flag in there.
+// A = where the device keeps its IDirect3D9, B = the flag in there. Among the places in d3d9.dll's code that look like
+// this and fit the device, it's the one tested most, by far: 23 times in Windows 10's, others once. A real Direct3D9Ex
+// object can't tell which it is: with Steam's overlay, the one the mod creates doesn't have the flag set.
 inline BOOL* FindExFlag(IDirect3DDevice9* device)
 {
-    HMODULE module = GetModuleHandleA("d3d9.dll");
-    typedef HRESULT(WINAPI * CreateEx_t)(UINT, IDirect3D9Ex**);
-    auto createEx = module ? (CreateEx_t)GetProcAddress(module, "Direct3DCreate9Ex") : nullptr;
-    IDirect3D9Ex* ex = nullptr;
-    IDirect3D9* d3d = nullptr;
-    BOOL* found = nullptr;
-    if (createEx && SUCCEEDED(createEx(D3D_SDK_VERSION, &ex)) && SUCCEEDED(device->GetDirect3D(&d3d)))
+    constexpr int EnoughTests = 8;
+    struct Place
     {
-        auto base = (const uint8_t*)module;
-        auto nt = (const IMAGE_NT_HEADERS*)(base + ((const IMAGE_DOS_HEADER*)base)->e_lfanew);
-        const IMAGE_SECTION_HEADER* s = IMAGE_FIRST_SECTION(nt);
-        for (WORD n = 0; n < nt->FileHeader.NumberOfSections && !found; n++, s++)
+        uint32_t a, b;
+        int tests;
+    };
+    HMODULE module = GetModuleHandleA("d3d9.dll");
+    IDirect3D9* d3d = nullptr;
+    if (!module || FAILED(device->GetDirect3D(&d3d)))
+        return nullptr;
+    std::vector<Place> places;
+    auto base = (const uint8_t*)module;
+    auto nt = (const IMAGE_NT_HEADERS*)(base + ((const IMAGE_DOS_HEADER*)base)->e_lfanew);
+    const IMAGE_SECTION_HEADER* s = IMAGE_FIRST_SECTION(nt);
+    for (WORD n = 0; n < nt->FileHeader.NumberOfSections; n++, s++)
+    {
+        if (!(s->Characteristics & IMAGE_SCN_MEM_EXECUTE) || s->Misc.VirtualSize < 32)
+            continue;
+        const uint8_t* p = base + s->VirtualAddress;
+        const uint8_t* end = p + s->Misc.VirtualSize - 32;
+        for (; p < end; p++)
         {
-            if (!(s->Characteristics & IMAGE_SCN_MEM_EXECUTE) || s->Misc.VirtualSize < 32)
+            if (p[0] != 0x8B || (p[1] & 0xC0) != 0x80 || (p[1] & 7) == 4)
                 continue;
-            const uint8_t* p = base + s->VirtualAddress;
-            const uint8_t* end = p + s->Misc.VirtualSize - 32;
-            for (; p < end && !found; p++)
-            {
-                if (p[0] != 0x8B || (p[1] & 0xC0) != 0x80 || (p[1] & 7) == 4)
-                    continue;
-                const uint8_t* cmp = p + 6;
-                const int length = cmp[0] == 0x39 ? 6 : cmp[0] == 0x83 && cmp[6] == 0 ? 7 : 0;
-                if (!length || (cmp[1] & 0xC0) != 0x80 || (cmp[1] & 7) != ((p[1] >> 3) & 7) || cmp[length] != 0x75)
-                    continue;
-                const uint32_t a = *(const uint32_t*)(p + 2), b = *(const uint32_t*)(cmp + 2);
-                void* owner = nullptr;
-                BOOL flag = TRUE, flagEx = FALSE;
-                if (a < 0x10000 && b < 0x10000 && SafeRead((uint8_t*)device + a, owner) && owner == d3d &&
-                    SafeRead((uint8_t*)d3d + b, flag) && SafeRead((uint8_t*)ex + b, flagEx) && flag == FALSE && flagEx == TRUE)
-                {
-                    Log("hdr: Direct3D9Ex flag at %x, %x", a, b);
-                    found = (BOOL*)((uint8_t*)d3d + b);
-                }
-            }
+            const uint8_t* cmp = p + 6;
+            const int length = cmp[0] == 0x39 ? 6 : cmp[0] == 0x83 && cmp[6] == 0 ? 7 : 0;
+            if (!length || (cmp[1] & 0xC0) != 0x80 || (cmp[1] & 7) != ((p[1] >> 3) & 7) || cmp[length] != 0x75)
+                continue;
+            const uint32_t a = *(const uint32_t*)(p + 2), b = *(const uint32_t*)(cmp + 2);
+            void* owner = nullptr;
+            BOOL flag = TRUE;
+            if (a >= 0x10000 || b >= 0x10000 || !SafeRead((uint8_t*)device + a, owner) || owner != d3d ||
+                !SafeRead((uint8_t*)d3d + b, flag) || flag != FALSE)
+                continue;
+            auto known = std::find_if(places.begin(), places.end(), [&](const Place& x) { return x.a == a && x.b == b; });
+            if (known != places.end())
+                known->tests++;
+            else
+                places.push_back({ a, b, 1 });
         }
     }
-    SafeRelease(d3d);
-    SafeRelease(ex);
+    const auto most = std::max_element(places.begin(), places.end(), [](const Place& x, const Place& y) { return x.tests < y.tests; });
+    BOOL* found = nullptr;
+    if (most != places.end())
+    {
+        Log("hdr: Direct3D9Ex flag at %x, %x, tested in %d places, %d others fit", most->a, most->b, most->tests, (int)places.size() - 1);
+        if (most->tests >= EnoughTests)
+            found = (BOOL*)((uint8_t*)d3d + most->b);
+    }
+    d3d->Release();
     return found;
+}
+
+// Starts over after a failure.
+inline void ForgetFailure()
+{
+    ReleaseSizes();  // the thread is idle then
+    Output& o = g_output;
+    SafeRelease(o.composition);
+    SafeRelease(o.dxgi);
+    SafeRelease(o.context);
+    SafeRelease(o.device);
+    SafeRelease(o.factory);
+    if (o.copied)
+        CloseHandle(o.copied);
+    o = {};
+    g_failed = g_gaveUp = false;
+    g_resets = 0;
+    Log("hdr: trying again");
 }
 
 inline bool CreateOutputDevice()
@@ -443,7 +487,8 @@ inline bool CreateResources(const D3D9Draws::Draw& d, UINT w, UINT h)
     if (t.width && t.width == w && t.height == h)
         return true;
     ReleaseSizes();
-    if (!g_excessShader && (!CreateQuad(d.device) || FAILED(d.CreatePixelShader((const DWORD*)HdrExcessPS, &g_excessShader)) ||
+    if (!g_excessShader && (!CreateQuad(d.device) || FAILED(d.CreatePixelShader((const DWORD*)HdrSpecksPS, &g_specksShader)) ||
+                            FAILED(d.CreatePixelShader((const DWORD*)HdrExcessPS, &g_excessShader)) ||
                             FAILED(d.CreatePixelShader((const DWORD*)HdrComposePS, &g_composeShader))))
     {
         g_failed = true;
@@ -467,7 +512,8 @@ inline bool CreateResources(const D3D9Draws::Draw& d, UINT w, UINT h)
     if (!ok)
     {
         ReleaseSizes();
-        g_status = "couldn't create its resources";
+        if (!g_output.failed)  // or its reason is there already
+            g_status = "couldn't create its resources";
         return false;
     }
     t.width = w;
@@ -496,6 +542,44 @@ inline IDirect3DTexture9* SceneOf(IDirect3DDevice9* device)
         return (IDirect3DTexture9*)base;
     base->Release();
     return nullptr;
+}
+
+// Takes the specks out of the finished scene, once a frame, before any other feature blurs them into dots.
+inline void RemoveSpecks(const D3D9Draws::Draw& d)
+{
+    IDirect3DTexture9* scene = g_on && g_targets.width && !g_specksRemoved && g_limitSpecks ? SceneOf(d.device) : nullptr;
+    IDirect3DTexture9* depth = scene ? SceneDepth::Get() : nullptr;
+    D3DSURFACE_DESC s, z;
+    if (depth && SUCCEEDED(scene->GetLevelDesc(0, &s)) && SUCCEEDED(depth->GetLevelDesc(0, &z)) && s.Width == g_targets.width &&
+        s.Height == g_targets.height && z.Width == s.Width && z.Height == s.Height)
+    {
+        g_specksRemoved = true;
+        IDirect3DSurface9* surface = nullptr;
+        scene->GetSurfaceLevel(0, &surface);
+        IDirect3DTexture9* copy = g_targets.excess;  // free until AfterGrade
+        SavedState saved(d.device);
+        if (surface && saved.target0 && Copy(d.device, surface, copy))
+        {
+            saved.Capture(g_targets.state);
+            SetCommonState(d.device);
+            SetTarget(d.device, 1, nullptr);
+            SetTarget(d.device, 0, scene);
+            SetSampler(d.device, 0, copy, false);
+            SetSampler(d.device, 1, depth, false);
+            const float pixel[4] = { 1.0f / s.Width, 1.0f / s.Height, 0, 0 };
+            d.device->SetPixelShaderConstantF(0, pixel, 1);
+            Pass(d, g_specksShader, s.Width, s.Height);
+            saved.Restore(d);
+        }
+        SafeRelease(surface);
+    }
+    SafeRelease(scene);
+}
+
+inline HRESULT FirstDraw(const D3D9Draws::Draw& d)
+{
+    RemoveSpecks(d);
+    return d.Original();
 }
 
 // Has the game's draw read the scene as it would be without HDR.
@@ -631,6 +715,17 @@ inline HRESULT PostDraw(const D3D9Draws::Draw& d)
 {
     if (!g_on)
         return d.Original();
+    if (g_retry)
+    {
+        g_retry = false;
+        if (g_failed || g_output.failed)
+            ForgetFailure();
+    }
+    if (g_fail)
+    {
+        g_fail = false;
+        Fail("asked to fail");
+    }
     IDirect3DTexture9* scene = SceneOf(d.device);
     g_sceneIs16 = scene != nullptr;
     if (scene)
@@ -937,6 +1032,7 @@ inline void OnPresent(IDirect3DDevice9* device)
     Profile(device);
     const LONGLONG start = Now();
     ShowFrame(device);
+    g_specksRemoved = false;
     g_spent += Now() - start;
 }
 }  // namespace HdrOutputDetail
@@ -964,11 +1060,14 @@ public:
         }
         m_settings = *(uint8_t***)(settings + Display::SettingsAddr);
         const Rendering::PostProcess::Shader& normal = Rendering::PostProcess::Shaders[0];
-        if (!D3D9Draws::Register(Rendering::PostProcess::ShrinkSize, Rendering::PostProcess::ShrinkHash, &ShrinkDraw) ||
+        if (!SceneDepth::Install() ||
+            !D3D9Draws::RegisterFirst(Rendering::PostProcess::ShrinkSize, Rendering::PostProcess::ShrinkHash, &FirstDraw) ||
+            !D3D9Draws::RegisterFirst(normal.size, normal.hash, &FirstDraw) ||
+            !D3D9Draws::Register(Rendering::PostProcess::ShrinkSize, Rendering::PostProcess::ShrinkHash, &ShrinkDraw) ||
             !D3D9Draws::Register(normal.size, normal.hash, &PostDraw) || !D3D9Draws::OnReset(&OnReset) ||
-            !D3D9Draws::OnPresent(&OnPresent))
+            !D3D9Draws::AfterPresentHandlers(&OnPresent))
             return false;
-        CommandPipe::Register("hdr", "hdr [measure|shot [FILE] | trace X Y | profile FRAMES SKIP]  (HDR output: whether it's shown, or why not; measure: how bright the "
+        CommandPipe::Register("hdr", "hdr [fail | specks 0|1 | measure|shot [FILE] | trace X Y | profile FRAMES SKIP]  (HDR output: whether it's shown, or why not; fail: as if setting it up had failed; specks 0: leave the ones anti-aliasing makes; measure: how bright the "
                                      "picture is; shot: in a muzzle flash; FILE gets its pixels as 4 half floats, 1 = 80 nits; trace: a scene pixel through "
                                      "the frame's draws; profile: frame times, leaving out 1 = the excess, 2 = the composition, 4 = the showing)",
                               [](const CommandPipe::RequestPtr& r) {
@@ -988,6 +1087,16 @@ public:
                                       g_profileFrames = g_profileLeft = (std::max)(atoi(r->args[1].c_str()), 1);
                                       g_profile = r;
                                       return;
+                                  }
+                                  if (r->args.size() == 2 && r->args[0] == "specks")
+                                  {
+                                      g_limitSpecks = r->args[1] != "0";
+                                      return r->Reply();
+                                  }
+                                  if (r->args.size() == 1 && r->args[0] == "fail")
+                                  {
+                                      g_fail = true;
+                                      return r->Reply();
                                   }
                                   if (!r->args.empty())
                                   {
@@ -1022,7 +1131,12 @@ public:
         RealisticMuzzleFlashDetail::g_glow = Enabled() ? m_muzzleFlash : 1;
         ColorGradesDetail::g_afterGrade = &AfterGrade;
         if (!Enabled() && g_on)
+        {
             g_wantReset = true;  // gives the scene its 8 bits back
+            m_lastReset = GetTickCount() - 10000;  // at once: there's no Tick while switched off
+        }
+        if (Enabled() && !g_on)
+            g_retry = true;
         g_on = Enabled();
         if (g_on || g_wantReset)
             Tick();

@@ -1,0 +1,150 @@
+[20:40:16.165] mouse: 137 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:17.167] mouse: 135 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:18.161] mouse: 136 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:19.165] mouse: 138 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:20.165] mouse: 137 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:21.165] mouse: 137 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:22.159] mouse: 136 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:23.161] mouse: 137 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:27.473] options menu: added, tab 4 of menu 4B60C9E0
+[20:40:27.576] hdr: the scene's surface, 2560x1440, gets 16 bits, anti-aliasing type 1 quality 3
+[20:40:27.577] hdr: the scene's texture, 2560x1440, gets 16 bits
+[20:40:28.828] texture blotch fix: repaired 333 placeholder textures
+[20:40:29.120] texture blotch fix: repaired 172 placeholder textures
+[20:40:29.429] texture blotch fix: repaired 130 placeholder textures
+[20:40:29.639] mouse: 51 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:29.724] texture blotch fix: repaired 138 placeholder textures
+[20:40:29.743] ammo pools: trimmed the player's AssaultMTAR21 reserve from 229 to 220
+[20:40:29.743] ammo pools: trimmed the player's SniperScoutTactical reserve from 44 to 30
+[20:40:29.743] ammo pools: trimmed the player's Pistol92FS reserve from 184 to 60
+[20:40:29.917] reflection fix: filled the 1x1 level of cube map 2D0DDDE0 (128x128)
+[20:40:29.918] reflection fix: filled the 1x1 level of cube map 2D0DDAE0 (128x128)
+[20:40:29.963] reflection fix: filled the 1x1 level of cube map 2B4961E0 (128x128)
+[20:40:29.984] reflection fix: filled the 1x1 level of cube map 2D0DDC60 (128x128)
+[20:40:29.989] reflection fix: filled the 1x1 level of cube map 2B496060 (128x128)
+[20:40:30.006] texture blotch fix: repaired 36 placeholder textures
+[20:40:30.116] reflection fix: filled the 1x1 level of cube map 2D0DD4C0 (128x128)
+[20:40:30.294] texture blotch fix: repaired 4 placeholder textures
+[20:40:30.632] mouse: 60 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:31.360] command listener: created cheat manager SharedName
+[20:40:42.514] mouse: 85 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:43.505] mouse: 138 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:44.510] mouse: 146 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:45.505] mouse: 144 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:46.506] mouse: 137 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:47.504] mouse: 133 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:48.508] mouse: 133 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:49.503] mouse: 136 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:50.509] mouse: 145 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:51.505] mouse: 147 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:52.506] mouse: 148 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:53.506] mouse: 143 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:54.507] mouse: 145 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:55.508] mouse: 144 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:56.507] mouse: 147 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:57.505] mouse: 145 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:58.506] mouse: 146 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:40:59.503] mouse: 146 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:00.504] mouse: 145 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:01.354] settings reloaded
+[20:41:01.354] mouse: scale=0.500 carry=1
+[20:41:01.354] controller: on, auto switch 1, smooth aiming 1
+[20:41:01.354] doorways: on, smallest 2.00
+[20:41:01.367] crossmenu: on, distance 100, return time 150 ms
+[20:41:01.367] character rotation: on, speed 1.00
+[20:41:01.384] fov: first person 90.0, third person 90.0, weapon 47.7
+[20:41:01.384] options menu: on
+[20:41:01.384] hdr: resetting the device
+[20:41:01.528] mouse: 126 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:01.943] texture blotch fix: repaired 15 placeholder textures
+[20:41:02.222] texture blotch fix: repaired 3 placeholder textures
+[20:41:02.542] mouse: 4 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:03.535] mouse: 115 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:04.540] mouse: 127 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:05.541] mouse: 121 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:06.535] mouse: 136 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:07.535] mouse: 163 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:08.536] mouse: 159 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:09.538] mouse: 163 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:09.706] settings reloaded
+[20:41:09.706] mouse: scale=0.500 carry=1
+[20:41:09.706] controller: on, auto switch 1, smooth aiming 1
+[20:41:09.706] doorways: on, smallest 2.00
+[20:41:09.717] crossmenu: on, distance 100, return time 150 ms
+[20:41:09.717] character rotation: on, speed 1.00
+[20:41:09.734] fov: first person 90.0, third person 90.0, weapon 47.7
+[20:41:09.735] options menu: on
+[20:41:09.773] hdr: resetting the device
+[20:41:09.882] hdr: the scene's surface, 2560x1440, gets 16 bits, anti-aliasing type 1 quality 3
+[20:41:09.883] hdr: the scene's texture, 2560x1440, gets 16 bits
+[20:41:10.833] hdr: Direct3D9Ex flag at 2b3c, 4f44, tested in 23 places, 0 others fit
+[20:41:10.891] hdr: Direct3D9Ex flag at 2b3c, 4f44, tested in 23 places, 0 others fit
+[20:41:10.894] hdr: Direct3D9Ex flag at 2b3c, 4f44, tested in 23 places, 0 others fit
+[20:41:10.896] hdr: Direct3D9Ex flag at 2b3c, 4f44, tested in 23 places, 0 others fit
+[20:41:10.977] mouse: 39 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:11.005] hdr: showing
+[20:41:11.974] mouse: 103 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:12.979] mouse: 119 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:13.975] mouse: 121 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:14.976] mouse: 123 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:15.975] mouse: 142 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:16.979] mouse: 144 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:17.978] mouse: 143 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:18.973] mouse: 124 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:19.975] mouse: 146 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:20.977] mouse: 149 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:21.973] mouse: 148 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:22.973] mouse: 144 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:23.974] mouse: 148 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:24.976] mouse: 148 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:25.973] mouse: 148 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:26.974] mouse: 148 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:27.974] mouse: 148 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:28.979] mouse: 149 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:29.977] mouse: 148 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:30.976] mouse: 145 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:31.973] mouse: 136 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:32.973] mouse: 146 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:33.978] mouse: 148 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:34.974] mouse: 147 calls/s (0 moving), S=0.2000 scaled=0.1000 last dx=0.000 dy=0.000 -> yaw=0 pitch=0
+[20:41:38.158] options menu: added, tab 5 of menu 26905DC0
+[20:41:38.217] outfitting lighting: found the character's lights
+[20:41:38.245] hdr: the scene's surface, 2560x1440, gets 16 bits, anti-aliasing type 1 quality 3
+[20:41:38.246] hdr: the scene's texture, 2560x1440, gets 16 bits
+[20:41:38.771] texture blotch fix: repaired 116 placeholder textures
+[20:41:39.050] texture blotch fix: repaired 3 placeholder textures
+[20:41:48.909] reflection fix: filled the 1x1 level of cube map 4059D3C0 (128x128)
+[20:41:48.913] reflection fix: filled the 1x1 level of cube map 4059E620 (128x128)
+[20:41:48.916] reflection fix: filled the 1x1 level of cube map 4059E000 (128x128)
+[20:41:48.919] reflection fix: filled the 1x1 level of cube map 4059D0A0 (128x128)
+[20:41:48.920] reflection fix: filled the 1x1 level of cube map 4059DB60 (128x128)
+[20:41:48.930] reflection fix: filled the 1x1 level of cube map 4059E920 (128x128)
+[20:41:54.899] texture blotch fix: repaired 1 placeholder textures
+[20:42:14.469] settings reloaded
+[20:42:14.469] mouse: scale=0.500 carry=1
+[20:42:14.469] controller: on, auto switch 1, smooth aiming 1
+[20:42:14.469] doorways: on, smallest 2.00
+[20:42:14.476] crossmenu: on, distance 100, return time 150 ms
+[20:42:14.476] character rotation: on, speed 1.00
+[20:42:14.490] fov: first person 90.0, third person 90.0, weapon 47.7
+[20:42:14.490] options menu: on
+[20:42:14.490] hdr: resetting the device
+[20:42:14.759] texture blotch fix: repaired 11 placeholder textures
+[20:42:15.031] texture blotch fix: repaired 23 placeholder textures
+[20:42:15.315] texture blotch fix: repaired 16 placeholder textures
+[20:42:18.078] settings reloaded
+[20:42:18.078] mouse: scale=0.500 carry=1
+[20:42:18.079] controller: on, auto switch 1, smooth aiming 1
+[20:42:18.079] doorways: on, smallest 2.00
+[20:42:18.085] crossmenu: on, distance 100, return time 150 ms
+[20:42:18.085] character rotation: on, speed 1.00
+[20:42:18.094] fov: first person 90.0, third person 90.0, weapon 47.7
+[20:42:18.094] options menu: on
+[20:42:18.113] hdr: resetting the device
+[20:42:18.206] hdr: the scene's surface, 2560x1440, gets 16 bits, anti-aliasing type 1 quality 3
+[20:42:18.206] hdr: the scene's texture, 2560x1440, gets 16 bits
+[20:42:18.917] hdr: Direct3D9Ex flag at 2b3c, 4f44, tested in 23 places, 0 others fit
+[20:42:18.919] hdr: Direct3D9Ex flag at 2b3c, 4f44, tested in 23 places, 0 others fit
+[20:42:18.922] hdr: Direct3D9Ex flag at 2b3c, 4f44, tested in 23 places, 0 others fit
+[20:42:18.925] hdr: Direct3D9Ex flag at 2b3c, 4f44, tested in 23 places, 0 others fit
+[20:42:19.022] hdr: showing
