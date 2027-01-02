@@ -20,7 +20,9 @@ sampler2D Radius : register(s1);  // its blur radius; point filtering
 float4 Texel : register(c0);  // xy = one pixel in uv, z = the largest radius, w = 1 to show the radius instead
 float4 Output : register(c1);
 
+#ifndef WIDE
 static const int Samples = 40;
+#endif
 static const float2x2 Turn = { -0.7373688, 0.6754903, -0.6754903, -0.7373688 };  // by the golden angle
 
 float RadiusAt(float2 uv)
@@ -28,7 +30,11 @@ float RadiusAt(float2 uv)
     return tex2Dlod(Radius, float4(uv, 0, 0)).r;
 }
 
-float4 main(float2 uv : TEXCOORD0) : COLOR0
+float4 main(float2 uv : TEXCOORD0
+#ifdef WIDE
+            , float2 pixel : VPOS
+#endif
+            ) : COLOR0
 {
     float4 center = tex2Dlod(Color, float4(uv, 0, 0));
     bool asLayer = Output.x > 0.5;
@@ -55,6 +61,10 @@ float4 main(float2 uv : TEXCOORD0) : COLOR0
     float4 near = center * (saturate(own) * 0.32 / (size * size));  // a pixel's share of its disc
     float4 far = center * saturate(1 - own);
     float2 direction = float2(1, 0);
+#ifdef WIDE
+    float angle = 6.2831853 * frac(52.9829189 * frac(dot(pixel, float2(0.06711056, 0.00583715))));
+    sincos(angle, direction.y, direction.x);
+#endif
     [loop] for (int i = 0; i < Samples; i++)
     {
         float distance = (i + 0.5) / Samples * Texel.z;

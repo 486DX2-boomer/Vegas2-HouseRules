@@ -23,7 +23,7 @@ SHADERS = {"LaserBeam": "ps_3_0", "ReflexDot": "ps_3_0", "ScreenQuad": "vs_3_0",
            "MuzzleFlash": "ps_3_0", "MuzzleFlashHeat": "ps_3_0",
            "MuzzleSmokeHeat": "ps_3_0", "ColorGrade": "ps_3_0",
            "HdrExcess": "ps_3_0", "HdrCompose": "ps_3_0",
-           "NightVision": "ps_3_0", "NightVisionGain": "ps_3_0"}
+           "NearDepthOfFieldWide": "ps_3_0", "NightVision": "ps_3_0", "NightVisionGain": "ps_3_0"}
 
 
 class Blob:

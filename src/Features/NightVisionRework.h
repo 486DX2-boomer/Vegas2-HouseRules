@@ -12,6 +12,9 @@
 //
 // Tint: another strip. Honeycomb: the HUD's draw of it is left out. Fisheye: VisionFisheye.h. Ambient light: the
 // game's setting for it, scaled.
+//
+// Depth of field: a real device has a wide aperture to gather light, so less of what it sees is in focus. That's
+// NearDepthOfField's blur, multiplied while night vision is on.
 #pragma once
 #include "../Core/D3D9Draws.h"
 #include "../Core/Feature.h"
@@ -21,6 +24,7 @@
 #include "../Shaders/NightVisionGain.ps.h"
 #include "../Vegas2/Engine.h"
 #include "../Vegas2/Rendering.h"
+#include "NearDepthOfField.h"
 #include "VisionFisheye.h"
 #include <cmath>
 #ifdef HOUSERULES_DEBUG_TOOLS
@@ -364,6 +368,8 @@ public:
         else
             m_fisheye.Restore();
         SetAmbientLight(Enabled() ? m_ambient : 1);
+        NearDepthOfFieldDetail::g_nightStrength = Enabled() ? m_blurStrength : 1.0f;
+        NearDepthOfFieldDetail::g_nightDistance = Enabled() ? m_blurDistance : 1.0f;
     }
 
     void Tick() override
@@ -377,6 +383,7 @@ public:
     void Remove() override
     {
         NightVisionDetail::g_on = false;
+        NearDepthOfFieldDetail::g_nightStrength = NearDepthOfFieldDetail::g_nightDistance = 1;
         m_fisheye.Restore();
         SetAmbientLight(1);
         if (m_drawsAcquired)
@@ -408,6 +415,12 @@ protected:
         v.Bool("Honeycomb", m_honeycomb, false, "1 = the honeycomb pattern over the picture, as in the original game, 0 = none.");
         v.Float("FisheyeDistortion", m_distortion, 0.0f, 0.0f, 1.0f,
                 "How much of the original fisheye lens night vision keeps. 0 = flat, 1 = original. Range 0 - 1.");
+        v.Float("DepthOfFieldStrength", m_blurStrength, 2.0f, 1.0f, 3.0f,
+                "Real devices have a wide aperture to gather light, so things close to you are more out of focus.\n"
+                "Multiplies the Strength of [NearDepthOfField] in night vision, and has no effect while that is off.\n"
+                "1 = no change. Range 1 - 3.");
+        v.Float("DepthOfFieldDistance", m_blurDistance, 2.0f, 1.0f, 5.0f,
+                "The same for its NearDistance: how far away things still get soft. 1 = no change. Range 1 - 5.");
     }
 
 private:
@@ -436,5 +449,6 @@ private:
     int m_tint = NightVisionDetail::Green;
     bool m_exposure = true, m_automatic = true, m_honeycomb = false;
     float m_brightness = 1, m_gating = 0.5f, m_bloom = 0.5f, m_ambient = 0.2f, m_distortion = 0;
+    float m_blurStrength = 2, m_blurDistance = 2;
     bool m_drawsInstalled = false, m_drawsAcquired = false;
 };

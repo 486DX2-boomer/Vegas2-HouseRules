@@ -99,6 +99,8 @@ get a fresh one.
 | `[NightVisionRework] AmbientLight` | `0.2` | How much of the original game's extra light night vision adds everywhere, 0 - 1. It makes the picture flat. 1 = original. |
 | `[NightVisionRework] Honeycomb` | `0` | 1 = the original game's honeycomb pattern over the picture. |
 | `[NightVisionRework] FisheyeDistortion` | `0` | How much of the original fisheye lens night vision keeps, 0 - 1. 0 = flat, 1 = original. |
+| `[NightVisionRework] DepthOfFieldStrength` | `2` | Multiplies `[NearDepthOfField] Strength` in night vision, 1 - 3, for the wide aperture of a real device. No effect while `[NearDepthOfField]` is off. 1 = no change. |
+| `[NightVisionRework] DepthOfFieldDistance` | `2` | The same for its `NearDistance`, 1 - 5. |
 | `[OpticsRework] Enabled` | `1` | Clear glass and sharp, realistic reticles for the magnified scopes: a red chevron in the ACOG, a Duplex in the 6x, a mil-dot in the 6-12x and a fine milling reticle in the 12x. They also replace the crosshair of the scope view when aiming from cover. 0 = the original scopes. |
 | `[OpticsRework] GlassReflections` | `0` | Reflections on the glass while aiming, 0 - 1. 0 = clear, 1 = original. |
 | `[OpticsRework] Scale` | `1` | Size of every reticle, 0.5 - 3. |
@@ -446,6 +448,9 @@ leaves room at the top. `NightVisionGain.hlsl` measures the scene's smallest cop
 frame, so nothing is read back from the graphics card. Gating compares how much bright light is in view now with its slow
 average, so a quick turn towards a lamp dims the picture for about a second too. The honeycomb is a HUD draw with a 16x16
 tile, recognized by its content and skipped. The lens is game data, like thermal vision's (`VisionFisheye.h`, shared).
+The depth of field multipliers only set two numbers in `NearDepthOfField.h`. With a strength above 1, its blur then runs at half
+resolution with a shader of its own (`NearDepthOfFieldWide.hlsl`): the usual 40 samples show as stripes in discs that large, and
+turning the samples per pixel costs 6 ms a frame at full size but 0.2 ms at half.
 In debug builds `python tools\hr.py nightvision` tells the scene's average brightness, the gain and the gate. Many places
 aren't dark even so: the parking garage at the start of `01_OldVegas_05` is the darkest tested.
 

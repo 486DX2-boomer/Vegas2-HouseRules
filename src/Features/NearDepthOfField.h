@@ -29,6 +29,9 @@
 // It has to be registered before RearSightBlur (listed earlier in main.cpp), which makes up the background behind the
 // gun's soft edges from the scene around it: that has to be blurred by then.
 //
+// In night vision, NightVisionRework can multiply the strength and the distance, for the wide aperture of a real device.
+// The larger discs then have a blur shader of their own, always at half size: in that much blur it doesn't show.
+//
 // Off in heat vision, like RearSightBlur. All settings are read live. Everything but Install, Apply, Tick and
 // Remove runs on the render thread.
 #pragma once
@@ -39,6 +42,7 @@
 #include "../Shaders/NearDepthOfFieldComposite.ps.h"
 #include "../Shaders/NearDepthOfFieldFocus.ps.h"
 #include "../Shaders/NearDepthOfFieldPrepare.ps.h"
+#include "../Shaders/NearDepthOfFieldWide.ps.h"
 #include "../Vegas2/Vegas2.h"
 #include "HalfResolutionEffects.h"
 #include "HeldScope.h"
@@ -74,10 +78,14 @@ inline volatile bool g_menu;  // the map is the menu's
 inline volatile float g_strength;
 inline volatile float g_nearDistance;  // in Unreal units
 
+// Multipliers in night vision, set by NightVisionRework: 1 = no change.
+inline volatile float g_nightStrength = 1, g_nightDistance = 1;
+
 // Render thread state.
 inline IDirect3DBaseTexture9* g_scene;  // the scene's color in the last post-processing, only to compare
 inline bool g_done;                     // in this frame
 inline bool g_heat;                     // the last post-processing was heat vision's
+inline bool g_night;                    // the same for night vision's
 inline bool g_marking;                  // the gun or character is marked in this frame, if it's in view
 inline double g_opened;                 // how much of the blur there is: 0 to 1
 inline bool g_behindCover;              // seen over the shoulder
@@ -86,7 +94,7 @@ inline LONGLONG g_lastFrame;
 // Created on first use and kept: they survive device resets.
 struct Programs
 {
-    IDirect3DPixelShader9 *focus, *prepare, *blur, *composite;
+    IDirect3DPixelShader9 *focus, *prepare, *blur, *wide, *composite;
     bool failed;
 };
 inline Programs g_programs;
@@ -126,6 +134,12 @@ inline void ReleaseTargets()
     t = {};
 }
 
+// Night vision's larger discs.
+inline bool Wide()
+{
+    return g_night && g_nightStrength > 1;
+}
+
 inline bool CreatePrograms(const D3D9Draws::Draw& d)
 {
     Programs& p = g_programs;
@@ -134,6 +148,7 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
     p.failed = !CreateQuad(d.device) || FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldFocusPS, &p.focus)) ||
                FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldPreparePS, &p.prepare)) ||
                FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldBlurPS, &p.blur)) ||
+               FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldWidePS, &p.wide)) ||
                FAILED(d.CreatePixelShader((const DWORD*)NearDepthOfFieldCompositePS, &p.composite));
     if (p.failed)
         Warn("near depth of field: couldn't create its shaders, it stays off");
@@ -144,7 +159,7 @@ inline bool CreatePrograms(const D3D9Draws::Draw& d)
 inline bool CreateTargets(IDirect3DDevice9* device, UINT w, UINT h, D3DFORMAT format)
 {
     Targets& t = g_targets;
-    const bool half = HalfResolution::g_on;
+    const bool half = HalfResolution::g_on || Wide();
     if (t.state && t.width == w && t.height == h && t.half == half && t.format == format)
         return true;
     ReleaseTargets();
@@ -193,11 +208,12 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     HeldScope::Read(held);  // fills it in for guns without a magnified scope too
     const float zoom = held.worldFov > 1 / MaxZoom ? (std::max)(1 / held.worldFov, 1.0f) : MaxZoom;
     const float scale = (float)ph / ReferenceHeight;
-    const float strength = g_strength;
+    const float strength = g_strength * (g_night ? g_nightStrength : 1.0f);
+    const float nearDistance = g_nearDistance * (g_night ? g_nightDistance : 1.0f);
     const float limit = MaxRadius * scale * (std::max)(strength, 0.5f);
     const float reach = t.half ? 1.5f : 1.0f;  // see the shader
     const float prepare[8] = { reach / w, reach / h, DepthScale, g_behindCover ? 1.0f : 0.0f,
-                               Aperture * (float)g_opened * strength * zoom * scale, limit, 1 / g_nearDistance, t.half ? 1.0f : 0.0f };
+                               Aperture * (float)g_opened * strength * zoom * scale, limit, 1 / nearDistance, t.half ? 1.0f : 0.0f };
     SetTarget(device, 0, t.color);
     SetTarget(device, 1, t.radius);
     SetSampler(device, 0, scene, t.half);  // at half size, the average of four pixels
@@ -217,7 +233,7 @@ inline void Blur(const D3D9Draws::Draw& d, IDirect3DTexture9* scene, IDirect3DTe
     device->SetPixelShaderConstantF(0, blur, 2);
     if (t.half)
     {
-        Pass(d, g_programs.blur, pw, ph);
+        Pass(d, Wide() ? g_programs.wide : g_programs.blur, pw, ph);
         SetTarget(device, 0, scene);
         SetSampler(device, 0, t.layer, true);
         SetSampler(device, 1, depth, false);
@@ -339,10 +355,11 @@ inline void Report(IDirect3DDevice9* device)
 #endif
 
 // The game's post-processing draw.
-inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat)
+inline HRESULT PostDraw(const D3D9Draws::Draw& d, bool heat, bool night)
 {
     using namespace Vegas2::Rendering;
     g_heat = heat;
+    g_night = night;
     if (g_enabled)
     {
         IDirect3DBaseTexture9* scene = nullptr;
@@ -373,7 +390,7 @@ template <int Index>
 inline HRESULT PostDraw(const D3D9Draws::Draw& d)
 {
     using namespace Vegas2::Rendering::PostProcess;
-    return PostDraw(d, Shaders[Index].hash == ThermalVision.hash);
+    return PostDraw(d, Shaders[Index].hash == ThermalVision.hash, Shaders[Index].hash == NightVision.hash);
 }
 }  // namespace NearDepthOfFieldDetail
 
