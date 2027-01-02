@@ -16,6 +16,9 @@
 //
 // What changes in the game's own picture: blending isn't cut off at white either, so a bright layer over the scene
 // (clouds in front of the sun) comes out brighter than it did.
+// A layer that multiplies the scene (blend 9, 3: twice its color times the scene's) isn't cut off at 2x either: the tower of
+// DLC_MP_Casino_01 gets up to 7.8x and turns from pale to gold. Split's left half comes from the same scene, so it shows
+// that too, but is otherwise the picture as Windows shows it without HDR.
 //
 // Anti-aliasing averages samples that aren't cut off at white, so thin shiny things would sparkle: see HdrSpecks.hlsl.
 //
@@ -54,6 +57,8 @@ using namespace ScreenPass;
 inline volatile bool g_on, g_split;
 inline volatile float g_white = 200, g_peak = 400, g_glow = 0.5f, g_highlights = 1;
 
+inline volatile float g_windowsWhite = 200;  // what Windows shows normal white at, in nits. Only kept up to date for Split
+
 inline const char* volatile g_status = "not drawn yet";
 inline volatile LONG g_shown;  // frames
 
@@ -72,6 +77,29 @@ inline volatile bool g_fail;    // the debug command's
 inline volatile bool g_retry;   // switched on again after a failure
 inline volatile bool g_gaveUp;  // after a failure the scene gets 8 bits, or the game's bloom would glow too much
 inline volatile int g_resets;  // in a row without getting a 16-bit scene
+
+// The "SDR content brightness" of the primary monitor in Windows' HDR settings, in nits, or 0.
+inline float WindowsWhite()
+{
+    UINT32 pathCount = 0, modeCount = 0;
+    if (GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &pathCount, &modeCount) != ERROR_SUCCESS)
+        return 0;
+    std::vector<DISPLAYCONFIG_PATH_INFO> paths(pathCount);
+    std::vector<DISPLAYCONFIG_MODE_INFO> modes(modeCount);
+    if (QueryDisplayConfig(QDC_ONLY_ACTIVE_PATHS, &pathCount, paths.data(), &modeCount, modes.data(), nullptr) != ERROR_SUCCESS)
+        return 0;
+    for (UINT32 i = 0; i < pathCount; i++)
+    {
+        const UINT32 mode = paths[i].sourceInfo.modeInfoIdx;
+        if (mode >= modeCount || modes[mode].sourceMode.position.x || modes[mode].sourceMode.position.y)
+            continue;
+        DISPLAYCONFIG_SDR_WHITE_LEVEL level = {};
+        level.header = { DISPLAYCONFIG_DEVICE_INFO_GET_SDR_WHITE_LEVEL, sizeof(level), paths[i].targetInfo.adapterId, paths[i].targetInfo.id };
+        if (DisplayConfigGetDeviceInfo(&level.header) == ERROR_SUCCESS)
+            return level.SDRWhiteLevel * 80 / 1000.0f;
+    }
+    return 0;
+}
 
 // The mod's other features create targets as well.
 inline bool IsGame(const void* caller)
@@ -987,7 +1015,7 @@ inline void ShowFrame(IDirect3DDevice9* device)
             SetSampler(device, 1, t.excess, false);
             SetSampler(device, 2, t.before, false);
             const float params[8] = { g_white, g_peak > g_white ? g_peak : g_white + 1, g_haveExcess ? 1.0f : 0.0f, g_split ? 1.0f : 0.0f,
-                                      BorderlessFullscreenDetail::g_exponent };
+                                      BorderlessFullscreenDetail::g_exponent, g_windowsWhite };
             device->SetPixelShaderConstantF(0, params, 2);
             Pass(d, g_composeShader, t.width, t.height);
             saved.Restore(d);
@@ -1155,6 +1183,13 @@ public:
                 !g_createTexture.Enable() || !g_createRenderTarget.Enable())
                 return;
         }
+        if (g_on && g_split && GetTickCount() - m_lastWhite > 1000)
+        {
+            m_lastWhite = GetTickCount();
+            const float white = WindowsWhite();
+            if (white > 0 && white != g_windowsWhite)
+                Log("hdr: Windows shows white at %.0f nits", g_windowsWhite = white);
+        }
         if (g_wantReset && GetTickCount() - m_lastReset > 2000)
         {
             // As after a change in the game's display settings: all targets are created anew.
@@ -1192,7 +1227,7 @@ protected:
         v.Float("Glow", m_glow, 0.5f, 0, 1, "How much neon, lamps and other glowing things shine. 1 = as strong as the game's bloom takes them.");
         v.Float("Highlights", m_highlights, 1, 0, 3, "How much of everything above white is added. 1 = what the game worked out, 0 = none.");
         v.Float("MuzzleFlash", m_muzzleFlash, 2, 1, 4, "How much brighter muzzle flashes are. Needs RealisticMuzzleFlash.");
-        v.Bool("Split", m_split, false, "1 = the left half of the picture without the highlights, to compare.");
+        v.Bool("Split", m_split, false, "1 = the left half of the picture as it is without HDR, at the brightness that Windows shows it, to compare.");
     }
 
 private:
@@ -1200,7 +1235,7 @@ private:
     static constexpr int CreateTextureMethod = 23, CreateRenderTargetMethod = 28;
 
     uint8_t** m_settings = nullptr;
-    DWORD m_lastReset = 0;
+    DWORD m_lastReset = 0, m_lastWhite = 0;
     bool m_drawsAcquired = false;
     bool m_split = false;
     float m_white = 200, m_peak = 400, m_glow = 0.5f, m_highlights = 1, m_muzzleFlash = 2;
