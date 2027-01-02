@@ -494,6 +494,11 @@ writes it to `HouseRules.ini`, and the mod reloads it as usual. The menu's limit
 The game scrolls a list when it has more rows than its visible row count (`ListVisibleRows`): 14 on the page, and in a dropdown as
 many as fit on the screen below its row. The game's `SetRow` resets that count to all rows, so `Refresh` sets it again.
 
+**Menu scrolling** (`src/Features/MenuScrolling.h`, debug builds only, experimental, `[MenuScrolling] Enabled=1`, live). The mouse
+wheel in the game's menus. The game sends each notch as a key press and a release, and its menus count both: a notch moved two
+rows, and wrapped around at the ends. Now it counts once and stops at the ends, and a list with more rows than it shows scrolls by
+`RowsPerNotch` (3). Every menu uses the same list code, so this covers them all. Keyboard and controller aren't affected.
+
 ## Repository layout
 
 - `src/` - the DLL: `main.cpp` (proxy exports, install/remove), `Core/` (config, log, signature

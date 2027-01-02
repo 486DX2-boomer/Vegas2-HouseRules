@@ -144,3 +144,53 @@ inline constexpr const char* InsertTabLimitCode = "8D 48 01 83 F9 06";
 inline constexpr size_t TabLimitByte = 5;
 inline constexpr uint8_t TabLimit = 6;
 }  // namespace Vegas2::Menus::Options
+
+// The mouse wheel in the menus' lists. Every menu uses the same list (magma::ListBox), see Options for its fields.
+//
+// For each notch the game sends the wheel's key twice, pressed and released, and the menus take both for a notch.
+// So a notch selects the row after the next, and in a list of two rows it seems to do nothing. At the end of a
+// list it goes on at the other end.
+//
+// A list keeps its selected row in view (LayOutList), so it can't scroll without selecting another row.
+namespace Vegas2::Menus::Wheel
+{
+// A key for the menus: __thiscall (interaction, controller, key FName, event, amount), returns whether it was used.
+inline constexpr const char* InputKeySig =
+    "83 EC 0C 57 8B F9 F6 47 60 08 75 09 33 C0 5F 83 C4 0C C2 10 00 83 3D";
+typedef unsigned(__thiscall* InputKey_t)(uint8_t* interaction, int controller, uint32_t key, int event, float amount);
+inline constexpr int KeyReleased = 1;
+// In it: where it compares the key with the names of the wheel's two.
+inline constexpr const char* WheelKeysSig = "3B 05 ?? ?? ?? ?? 75 07 BF 04 00 00 00 EB 11 3B 05";
+inline constexpr size_t WheelUpKey = 0x02;    // address of the FName MouseScrollUp
+inline constexpr size_t WheelDownKey = 0x11;  // address of the FName MouseScrollDown
+
+// A notch over a list: __thiscall (list, listeners, event), returns whether others may use it too.
+inline constexpr const char* ListWheelSig =
+    "56 57 8B 7C 24 10 8B F1 8B 4C 24 0C 57 E8 ?? ?? ?? ?? F6 07 04 74 07 8B CE E8 ?? ?? ?? ?? F6 07 08 74 07";
+typedef uint8_t(__thiscall* ListWheel_t)(uint8_t* list, void* listeners, const uint8_t* event);
+inline constexpr size_t ListWheelListenersCall = 0x0D;  // call rel32: __thiscall (listeners, event)
+typedef int(__thiscall* Listeners_t)(void* listeners, const uint8_t* event);
+inline constexpr size_t EventFlags = 0x00;  // uint8
+inline constexpr uint8_t EventUp = 4;
+inline constexpr uint8_t EventDown = 8;
+inline constexpr size_t EventPosition = 0x04;  // int16 x, y
+
+// The mouse button pressed over a list; here for the functions it calls.
+inline constexpr const char* ListPressedSig =
+    "56 8B F1 F6 86 B8 00 00 00 01 57 8B 7C 24 10 74 22 8D 47 04 50 E8 ?? ?? ?? ?? 8B CE 50 E8 ?? ?? ?? ?? "
+    "0F B7 8E AE 00 00 00 6A 00 51 8B CE E8";
+inline constexpr size_t ListRowAtCall = 0x15;  // call rel32: __thiscall (list, position), a row or negative
+typedef int16_t(__thiscall* RowAt_t)(uint8_t* list, const uint8_t* position);
+// call rel32: highlights and selects the row under the pointer, __thiscall (list, row or negative, listeners).
+inline constexpr size_t ListSetHoveredCall = 0x2E;
+typedef void(__thiscall* SetHovered_t)(uint8_t* list, int row, void* listeners);
+
+// Scrolls a list and the scroll bar tied to it, if it has one: __thiscall (list, first row).
+inline constexpr const char* SetFirstRowSig = "56 8B F1 8B 46 6C 85 C0 74 2D F6 46 11 02 75 37";
+typedef void(__thiscall* SetFirstRow_t)(uint8_t* list, int row);
+
+inline constexpr size_t ListBehavior = 0x11;  // uint8
+inline constexpr uint8_t ListBehaviorWraps = 1;
+inline constexpr size_t ListShownRows = 0xA8;  // uint8: ListVisibleRows, or all rows if there are fewer
+inline constexpr size_t RowDisabled = 0x44;    // uint8, in a row: can't be selected
+}  // namespace Vegas2::Menus::Wheel

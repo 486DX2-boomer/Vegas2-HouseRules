@@ -66,6 +66,7 @@
 #include "Features/FirstPersonShadow.h"
 #include "Features/GamepadControl.h"
 #include "Features/InventoryControl.h"
+#include "Features/MenuScrolling.h"
 #include "Features/OptionsMenu.h"
 #include "Features/ReportIssue.h"
 #include "Features/PromptClaude.h"
@@ -154,6 +155,7 @@ static WalkStats        g_walkStats;
 static ExeDump          g_exeDump;
 #ifdef HOUSERULES_DEBUG_TOOLS
 static OptionsMenu      g_optionsMenu;
+static MenuScrolling    g_menuScrolling;
 static FirstPersonShadow g_firstPersonShadow;
 static HdrOutput        g_hdrOutput;
 static CrashDumps       g_crashDumps;
@@ -184,7 +186,7 @@ static Feature* const g_features[] = { &g_mouse, &g_controller, &g_stairFix, &g_
                                        &g_supersampling,         // after it: see Supersampling.h
                                        &g_halfResolutionEffects,
 #ifdef HOUSERULES_DEBUG_TOOLS
-                                       &g_optionsMenu, &g_firstPersonShadow,
+                                       &g_optionsMenu, &g_menuScrolling, &g_firstPersonShadow,
                                        &g_hdrOutput,
 #endif
 };
