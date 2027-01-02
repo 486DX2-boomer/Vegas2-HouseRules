@@ -55,6 +55,7 @@ using namespace ScreenPass;
 
 // Set by the feature.
 inline volatile bool g_on, g_split;
+inline volatile bool g_earlierCurve;  // hr.py hdr curve 0: the highlights' earlier curve, to compare
 inline volatile float g_white = 200, g_peak = 400, g_glow = 0.5f, g_highlights = 1;
 
 inline volatile float g_windowsWhite = 200;  // what Windows shows normal white at, in nits. Only kept up to date for Split
@@ -1015,7 +1016,7 @@ inline void ShowFrame(IDirect3DDevice9* device)
             SetSampler(device, 1, t.excess, false);
             SetSampler(device, 2, t.before, false);
             const float params[8] = { g_white, g_peak > g_white ? g_peak : g_white + 1, g_haveExcess ? 1.0f : 0.0f, g_split ? 1.0f : 0.0f,
-                                      BorderlessFullscreenDetail::g_exponent, g_windowsWhite };
+                                      BorderlessFullscreenDetail::g_exponent, g_windowsWhite, g_earlierCurve ? 1.0f : 0.0f };
             device->SetPixelShaderConstantF(0, params, 2);
             Pass(d, g_composeShader, t.width, t.height);
             saved.Restore(d);
@@ -1119,6 +1120,11 @@ public:
                                   if (r->args.size() == 2 && r->args[0] == "specks")
                                   {
                                       g_limitSpecks = r->args[1] != "0";
+                                      return r->Reply();
+                                  }
+                                  if (r->args.size() == 2 && r->args[0] == "curve")
+                                  {
+                                      g_earlierCurve = r->args[1] == "0";
                                       return r->Reply();
                                   }
                                   if (r->args.size() == 1 && r->args[0] == "fail")
